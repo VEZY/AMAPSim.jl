@@ -12,8 +12,30 @@ const GB = Engine.GB
 mesh_record(frame) = (collect(GB.coordinates(frame.mesh)),
     collect(GB.faces(frame.mesh)), copy(frame.face_to_node), frame.node_count)
 
+function check_companion()
+    mktempdir() do directory
+        source = (path=joinpath(directory, "custom.fpa"), sha256="")
+        @test isempty(Engine.preview_symbols((; source)).refs)
+        write(joinpath(directory, "custom.headeropf"), """
+            <meshBDD><mesh Id="1" name="test blade">
+            <points>0 0 0   1 0 0   0.5 0.25 0.125</points>
+            <normals>0 0 1   0 0 1   0 0 1</normals>
+            <faces><face Id="0">0 1 2</face></faces></mesh></meshBDD>
+            <materialBDD/>
+            <shapeBDD><shape Id="6"><name>Blade</name><meshIndex>1</meshIndex>
+            <materialIndex>0</materialIndex></shape></shapeBDD>
+            """)
+        shapes = Engine.preview_symbols((; source))
+        @test shapes.complete && shapes.label == "custom.headeropf"
+        mesh = shapes.refs[6].mesh
+        @test GB.coordinates(mesh)[3] == GB.Point3d(0.5, 0.125, 0.25)
+        @test only(GB.faces(mesh)) == GB.GLTriangleFace(1, 3, 2)
+    end
+end
+
 function run_tests(; live=true, profiles=(:rauh, :merisier))
     return @testset "Small FPA editing workflow" begin
+        check_companion()
         @test Editor.Edits("1.5", "0.8").length_scale == 1.5
         for value in (0, -1, NaN, Inf, true, "invalid", "1e999")
             @test_throws ArgumentError Editor.Edits(value, 1.0)
@@ -35,6 +57,12 @@ function run_tests(; live=true, profiles=(:rauh, :merisier))
                     @test baseline.sha256 == bytes2hex(sha256(original_bytes))
                     @test state.candidate === nothing
                     @test state.accepted === nothing
+                    symbols = Engine.preview_symbols(baseline.parameters)
+                    leaf_id, width = profile === :rauh ? (6, 0.30) : (2, 0.378184)
+                    @test !symbols.complete
+                    vertices = GB.coordinates(symbols.refs[leaf_id].mesh)
+                    @test maximum(p -> p[3], vertices) - minimum(p -> p[3], vertices) ≈ width rtol=1e-6
+                    @test all(p -> iszero(p[2]), vertices)
                     original_length = copy(baseline.parameters.axis.geometry.initial_organ_length.values)
                     original_diameter = copy(baseline.parameters.axis.geometry.initial_organ_diameter.values)
                     Editor.set_draft!(state; length_scale="1.1", diameter_scale="0.9")
@@ -85,6 +113,10 @@ function run_tests(; live=true, profiles=(:rauh, :merisier))
                         @test !isempty(candidate.frame.face_to_node)
                         @test candidate.architecture_rng == reference.architecture_rng
                         @test candidate.frame.node_count == reference.frame.node_count
+                        @test candidate.frame.metrics["symbol_counts"] == reference.frame.metrics["symbol_counts"]
+                        if profile === :rauh
+                            @test candidate.frame.metrics["symbol_counts"] == Dict(1 => 17, 6 => 12)
+                        end
                         @test mesh_record(candidate.frame) != mesh_record(reference.frame)
                         @test candidate.parameters.axis.geometry.initial_organ_length.values !==
                             reference.parameters.axis.geometry.initial_organ_length.values

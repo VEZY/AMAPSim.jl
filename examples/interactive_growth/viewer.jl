@@ -408,7 +408,8 @@ function refresh_editor!(viewer; fit=false)
     viewer.run_label.text[] = candidate === nothing ?
         "No simulated draft. Choose Run to compare at the same horizon." :
         "Shown: horizon $(coordinate(candidate.settings.horizon)), seed $(candidate.settings.seed) · " *
-        "draft length ×$(candidate.edits.length_scale), diameter ×$(candidate.edits.diameter_scale)"
+        "draft length ×$(candidate.edits.length_scale), diameter ×$(candidate.edits.diameter_scale) · " *
+        candidate.frame.metrics["display_symbols"]
     accepted = state.accepted
     viewer.accepted_label.text[] = accepted === nothing ? "Accepted: none" :
         "Accepted: horizon $(coordinate(accepted.settings.horizon)), seed $(accepted.settings.seed) · " *

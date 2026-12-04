@@ -952,6 +952,13 @@ struct VigorState
 end
 
 function _sample_legacy_shifted_count(rng, trial_count, probability, shift; policy)
+    if policy isa StandardSampling && trial_count < 0 && iszero(probability)
+        # AmapSimEdit permits zero progression. In binodecf the CDF stays at
+        # zero, so a nonzero threshold exhausts the historical residence bound.
+        isfinite(trial_count) || throw(ArgumentError("trial count must be finite"))
+        start = _truncate_parameter_integer(shift, "residence shift")
+        return iszero(Float32(rand(rng))) ? start : max(start, 5000)
+    end
     # Keep the public standard sampler's deterministic shortcuts. Historical
     # binodecf still consumes its CDF threshold at p=1; residence calls must
     # preserve that position in the botanical stream. Validate before drawing.
@@ -1019,6 +1026,9 @@ initial_vigor_state(
     kwargs...,
 )
 
+_vigor_destination(reference_age, jump) =
+    max(reference_age, jump < 0 ? -jump - 1 : reference_age + jump)
+
 """
     advance_vigor(rng, differentiation, state; policy=StandardSampling())
 
@@ -1061,8 +1071,7 @@ function advance_vigor(
         ),
         reference_age,
     )
-    next_reference_age = jump < 0 ? -jump - 1 : reference_age + jump
-    next_reference_age = max(reference_age, next_reference_age)
+    next_reference_age = _vigor_destination(reference_age, jump)
     residence = _vigor_residence(
         rng,
         differentiation,

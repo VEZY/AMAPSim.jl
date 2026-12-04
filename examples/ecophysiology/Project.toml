@@ -19,8 +19,9 @@ Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [sources]
 AMAPSim = {path = "../.."}
-# Include newborn retention, manual-call membership and mixed object IDs, until release.
-PlantSimEngine = {url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl.git", rev = "8c3fce60793c71d0b7910e9e019ac91483cd9501"}
+# Development baseline for coupled growth (PlantSimEngine PR #247).
+PlantSimEngine = {url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl.git", rev = "9c373255b6f8cf6332c056f66e0cf9f6a8ee43e5"}
+PlantGeom = {url = "https://github.com/VEZY/PlantGeom.jl", rev = "1e00511430def53c2a24790f4a8b9a57aa39fac2"}
 
 [compat]
 AMAPSim = "0.1"

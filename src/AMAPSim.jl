@@ -24,6 +24,19 @@ Bonito v5 is loaded; Bonito remains outside AMAPSim's core dependencies.
 """
 function scene_editor end
 
+"""
+    reference_axis_editor(path; historical_replay=nothing)
+    reference_axis_editor(; name="AMAPsimPlant", historical_replay=nothing)
+
+Open an FPA v2 file or a saved reference-axis workshop as a Bonito app.
+Omit the path to start from AmapSimEdit's new-plant defaults.
+Load Bonito and WGLMakie before calling this function. Each browser session
+edits its own copy and can replay the edited architecture at several stages.
+The workshop in `examples/reference_axis` also supplies the historical LP64
+replay through `historical_replay` and makes it the initial simulation mode.
+"""
+function reference_axis_editor end
+
 """Return the last valid [`SceneDefinition`](@ref) held by a scene editor."""
 function editor_scene end
 
@@ -63,6 +76,7 @@ include("parameters/types.jl")
 include("parameters/interpolation.jl")
 include("parameters/legacy_schema.jl")
 include("parameters/legacy_fpa.jl")
+include("parameters/reference_axis_project.jl")
 include("native/categories.jl")
 include("native/physiological_age.jl")
 include("native/initiation.jl")
@@ -134,8 +148,10 @@ export AMAPSimParameters,
     load_editor_toml!,
     migrate_plant,
     read_parameters,
+    read_reference_axis_project,
     read_native_scene,
     read_plant,
+    reference_axis_editor,
     register_model!,
     registered_models,
     replace_model,

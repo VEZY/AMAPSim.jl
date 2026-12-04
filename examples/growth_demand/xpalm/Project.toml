@@ -1,0 +1,15 @@
+[deps]
+AMAPSim = "976a412c-0a3f-5fcc-b76f-370f5516f661"
+PlantSimEngine = "9a576370-710b-4269-adf9-4f603a9c6423"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+XPalm = "6b523e1e-d512-416c-8e51-a8fbef0064e7"
+
+[sources]
+AMAPSim = {path = "../../.."}
+PlantSimEngine = {url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl.git", rev = "9c373255b6f8cf6332c056f66e0cf9f6a8ee43e5"}
+
+[compat]
+AMAPSim = "0.1"
+PlantSimEngine = "0.15"
+XPalm = "0.7"
+julia = "1.12"

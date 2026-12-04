@@ -387,7 +387,7 @@ end
 function _parse_parameters(text::String, source::String, digest::String)
     reader = LegacyLineReader(text, source)
     header_line, header = _next_line!(reader, :version)
-    matched = match(r"^#AMAPSIM parameter file Version\s+(\S+)\s*$", header)
+    matched = match(r"^#AMAPSIM parameter file Version\s+(\S+)\s*$", chopprefix(header, "\ufeff"))
     matched === nothing && throw(_parameter_error(
         reader,
         header_line,

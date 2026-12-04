@@ -71,7 +71,19 @@ include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "test_editor
 AMAPSimParameterEditorTests.run_tests()
 ```
 
-![FPA baseline and edited candidate with shared camera](editor-preview.png)
+The editor looks up each organ’s drawing symbol at the physiological age of its
+growth unit. When a matching `.headeropf` sits beside the FPA, both panes use
+the same library loaded at **Open FPA**. The protected Rauh and Merisier examples
+ship without that library. Their recognized leaf symbols get schematic blades
+with the transverse spans of the corresponding historical meshes. Other organs
+and unrecognized files use tubes. The result label identifies the drawing source.
+
+![Rauh baseline and edited draft rendered with the historical symbol library](editor-symbols-preview.png)
+
+The historical Rauh model at horizon 1 and seed 7 has 17 woody organs and 12
+`feulit2` leaf symbols. A leaf with length and diameter parameters both equal
+to 30 has a maximum transverse span of 9 in source length units. The earlier
+[geometry-only comparison](editor-preview.png) drew that leaf as a tube.
 
 The [editor milestone validation receipt](validation.toml) records the focused checks,
 environment, source hashes and cumulative Kaimon child budget. The final checks
@@ -119,8 +131,10 @@ The editable controls have explicit meanings:
 - Initial reserves are **gC**, with `0 <= limited <= abundant`.
 - Structural density is **g dry matter/cm³** and construction cost is
   **gC/g dry matter**. Demand is based on native solid-frustum dimensions.
-- Leaf width/diameter is a **dimensionless** multiplier used for the illustrative
-  diamond lamina, independently of the structural-mass hypothesis.
+- Leaf width/diameter is a **dimensionless** multiplier shared by the diamond
+  used for light interception and the rendered leaf. The presets use the
+  transverse mesh span of `feulit2` for Rauh (0.30) and `feumeri` for Merisier
+  (0.378184). The model still uses an illustrative diamond and construction law.
 - The integer seed selects architectural randomness. Runs have **1–8 hourly
   intervals** and a final **virtual stage in (0, 2]**. Stage is not calendar age.
 
@@ -156,6 +170,13 @@ finish. The controller retains at most nine detached meshes and scalar ledgers
 per case, releases them on close, and stores no live MTG/model objects in the
 comparison result. Settings are local to this window and are not serialized.
 
+The comparison presets use 0.0001 m per FPA length unit. A centimetre in
+the historical plant is displayed as 0.1 mm, giving a 1:100 scale model.
+The reserves and density belong to that illustrative carbon scenario.
+Comparison with C++ therefore concerns counts and relative shape. The
+[XPalm coupling example](../growth_demand/xpalm/) uses the FPA dimensions
+in their original centimetres.
+
 Both presets use four intervals to stage 2 and an abundant reserve of 1 gC;
 the limited reserves are 0.08 gC for Rauh and 0.01 gC for Merisier. Constructed
 organs have positive structural mass; partially constructed organs can also
@@ -173,9 +194,20 @@ include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "test_couple
 AMAPSimCoupledGrowthTests.run_tests()
 ```
 
-![Rauh native growth with abundant and limited carbon](coupled-preview.png)
+![Merisier at virtual stage 2 with abundant and limited carbon](coupled-merisier-symbol-width-preview.png)
 
-[Merisier native comparison](coupled-merisier-preview.png). The previous
+The abundant Merisier run at seed 1 has 25 visible leaves among 71 potential
+organs, consistent with the C++ reference at stage 2. The former width setting
+of 2.0 made the illustrative blades about 5.3 times as wide as the `feumeri`
+symbol. The leaf count follows the architecture. The changing realized area
+also affects the following light and gas-exchange calculation. At the final
+interval the limited plant exposes one leaf of about 0.013 mm². The original
+2 mm radiation pixels missed it entirely. At 0.0625 and 0.03125 mm per pixel
+its absorbed PPFD was 1353 and 1356 µmol m⁻² s⁻¹, respectively. The viewer
+uses the former resolution at its default spatial scale.
+
+[Rauh with the source-based blade width](coupled-rauh-symbol-width-preview.png).
+The previous
 [MTG-based comparison qualification](../../dev/evidence/ui-coupled-growth-2026-10-25/README.md)
 is historical. The current native viewer's
 [validation and separated measurements](../../dev/evidence/native-coupled-viewer-2026-10-29/README.md)

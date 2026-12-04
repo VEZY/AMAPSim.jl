@@ -115,6 +115,16 @@ function compile_lateral(lp)
         lp.branching_models,zones;organ_symbol=lp.organ_symbol)
 end
 
+function compile_laterals(compile_one, source)
+    isempty(source) && return AMAPSim.LateralProductionParameters[]
+    first_lp = compile_one(first(source))
+    laterals = typeof(first_lp)[first_lp]
+    for lp in Iterators.drop(source,1)
+        push!(laterals,compile_one(lp))
+    end
+    return laterals
+end
+
 """Compile all botanical/geometry groups; legacy/source provenance stays cold."""
 function ensure_supported_initial_dormancy(parameters)
     growth = parameters.axis.growth
@@ -135,11 +145,7 @@ function compile_parameters(parameters)
     axis = AMAPSim.AxisParameters(compile_group(source_axis.topology),
         compile_group(source_axis.differentiation),compile_group(source_axis.growth),
         compile_group(source_axis.geometry))
-    first_lp = compile_lateral(first(parameters.lateral_productions))
-    laterals = typeof(first_lp)[first_lp]
-    for lp in Iterators.drop(parameters.lateral_productions,1)
-        push!(laterals,compile_lateral(lp))
-    end
+    laterals = compile_laterals(compile_lateral,parameters.lateral_productions)
     return AMAPSim.AMAPSimParameters(parameters.source,parameters.initialization,
         axis,laterals,parameters.legacy)
 end

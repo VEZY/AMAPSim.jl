@@ -1665,7 +1665,7 @@ end
     end
 end
 
-@testitem "Insertion modes one, three, four, six, and seven persist reconstructable frames" setup=[BotanicalArchitectureFixtures] begin
+@testitem "Insertion modes one, three, four, six, seven, and nine persist reconstructable frames" setup=[BotanicalArchitectureFixtures] begin
     using AMAPSim.Modeling
     using LinearAlgebra: dot, norm
     using MultiScaleTreeGraph
@@ -1720,7 +1720,7 @@ end
         return current
     end
 
-    parameters = BotanicalArchitectureFixtures.parameters(
+    ordinary_options = (
         maximum_test_count=2.0,
         preformed_count=2.0,
         maximum_growth_units=2.0,
@@ -1731,9 +1731,9 @@ end
         maximum_branching_order=1.0,
         phyllotaxy_angle=0.6,
         initial_organ_insertion_angle=0.8,
-        insertion_type=1.0,
         geometric_randomness_ratio=0.4,
     )
+    parameters = BotanicalArchitectureFixtures.parameters(; ordinary_options..., insertion_type=1.0)
     topology = build_initial_topology(parameters)
     model = build_model(
         topology;
@@ -1794,6 +1794,62 @@ end
     @test branch_internode[:GeometryInsertionAngle] ≈ expected.insertion_angle
     @test branch_internode[:GeometryPhyllotaxy] ≈ expected.phyllotaxy
     @test frame(branch_internode) ≈ randomized_frame atol=1.0e-12
+
+    primary = first(AMAPSim._axis_geometry_products(topology.axis))
+    primary_frame = frame(primary)
+    base(node) = node[:geometry].transformation(first(node[:geometry].path))
+    tip(node) = node[:geometry].transformation(last(node[:geometry].path))
+    @test base(branch_internode) ≈ tip(bearer_internode) atol=1e-12
+    radial_parameters = BotanicalArchitectureFixtures.parameters(; ordinary_options..., insertion_type=9.0)
+    build_geometry!(topology; parameters=radial_parameters, rng=StableRNG(seed))
+    @test primary[:GeometryInsertionMode] == branch_internode[:GeometryInsertionMode] == 9
+    @test frame(primary) ≈ primary_frame atol=1e-12
+    @test frame(branch_internode) ≈ randomized_frame atol=1e-12
+    @test branch_internode[:GeometryRadialAttachment] === true
+    offset = base(branch_internode) - tip(bearer_internode)
+    @test norm(offset) ≈ 0.4 * bearer_internode[:Width] atol=2e-7
+    @test dot(offset, direction(bearer_internode)) ≈ 0.0 atol=2e-7
+    @test dot(offset, direction(branch_internode)) > 0
+    for supplied in (nothing, radial_parameters, nothing)
+        build_geometry!(topology; parameters=supplied, rng=StableRNG(seed + 2))
+        @test base(branch_internode) - tip(bearer_internode) ≈ offset atol=1e-12
+        @test frame(primary) ≈ primary_frame atol=1e-12
+        @test frame(branch_internode) ≈ randomized_frame atol=1e-12
+        @test branch_internode[:GeometryInsertionMode] == 9
+    end
+    branch_internode[:YInsertionAngle] = 0.0
+    build_geometry!(topology; parameters=radial_parameters)
+    @test branch_internode[:GeometryRadialAttachment] === false
+    @test base(branch_internode) ≈ tip(bearer_internode) atol=1e-12
+    branch_internode[:YInsertionAngle] = base_insertion
+
+    # A branch on a branch inherits its bearer's displacement and adds its
+    # own radial offset. Compare the same MTG and random draws in both modes.
+    nested_options = (; ordinary_options..., maximum_branching_order=2.0)
+    centered = BotanicalArchitectureFixtures.parameters(; nested_options..., insertion_type=1.0)
+    radial = BotanicalArchitectureFixtures.parameters(; nested_options..., insertion_type=9.0)
+    nested = build_initial_topology(centered)
+    development = build_model(nested; development_increment=0.5, parameters=centered, seed=768)
+    for _ in 1:3
+        run!(development; outputs=:none)
+    end
+    axes = filter(node -> symbol(node) == :Axis, traverse(nested.scene, identity))
+    grandchild = first(filter(a -> a[:Order] == 2, axes))
+    parent_axis = only(filter(a -> node_id(a) == grandchild[:BearerAxisID], axes))
+    child_organ = first(AMAPSim._axis_geometry_products(grandchild))
+    parent_organ = only(filter(AMAPSim._axis_geometry_products(parent_axis)) do organ
+        parent(organ)[:AxisInternodeIndex] == grandchild[:BearerAxisInternodeIndex]
+    end)
+    build_geometry!(nested; parameters=centered, rng=StableRNG(seed))
+    original_child, original_bearer = base(child_organ), tip(parent_organ)
+    build_geometry!(nested; parameters=radial, rng=StableRNG(seed))
+    inherited = tip(parent_organ) - original_bearer
+    local_offset = base(child_organ) - tip(parent_organ)
+    @test norm(inherited) > 0
+    @test norm(local_offset) ≈ 0.4 * parent_organ[:Width] atol=2e-7
+    @test base(child_organ) - original_child ≈ inherited + local_offset atol=1e-12
+    build_geometry!(nested)
+    @test base(child_organ) - original_child ≈ inherited + local_offset atol=1e-12
 
     straight_parameters = BotanicalArchitectureFixtures.parameters(
         maximum_test_count=2.0,
@@ -2052,7 +2108,7 @@ end
         axillary_probability=1.0,
         immediate_branched_state_probability=0.0,
         maximum_branching_order=1.0,
-        insertion_type=9.0,
+        insertion_type=10.0,
         geometric_randomness_ratio=0.4,
     )
     @test_throws ArgumentError build_geometry!(

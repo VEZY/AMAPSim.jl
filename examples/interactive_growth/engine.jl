@@ -145,7 +145,9 @@ function display_buffers(merged)
     return GB.Mesh(points, triangles), Int.(owners)
 end
 
-function _capture!(session, simulation_metric, started)
+include("preview_symbols.jl")
+
+function _capture!(session, simulation_metric, started; symbols=nothing)
     # Reconstruction writes geometry, draw records and scene versions. Never
     # expose the live MTG to it or to PlantGeom's materialization caches.
     snapshot = @timed deepcopy(session.topology.scene)
@@ -153,6 +155,7 @@ function _capture!(session, simulation_metric, started)
     geometry = @timed Base.invokelatest(build_geometry!, detached;
         parameters=session.parameters, rng=Xoshiro(0), internode_sides=8)
     nodes = MTG.traverse(detached, identity)
+    counts = isnothing(symbols) ? nothing : dress_preview!(nodes, session.parameters, symbols)
     drawable = any(PlantGeom.has_geometry, nodes)
     merged = @timed drawable ?
         Base.invokelatest(PlantGeom.build_merged_mesh_with_map, detached) :
@@ -169,6 +172,10 @@ function _capture!(session, simulation_metric, started)
         "triangle_count"=>length(GB.faces(mesh)),
         "pipeline_seconds"=>(time_ns()-started)/1e9,
     )
+    if !isnothing(symbols)
+        record["symbol_counts"] = counts
+        record["display_symbols"] = symbols.label
+    end
     length(owners) == record["triangle_count"] || error("face owner map mismatch")
     frame = GrowthFrame(session.profile, session.live_horizon, session.generation,
         mesh, owners, length(nodes), record)
@@ -189,7 +196,7 @@ function capture!(session::GrowthSession)
 end
 
 """Advance one bounded target, then publish a complete detached capture."""
-function step!(session::GrowthSession)
+function step!(session::GrowthSession; symbols=nothing)
     available(session)
     session.next_index > length(session.targets) && (session.playing=false; return nothing)
     session.busy = true
@@ -199,7 +206,7 @@ function step!(session::GrowthSession)
         timing = @timed Base.invokelatest(advance_to!, session.simulation, target)
         session.live_horizon = target
         session.next_index += 1
-        frame = _capture!(session, metric(timing), started)
+        frame = _capture!(session, metric(timing), started; symbols)
         session.next_index > length(session.targets) && (session.playing=false)
         return frame
     finally

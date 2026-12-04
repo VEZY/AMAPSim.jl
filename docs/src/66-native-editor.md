@@ -4,6 +4,10 @@ AMAPSim's optional Bonito v5 extension edits the same [`PlantTemplate`](@ref),
 [`PlantInstance`](@ref), and [`SceneDefinition`](@ref) values used by scripts.
 It does not maintain a second project format or simulation engine.
 
+To calibrate the dimensions and developmental transitions of an existing
+FPA, open the reference-axis workshop. Its table, curves and simulation view
+share the same file. [Reference-axis workshop](67-historical-workflow.md)
+
 Load Bonito explicitly to activate the extension:
 
 ```julia

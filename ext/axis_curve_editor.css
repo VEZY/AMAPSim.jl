@@ -1,0 +1,10 @@
+.ra-file-picker { display: inline-block; cursor: pointer; position: relative; border: 1px solid #99ac9e; border-radius: 5px; background: white; padding: .38em .7em; color: #153d2a; }
+.ra-file-picker:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.ra-file-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ra-table .ra-current-age { background: #fff1df; }
+.ra-table .ra-knot button, .ra-table .ra-derived button { font: inherit; color: inherit; border: 0; padding: .15em .35em; background: transparent; }
+.ra-table .ra-knot button:hover, .ra-table .ra-derived button:hover { text-decoration: underline; }
+.ra-axis-selection { font-weight: 600; }
+#ra-axis-editor .ra-curve canvas { cursor: crosshair; }
+#ra-axis-editor button:disabled { background: #e5e9e3; color: #5e6a62; border-color: #b7c0b9; cursor: not-allowed; }
+#ra-axis-editor .ra-tools input, #ra-axis-editor .ra-tools select { box-sizing: border-box; min-height: 2.15em; padding: .3em .45em; border: 1px solid #99ac9e; border-radius: 5px; background: white; color: #23392e; }

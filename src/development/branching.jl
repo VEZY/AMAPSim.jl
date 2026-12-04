@@ -1,3 +1,15 @@
+# Identify the local curve used by the two-state Markov branching draw.
+function _branching_probability_law(family, transition)
+    previous = transition.previous_branched
+    suffix = isnothing(previous) ? :initial_probability :
+        previous ? :branched_state_probability : :unbranched_state_probability
+    return Symbol(family, :_, suffix)
+end
+
+# The delayed draw combines the stay and destination curves into one categorical distribution.
+_delayed_inspection_law(previous) = isnothing(previous) ? :delayed_initial_state_0_probability :
+    Symbol(:delayed_state_, Int(previous), :_stay_probability)
+
 """One transition of the immediate two-state branching process."""
 struct ImmediateMarkovTransition
     previous_branched::Union{Nothing,Bool}

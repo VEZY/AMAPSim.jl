@@ -40,10 +40,11 @@ struct RunSettings
     end
 end
 
-struct Baseline
+struct Baseline{S}
     path::String
     sha256::String
     parameters::AMAPSim.AMAPSimParameters
+    symbols::S
 end
 
 struct RunResult
@@ -79,7 +80,7 @@ function read_baseline(path; expected_sha256=nothing)
     expected_sha256 === nothing || digest == expected_sha256 ||
         throw(ArgumentError("patch base FPA has changed"))
     parameters = Base.invokelatest(read_parameters, IOBuffer(bytes); source=absolute)
-    return Baseline(absolute, digest, parameters)
+    return Baseline(absolute, digest, parameters, Engine.preview_symbols(parameters))
 end
 
 """Open a new immutable baseline; parsing failure preserves the previous state."""
@@ -128,11 +129,11 @@ end
 
 reset_draft!(state::EditorState) = set_draft!(state; length_scale=1.0, diameter_scale=1.0)
 
-function execute(parameters, edits, settings, base_sha)
+function execute(parameters, edits, settings, base_sha, symbols)
     session = Engine.session_from_parameters(parameters; seed=settings.seed,
         max_horizon=settings.horizon, step=settings.horizon)
     try
-        frame = Engine.step!(session)
+        frame = Engine.step!(session; symbols)
         status = PSE.model_status(session.model, session.topology.plant)
         buffer = IOBuffer()
         serialize(buffer, copy(status.rng))
@@ -154,7 +155,7 @@ end
 `runner` is a testing seam for failures. Production uses the ordinary engine.
 The baseline and draft always use the same seed and horizon.
 """
-function run_draft!(state::EditorState; runner=execute)
+function run_draft!(state::EditorState; runner=(args...) -> execute(args..., state.baseline.symbols))
     baseline = state.baseline
     baseline === nothing && throw(ArgumentError("open an FPA file first"))
     validate_base(baseline)

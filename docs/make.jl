@@ -105,6 +105,7 @@ const pages = [
         "Command-line application" => "62-command-line.md",
         "Interactive visualization" => "65-interactive-visualization.md",
         "Native scene editor" => "66-native-editor.md",
+        "Reference axis and historical workflow" => "67-historical-workflow.md",
     ],
     "Validation and development" => [
         "Validation" => "70-validation.md",

@@ -70,7 +70,7 @@ end
 
 function insertion_frame(reference::Frame,insertion::Float32,phyllotaxy::Float32,
     mode::Int,randomness::Float32,draw::Float32)::Frame
-    mode in (1,4,5,6) || throw(ArgumentError("production native geometry supports modes 1,4,5,6"))
+    mode in (1,4,5,6,9) || throw(ArgumentError("production native geometry supports modes 1,4,5,6,9"))
     main = guard(reference[1])
     ins = wrapped(insertion); phy = wrapped(phyllotaxy)
     ins,phy = Scalars.random_angles(ins,phy,randomness,draw)
@@ -88,7 +88,8 @@ function insertion_frame(reference::Frame,insertion::Float32,phyllotaxy::Float32
         rotation = matrix_product(rotation_matrix(main,phy),rotation_matrix(axis,-ins))
         return matrix_product(rotation,current)
     end
-    # Preserve C++ left association: (R_phyllotaxy * R_insertion) * frame.
+    # INSER1 and INSER9 share this rotation. attachment_base applies the
+    # radial offset for INSER9. Preserve the C++ left association here.
     rotation = matrix_product(rotation_matrix(main,phy),rotation_matrix(reference[3],-ins))
     frame = matrix_product(rotation,reference)
     return mode == 6 ? level(frame[1]) : frame
@@ -152,6 +153,18 @@ function geometry_draw(draws,rng,axis_id,axis)
     draw = draws isa Function ? draws(axis_id,axis) : draws[axis_id]
     isfinite(draw) && 0 <= draw <= 1 || throw(ArgumentError("geometry draw must lie in [0,1]"))
     return Float32(draw)
+end
+
+function geometry_position(parameters, site, gu)
+    age = site.reference_age
+    topology = parameters.axis.topology
+    trunc(Int,value(topology.topology_counting_unit,age)) == 0 ||
+        throw(ArgumentError("native production geometry currently requires GU counting"))
+    tests = trunc(Int,value(topology.topology_counting_base,age)) == 0
+    index = tests ? Int(site.gu_test) : Int(site.gu_organ)
+    total = tests ? Int(gu.test_count) : Int(gu.realized_count)
+    direction = trunc(Int,value(parameters.axis.geometry.geometry_counting_direction,age))
+    return direction == 0 ? index-1 : total-index
 end
 
 """Full dimensions and analytic placement, with optional retained C++ axis draws."""
@@ -245,13 +258,7 @@ function geometry!(plant::Engine.NativePlant;geometry_draws::D=nothing,rng=Rando
             site = plant.sites[organ.site]
             gu = plant.growth_units[site.gu]
             age = site.reference_age
-            unit = trunc(Int,value(parameters.axis.topology.topology_counting_unit,age))
-            unit == 0 || throw(ArgumentError("native production geometry currently requires GU counting"))
-            base_kind = trunc(Int,value(parameters.axis.topology.topology_counting_base,age))
-            direction = trunc(Int,value(geometry.geometry_counting_direction,age))
-            index = base_kind == 0 ? Int(site.gu_test) : Int(site.gu_organ)
-            total = base_kind == 0 ? Int(gu.test_count) : Int(gu.realized_count)
-            topology_position = direction == 0 ? index-1 : total-index
+            topology_position = geometry_position(parameters, site, gu)
             dimensions = AMAPSim.internode_dimensions(parameters,initial_age,age,
                 topology_position,theoretical_tests-Int(site.axis_test))
             frame = normalized(frame)

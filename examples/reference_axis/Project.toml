@@ -1,0 +1,16 @@
+[deps]
+AMAPSim = "976a412c-0a3f-5fcc-b76f-370f5516f661"
+Bonito = "824d6782-a2ef-11e9-3a09-e5662e0c26f8"
+WGLMakie = "276b4fcb-3e11-5398-bf8b-a0c2d153d008"
+PlantGeom = "5edaa67e-25db-4eb9-bf81-05d793b2238d"
+PlantSimEngine = "9a576370-710b-4269-adf9-4f603a9c6423"
+
+[sources]
+AMAPSim = {path = "../.."}
+PlantGeom = {url = "https://github.com/VEZY/PlantGeom.jl", rev = "1e00511430def53c2a24790f4a8b9a57aa39fac2"}
+PlantSimEngine = {url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl.git", rev = "9c373255b6f8cf6332c056f66e0cf9f6a8ee43e5"}
+
+[compat]
+Bonito = "5"
+WGLMakie = "0.13"
+julia = "1.12"

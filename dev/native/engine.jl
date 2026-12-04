@@ -68,6 +68,7 @@ mutable struct PlantAxis
     branching_kind::UInt8
     first_gu_kind::UInt8
     pruning_reference_age::Float64
+    emission::Union{Nothing,NamedTuple{(:age,:position,:zone,:law),Tuple{Float64,Float64,Int,Symbol}}}
 end
 
 mutable struct PlantGU
@@ -217,7 +218,7 @@ axillary_trial!(rng::AbstractRNG,plant::NativePlant,site_id::Int,lp_id::Int,slot
 
 function new_axis(parameters,rng,age,birth;parent=0,bearer_site=0,lateral_index=0,
     slot=0,whorl_size=1,nature=0,order=0,reiteration_order=0,immediate_order=0,
-    priority=10,process_id=1,rhythm=1.0,branching_kind=0,clip=Inf,phyllotaxy=0.0)
+    priority=10,process_id=1,rhythm=1.0,branching_kind=0,clip=Inf,phyllotaxy=0.0,emission=nothing)
     token=before_axis_initialization!(rng,process_id)
     state=try
         Science.initialize_apical(parameters,rng,age;rhythm,birth)
@@ -230,12 +231,12 @@ function new_axis(parameters,rng,age,birth;parent=0,bearer_site=0,lateral_index=
         reiteration_order,immediate_order,age,birth,state,Int32[],Int32[],Int32[],Int32[],
         true,0,clipped_end,(UNDEFINED,UNDEFINED,UNDEFINED),(NaN,NaN,NaN),(0,0,0),
         ntuple(_->AMAPSim.ImmediateSemiMarkovState(),3),(0.,0.,0.),0.,phyllotaxy,
-        priority,process_id,0,branching_kind,branching_kind,NaN)
+        priority,process_id,0,branching_kind,branching_kind,NaN,emission)
 end
 
 function initialize(parameters,rng::AbstractRNG=Xoshiro(1);compiled=false)
     p=compiled ? parameters : Science.compile_parameters(parameters)
-    1<=length(p.lateral_productions)<=3 || throw(ArgumentError("native plant supports one to three LPs"))
+    length(p.lateral_productions)<=3 || throw(ArgumentError("native plant supports up to three LPs"))
     for lp in p.lateral_productions
         lp.organ_symbol===:Internode || throw(ArgumentError("native plant currently requires Internode LP products"))
     end
@@ -262,7 +263,7 @@ initialize(fpa::AbstractString,rng::AbstractRNG=Xoshiro(1);kwargs...)=
     return (nature=nature,order=nature==0 ? Int(a.order)+1 : Int(a.order))
 end
 
-function birth_slots!(plant,axis_id,site_id,lp_id,init,birth,kind::UInt8,age)
+function birth_slots!(plant,axis_id,site_id,lp_id,init,birth,kind::UInt8,age,position,zone,law)
     a=plant.axes[axis_id]; lp=plant.parameters.lateral_productions[lp_id]
     context=child_order(plant,a,lp,age); context===nothing && return
     reiteration=AMAPSim.reiteration_order(plant.parameters.axis.topology,a.initial_age-1,
@@ -284,7 +285,8 @@ function birth_slots!(plant,axis_id,site_id,lp_id,init,birth,kind::UInt8,age)
             order=Int32(context.order),reiteration_order=Int32(reiteration),
             immediate_order=Int32(immediate_order),priority=a.priority+11,
             process_id=Int64(length(plant.axes)+1),rhythm=init.rhythm,
-            branching_kind=kind,clip,phyllotaxy)
+            branching_kind=kind,clip,phyllotaxy,
+            emission=(; age=Float64(age), position=Float64(position), zone=Int(zone), law))
         push!(plant.axes,child); id=Int32(length(plant.axes)); push!(a.children,id)
         # A first dispatch beyond the bearer end still runs in the source. Its
         # first GU can convert from immediate to delayed at that dispatch.
@@ -319,12 +321,14 @@ function immediate!(plant,axis_id,site_id,lp_id,plan,time)
                 isnan(previous_pos) ? nothing : previous_pos)
             transition=AMAPSim.sample_immediate_markov_state(plant.rng,zone,age,pos,previous;
                 markov_kwargs...)
+            law=AMAPSim._branching_probability_law(:immediate,transition)
             branched=transition.branched
             code=UInt8(branched ? AMAPSim.BranchingSiteImmediate : AMAPSim.BranchingSiteImmediateUnbranched)
             a.legacy_states=put3(a.legacy_states,lp_id,code)
             plant.sites[site_id].branch_states=put3(plant.sites[site_id].branch_states,lp_id,code)
         else
             old=AMAPSim._immediate_semimarkov_input_state(a.immediate_semi[lp_id],legacy(a.legacy_states[lp_id]))
+            law=isnothing(old.branched) ? :immediate_initial_probability : :immediate_unbranched_state_probability
             next=AMAPSim.advance_immediate_semimarkov_state(plant.rng,zone,age,pos,old)
             a.immediate_semi=put3(a.immediate_semi,lp_id,next); branched=next.branched::Bool
             if old.remaining_positions<=0
@@ -335,7 +339,7 @@ function immediate!(plant,axis_id,site_id,lp_id,plan,time)
             init=AMAPSim.sample_immediate_branch_initialization(plant.rng,zone,age,pos;
                 current_reference_age=state.vigor.reference_age,growth_unit_ended=plan.growth_unit_ended)
             birth=context.nature==2 ? time-state.time_per_test : time
-            birth_slots!(plant,axis_id,site_id,lp_id,init,birth,UInt8(1),age)
+            birth_slots!(plant,axis_id,site_id,lp_id,init,birth,UInt8(1),age,pos,zone_id,law)
         end
     end
     a.immediate_positions=put3(a.immediate_positions,lp_id,Float64(pos))
@@ -456,12 +460,14 @@ function retrospective!(plant,axis_id,lp_id,plan,kind::UInt8)
                 end
                 transition=AMAPSim.sample_delayed_markov_state(plant.rng,zone,age,pos,
                     AMAPSim._delayed_state_from_branching_site(effective))
+                law=AMAPSim._delayed_inspection_law(transition.previous_state)
                 previous=AMAPSim._delayed_markov_result_state(effective,transition.state)
                 branch_type=transition.state
                 emitted=previous in (AMAPSim.BranchingSiteDelayedType1,AMAPSim.BranchingSiteDelayedType2)
             else
                 transition=AMAPSim.advance_delayed_semimarkov_state(plant.rng,zone,age,pos,semi)
                 semi=transition.next_state; branch_type=transition.current_state
+                law=Symbol(:delayed_state_,Int(branch_type),:_stay_probability)
                 previous=branch_type==AMAPSim.DelayedUnbranched ? AMAPSim.BranchingSiteUnbranched :
                     branch_type==AMAPSim.DelayedType1 ? AMAPSim.BranchingSiteDelayedType1 : AMAPSim.BranchingSiteDelayedType2
                 emitted=transition.emitted_branch && start<=basal<=stop
@@ -475,6 +481,7 @@ function retrospective!(plant,axis_id,lp_id,plan,kind::UInt8)
             markov_kwargs=_NativePreviousProbability((prev_p,))
             transition=AMAPSim.sample_cycle_delayed_markov_state(plant.rng,zone,age,pos,old;
                 markov_kwargs...)
+            law=AMAPSim._branching_probability_law(:cycle_delayed,transition)
             emitted=transition.branched
             previous=emitted ? AMAPSim.BranchingSiteCycleDelayed : AMAPSim.BranchingSiteCycleDelayedUnbranched
         else
@@ -487,9 +494,11 @@ function retrospective!(plant,axis_id,lp_id,plan,kind::UInt8)
                 markov_kwargs=_NativePreviousProbability((prev_p,))
                 transition=AMAPSim.sample_traumatic_markov_state(plant.rng,zone,age,pos,old;
                     markov_kwargs...)
+                law=AMAPSim._branching_probability_law(:traumatic,transition)
                 emitted=transition.branched
             else
                 transition=AMAPSim.advance_traumatic_semimarkov_state(plant.rng,zone,age,pos,trauma)
+                law=:traumatic_unbranched_state_probability
                 trauma=transition.next_state; emitted=transition.emitted_branch && start<=basal<=stop
             end
             previous=emitted ? AMAPSim.BranchingSiteTraumatic : AMAPSim.BranchingSiteTraumaticUnbranched
@@ -510,7 +519,7 @@ function retrospective!(plant,axis_id,lp_id,plan,kind::UInt8)
                 age,strength;current_reference_age=a.state.vigor.reference_age)
             child_kind=UInt8(5)
         end
-        birth_slots!(plant,axis_id,Int(id),lp_id,init,plan.theoretical_growth_unit_end_time,child_kind,age)
+        birth_slots!(plant,axis_id,Int(id),lp_id,init,plan.theoretical_growth_unit_end_time,child_kind,age,pos,s.zone,law)
     end
     a.legacy_states=put3(a.legacy_states,lp_id,UInt8(previous))
     return nothing

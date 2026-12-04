@@ -1487,6 +1487,7 @@ function _plan_immediate_branches!(
         end
         zone = _lateral_production_zone(lateral, zone_index)
         is_markov = lateral.branching_models[2] == MarkovModel
+        emission_law = :immediate_unbranched_state_probability
         branched = if is_markov
             previous_position =
                 state.immediate_markov_previous_positions[lateral_index]
@@ -1522,6 +1523,7 @@ function _plan_immediate_branches!(
                 previous_branching,
                 previous_position,
             )
+            emission_law = _branching_probability_law(:immediate, transition)
             state.immediate_markov_states[lateral_index] = transition.branched
             state.immediate_markov_initial_probabilities[lateral_index] =
                 transition.initial_probability
@@ -1534,6 +1536,9 @@ function _plan_immediate_branches!(
                 state.immediate_semimarkov_states[lateral_index],
                 state.legacy_branching_states[lateral_index],
             )
+            if isnothing(previous_semi_markov_state.branched)
+                emission_law = :immediate_initial_probability
+            end
             next_state = advance_immediate_semimarkov_state(
                 rng,
                 zone,
@@ -1638,6 +1643,7 @@ function _plan_immediate_branches!(
                 slot_count,
                 category=resolved.category,
                 initialization=resolved.initialization,
+                emission=(; age=bearer_reference_age, position, zone=zone_index, law=emission_law),
                 initiation_context=resolved.context,
                 birth_time,
                 child_state,
@@ -4081,6 +4087,8 @@ function _plan_delayed_branches!(
                     slot_count,
                     branch_type=previous_state,
                     branching_label=_delayed_branching_state_label(previous_state),
+                    emission=(; age=plan.reference_age, position, zone=zone_index,
+                        law=is_markov ? _delayed_inspection_law(transition.previous_state) : Symbol(:delayed_state_, Int(previous_state), :_stay_probability)),
                     birth_time=plan.theoretical_growth_unit_end_time,
                     category=resolved.category,
                     initialization=resolved.initialization,
@@ -4352,6 +4360,8 @@ function _plan_cycle_delayed_branches!(
                     slot,
                     slot_count,
                     branching_label="cycle_delayed",
+                    emission=(; age=plan.reference_age, position, zone=zone_index,
+                        law=_branching_probability_law(:cycle_delayed, transition)),
                     category=resolved.category,
                     initialization=resolved.initialization,
                     initiation_context=resolved.context,
@@ -4663,6 +4673,8 @@ function _plan_traumatic_branches!(
                     slot,
                     slot_count,
                     branching_label="traumatic",
+                    emission=(; age=plan.reference_age, position, zone=zone_index,
+                        law=is_markov ? _branching_probability_law(:traumatic, transition) : :traumatic_unbranched_state_probability),
                     birth_time,
                     category=resolved.category,
                     initialization=resolved.initialization,
@@ -4731,6 +4743,10 @@ function _materialize_delayed_branches!(branch_plans, event, context, parameters
                 State="active",
                 BirthTime=birth_time,
                 BranchingType=branch_type,
+                BranchEmissionAge=Float64(branch.emission.age),
+                BranchEmissionPosition=Float64(branch.emission.position),
+                BranchEmissionZone=Int(branch.emission.zone),
+                BranchEmissionLaw=branch.emission.law,
                 LateralProductionIndex=branch.lateral_index,
                 WhorlSlot=branch.slot,
                 WhorlSize=branch.slot_count,
@@ -4841,6 +4857,10 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
                 State="active",
                 BirthTime=birth_time,
                 BranchingType="immediate",
+                BranchEmissionAge=Float64(branch.emission.age),
+                BranchEmissionPosition=Float64(branch.emission.position),
+                BranchEmissionZone=Int(branch.emission.zone),
+                BranchEmissionLaw=branch.emission.law,
                 LateralProductionIndex=branch.lateral_index,
                 WhorlSlot=branch.slot,
                 WhorlSize=branch.slot_count,
@@ -5936,6 +5956,7 @@ end
         add_family!(symbols.axis, (; Order=Int, ReiterationOrder=Int, Nature=Int,
             InitialPhyllotaxyAngle=Float64, Phyllotaxy=Float64, State=String, BirthTime=T,
             BranchingType=String, InitialPhysiologicalAge=Float64, AxisCategory=Symbol,
+            BranchEmissionAge=Float64, BranchEmissionPosition=Float64, BranchEmissionZone=Int, BranchEmissionLaw=Symbol,
             object_counts..., provenance...))
         add_family!(symbols.annual_shoot, (AnnualShootIndex=Int, BirthTime=T))
         add_family!(symbols.bud, (State=String, BirthTime=T, BranchingType=String,

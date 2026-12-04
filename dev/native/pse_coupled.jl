@@ -2,6 +2,8 @@
 const DEVELOPMENT_RATE_CONTRACT = PSE.VariableContract(
     unit=:development_stage_per_second, basis=:plant, temporal=:step,
     aggregation=:mean, extent=:intensive)
+const THERMAL_TIME_INCREMENT_CONTRACT = PSE.VariableContract(
+    unit=:degree_C_day, basis=:plant, temporal=:step, aggregation=:total, extent=:intensive)
 const AXIS_DEVELOPMENT_RATES_CONTRACT = PSE.VariableContract(
     unit=:development_stage_per_second, basis=:axis, temporal=:step,
     aggregation=:state, extent=:intensive)
@@ -27,6 +29,41 @@ PSE.variable_contracts_(::ConstantDevelopmentRate) =
     (development_rate=DEVELOPMENT_RATE_CONTRACT,)
 function PSE.run!(model::ConstantDevelopmentRate, status, environment, constants, context)
     status.development_rate = model.rate_per_second
+    return nothing
+end
+
+"""
+    ThermalTimeDevelopment(; degree_days_per_stage)
+
+Drive the native architectural clock with a host model's nonnegative thermal-time increment
+in °C d over this exchange. Supply an explicit conversion in °C d per virtual
+AMAPSim stage. The architecture samples the organ events at the attained stage.
+"""
+struct ThermalTimeDevelopment{T<:Real} <: AbstractNativeDevelopmentRateModel
+    degree_days_per_stage::T
+    function ThermalTimeDevelopment(; degree_days_per_stage::Real)
+        value = float(degree_days_per_stage)
+        !(degree_days_per_stage isa Bool) && isfinite(value) && value > 0 ||
+            throw(ArgumentError("degree_days_per_stage must be finite and positive"))
+        return new{typeof(value)}(value)
+    end
+end
+PSE.inputs_(::ThermalTimeDevelopment) = (thermal_time_increment=PSE.Required(Real),)
+PSE.environment_inputs_(::ThermalTimeDevelopment) = (duration_seconds=0.0,)
+PSE.outputs_(model::ThermalTimeDevelopment) = (development_rate=zero(model.degree_days_per_stage),)
+PSE.variable_contracts_(::ThermalTimeDevelopment) = (
+    thermal_time_increment=THERMAL_TIME_INCREMENT_CONTRACT,
+    duration_seconds=COUPLING_DURATION_CONTRACT,
+    development_rate=DEVELOPMENT_RATE_CONTRACT,
+)
+function PSE.run!(model::ThermalTimeDevelopment, status, environment, constants, context)
+    increment = status.thermal_time_increment
+    seconds = environment.duration_seconds
+    !(increment isa Bool) && isfinite(increment) && increment >= 0 ||
+        throw(ArgumentError("thermal_time_increment must be finite and nonnegative"))
+    !(seconds isa Bool) && isfinite(seconds) && seconds > 0 ||
+        throw(ArgumentError("duration_seconds must be finite and positive"))
+    status.development_rate = (increment / model.degree_days_per_stage) / seconds
     return nothing
 end
 

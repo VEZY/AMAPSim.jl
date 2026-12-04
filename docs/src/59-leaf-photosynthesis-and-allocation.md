@@ -20,7 +20,7 @@ to run it.
 !!! compat "Native output histories require the corrected PlantSimEngine revision"
 
     The example project's `Project.toml` pins PlantSimEngine commit
-    `aa93452a1cbaac4a895ef2d08ab833492b0f4859`. It includes the merged
+    `9c373255b6f8cf6332c056f66e0cf9f6a8ee43e5` from PR #247. It includes the merged
     [newborn retained-stream fix (#224)](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/224)
     and [manual-call membership correction (#225)](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/225).
     The second correction keeps a named request's birth and removal boundaries
@@ -37,6 +37,71 @@ to run it.
     calibration. Carbon conservation and consistent model execution do not
     establish physiological validity. The short FPA runs below use historical
     architectural parameters with the same illustrative physiological inputs.
+
+## Drive a merisier from XPalm's daily thermal time
+
+The optional `examples/growth_demand/xpalm` project couples XPalm 0.7's
+`DailyDegreeDays` to an authentic Merisier FPA. In a Kaimon session for
+that project, try:
+
+```julia
+using AMAPSim, PlantSimEngine
+include(joinpath(pkgdir(AMAPSim), "examples", "growth_demand", "xpalm", "run.jl"))
+example = ThermalGrowthExample.run_example()
+[(day=d.day, stage=d.stage, organs=length(d.organs), spent_gC=d.spent_gC)
+ for d in example.days]
+```
+
+PlantSimEngine advances one `CompositeModel` by one physical day per step.
+XPalm computes the interval's thermal time (`TEff`) from minimum and maximum
+temperature. The example declares XPalm's documented °C d unit on that
+output. `ThermalTimeDevelopment` converts each increment to virtual stages
+using an explicit `degree_days_per_stage`, then divides by the interval in
+seconds. AMAPSim retains the FPA's branching decisions, random draws and
+potential dimensions. XPalm's own phytomer-emission model is a separate
+topology producer and is omitted from this composition.
+
+The warm days initiate potential organs. On the final two days the thermal
+increment is zero, while a prescribed cumulative carbon supply increases.
+The demand model prices the gap between each organ's present dry mass and
+its FPA-derived target. Allocation and expansion can therefore lengthen the
+same organ on a later day while developmental age stays fixed.
+`example.days[i].organs` records each native organ's stable ID, role, potential
+and realized lengths in centimetres, and constructed dry mass in grams. To compare with an initially funded plant,
+replace the allocation application:
+
+```julia
+A = ThermalGrowthExample.Adapter
+funded = ThermalGrowthExample.run_example(;
+    allocation=A.SequentialGrowthAllocation(; initial_reserve_gC=10.0))
+```
+
+The demonstration uses 20 °C d per virtual stage. The FPA dimensions are
+[centimetres](@ref parameter-units). Each internode's target is its frustum
+volume times an illustrative wood density of 0.5 g dry matter/cm³. Each
+`feuilles` product represents one flat diamond whose length is its native
+length and whose maximum width is 0.378184 times its native bottom diameter.
+This width factor is the transverse span of the normalized Merisier `feumeri`
+symbol. The example uses that single blade approximation for every leaf.
+Its one-sided area is
+length × maximum width / 2. An assumed leaf mass per area of 0.005 g/cm²
+(50 g/m²) converts this area to dry mass. Both organ types cost 0.5 g carbon
+per gram of dry matter. For a funded mass fraction `f`, the linear dimensions
+scale by `sqrt(f)` for a leaf and by `cbrt(f)` for an internode.
+
+With seed 1 the plant has 22 potential organs at stage 1. Leaf 6 has a
+potential length of 22 cm. With zero supply its realized length is zero on day 3.
+It reaches 15.49 cm on day 4 when cumulative supply reaches 0.5 g carbon,
+then 22 cm on day 5 when cumulative supply reaches 10 g carbon. Development
+stays at stage 1 on all three days. Total construction costs 2.79946 g carbon.
+
+The sibling `runtests.jl` compares both simulations with an architecture-only
+reference. It checks final topology and random state, reconstructs the
+target masses in centimetres and follows a partially funded leaf. The
+thermal conversion, biomass coefficients, sequential allocation priority
+and prescribed carbon budget are illustrative. A species application needs
+calibration of these quantities. The light-driven examples below calculate
+carbon supply from leaf exchange.
 
 ## Run a few coupled intervals
 

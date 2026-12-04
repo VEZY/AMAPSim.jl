@@ -15,13 +15,14 @@ import ..NativeAMAP: cut_axis!
 
 export NativePlant, scenario, native_state, native_object_id, native_properties
 export FixedCarbonPolicy
-export ConstantDevelopmentRate, cut_axis!
+export ConstantDevelopmentRate, ThermalTimeDevelopment, cut_axis!
 export FrustumGrowthDemand, SequentialGrowthAllocation, IsometricExpansion
 export OrganGrowthDemand, OrganDemandBatch, AllocatedOrganGrowth, OrganAllocationBatch
 export realize_growth!
 export OrganDemandCollector, ORGAN_TARGET_MASS_CONTRACT
 export ORGAN_CONSTRUCTION_COST_CONTRACT, ORGAN_GROWTH_ID_CONTRACT
 export DEVELOPMENT_RATE_CONTRACT, AXIS_DEVELOPMENT_RATES_CONTRACT
+export THERMAL_TIME_INCREMENT_CONTRACT
 export MANAGEMENT_CUTS_CONTRACT, COUPLING_DURATION_CONTRACT
 export STRUCTURAL_MASS_CONTRACT, AXIS_DEVELOPMENT_TIME_CONTRACT
 

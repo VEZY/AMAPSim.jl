@@ -70,14 +70,14 @@ function scenario(profile=:merisier; id=:tree, seed=1, steps=4, horizon=2.0,
     par=450.0, duration_seconds=3600.0, initial_reserve_gC=1.0,
     metres_per_native_unit=0.0001, leaf_width_per_native_diameter=2.0,
     density_gDM_per_cm3=0.5, construction_cost_gC_per_gDM=0.5,
-    applications=())
+    radiation_pixel_size=0.002, applications=())
     weather = forcing(; steps, horizon, par, duration_seconds)
     plant = profile_plant(profile; id, seed)
     surface = Physiology.NativeSurfaceGeometry(; metres_per_native_unit,
         leaf_width_per_native_diameter, domain=(-0.1, -0.1, 0.35, 0.2),
         plant_positions_m=Dict(plant.id => (0.0, 0.0, 0.0)))
     light_options = LightOptions(turtle_sectors=8, all_in_turtle=true,
-        pixel_size=0.002, scattering=false, toricity=false, cache_radiation=true,
+        pixel_size=radiation_pixel_size, scattering=false, toricity=false, cache_radiation=true,
         radiation_timestep_minutes=duration_seconds/60,
         radiation_input_semantics=:interval_mean, nir_interception=true,
         include_sky_fraction=true)

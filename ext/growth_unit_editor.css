@@ -1,0 +1,9 @@
+.ra-growth h3 { margin: 1.15em 0 .4em; }
+.ra-growth h4 { margin: 1em 0 .35em; }
+.ra-growth-laws { max-width: 760px; margin: .7em 0; }
+.ra-growth-laws th, .ra-growth-laws td:first-child { text-align: left; }
+.ra-growth-laws th { position: static; }
+.ra-growth-laws td:nth-child(2) { text-align: right; white-space: nowrap; }
+.ra-growth-laws button { text-align: left; }
+.ra-growth output { padding: .3em .6em; background: #e8eee6; font-variant-numeric: tabular-nums; }
+.ra-growth summary { cursor: pointer; }

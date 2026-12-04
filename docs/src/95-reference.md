@@ -15,7 +15,7 @@ Pages = ["95-reference.md"]
 ## User workflow API
 
 `using AMAPSim` imports only the concise composition and execution surface.
-The release gate pins these 58 names so adding an expert kernel cannot silently
+The release gate pins these names so adding an expert kernel cannot silently
 expand every user's namespace.
 
 | Purpose | Public names |
@@ -25,6 +25,7 @@ expand every user's namespace.
 | Axis initiation | [`AbstractAxisCategoryInitiationModel`](@ref), [`AxisInitiationContext`](@ref), [`CategoryInitiationModel`](@ref), [`PhysiologicalAgeInitiation`](@ref), [`select_axis_category`](@ref) |
 | Native TOML exchange | [`ModelParameterSpec`](@ref), [`ModelRegistry`](@ref), [`register_model!`](@ref), [`registered_models`](@ref), [`read_native_scene`](@ref), [`write_native_scene`](@ref) |
 | Optional Bonito editor | [`scene_editor`](@ref), [`editor_scene`](@ref), [`editor_toml`](@ref), [`load_editor_toml!`](@ref) |
+| Reference-axis workshop | [`reference_axis_editor`](@ref) opens the Bonito and Makie app. [`read_reference_axis_project`](@ref) loads the model and its role assignments in Julia. |
 | PlantSimEngine composition | [`ArchitectureDevelopment`](@ref), [`ArchitectureCoordinator`](@ref), [`build_initial_topology`](@ref), [`add_initial_plant!`](@ref), [`build_model`](@ref), [`replace_model`](@ref), [`compile_plant_template`](@ref), [`compile_scene`](@ref) |
 | Generation and advancement | [`generate_plant`](@ref), [`advance_by!`](@ref), [`advance_to!`](@ref) |
 | Pre-creation intentions | [`GrowthIntent`](@ref), [`growth_intent_key`](@ref) |

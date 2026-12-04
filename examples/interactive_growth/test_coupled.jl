@@ -108,6 +108,8 @@ function check_settings(controller)
     @test controller.Settings(:merisier; limited_reserve_gC=0).limited_reserve_gC == 0
     @test controller.Settings(:merisier; construction_cost_gC_per_gDM=0).construction_cost_gC_per_gDM == 0
     @test controller.Settings(:rauh; seed=string(typemax(UInt64))).seed == typemax(UInt64)
+    @test controller.Settings(:merisier).leaf_width_per_native_diameter ≈ 0.378184
+    @test controller.Settings(:rauh).leaf_width_per_native_diameter ≈ 0.30
     @test controller.Settings(:rauh).steps == 4
     @test controller.Settings(:merisier).steps == 4
 end
@@ -160,6 +162,11 @@ function check_frames(comparison)
     @test getproperty.(getproperty.(comparison.abundant.frames,:ledger),:potential_organ_count) ==
         getproperty.(getproperty.(comparison.limited.frames,:ledger),:potential_organ_count)
     @test abundant.leaf_count >= limited.leaf_count
+    if settings.profile === :merisier && settings == C.Settings(:merisier)
+        # 25 leaf organs on LP2 axes in the independent native stage-2 reference.
+        @test abundant.leaf_count == 25
+        @test abundant.ledger.potential_organ_count == 71
+    end
     @test getproperty.(comparison.abundant.frames,:node_count) ==
         getproperty.(comparison.limited.frames,:node_count)
     @test any(!isempty(GB.coordinates(frame.mesh)) for frame in comparison.abundant.frames)

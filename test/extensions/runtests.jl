@@ -6,6 +6,23 @@ using Test
 
 CairoMakie.activate!()
 
+include("reference_axis_model.jl")
+include("reference_axis_views.jl")
+include("workshop_symbols.jl")
+include("lateral_model.jl")
+include("lateral_replay.jl")
+include("metamorphosis.jl")
+include("zero_replay.jl")
+include("new_plant_model.jl")
+include("growth_unit_editor.jl")
+include("workshop_roles.jl")
+include("pick_segments.jl")
+include("workshop_geometry.jl")
+include("reference_columns.jl")
+include("axis_surface_editor.jl")
+include("branch_editor.jl")
+include("organ_editor.jl")
+
 @testset "AMAPSim Makie extension" begin
     @test Base.get_extension(AMAPSim, :AMAPSimMakieExt) !== nothing
 

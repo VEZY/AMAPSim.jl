@@ -32,7 +32,7 @@ function preset(profile=:rauh)
     return (seed=1, steps=4, horizon=2.0, abundant_reserve_gC=1.0,
         limited_reserve_gC=name === :rauh ? 0.08 : 0.01,
         density_gDM_per_cm3=0.5, construction_cost_gC_per_gDM=0.5,
-        metres_per_native_unit=0.0001, leaf_width_per_native_diameter=2.0)
+        metres_per_native_unit=0.0001, leaf_width_per_native_diameter=Engine.demo_lamina_width(name))
 end
 
 function _number(value, name; positive=false)
@@ -271,7 +271,9 @@ function _setup(settings, reserve)
         density_gDM_per_cm3=settings.density_gDM_per_cm3,
         construction_cost_gC_per_gDM=settings.construction_cost_gC_per_gDM,
         metres_per_native_unit=settings.metres_per_native_unit,
-        leaf_width_per_native_diameter=settings.leaf_width_per_native_diameter)
+        leaf_width_per_native_diameter=settings.leaf_width_per_native_diameter,
+        # Fine enough to sample the small, partially funded Merisier blade.
+        radiation_pixel_size=0.625 * settings.metres_per_native_unit)
 end
 
 function _cancelled(cancelled)

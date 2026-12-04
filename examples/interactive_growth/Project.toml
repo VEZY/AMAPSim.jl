@@ -19,8 +19,9 @@ Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [sources]
 AMAPSim = {path = "../.."}
-# Native Object boundary and measured structural binding work, until release.
-PlantSimEngine = {url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl.git", rev = "592307c5123aab35d4b7305c6181fb9d910d1f53"}
+# Use the same execution and geometry revisions as the coupled-growth worktree.
+PlantSimEngine = {url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl.git", rev = "9c373255b6f8cf6332c056f66e0cf9f6a8ee43e5"}
+PlantGeom = {url = "https://github.com/VEZY/PlantGeom.jl", rev = "1e00511430def53c2a24790f4a8b9a57aa39fac2"}
 
 [compat]
 ArchimedLight = "0.2"

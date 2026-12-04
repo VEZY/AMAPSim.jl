@@ -196,9 +196,9 @@ Therefore:
   conditions the result to a proper frame. This numerical emulation is planned
   for removal before release; bitwise C++ geometry identity is not a public
   compatibility contract.
-- Parameter-aware primary insertion currently covers modes 1 and 6; mode 3 is
+- Parameter-aware primary insertion currently covers modes 1, 6 and 9; mode 3 is
   straight. Nontrivial primary modes 2/4/5/7/8 are not yet integrated, although
-  the live lateral path supports modes 1–8. The accepted Rauh/Merisier stage-two
+  the live lateral path supports modes 1–9. Mode 9 shares the orientation of mode 1 and adds a radial offset for a lateral with nonzero nominal insertion angle. The accepted Rauh/Merisier stage-two
   cone qualification does not cover those primary configurations.
 - Mode-8 insertion accepts an explicit light direction. AMAPSim neither derives
   it directly from PlantMeteo forcing nor silently selects the legacy default;

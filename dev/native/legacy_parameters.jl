@@ -127,11 +127,7 @@ function compile_parameters(parameters)
     a = parameters.axis
     axis = AMAPSim.AxisParameters(compile_group(a.topology),compile_group(a.differentiation),
         compile_group(a.growth),compile_group(a.geometry))
-    first_lp = compile_lateral(first(parameters.lateral_productions))
-    laterals = typeof(first_lp)[first_lp]
-    for lp in Iterators.drop(parameters.lateral_productions,1)
-        push!(laterals,compile_lateral(lp))
-    end
+    laterals = Science.compile_laterals(compile_lateral,parameters.lateral_productions)
     return AMAPSim.AMAPSimParameters(parameters.source,parameters.initialization,axis,laterals,parameters.legacy)
 end
 compile_parameters(fpa::AbstractString) = compile_parameters(AMAPSim.read_parameters(fpa))

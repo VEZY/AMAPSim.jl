@@ -57,7 +57,7 @@ in the scenario’s `scales` mapping when using them in applications.
 
 ## Calibrate a law
 
-1. If your plant has a matching legacy CFG, use **Import CFG age labels and mode** to recover the names of its physiological ages. A CFG can have zero names. You can also enter a name under **Age label** and click **Save age label**.
+1. If your plant has a matching legacy CFG, use **Import calibration table (CFG)** to recover its reference-axis columns and physiological-age labels. A CFG can have zero names. You can also enter a name under **Age label** and click **Save age label**.
 2. Select a length or diameter cell under **Control ages** to open its law at that age in **Reference axis curves**. You can also select a law from **Curve** and type another **Physiological age**. The first FPA age is 1. **Point value** is in centimetres for length and diameter and in degrees for insertion angles.
 3. Click a marker on the curve, edit its value and choose **Update point**. Click between markers or enter an age without a control point and choose **Add point** to insert one. Bold cells in the table identify control points. Other cells show interpolated or extended values.
 4. Use **Delete point** to remove a control point. Each law needs at least one. To change how the model fills the interval between points, choose an interpolation mode and select **Apply interpolation**.

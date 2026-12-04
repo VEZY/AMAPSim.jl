@@ -65,7 +65,7 @@ function _workshop_shape_library(draft)
 end
 
 _with_drawing(d, drawing) = AxisDraft(d.bytes, d.filename, d.parameters, d.labels,
-    d.product_symbols, drawing, d.reference_columns, d.metamorphosis_mode, d.semi_markov_backup)
+    d.product_symbols, drawing, d.reference_columns, d.metamorphosis_mode, d.semi_markov_backup, d.disabled_branch_sections)
 
 function _axis_open_local(path)
     d = _axis_open(read(path), basename(path))

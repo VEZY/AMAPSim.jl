@@ -20,6 +20,60 @@ const _BRANCH_STEPS = (
         groups=("Relay probabilities" => (29, 30), "Deviation angle" => (74, 93, 92))),
 )
 
+# Order follows Parameter::v1Conf/v2Conf, including the separate pruning flag.
+const _BRANCH_SWITCHES = (
+    (key=:sympod_unit, title="Relay between growth units", defaults=(29=>0,)),
+    (key=:sympod_cycle, title="Relay between growth cycles", defaults=(30=>0,)),
+    (key=:straightening, title="Tip straightening", defaults=(78=>0,79=>0)),
+    (key=:insertion, title="Insertion angle variation", defaults=(86=>1,87=>0,88=>0)),
+    (key=:organ_bending, title="Organ bending", defaults=(80=>0,)),
+    (key=:size, title="Branch size limits", defaults=(15=>9999,119=>9999,120=>9999)),
+    (key=:death, title="Branch death", defaults=(121=>9999,122=>1)),
+    (key=:position, title="Position counting", defaults=(26=>0,27=>0)),
+    (key=:pruning, title="Progressive pruning", defaults=(96=>0,)),
+)
+
+function _with_branch_sections(d, disabled)
+    all(k -> any(s -> s.key == k, _BRANCH_SWITCHES), disabled) ||
+        throw(ArgumentError("Unknown branch section."))
+    return AxisDraft(d.bytes, d.filename, d.parameters, d.labels, d.product_symbols, d.drawing,
+        d.reference_columns, d.metamorphosis_mode, d.semi_markov_backup, disabled)
+end
+
+function _branch_size_record(d)
+    # Qt adds a one-unit limit at the destination ages of immediate organs.
+    limits = Dict(1=>9999)
+    for (p,production) in pairs(d.parameters.lateral_productions)
+        first(production.global_parameters.nature.source_values) in (2,22) || continue
+        for (z,zone) in pairs(production.zones)
+            if d.reference_columns isa CFGTable && (p,z) in d.reference_columns.disabled_zones
+                continue
+            end
+            for curve in zone.branching.immediate_minimum_jump.curves, v in curve.source_values
+                v >= 1 && isinteger(v) && (limits[Int(v)] = 1)
+            end
+        end
+    end
+    return "0 $(length(limits)) " * join(("$a $(limits[a])" for a in sort!(collect(keys(limits)))), " ")
+end
+
+function _effective_branch_draft(d)
+    isempty(d.disabled_branch_sections) && return d
+    edits = Pair{UnitRange{Int},String}[]
+    for s in _BRANCH_SWITCHES
+        s.key in d.disabled_branch_sections || continue
+        for (i,v) in s.defaults
+            record = i == 122 ? "0 1 1 0 0 1 1 1" : i == 15 ? _branch_size_record(d) : "0 1 1 $v"
+            push!(edits, _metamorphosis_record_span(d,i) => record)
+        end
+    end
+    sort!(edits; by=e -> first(first(e)))
+    return _axis_edit(d, 0, edits)
+end
+
+_branch_disabled(d,i) = any(s -> s.key in d.disabled_branch_sections &&
+    any(pair -> first(pair) == i, s.defaults), _BRANCH_SWITCHES)
+
 const _BRANCH_RULE_NAMES = Dict(
     75 => "Young’s modulus", 76 => "Force location along the branch (ratio)",
     77 => "Branch taper ratio", 78 => "Final tip angle", 79 => "Straightening zone (internodes)",
@@ -84,8 +138,10 @@ end
 function _branch_laws(d, step, age, revision, submit, open)
     rows = []
     for (heading, indices) in step.groups
+        all(i -> _branch_disabled(d,i), indices) && continue
         push!(rows, DOM.tr(DOM.th(heading; colspan=2, scope="colgroup")))
         for index in indices
+            _branch_disabled(d,index) && continue
             title = _BRANCH_RULE_NAMES[index]
             button = DOM.button(title; type="button",
                 ariaLabel=(index == 122 ? "Open surface · " : "Open curve · ") * title,
@@ -123,11 +179,22 @@ function _branch_panel(session, draft, error, age_field, open_rule, open_surface
         notice[] = ""
         return revision_counter[] += 1
     end
+    toggle = Observable{Any}(nothing)
+    on(session, toggle) do request
+        _guard(error) do
+            request["revision"] == revision[] || return
+            disabled = copy(draft[].disabled_branch_sections)
+            key = Symbol(request["key"])
+            request["enabled"] ? delete!(disabled,key) : push!(disabled,key)
+            draft[] = _with_branch_sections(draft[], disabled)
+        end
+    end
     function target(request)
         request["revision"] == revision[] || throw(ArgumentError("The selection changed. Check the displayed branch settings."))
         index, a = Int(request["index"]), Int(request["age"])
         a == age.value[] && any(group -> index in last(group), _BRANCH_STEPS[step.value[]].groups) ||
             throw(ArgumentError("Select this branch setting before editing it."))
+        _branch_disabled(draft[],index) && throw(ArgumentError("Enable this section before editing its law."))
         return index, a
     end
     on(session, open) do request
@@ -150,7 +217,15 @@ function _branch_panel(session, draft, error, age_field, open_rule, open_surface
     laws = map(session, revision) do rev
         a = age.value[]
         _growth_valid_age(a) || return DOM.p("Enter a whole-number physiological age of at least 1.")
-        return _branch_laws(draft[], _BRANCH_STEPS[step.value[]], Int(a), rev, submit, open)
+        current = _BRANCH_STEPS[step.value[]]
+        switches = map(filter(s -> any(g -> any(p -> first(p) in last(g), s.defaults), current.groups),
+                _BRANCH_SWITCHES)) do s
+            enabled = !(s.key in draft[].disabled_branch_sections)
+            DOM.label(DOM.input(; type="checkbox", (enabled ? (;checked=true) : (;))...,
+                onchange=js"event => $(toggle).notify({revision: $rev, key: $(string(s.key)), enabled: event.target.checked})"), s.title)
+        end
+        return DOM.div(DOM.div(switches...; class="ra-tools"),
+            _branch_laws(draft[], current, Int(a), rev, submit, open))
     end
     return DOM.section(DOM.h2("Branch calibration"),
         DOM.div(_field("Branch development", step), _field("Physiological age", age); class="ra-tools"),

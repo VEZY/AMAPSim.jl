@@ -35,3 +35,25 @@ using AMAPSim, Bonito, Test
         @test_throws ArgumentError ext._axis_set_point(start, i, 2, invalid)
     end
 end
+
+@testset "Branch switches preserve calibration and materialize Qt defaults" begin
+    ext = Base.get_extension(AMAPSim, :AMAPSimReferenceAxisExt)
+    path = joinpath(@__DIR__, "..", "fixtures", "native_originals", "merisier")
+    authored = ext.AxisDraft(read(path * ".fpa"), "merisier.fpa")
+    d = ext._axis_import_cfg(authored, read(path * ".cfg"))
+    @test isempty(d.disabled_branch_sections)
+    d = ext._axis_set_point(d, 78, 3, 35)
+    off = ext._with_branch_sections(d, Set(s.key for s in ext._BRANCH_SWITCHES))
+    effective = ext._effective_branch_draft(off)
+    @test effective.parameters.legacy[78].source_values == [0]
+    @test effective.parameters.legacy[86].source_values == [1]
+    @test effective.parameters.legacy[121].source_values == [9999]
+    @test AMAPSim.valueat(effective.parameters.legacy[122], 10, 4) == 1
+    @test effective.parameters.legacy[75].source_values == d.parameters.legacy[75].source_values
+    project = ext._axis_project(off)
+    restored = ext._axis_read_project(project)
+    @test restored.disabled_branch_sections == off.disabled_branch_sections
+    @test restored.bytes == d.bytes
+    @test AMAPSim.read_reference_axis_project(IOBuffer(project)).parameters.legacy[78].source_values == [0]
+    @test ext._effective_branch_draft(ext._with_branch_sections(restored, Set{Symbol}())).bytes == d.bytes
+end

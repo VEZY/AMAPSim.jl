@@ -112,9 +112,9 @@ révisions vérifiées dans les projets racine et écophysiologie.
    de la probabilité et de l’incrément simples à une durée de résidence et
    jusqu’à cinq destinations semi-markoviennes. Le projet conserve les deux
    calibrations et le FPA exporté reproduit les âges des unités de croissance
-   du C++ sur l’axe isolé. Restent notamment la suppression d’une
-   production latérale, les colonnes Qt par rang ou production et leurs CFG,
-   et la création de maillages et de matériaux.
+   du C++ sur l’axe isolé. L’import du CFG restaure les colonnes par production et zone puis les colonnes personnalisées.
+   Les six colonnes du merisier ouvrent leurs lois aux âges du tableau. Certains anciens contrôles
+   de géométrie propres aux productions restent sans équivalent dans le FPA V2.
 4. **Relier le mode Simulation au paramétrage (UI-1/4, PERF-3).** Simuler la
    définition acceptée, comparer au même stade deux plantes ou deux scénarios,
    parcourir les captures et revenir du clic sur un organe à sa loi. Un retour

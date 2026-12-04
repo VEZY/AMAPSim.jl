@@ -256,6 +256,12 @@ function _lateral_remove(draft::AxisDraft, production::Int)
     next = _axis_edit(draft, 8, (count => string(length(laterals) - 1), (first_byte:last_byte) => ""))
     roles = Dict{Int,Symbol}((i > production ? i - 1 : i) => role
         for (i, role) in draft.product_symbols if i != production)
+    columns = next.reference_columns
+    if columns isa CFGTable
+        columns = CFGTable([CFGColumn(c.title, c.production - Int(c.production > production), c.zone, c.laws, c.axis)
+            for c in columns.columns if c.production != production], Set{Tuple{Int,Int}}(
+                (p - Int(p > production), z) for (p,z) in columns.disabled_zones if p != production))
+    end
     return AxisDraft(next.bytes, next.filename, next.parameters, next.labels, roles,
-        next.drawing, next.reference_columns, next.metamorphosis_mode, next.semi_markov_backup)
+        next.drawing, columns, next.metamorphosis_mode, next.semi_markov_backup, next.disabled_branch_sections)
 end

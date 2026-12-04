@@ -59,6 +59,7 @@ end
 include("reference_columns.jl")
 
 function _overview(d, selected, selected_age, age_field, jump)
+    d.reference_columns isa CFGTable && return _cfg_overview(d, selected_age, age_field, jump)
     indices = _visible_reference_columns(d, selected)
     curves = [d.parameters.legacy[i] for i in indices]
     specs = [only(s for s in RULES if s.index == i) for i in indices]
@@ -157,7 +158,19 @@ function _workshop(session, initial, historical_replay)
     end
     jump = Observable{Any}(nothing)
     on(session, jump) do target
-        open_rule(Int(target["curve"]), target["age"])
+        if haskey(target, "column")
+            c = draft[].reference_columns.columns[Int(target["column"])]
+            a = target["age"]
+            if c.axis in (94,95,122)
+                open_surface(c.axis, a, 1)
+            elseif c.axis > 0
+                open_rule(c.axis, a)
+            else
+                open_emission(c.production, (; law=c.laws[Int(target["law"])], zone=c.zone, age=a, position=1))
+            end
+        else
+            open_rule(Int(target["curve"]), target["age"])
+        end
     end
     surface_panel, open_surface = _axis_surface_panel(session, draft, error)
     organ_panel, open_symbol = _organ_panel(session, draft, error, age, open_rule, open_surface)
@@ -191,11 +204,11 @@ function _workshop(session, initial, historical_replay)
                 DOM.div(_field("Plant name", plant_name), _field("Starting architecture", initialization),
                     create; class="ra-tools"); class="ra-new"),
             DOM.div(file_input(".fpa,.toml", "Open FPA or project"),
-                file_input(".cfg", "Import CFG age labels and mode"),
+                file_input(".cfg", "Import calibration table (CFG)"),
                 file_input(".headeropf", "Import organ shapes (.headeropf)"),
                 _download(map(_axis_project, session, draft),
                     map(d->splitext(d.filename)[1]*".axis.toml", session, draft), "Save project"),
-                _download(map(d->d.bytes, session, draft),
+                _download(map(d->_effective_branch_draft(d).bytes, session, draft),
                     map(d->splitext(d.filename)[1]*"-edit.fpa", session, draft), "Export FPA");
                 class="ra-tools"),
             DOM.div(restore; style=map(p -> isnothing(p) ? "display:none" : "", session, previous)),
@@ -234,9 +247,11 @@ function reference_axis_editor(path::AbstractString; historical_replay=nothing)
 end
 
 function _axis_app(initial, historical_replay)
+    # New browser sessions reconstruct the draft with the currently loaded types.
+    project = _axis_project(initial)
     loading = LoadingPage(text="Opening the botanical workshop…")
     return App(; title="AMAPSim · Botanical workshop", loading_page=loading) do session::Session
-        _workshop(session, initial, historical_replay)
+        _workshop(session, _axis_read_project(project), historical_replay)
     end
 end
 

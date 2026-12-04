@@ -1,3 +1,17 @@
+struct CFGColumn
+    title::String
+    production::Int
+    zone::Int
+    laws::Vector{Symbol}
+    axis::Int
+end
+
+struct CFGTable
+    columns::Vector{CFGColumn}
+    disabled_zones::Set{Tuple{Int,Int}}
+end
+CFGTable(columns) = CFGTable(columns, Set{Tuple{Int,Int}}())
+
 """An FPA document and its workshop annotations and display settings."""
 struct AxisDraft{P}
     bytes::Vector{UInt8}
@@ -6,11 +20,15 @@ struct AxisDraft{P}
     labels::Dict{Int,String}
     product_symbols::Dict{Int,Symbol}
     drawing::WorkshopDrawing
-    reference_columns::Union{Nothing,Vector{Int}}
+    reference_columns::Union{Nothing,Vector{Int},CFGTable}
     metamorphosis_mode::Symbol
     # Verbatim FPA residence and transition records while the simple form is active.
     semi_markov_backup::Union{Nothing,String}
+    disabled_branch_sections::Set{Symbol}
 end
+
+AxisDraft(bytes, filename, parameters, labels, roles, drawing, columns, mode, backup) =
+    AxisDraft(bytes, filename, parameters, labels, roles, drawing, columns, mode, backup, Set{Symbol}())
 
 AxisDraft(bytes, filename, parameters, labels, roles, drawing, columns) =
     AxisDraft(bytes, filename, parameters, labels, roles, drawing, columns,
@@ -105,7 +123,7 @@ function _axis_edit(draft, index, edits; filename=draft.filename)
         _growth_check_cycle_distribution(parameters)
     end
     next = AxisDraft(bytes, filename, parameters, copy(draft.labels), copy(draft.product_symbols),
-        draft.drawing, draft.reference_columns, draft.metamorphosis_mode, draft.semi_markov_backup)
+        draft.drawing, draft.reference_columns, draft.metamorphosis_mode, draft.semi_markov_backup, draft.disabled_branch_sections)
     if draft.metamorphosis_mode === :simple && index in (19,124)
         return _mirror_simple_curve(next, index)
     end
@@ -210,7 +228,7 @@ function _axis_set_label(draft::AxisDraft, age::Int, label::AbstractString)
     else
         labels[age] = name
     end
-    return AxisDraft(draft.bytes, draft.filename, draft.parameters, labels, copy(draft.product_symbols), draft.drawing, draft.reference_columns, draft.metamorphosis_mode, draft.semi_markov_backup)
+    return AxisDraft(draft.bytes, draft.filename, draft.parameters, labels, copy(draft.product_symbols), draft.drawing, draft.reference_columns, draft.metamorphosis_mode, draft.semi_markov_backup, draft.disabled_branch_sections)
 end
 
 function _axis_set_role(draft::AxisDraft, production::Int, role::Union{Nothing,Symbol})
@@ -222,24 +240,35 @@ function _axis_set_role(draft::AxisDraft, production::Int, role::Union{Nothing,S
     else
         roles[production] = AMAPSim._workshop_role(string(role))
     end
-    return AxisDraft(draft.bytes, draft.filename, draft.parameters, copy(draft.labels), roles, draft.drawing, draft.reference_columns, draft.metamorphosis_mode, draft.semi_markov_backup)
+    return AxisDraft(draft.bytes, draft.filename, draft.parameters, copy(draft.labels), roles, draft.drawing, draft.reference_columns, draft.metamorphosis_mode, draft.semi_markov_backup, draft.disabled_branch_sections)
 end
 
 function _axis_set_columns(draft::AxisDraft, indices)
     columns = AMAPSim._workshop_reference_columns(indices)
     return AxisDraft(draft.bytes, draft.filename, draft.parameters, draft.labels,
-        draft.product_symbols, draft.drawing, columns, draft.metamorphosis_mode, draft.semi_markov_backup)
+        draft.product_symbols, draft.drawing, columns, draft.metamorphosis_mode, draft.semi_markov_backup, draft.disabled_branch_sections)
 end
 
 function _axis_project(draft::AxisDraft)
     data = Dict("format" => "AMAPSim.reference-axis", "version" => 1,
         "filename" => draft.filename, "fpa_hex" => bytes2hex(draft.bytes),
         "labels" => Dict(string(k) => v for (k,v) in draft.labels))
+    if !isempty(draft.disabled_branch_sections)
+        data["disabled_branch_sections"] = sort!(string.(collect(draft.disabled_branch_sections)))
+        data["calibration_fpa_hex"] = data["fpa_hex"]
+        data["fpa_hex"] = bytes2hex(_effective_branch_draft(draft).bytes)
+    end
     if !isempty(draft.product_symbols)
         data["version"] = 2
         data["product_symbols"] = Dict(string(i) => string(role) for (i, role) in draft.product_symbols)
     end
-    isnothing(draft.reference_columns) || (data["reference_columns"] = draft.reference_columns)
+    if draft.reference_columns isa CFGTable
+        data["disabled_cfg_zones"] = [[p,z] for (p,z) in sort!(collect(draft.reference_columns.disabled_zones))]
+        data["calibration_columns"] = [Dict("title"=>c.title, "production"=>c.production,
+            "zone"=>c.zone, "laws"=>string.(c.laws), "axis"=>c.axis) for c in draft.reference_columns.columns]
+    elseif !isnothing(draft.reference_columns)
+        data["reference_columns"] = draft.reference_columns
+    end
     data["metamorphosis_mode"] = string(draft.metamorphosis_mode)
     isnothing(draft.semi_markov_backup) || (data["semi_markov_backup"] = draft.semi_markov_backup)
     drawing = draft.drawing
@@ -274,7 +303,15 @@ function _axis_read_project(text::AbstractString)
             throw(ArgumentError("Invalid organ appearance entry."))
         drawing.appearances[id] = _organ_appearance(a["length_scale"], a["width_scale"], a["bend"], a["color"])
     end
-    d = AxisDraft(r.bytes, r.filename, r.parameters, r.age_labels, r.product_symbols, drawing, r.reference_columns)
+    bytes = isnothing(r.calibration_fpa_hex) ? r.bytes : hex2bytes(r.calibration_fpa_hex)
+    parameters = bytes === r.bytes ? r.parameters : AMAPSim.read_parameters(IOBuffer(bytes); source=r.filename)
+    d = AxisDraft(bytes, r.filename, parameters, r.age_labels, r.product_symbols, drawing, r.reference_columns)
+    if !isnothing(r.calibration_columns)
+        table = CFGTable([CFGColumn(c["title"], c["production"], c["zone"], Symbol.(c["laws"]), c["axis"])
+            for c in r.calibration_columns], Set{Tuple{Int,Int}}((p,z) for (p,z) in r.disabled_cfg_zones))
+        d = AxisDraft(d.bytes, d.filename, d.parameters, d.labels, d.product_symbols, drawing, table)
+    end
+    d = _with_branch_sections(d, Set{Symbol}(Symbol.(r.disabled_branch_sections)))
     isnothing(r.metamorphosis_mode) && return d
     return _restore_metamorphosis_project(d, r.metamorphosis_mode, r.semi_markov_backup)
 end
@@ -290,7 +327,7 @@ end
 # AmapSimEdit v1Conf/v2Conf share this preamble: 13 botanical flags, 3 shoot
 # flags, the number of enabled productions, 15 flags per production, then
 # progressive pruning, semi-Markov selection and the number of destinations.
-function _axis_cfg_settings(bytes::Vector{UInt8})
+function _axis_cfg_settings(bytes::Vector{UInt8}, laterals=())
     io = IOBuffer(AMAPSim._decode_legacy_text(bytes))
     match(r"^#Parameter configuration file Version [12]$", strip(readline(io))) !== nothing ||
         throw(ArgumentError("Expected an AmapSimEdit Version 1 or 2 CFG file."))
@@ -303,20 +340,34 @@ function _axis_cfg_settings(bytes::Vector{UInt8})
         isnothing(n) && throw(ArgumentError("Unexpected text in the CFG header."))
         return n, token.offset + ncodeunits(token.match)
     end
-    for _ in 1:16
-        next_integer()
-    end
+    header = [first(next_integer()) for _ in 1:16]
     productions, _ = next_integer()
     0 <= productions <= ncodeunits(body) ÷ 15 || throw(ArgumentError("Invalid CFG production count."))
-    for _ in 1:(15*productions + 1)
-        next_integer()
+    columns = CFGColumn[]
+    disabled_zones = Set{Tuple{Int,Int}}()
+    families = ((:delayed_type_1_minimum_jump,"D"), (:immediate_minimum_jump,"I"),
+        (:cycle_delayed_minimum_jump,"CD"), (:traumatic_minimum_jump,"T"))
+    for p in 1:productions
+        flags = [first(next_integer()) for _ in 1:15]
+        for z in 1:2
+            flags[4+z] == 0 && push!(disabled_zones,(p,z))
+        end
+        for z in 1:2, (k,(law, suffix)) in enumerate(families)
+            flags[4+z] == 1 && flags[k] == 1 || continue
+            laws = k == 1 && flags[7] == 2 ? [law, :delayed_type_2_minimum_jump] : [law]
+            push!(columns, CFGColumn(string(p in eachindex(laterals) ? laterals[p].name : "LP$p", "-Z$z-$suffix"), p, z, laws, 0))
+        end
     end
+    pruning, _ = next_integer()
+    switches = [header[1:2]; header[5:10]; pruning]
+    all(v -> v in (0,1), switches) || throw(ArgumentError("Invalid CFG branch switch."))
+    disabled = Set(s.key for (s,v) in zip(_BRANCH_SWITCHES, switches) if v == 0)
     semi, _ = next_integer()
     semi in (0,1) || throw(ArgumentError("Invalid CFG metamorphosis mode."))
     _, offset = next_integer()
     records = Iterators.Stateful(eachline(IOBuffer(strip(SubString(body, offset)))))
     result = Dict{Int,String}()
-    isempty(records) && return (result, semi == 1)  # Qt also accepts files preceding the age-name table.
+    isempty(records) && return (result, semi == 1, CFGTable(columns, disabled_zones), disabled)  # Qt also accepts files preceding the age-name table.
     count = tryparse(Int, strip(popfirst!(records)))
     !isnothing(count) && count >= 0 || throw(ArgumentError("Invalid CFG age-label count."))
     for _ in 1:count
@@ -330,18 +381,43 @@ function _axis_cfg_settings(bytes::Vector{UInt8})
             result[age] = strip(fields[2])
         end
     end
-    return result, semi == 1
+    if !isempty(records)
+        n = tryparse(Int, strip(popfirst!(records)))
+        !isnothing(n) && n >= 0 || throw(ArgumentError("Invalid CFG column count."))
+        for _ in 1:n
+            isempty(records) && throw(ArgumentError("Incomplete CFG column table."))
+            fields = split(strip(popfirst!(records)); limit=5)
+            length(fields) >= 4 || throw(ArgumentError("Incomplete CFG column."))
+            z, p, shoot = parse.(Int, fields[1:3])
+            widget = fields[4]
+            title = length(fields) == 5 ? fields[5] : widget
+            axis = get(_CFG_AXIS_WIDGETS, widget, 0)
+            if shoot in 0:2 && haskey(_CFG_SHOOT_WIDGETS, widget)
+                axis = _CFG_SHOOT_WIDGETS[widget][shoot+1]
+            end
+            law = get(_CFG_ZONE_WIDGETS, widget, nothing)
+            if haskey(_CFG_GLOBAL_WIDGETS, widget)
+                law = _CFG_GLOBAL_WIDGETS[widget]
+                z = -1
+            elseif !isnothing(law) && !(z in 0:1)
+                throw(ArgumentError("Invalid bearer zone for CFG column $title."))
+            end
+            push!(columns, CFGColumn(title, isnothing(law) ? 0 : p+1, z+1,
+                isnothing(law) ? Symbol[] : [law], axis))
+        end
+    end
+    return result, semi == 1, CFGTable(columns, disabled_zones), disabled
 end
 
 _axis_cfg_labels(bytes::Vector{UInt8}) = first(_axis_cfg_settings(bytes))
 
 function _axis_import_cfg(draft::AxisDraft, bytes::Vector{UInt8})
-    imported, semi = _axis_cfg_settings(bytes)
+    imported, semi, table, disabled = _axis_cfg_settings(bytes, draft.parameters.lateral_productions)
     labels = merge(draft.labels, imported)
     # A companion CFG can disambiguate identical numerical parameterizations.
     # An import changes no FPA bytes and never discards an archived calibration.
     mode = isnothing(draft.semi_markov_backup) && _simple_metamorphosis_records(draft.parameters) ?
         (semi ? :semi_markov : :simple) : draft.metamorphosis_mode
     return AxisDraft(draft.bytes, draft.filename, draft.parameters, labels, copy(draft.product_symbols),
-        draft.drawing, draft.reference_columns, mode, draft.semi_markov_backup)
+        draft.drawing, table, mode, draft.semi_markov_backup, disabled)
 end

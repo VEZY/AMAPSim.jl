@@ -503,7 +503,7 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
     controls_style = map(c -> isnothing(c) ? "display:none" : "", session, context)
     function open_emission(p, event)
         p in eachindex(draft[].parameters.lateral_productions) || return
-        family = event.law === :axillary_probability ? :global : _emission_family(event.law)
+        family = any(s -> s.name == event.law, _lateral_rules(:global)) ? :global : _emission_family(event.law)
         selected_production[] = p
         if family === :global
             zone.option_index[] = 1

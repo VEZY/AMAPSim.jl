@@ -39,3 +39,21 @@
         @test_throws ArgumentError ext._axis_read_project(sprint(io -> ext.TOML.print(io, payload)))
     end
 end
+
+@testset "Merisier CFG calibration table" begin
+    ext = Base.get_extension(AMAPSim, :AMAPSimReferenceAxisExt)
+    dir = joinpath(pkgdir(AMAPSim), "test", "fixtures", "native_originals")
+    d = ext.AxisDraft(read(joinpath(dir, "merisier.fpa")), "merisier.fpa")
+    imported = ext._axis_import_cfg(d, read(joinpath(dir, "merisier.cfg")))
+    for model in (imported, ext._axis_read_project(ext._axis_project(imported)))
+        columns = model.reference_columns.columns
+        @test getproperty.(columns, :production) == [1,1,1,1,2,2]
+        @test getproperty.(columns, :zone) == [1,1,2,2,1,2]
+        for (c, law) in zip(columns, (:delayed_type_1_minimum_jump, :immediate_minimum_jump,
+                :delayed_type_1_minimum_jump, :immediate_minimum_jump, :immediate_minimum_jump, :immediate_minimum_jump))
+            @test only(ext._cfg_fields(model,c)) === model.parameters.lateral_productions[c.production].zones[c.zone].branching[law]
+        end
+    end
+    reduced = ext._lateral_remove(imported, 1)
+    @test [c.production for c in reduced.reference_columns.columns] == [1,1]
+end

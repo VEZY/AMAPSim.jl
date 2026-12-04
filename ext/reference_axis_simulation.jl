@@ -462,13 +462,15 @@ function _simulation_panel(session, draft, source, selected_production, errors, 
         site_summary[] = DOM.div()
         status[] = "Settings changed. Select Simulate to update the stages."
     end
+    last_sections = Ref(draft[].disabled_branch_sections)
     last_parameters = Ref{AMAPSim.AMAPSimParameters}(draft[].parameters)
     on(session, draft) do d
-        if d.parameters === last_parameters[] && !isempty(frames[])
+        if d.disabled_branch_sections == last_sections[] && d.parameters === last_parameters[] && !isempty(frames[])
             # Names, roles and drawing libraries can change on an already simulated plant.
             clear_pick!()
             _guard(() -> show_stage(nothing; refresh_table=false), errors)
         else
+            last_sections[] = d.disabled_branch_sections
             last_parameters[] = d.parameters
             invalidate(nothing)
         end
@@ -491,7 +493,7 @@ function _simulation_panel(session, draft, source, selected_production, errors, 
             trial = start.value[] == "Subtree"
             age = trial ? Int(start_age.value[]) : 1
             parameters(d) = trial ? _axis_trial_parameters(d, age) : d.parameters
-            candidate, original, compare_sites = draft[], source[], compare.value[]
+            candidate, original, compare_sites = _effective_branch_draft(draft[]), _effective_branch_draft(source[]), compare.value[]
             if compare_sites
                 original_names = [p.name for p in original.parameters.lateral_productions]
                 candidate_names = [p.name for p in candidate.parameters.lateral_productions]

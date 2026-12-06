@@ -100,3 +100,8 @@
 .ra-initial-row legend { padding: 0 0 .65rem; font-weight: 600; }
 .ra-initial-row .ra-field { flex: 1 1 6rem; gap: .45rem; }
 .ra-initial-row input, .ra-initial-row output { box-sizing: border-box; width: 100%; padding: .3rem .5rem; }
+
+.ra-fate-tabs { display: flex; flex-wrap: wrap; gap: .25rem; margin-block: 1rem; border-bottom: 1px solid #c9d4c9; }
+.ra-fate-tabs button { background: transparent; color: inherit; border: 0; border-radius: 0; border-bottom: 3px solid transparent; padding: .5rem .65rem; }
+.ra-fate-tabs button[aria-selected="true"] { border-color: #245c40; font-weight: 650; }
+.ra-fate-tabs small:not(:empty) { margin-left: .35rem; font-size: .75em; }

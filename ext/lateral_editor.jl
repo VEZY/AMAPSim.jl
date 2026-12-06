@@ -176,9 +176,10 @@ function _lateral_value_input(session, point, commit)
         const field = label => panel.querySelector('[aria-label="' + label + '"]');
         const option = label => field(label).selectedOptions[0]?.textContent || '';
         const liveKey = () => {
-            const zone = option('Bearer zone');
-            const global = zone === 'Across the production';
-            return JSON.stringify([option('Lateral production'), zone, global ? '' : option('Branching mechanism'),
+            const tab = panel.querySelector('[role="tab"][aria-selected="true"]');
+            const fate = tab?.getAttribute('aria-label') || '';
+            const global = fate === 'Production settings';
+            return JSON.stringify([option('Lateral production'), global ? 'Across the production' : option('Bearer zone'), global ? '' : fate,
                 option('Production law'), field('Bearer physiological age').valueAsNumber,
                 global ? 0 : field('Position on the bearer').valueAsNumber]);
         };
@@ -283,34 +284,44 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
             end
         end
     end
-    zone_switches = map(session, draft, selected_production) do d, p
-        p in eachindex(d.parameters.lateral_productions) || return DOM.span()
-        inputs = map(enumerate(("Preformed zone enabled","Neoformed zone enabled")) |> collect) do (z,label)
-            enabled = !((p,z) in d.disabled_zones)
-            DOM.label(DOM.input(; type="checkbox", (enabled ? (;checked=true) : (;))...,
-                onchange=js"event => $(toggle_zone).notify({production: $p, zone: $z, enabled: event.target.checked})"), label)
+    families = [:global => "Production settings"; _LATERAL_FATES]
+    active_tab = Observable(1)
+    group() = first(families[active_tab[]])
+    tabs = map(enumerate(families) |> collect) do (i, (f, name))
+        selected = map(j -> string(i == j), session, active_tab)
+        status = map(session, draft, selected_production) do d, p
+            f === :global ? "" : (p,f) in d.disabled_mechanisms ? "Off" : "On"
         end
-        mechanisms = map(_LATERAL_FATES) do (f,name)
-            enabled = !((p,f) in d.disabled_mechanisms)
-            n = get(d.branch_states,(p,f),0)
-            labels = f === :delayed ? ("Systematic", "Two states", "Three states") : ("Systematic", "Two states")
-            choices = map(enumerate(labels) |> collect) do (i, label)
-                DOM.label(DOM.input(; type="radio", name="states-$p-$f", value=i,
-                    (n == i ? (;checked=true) : (;))..., (enabled ? (;) : (;disabled=true))...,
-                    onchange=js"event => $(toggle_zone).notify({production: $p, mechanism: $(String(f)), states: Number(event.target.value)})"), label)
-            end
-            DOM.fieldset(DOM.legend(DOM.label(DOM.input(; type="checkbox", (enabled ? (;checked=true) : (;))...,
-                onchange=js"event => $(toggle_zone).notify({production: $p, mechanism: $(String(f)), enabled: event.target.checked})"), "$name branching")),
-                n == 0 ? DOM.small("As stored in FPA") : DOM.span(), choices...; class="ra-mechanism")
-        end
-        advanced = DOM.label(DOM.input(; type="checkbox", (p in d.simple_productions ? (;) : (;checked=true))...,
-            onchange=js"event => $(toggle_zone).notify({production: $p, advanced: event.target.checked})"), "Advanced")
-        DOM.div(DOM.div(advanced, inputs...; class="ra-tools"), DOM.div(mechanisms...; class="ra-tools"))
+        DOM.button(name, DOM.small(status); type="button", role="tab", ariaLabel=name,
+            Symbol("aria-selected")=>selected, tabindex=map(j -> i == j ? 0 : -1, session, active_tab), onclick=js"() => $(active_tab).notify($i)")
     end
-    zone = Dropdown([0 => "Across the production", 1 => "Preformed zone", 2 => "Neoformed zone"];
+    tab_settings = map(session, draft, selected_production, active_tab) do d, p, tab
+        p in eachindex(d.parameters.lateral_productions) || return DOM.span()
+        f, name = families[tab]
+        if f === :global
+            inputs = map(enumerate(("Preformed zone enabled","Neoformed zone enabled")) |> collect) do (z,label)
+                enabled = !((p,z) in d.disabled_zones)
+                DOM.label(DOM.input(; type="checkbox", (enabled ? (;checked=true) : (;))...,
+                    onchange=js"event => $(toggle_zone).notify({production: $p, zone: $z, enabled: event.target.checked})"), label)
+            end
+            advanced = DOM.label(DOM.input(; type="checkbox", (p in d.simple_productions ? (;) : (;checked=true))...,
+                onchange=js"event => $(toggle_zone).notify({production: $p, advanced: event.target.checked})"), "Advanced")
+            return DOM.div(advanced, inputs...; class="ra-tools")
+        end
+        enabled = !((p,f) in d.disabled_mechanisms)
+        n = get(d.branch_states,(p,f),0)
+        labels = f === :delayed ? ("Systematic", "Two states", "Three states") : ("Systematic", "Two states")
+        choices = map(enumerate(labels) |> collect) do (i, label)
+            DOM.label(DOM.input(; type="radio", name="states-$p-$f", value=i,
+                (n == i ? (;checked=true) : (;))..., (enabled ? (;) : (;disabled=true))...,
+                onchange=js"event => $(toggle_zone).notify({production: $p, mechanism: $(String(f)), states: Number(event.target.value)})"), label)
+        end
+        DOM.fieldset(DOM.legend(DOM.label(DOM.input(; type="checkbox", (enabled ? (;checked=true) : (;))...,
+            onchange=js"event => $(toggle_zone).notify({production: $p, mechanism: $(String(f)), enabled: event.target.checked})"), "Enable $(lowercase(name)) branching")),
+            n == 0 ? DOM.small("As stored in FPA") : DOM.span(), choices...; class="ra-mechanism")
+    end
+    zone = Dropdown([1 => "Preformed zone", 2 => "Neoformed zone"];
         option_to_string=last, ariaLabel="Bearer zone")
-    fate = Dropdown(_LATERAL_FATES; option_to_string=last, ariaLabel="Branching mechanism")
-    group() = first(zone.value[]) == 0 ? :global : first(fate.value[])
     law = Dropdown(_lateral_law_options(group()); option_to_string=last, ariaLabel="Production law")
     age = NumberInput(age_field.value, Dict{Symbol,Any}(:min=>1, :step=>"any", :ariaLabel=>"Bearer physiological age"))
     position = NumberInput(1.0; min=1, step=1, ariaLabel="Position on the bearer")
@@ -362,7 +373,7 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
         i = findfirst(s -> s.name === first(law.value[]), specs)
         isnothing(i) && return
         spec = specs[i]
-        z = first(zone.value[])
+        z = family === :global ? 0 : first(zone.value[])
         parameter = _lateral_parameter(draft[], p, z, spec.name)
         applied_model = z == 0 ? nothing : items[p].branching_models[_editor_model_slot(family)]
         isnothing(applied_model) || (model.option_index[] = Int(applied_model) + 1)
@@ -387,7 +398,7 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
         read_selection!(nothing)
     end
     on(read_selection!, session, law.value)
-    for obs in (zone.value, fate.value, draft, production.value)
+    for obs in (zone.value, active_tab, draft, production.value)
         on(change_group!, session, obs)
     end
     read_selection!(nothing)
@@ -408,8 +419,8 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
             inner.option_index[] = isnothing(i) ? 1 : Int(f.curves[i].interpolation)+1
         end
         ticket[] += 1
-        point[] = Dict("ticket"=>ticket[], "production"=>last(production.value[]), "zone"=>last(zone.value[]),
-            "fate"=>(c.zone == 0 ? "" : last(fate.value[])), "law"=>last(law.value[]),
+        point[] = Dict("ticket"=>ticket[], "production"=>last(production.value[]), "zone"=>(c.zone == 0 ? "Across the production" : last(zone.value[])),
+            "fate"=>(c.zone == 0 ? "" : last(families[active_tab[]])), "law"=>last(law.value[]),
             "index"=>f.provenance.legacy_index, "age"=>Int(a), "position"=>(c.zone == 0 ? 0 : Int(r)),
             "value"=>raw / f.provenance.conversion)
     end
@@ -585,10 +596,10 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
         family = any(s -> s.name == event.law, _lateral_rules(:global)) ? :global : _emission_family(event.law)
         selected_production[] = p
         if family === :global
-            zone.option_index[] = 1
+            active_tab[] = 1
         else
-            fate.option_index[] = findfirst(option -> first(option) == family, _LATERAL_FATES)
-            zone.option_index[] = event.zone + 1
+            active_tab[] = findfirst(option -> first(option) == family, families)
+            zone.option_index[] = event.zone
             cut.option_index[] = 1
         end
         i = findfirst(option -> first(option) == event.law, law.options[])
@@ -743,25 +754,27 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
             :delayed_state_2_to_0_probability)
         tips = SVG.defs(SVG.marker(SVG.path(; d="M0 0 L8 4 L0 8 Z", fill="context-stroke");
                 id="ra-state-tip", viewBox="0 0 8 8", refX=7, refY=4, markerWidth=4, markerHeight=4, orient="auto"))
+        production_name = d.parameters.lateral_productions[c.production].name
+        transition_heading = DOM.h4(semi ? "State transitions and residence times" : "State transition probabilities")
         if states == 2
             stay = c.family === :delayed ? (:delayed_state_0_stay_probability, :delayed_state_1_stay_probability) :
                 (Symbol(c.family, :_unbranched_state_probability), Symbol(c.family, :_branched_state_probability))
             paths = ("M151 83 Q230 24 308 83", "M308 111 Q230 179 151 111")
             crossing(i, caption, y) = semi ? SVG.path(; d=paths[i], var"data-part"="edge-line", color="#527060") :
                 edge(caption, stay[i], paths[i], 230, y; complement=true)
-            diagram = SVG.svg(tips, state(0,"Unbranched",92,96), state(1,"Branched",368,96),
+            diagram = SVG.svg(tips, state(0,"No emission",92,96), state(1,"Emission",368,96),
                 crossing(1,"0 → 1",54), crossing(2,"1 → 0",145),
                 edge(semi ? "Residence in 0" : "↺ Stay in 0", stay[1], "M61 74 C9 3 133 0 111 71", 74,25),
                 edge(semi ? "Residence in 1" : "↺ Stay in 1", stay[2], "M348 72 C328 0 449 4 399 73",386,25);
                 viewBox="0 0 460 190", var"data-part"="state-cycle")
-            return DOM.section(DOM.h3("Two-state branching"),
+            return DOM.section(DOM.h3("Two-state branching · $production_name"), initial_row, transition_heading,
                 DOM.p(semi ? "The states alternate when residence ends. Select a state to edit its residence time and trials. Edit its probability on the loop." :
                     "Edit a loop to change the probability of staying. The outgoing arrow takes the remaining probability."),
-                initial_row, DOM.div(diagram, inputs...; class="ra-editable-cycle"), residence_fields...; ariaLabel="Two-state transition diagram")
+                DOM.div(diagram, inputs...; class="ra-editable-cycle"), residence_fields...; ariaLabel="Two-state transition diagram")
         end
         diagram = SVG.svg(tips,
-            state(0, "Unbranched", 92, 96), state(1, "Branch type 1", 368, 96),
-            state(2, "Branch type 2", 230, 219),
+            state(0, "No emission", 92, 96), state(1, "Type 1 emission", 368, 96),
+            state(2, "Type 2 emission", 230, 219),
             edge("0 → 1", keys[1], "M151 83 Q230 24 308 83", 230, 54),
             edge("1 → 2", keys[2], "M363 121 Q359 180 292 211", 344, 170),
             edge("2 → 0", keys[3], "M168 212 Q103 182 95 122", 118, 170),
@@ -776,19 +789,31 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
         else
             ""
         end
-        DOM.section(DOM.h3("Delayed branching transitions"),
+        DOM.section(DOM.h3("Three-state delayed branching · $production_name"), initial_row, transition_heading,
             DOM.p(semi ? "Select a state to edit its residence time and trials, or an arrow to open its law." : "Edit a probability on the diagram. Press Enter or leave the field to save. Select an arrow to open its law."),
-            initial_row, DOM.div(diagram, inputs...; class="ra-editable-cycle"), residence_fields...,
+            DOM.div(diagram, inputs...; class="ra-editable-cycle"), residence_fields...,
             DOM.small("$middle Select 1 → 2 to edit its complementary FPA law, 1 → 0.");
             ariaLabel="Three-state transition diagram")
     end
     panel = DOM.section(DOM.h2("Lateral productions"),
         DOM.details(DOM.summary("Add a lateral production"),
             DOM.div(_field("Production name to add", new_name), add; class="ra-tools")),
-        DOM.div(_field("Lateral production", production),
-            DOM.div(_field("Bearer zone", zone); style=controls_style),
-            DOM.div(_field("Branching mechanism", fate); style=surface_style); class="ra-tools"),
-        zone_switches, transition_diagram, DOM.p(bearer; style=controls_style),
+        DOM.div(_field("Lateral production", production); class="ra-tools"),
+        DOM.div(tabs...; role="tablist", ariaLabel="Production settings and branching mechanisms", class="ra-fate-tabs", style=controls_style,
+            onkeydown=js"""event => {
+                const tabs = Array.from(event.currentTarget.children);
+                const i = tabs.indexOf(event.target);
+                const next = {ArrowRight: (i+1) % tabs.length, ArrowLeft: (i+tabs.length-1) % tabs.length,
+                    Home: 0, End: tabs.length-1}[event.key];
+                if (i < 0 || next === undefined) return;
+                event.preventDefault();
+                tabs[next].focus();
+                tabs[next].click();
+            }"""),
+        tab_settings,
+        DOM.div(DOM.div(model; style="display:none"), model_choices, set_model, DOM.p(mode_note); style=surface_style),
+        DOM.div(_field("Bearer zone", zone); style=surface_style),
+        transition_diagram, DOM.p(bearer; style=controls_style),
         DOM.details(DOM.summary("Role in structure–function models"),
             DOM.div(_field("Botanical role for PlantSimEngine", role), set_role; class="ra-tools"),
             DOM.p("Save the project to pass this role to a functional model. The FPA stores the growth laws.");
@@ -798,7 +823,6 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
             DOM.div(_field("New production name", copy_name), duplicate; class="ra-tools"); style=controls_style),
         delete_form, DOM.div(notice; role="status"),
         DOM.div(DOM.div(
-            DOM.div(DOM.div(model; style="display:none"), model_choices, set_model, DOM.p(mode_note); style=surface_style),
             _field("Production law", law),
             DOM.div(_field("Bearer physiological age", age),
                 DOM.div(_field("Position on the bearer", position); style=surface_style),

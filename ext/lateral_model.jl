@@ -1,13 +1,16 @@
 # FPA model flags address a whole lateral production, across both zones.
 # RamifEngineAMAP.cpp reads bit 0 for delayed AND traumatic branching, bit 1
 # for immediate branching and bit 2 for cycle-delayed branching. AmapSimEdit's
-# form labels the third and fourth fields differently. Retain the fourth field.
+# form stores the traumatic and cycle-delayed settings in fields three and four.
 const _LATERAL_MODEL_SLOTS = (delayed=1, immediate=2, traumatic=1, cycle_delayed=3)
 
 function _lateral_model_slot(fate::Symbol)
     haskey(_LATERAL_MODEL_SLOTS, fate) || throw(ArgumentError("Unknown lateral fate $fate."))
     return _LATERAL_MODEL_SLOTS[fate]
 end
+
+# The authoring controls follow the field order written by AmapSimEdit.
+_editor_model_slot(fate::Symbol) = fate === :traumatic ? 3 : fate === :cycle_delayed ? 4 : _lateral_model_slot(fate)
 
 function _lateral_rules(group::Symbol)
     group === :global && return AMAPSim.LEGACY_LATERAL_GLOBAL_SPECS
@@ -142,7 +145,7 @@ end
 
 function _lateral_set_model(draft::AxisDraft, production::Int, fate::Symbol, mode::Int)
     mode in 0:1 || throw(ArgumentError("Select a Markov or semi-Markov chain."))
-    slot = _lateral_model_slot(fate)
+    slot = _editor_model_slot(fate)
     lateral = draft.parameters.lateral_productions[production]
     Int(lateral.branching_models[slot]) == mode && return draft
     # The parser reads the four flags immediately after the final global curve.
@@ -156,7 +159,40 @@ function _lateral_set_model(draft::AxisDraft, production::Int, fate::Symbol, mod
         offset = token.offset + ncodeunits(token.match)
         if i == slot
             span = token.offset:(offset-1)
-            return _axis_edit(draft, previous.provenance.legacy_index, (span => string(mode),))
+            edits = Pair{UnitRange{Int},String}[span => string(mode)]
+            states = get(draft.branch_states, (production, fate), 0)
+            if states == 2
+                # Qt exchanges the branched and unbranched curves and takes
+                # their complements. Read both from the original draft so a
+                # different age/position grid follows its source probability.
+                for zone in lateral.zones
+                    p0, p1 = if fate === :delayed
+                        (zone.branching.delayed_state_0_stay_probability,
+                         zone.branching.delayed_state_1_stay_probability)
+                    else
+                        (zone.branching[Symbol(fate, :_unbranched_state_probability)],
+                         zone.branching[Symbol(fate, :_branched_state_probability)])
+                    end
+                    _complement_record!(edits, draft, p0, p1)
+                    _complement_record!(edits, draft, p1, p0)
+                end
+            elseif fate === :delayed && states == 3
+                # AmapSimEdit writes the complementary persistence probability
+                # for each of the three residence distributions in semi-Markov mode.
+                for zone in lateral.zones, state in 0:2
+                    surface = zone.branching[Symbol("delayed_state_",state,"_stay_probability")]
+                    spans = _axis_token_ranges(draft.bytes, surface)
+                    for level in eachindex(surface.curves)
+                        row = _surface_level_tokens(surface, level)
+                        for k in first(row)+5:2:last(row)
+                            token_span = spans[k]
+                            p = parse(Float32, String(draft.bytes[token_span]))
+                            push!(edits, token_span => string(1f0 - p))
+                        end
+                    end
+                end
+            end
+            return _axis_edit(draft, previous.provenance.legacy_index, sort!(edits; by=e -> first(first(e))))
         end
     end
 end
@@ -200,6 +236,16 @@ function _lateral_duplicate(draft::AxisDraft, production::Int, name::AbstractStr
     laterals = draft.parameters.lateral_productions
     production in eachindex(laterals) || throw(ArgumentError("Select a production to duplicate."))
     updated = _lateral_append(draft, draft, production, name)
+    for z in 1:2
+        (production,z) in draft.disabled_zones && (updated = _set_zone_enabled(updated, length(laterals)+1, z, false))
+    end
+    for (p,f) in draft.disabled_mechanisms
+        p == production && (updated = _set_mechanism_enabled(updated, length(laterals)+1, f, false))
+    end
+    for ((p,f),n) in draft.branch_states
+        p == production && (updated = _set_branch_states(updated, length(laterals)+1, f, n))
+    end
+    production in draft.simple_productions && (updated = _set_advanced(updated, length(laterals)+1, false))
     role = get(draft.product_symbols, production, nothing)
     return isnothing(role) ? updated : _axis_set_role(updated, length(laterals) + 1, role)
 end
@@ -258,10 +304,180 @@ function _lateral_remove(draft::AxisDraft, production::Int)
         for (i, role) in draft.product_symbols if i != production)
     columns = next.reference_columns
     if columns isa CFGTable
-        columns = CFGTable([CFGColumn(c.title, c.production - Int(c.production > production), c.zone, c.laws, c.axis)
+        columns = CFGTable([CFGColumn(c.title, c.production - Int(c.production > production), c.zone, c.laws, c.axis,c.automatic,c.qt_record)
             for c in columns.columns if c.production != production], Set{Tuple{Int,Int}}(
-                (p - Int(p > production), z) for (p,z) in columns.disabled_zones if p != production))
+                (p - Int(p > production), z) for (p,z) in columns.disabled_zones if p != production), columns.header)
     end
     return AxisDraft(next.bytes, next.filename, next.parameters, next.labels, roles,
-        next.drawing, columns, next.metamorphosis_mode, next.semi_markov_backup, next.disabled_branch_sections)
+        next.drawing, columns, next.metamorphosis_mode, next.semi_markov_backup, next.disabled_branch_sections,
+        Set((p - Int(p > production), z) for (p,z) in next.disabled_zones if p != production),
+        Set((p - Int(p > production), f) for (p,f) in next.disabled_mechanisms if p != production),
+        Dict((p - Int(p > production),f)=>n for ((p,f),n) in next.branch_states if p != production),
+        Set{Int}(p - Int(p > production) for p in next.simple_productions if p != production))
+end
+
+function _with_production_zones(d, disabled)
+    all(((p,z),) -> p in eachindex(d.parameters.lateral_productions) && z in 1:2, disabled) ||
+        throw(ArgumentError("Unknown lateral production or bearer zone."))
+    return AxisDraft(d.bytes, d.filename, d.parameters, d.labels, d.product_symbols, d.drawing,
+        d.reference_columns, d.metamorphosis_mode, d.semi_markov_backup, d.disabled_branch_sections, disabled, d.disabled_mechanisms, d.branch_states, d.simple_productions)
+end
+
+function _set_zone_enabled(d, p, z, enabled)
+    disabled = copy(d.disabled_zones)
+    enabled ? delete!(disabled,(p,z)) : push!(disabled,(p,z))
+    return _with_production_zones(d, disabled)
+end
+
+function _append_disabled_zone_records!(edits, d)
+    # MY_LP::writeV2_2 writes constant state probabilities for an inactive zone.
+    # Qt stores the four model switches in delayed, immediate, traumatic, cycle-delayed order.
+    for (p,lp) in pairs(d.parameters.lateral_productions), z in 1:2
+        inactive(f) = (p,z) in d.disabled_zones || (p,f) in d.disabled_mechanisms
+        models = lp.branching_models
+        field = lp.zones[z].branching
+        function record(i,v)
+            spec = only(s for s in AMAPSim.LEGACY_ZONE_SPECS if s.index == i)
+            idx = field[spec.name].provenance.legacy_index
+            _constant_record!(edits, d, idx, "0 1 1 0 0 1 1 $v")
+        end
+        if p in d.simple_productions
+            for (index,value) in _SIMPLE_ZONE_DEFAULTS
+                record(index,value)
+            end
+            if z == 1
+                for (name,value) in pairs(_SIMPLE_GLOBAL_DEFAULTS)
+                    idx = lp.global_parameters[name].provenance.legacy_index
+                    _constant_record!(edits,d,idx,"0 1 1 $value")
+                end
+            end
+        end
+        semi = models[1] != AMAPSim.MarkovModel
+        for (i,v) in zip((9,10,11,14,15,18,19,22), (1,0,Int(!semi),Int(semi),Int(semi),Int(!semi),Int(semi),Int(!semi)))
+            inactive(:delayed) && record(i,v)
+        end
+        for (slot,indices) in ((2,(27,31,28)), (3,(45,49,46)), (4,(38,42,39)))
+            inactive((:delayed,:immediate,:traumatic,:cycle_delayed)[slot]) || continue
+            semi = models[slot] != AMAPSim.MarkovModel
+            for (i,v) in zip(indices,(0,Int(semi),Int(!semi)))
+                record(i,v)
+            end
+        end
+        for (slot,f) in enumerate((:delayed,:immediate,:traumatic,:cycle_delayed))
+            n = get(d.branch_states,(p,f),0)
+            n == 0 && continue  # FPA opened without a CFG: retain its stored laws.
+            semi = models[slot] != AMAPSim.MarkovModel
+            if !inactive(f)
+                if f === :delayed && n == 1
+                    for (i,v) in zip((9,10,11,14,15,18,19,22),(0,1,1,0,1,1,1,0))
+                        record(i,v)
+                    end
+                elseif f === :delayed && n == 2
+                    _complement_record!(edits,d,field.delayed_initial_state_0_probability,
+                        field.delayed_initial_state_1_probability)
+                    for (i,v) in ((14,1),(18,1),(19,0),(22,1))
+                        record(i,v)
+                    end
+                elseif n == 1
+                    indices = slot == 2 ? (27,31,28) : slot == 3 ? (45,49,46) : (38,42,39)
+                    for (i,v) in zip(indices,(1,Int(!semi),Int(semi)))
+                        record(i,v)
+                    end
+                end
+            end
+            residence = ((12,13,16,17,20,21),(29,30,32,33),(47,48,50,51),(40,41,43,44))[slot]
+            for (j,i) in pairs(residence)
+                if n == 1 || !semi || (f === :delayed && n == 2 && j > 4)
+                    record(i,isodd(j) ? -1 : 0)
+                end
+            end
+        end
+        both_off = (p,1) in d.disabled_zones && (p,2) in d.disabled_zones
+        if z == 1
+            for name in (:axillary_probability, :bearing_axis_death_influence)
+                (both_off || (name == :bearing_axis_death_influence && (p,:traumatic) in d.disabled_mechanisms)) || continue
+                i = lp.global_parameters[name].provenance.legacy_index
+                _constant_record!(edits, d, i, "0 1 1 0")
+            end
+        end
+    end
+end
+
+function _constant_record!(edits, d, index, record)
+    field = d.parameters.legacy[index]
+    # Preserve the original FPA spelling if Qt's inactive record is already present.
+    parse.(Float64,split(field.provenance.raw_line)) == parse.(Float64,split(record)) && return
+    push!(edits, _metamorphosis_record_span(d,index) => record)
+end
+
+function _with_mechanisms(d, disabled)
+    all(((p,f),) -> p in eachindex(d.parameters.lateral_productions) && haskey(_LATERAL_MODEL_SLOTS,f), disabled) ||
+        throw(ArgumentError("Unknown production or branching mechanism."))
+    return AxisDraft(d.bytes, d.filename, d.parameters, d.labels, d.product_symbols, d.drawing,
+        d.reference_columns, d.metamorphosis_mode, d.semi_markov_backup, d.disabled_branch_sections, d.disabled_zones, disabled, d.branch_states, d.simple_productions)
+end
+
+function _set_mechanism_enabled(d, p, f, enabled)
+    disabled = copy(d.disabled_mechanisms)
+    enabled ? delete!(disabled,(p,f)) : push!(disabled,(p,f))
+    return _with_mechanisms(d, disabled)
+end
+
+function _with_branch_states(d, states)
+    for ((p,f),n) in states
+        p in eachindex(d.parameters.lateral_productions) && haskey(_LATERAL_MODEL_SLOTS,f) &&
+            n in 1:(f === :delayed ? 3 : 2) || throw(ArgumentError("Invalid branching mode."))
+    end
+    return AxisDraft(d.bytes, d.filename, d.parameters, d.labels, d.product_symbols, d.drawing,
+        d.reference_columns, d.metamorphosis_mode, d.semi_markov_backup, d.disabled_branch_sections,
+        d.disabled_zones, d.disabled_mechanisms, states, d.simple_productions)
+end
+
+function _set_branch_states(d,p,f,n)
+    states = copy(d.branch_states)
+    states[(p,f)] = n
+    return _with_branch_states(d, states)
+end
+
+function _complement_record!(edits,d,target,source)
+    # Qt stores probabilities as floats. Keep an existing complementary calibration,
+    # including its original spelling and record wrapping, when it agrees to float precision.
+    same_grid = source.source_physiological_ages == target.source_physiological_ages &&
+        source.interpolation == target.interpolation && all(zip(source.curves,target.curves)) do (a,b)
+            a.source_positions == b.source_positions && a.interpolation == b.interpolation &&
+                all(abs.(1 .- a.source_values .- b.source_values) .<= eps(Float32))
+        end
+    same_grid && return
+    spans = _axis_token_ranges(d.bytes,source)
+    block = IOBuffer()
+    cursor = first(first(spans))
+    for j in eachindex(source.curves)
+        level = _surface_level_tokens(source,j)
+        for k in first(level)+5:2:last(level)
+            span = spans[k]
+            write(block,@view(d.bytes[cursor:first(span)-1]),string(1f0-parse(Float32,String(d.bytes[span]))))
+            cursor = last(span)+1
+        end
+    end
+    write(block,@view(d.bytes[cursor:last(last(spans))]))
+    push!(edits,_metamorphosis_record_span(d,target.provenance.legacy_index)=>String(take!(block)))
+end
+
+# MY_LP::writeV2_1 and writeV2_2 use these constants in simple mode.
+const _SIMPLE_GLOBAL_DEFAULTS = (production_start=0, production_end=999, axillary_phase_angle=0)
+const _SIMPLE_ZONE_DEFAULTS = Dict(2=>0,3=>0,4=>1, 6=>0,7=>0,8=>1,
+    24=>0,25=>0,26=>1, 35=>0,36=>0,37=>1, 53=>0,54=>0,55=>1)
+
+function _with_simple_productions(d, simple)
+    all(p -> p in eachindex(d.parameters.lateral_productions), simple) ||
+        throw(ArgumentError("Unknown production in Advanced settings."))
+    AxisDraft(d.bytes, d.filename, d.parameters, d.labels, d.product_symbols, d.drawing,
+        d.reference_columns, d.metamorphosis_mode, d.semi_markov_backup, d.disabled_branch_sections,
+        d.disabled_zones, d.disabled_mechanisms, d.branch_states, simple)
+end
+
+function _set_advanced(d,p,advanced)
+    simple = copy(d.simple_productions)
+    advanced ? delete!(simple,p) : push!(simple,p)
+    _with_simple_productions(d,simple)
 end

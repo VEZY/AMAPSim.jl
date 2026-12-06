@@ -56,7 +56,11 @@ function _read_reference_axis_project(io::IO)
     mode in (nothing, "simple", "semi_markov") || throw(ArgumentError("Unknown workshop metamorphosis mode."))
     isnothing(backup) || (mode == "simple" && backup isa String) ||
         throw(ArgumentError("Invalid archived semi-Markov calibration."))
-    return (; bytes, filename, parameters, age_labels, product_symbols, reference_columns, calibration_columns=get(data,"calibration_columns",nothing),
+    return (; bytes, filename, parameters, age_labels, product_symbols, reference_columns, cfg_header=get(data,"cfg_header",ones(Int,16)), calibration_columns=get(data,"calibration_columns",nothing),
+        simple_productions=get(data,"simple_productions",Int[]),
+        branch_states=get(data,"branch_states",[]),
+        disabled_mechanisms=get(data,"disabled_mechanisms",[]),
+        disabled_production_zones=get(data,"disabled_production_zones",get(data,"disabled_cfg_zones",[])),
         disabled_cfg_zones=get(data,"disabled_cfg_zones",[]),
         calibration_fpa_hex=get(data,"calibration_fpa_hex",nothing), disabled_branch_sections=get(data,"disabled_branch_sections",String[]),
         metamorphosis_mode=mode, semi_markov_backup=backup,

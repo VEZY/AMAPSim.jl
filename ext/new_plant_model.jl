@@ -39,6 +39,7 @@ function _new_axis_draft(entered::AbstractString; initial_age::Int=1, with_produ
         (kept+1:length(bytes)) => "\n",
     ))
     # saveParameterV2 installs angleInit (zero on File > Save) at initialPhyAge.
+    with_production && (draft = _set_advanced(draft, 1, false))
     return initial_age == 1 ? draft : _axis_set_point(draft, 117, initial_age, 0)
 end
 
@@ -54,5 +55,6 @@ end
 
 """Append AmapSimEdit's fresh production, preserving every existing FPA law."""
 function _add_lateral(draft::AxisDraft, name::AbstractString)
-    return _lateral_append(draft, _new_plant_defaults(draft.filename), 2, name)
+    updated = _lateral_append(draft, _new_plant_defaults(draft.filename), 2, name)
+    return _set_advanced(updated, length(updated.parameters.lateral_productions), false)
 end

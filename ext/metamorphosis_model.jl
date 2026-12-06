@@ -38,7 +38,7 @@ function _metamorphosis_block(d)
 end
 
 _with_metamorphosis(d, mode, backup) = AxisDraft(d.bytes, d.filename, d.parameters,
-    d.labels, d.product_symbols, d.drawing, d.reference_columns, mode, backup, d.disabled_branch_sections)
+    d.labels, d.product_symbols, d.drawing, d.reference_columns, mode, backup, d.disabled_branch_sections, d.disabled_zones, d.disabled_mechanisms, d.branch_states, d.simple_productions)
 
 function _mirror_simple_curves(d, primary_indices)
     edits = Pair{UnitRange{Int},String}[]

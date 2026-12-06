@@ -150,8 +150,7 @@ end
     two_ranks = at_boundary("0 1 1 0 0 2 1 5\r\n\r\n 2 6")
     @test ext._lateral_drop_point(two_ranks,final_index,1,2).bytes == single.bytes
 
-    # The C++ dispatch uses the first bit for both delayed and traumatic, and
-    # the third for cycle-delayed. Preserve the fourth source flag and spelling.
+    # AmapSimEdit writes delayed, immediate, traumatic and cycle-delayed in this order.
     preceding = pristine.parameters.lateral_productions[leaves].global_parameters.bearing_axis_death_influence
     anchor = last(last(ext._axis_token_ranges(pristine.bytes, preceding)))
     raw = String(copy(pristine.bytes))
@@ -160,8 +159,8 @@ end
     following_bytes = pristine.bytes[flags.offset+ncodeunits(flags.match):end]
     flags_fixture(line) = vcat(preceding_bytes,codeunits(line),following_bytes)
     flag_draft = ext.AxisDraft(flags_fixture("+0\t0  0 +1"), "flags.fpa")
-    for (fate, expected) in ((:delayed,"1\t0  0 +1"),(:traumatic,"1\t0  0 +1"),
-            (:immediate,"+0\t1  0 +1"),(:cycle_delayed,"+0\t0  1 +1"))
+    for (fate, expected) in ((:delayed,"1\t0  0 +1"),(:traumatic,"+0\t0  1 +1"),
+            (:immediate,"+0\t1  0 +1"),(:cycle_delayed,"+0\t0  0 +1"))
         changed = ext._lateral_set_model(flag_draft,leaves,fate,1)
         @test changed.bytes == flags_fixture(expected)
         @test ext._lateral_set_model(changed,leaves,fate,1) === changed
@@ -239,4 +238,35 @@ end
     end
     @test_throws ArgumentError ext._lateral_duplicate(base,0,"Copie")
     @test_throws ArgumentError ext._lateral_duplicate(base,3,"Copie")
+end
+
+@testset "Merisier $fate two-state calibration" for (fate, slot) in ((:traumatic, 3), (:cycle_delayed, 4))
+    ext = Base.get_extension(AMAPSim, :AMAPSimReferenceAxisExt)
+    path = joinpath(pkgdir(AMAPSim), "test/fixtures/native_originals/merisier")
+    draft = ext._axis_import_cfg(ext.AxisDraft(read(path * ".fpa"), "merisier.fpa"), read(path * ".cfg"))
+    draft = ext._set_branch_states(draft, 2, fate, 2)
+    for z in 1:2
+        law = ext._lateral_parameter(draft, 2, z, Symbol(fate, :_branched_state_probability))
+        draft = ext._lateral_set_point(draft, law.provenance.legacy_index, 2, 3, 0.75)
+    end
+    semi = ext._lateral_set_model(draft, 2, fate, 1)
+    @test Int.(collect(semi.parameters.lateral_productions[2].branching_models)) == Int.(1:4 .== slot)
+    for z in 1:2
+        law = ext._lateral_parameter(semi, 2, z, Symbol(fate, :_unbranched_state_probability))
+        @test AMAPSim.valueat(law, 1, 2) == 0.25
+    end
+end
+
+@testset "Advanced settings preserve merisier calibration" begin
+    ext = Base.get_extension(AMAPSim, :AMAPSimReferenceAxisExt)
+    path = joinpath(pkgdir(AMAPSim), "test/fixtures/native_originals/merisier")
+    original = ext._axis_import_cfg(ext.AxisDraft(read(path * ".fpa"), "merisier.fpa"), read(path * ".cfg"))
+    @test isempty(original.simple_productions)
+    simple = ext._set_advanced(original, 2, false)
+    reopened = ext._axis_read_project(ext._axis_project(simple))
+    @test reopened.simple_productions == Set([2])
+    effective = ext._effective_branch_draft(reopened)
+    @test only(effective.parameters.lateral_productions[2].global_parameters.production_end.source_values) == 999
+    restored = ext._set_advanced(reopened, 2, true)
+    @test ext._effective_branch_draft(restored).bytes == original.bytes
 end

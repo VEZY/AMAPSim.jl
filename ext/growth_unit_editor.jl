@@ -200,13 +200,13 @@ function _growth_unit_panel(session, draft, error, age_field, open_rule)
                 DOM.p("AmapSimEdit writes zero in this field. Both growth engines ignore it when determining dormancy."),
                 _growth_law_table(d, a, (("Parameter stored in the FPA", (base,)),), open)))
     end
-    return DOM.section(Bonito.Asset(joinpath(@__DIR__, "growth_unit_editor.css")),
-        DOM.h2("Founding axis and growth units"),
-        DOM.h3("Plant starting conditions"),
+    plant = DOM.section(Bonito.Asset(joinpath(@__DIR__, "growth_unit_editor.css")),
+        DOM.h2("Plant starting conditions"),
         DOM.p("Initial age locates the founding bud on the reference axis. Changing the age or angle also sets the insertion-angle curve at that age. Length and diameter describe the initial internode in the Julia topology. Subsequent organs follow their own curves."),
-        founder_form,
-        DOM.h3("Shoot development"),
+        founder_form, DOM.div(notice; role="status"); class="ra-panel")
+    growth = DOM.section(DOM.h2("Shoot development"),
         DOM.p("Select a physiological age and a law to open its curve. The second cycle has its own settings. Cycles three to five share the same laws."),
         DOM.div(_field("Stage", stage), _field("Physiological age", age); class="ra-tools"), laws,
         DOM.div(notice; role="status"); class="ra-panel ra-growth")
+    return plant, growth
 end

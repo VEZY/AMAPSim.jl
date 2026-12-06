@@ -462,14 +462,16 @@ function _simulation_panel(session, draft, source, selected_production, errors, 
         site_summary[] = DOM.div()
         status[] = "Settings changed. Select Simulate to update the stages."
     end
+    last_zones = Ref((draft[].disabled_zones,draft[].disabled_mechanisms,draft[].branch_states,draft[].simple_productions))
     last_sections = Ref(draft[].disabled_branch_sections)
     last_parameters = Ref{AMAPSim.AMAPSimParameters}(draft[].parameters)
     on(session, draft) do d
-        if d.disabled_branch_sections == last_sections[] && d.parameters === last_parameters[] && !isempty(frames[])
+        if (d.disabled_zones,d.disabled_mechanisms,d.branch_states,d.simple_productions) == last_zones[] && d.disabled_branch_sections == last_sections[] && d.parameters === last_parameters[] && !isempty(frames[])
             # Names, roles and drawing libraries can change on an already simulated plant.
             clear_pick!()
             _guard(() -> show_stage(nothing; refresh_table=false), errors)
         else
+            last_zones[] = (d.disabled_zones,d.disabled_mechanisms,d.branch_states, d.simple_productions)
             last_sections[] = d.disabled_branch_sections
             last_parameters[] = d.parameters
             invalidate(nothing)

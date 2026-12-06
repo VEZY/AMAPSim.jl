@@ -138,3 +138,81 @@ end
         end
     end
 end
+
+@testset "Merisier production-zone switches (historical C++ stage 2, seed 1)" begin
+    ext = Base.get_extension(AMAPSim, :AMAPSimReferenceAxisExt)
+    path = joinpath(pkgdir(AMAPSim), "test/fixtures/native_originals/merisier")
+    authored = ext.AxisDraft(read(path * ".fpa"), "merisier.fpa")
+    d = ext._axis_import_cfg(authored, read(path * ".cfg"))
+    off = ext._set_zone_enabled(d, 2, 2, false)
+    saved = ext._axis_project(off)
+    reopened = ext._axis_read_project(saved)
+    @test reopened.disabled_zones == Set([(2,2)])
+    @test reopened.bytes == authored.bytes
+    both = ext._set_zone_enabled(reopened, 2, 1, false)
+    @test only(ext._effective_branch_draft(both).parameters.lateral_productions[2].global_parameters.axillary_probability.values) == 0
+    restored = ext._set_zone_enabled(reopened, 2, 2, true)
+    @test ext._effective_branch_draft(restored).bytes == authored.bytes
+    native = HistoricalWorkshopReplay.NativeAMAP
+    for (model, expected) in ((d,(1,33)), (reopened,(3,0)), (restored,(1,33)))
+        m = native.NativeModel(ext._effective_branch_draft(model).parameters; seed=UInt64(1))
+        native.advance_to!(m, 2.0)
+        zones = [m.plant.sites[a.bearer_site].zone for a in m.plant.axes if a.lateral_index == 2]
+        @test (count(==(1),zones),count(==(2),zones)) == expected
+    end
+end
+
+@testset "Merisier delayed branching matches historical C++ emissions" begin
+    ext = Base.get_extension(AMAPSim, :AMAPSimReferenceAxisExt)
+    path = joinpath(pkgdir(AMAPSim), "test/fixtures/native_originals/merisier")
+    original = ext._axis_import_cfg(ext.AxisDraft(read(path * ".fpa"), "merisier.fpa"), read(path * ".cfg"))
+    off = ext._set_mechanism_enabled(original, 1, :delayed, false)
+    reopened = ext._axis_read_project(ext._axis_project(off))
+    @test reopened.disabled_mechanisms == off.disabled_mechanisms
+    restored = ext._set_mechanism_enabled(reopened, 1, :delayed, true)
+    @test ext._effective_branch_draft(restored).bytes == original.bytes
+    native = HistoricalWorkshopReplay.NativeAMAP
+    for (d, expected) in ((original,(7,34)), (off,(0,19)), (restored,(7,34)))
+        model = native.NativeModel(ext._effective_branch_draft(d).parameters; seed=UInt64(1))
+        native.advance_to!(model, 2.0)
+        births = filter(a -> a.parent != 0, model.plant.axes)
+        @test (count(a -> a.lateral_index == 1, births), count(a -> a.lateral_index == 2, births)) == expected
+    end
+end
+
+@testset "Delayed state choice survives a workshop round trip" begin
+    ext = Base.get_extension(AMAPSim, :AMAPSimReferenceAxisExt)
+    path = joinpath(pkgdir(AMAPSim),"test/fixtures/native_originals/merisier")
+    authored = ext.AxisDraft(read(path * ".fpa"),"merisier.fpa")
+    d = ext._axis_import_cfg(authored,read(path * ".cfg"))
+    @test d.branch_states[(1,:delayed)] == 2
+    systematic = ext._set_branch_states(d,1,:delayed,1)
+    effective = ext._effective_branch_draft(systematic)
+    for z in effective.parameters.lateral_productions[1].zones
+        @test only(only(z.branching.delayed_initial_state_1_probability.curves).values) == 1
+        @test only(only(z.branching.delayed_initial_state_0_probability.curves).values) == 0
+    end
+    restored = ext._axis_read_project(ext._axis_project(systematic))
+    @test restored.branch_states == systematic.branch_states
+    @test ext._effective_branch_draft(ext._set_branch_states(restored,1,:delayed,2)).bytes == authored.bytes
+    @test_throws ArgumentError ext._set_branch_states(d,1,:immediate,3)
+end
+
+@testset "Merisier two-state delayed Markov conversion" begin
+    ext = Base.get_extension(AMAPSim, :AMAPSimReferenceAxisExt)
+    path = joinpath(pkgdir(AMAPSim), "test/fixtures/native_originals/merisier")
+    original = ext._axis_import_cfg(ext.AxisDraft(read(path * ".fpa"), "merisier.fpa"), read(path * ".cfg"))
+    semi = ext._lateral_set_model(original, 1, :delayed, 1)
+    restored = ext._lateral_set_model(semi, 1, :delayed, 0)
+    for (before, after) in ((original, semi), (semi, restored)), zone in 1:2, state in 0:1
+        source = ext._lateral_parameter(before, 1, zone, Symbol("delayed_state_", 1-state, "_stay_probability"))
+        converted = ext._lateral_parameter(after, 1, zone, Symbol("delayed_state_", state, "_stay_probability"))
+        @test converted.source_physiological_ages == source.source_physiological_ages
+        @test converted.interpolation == source.interpolation
+        for (a, b) in zip(source.curves, converted.curves)
+            @test a.source_positions == b.source_positions
+            @test a.interpolation == b.interpolation
+            @test all(abs.(1 .- a.source_values .- b.source_values) .<= eps(Float32))
+        end
+    end
+end

@@ -47,8 +47,28 @@ function _lateral_law_label(spec, group)
     return _LATERAL_TITLES[Symbol(key)]
 end
 
-function _lateral_law_options(group)
+function _lateral_law_options(group, states=0, semi=false, advanced=true)
     specs = _lateral_rules(group)
+    if group !== :global && states != 0
+        specs = filter(specs) do spec
+            i = spec.index
+            # FPA zone record numbers are shared by the preformed and neoformed zones.
+            if group === :delayed
+                i <= 4 && return true                     # type 1 organ
+                i <= 8 && return states == 3               # type 2 organ
+                states == 1 && return false
+                states == 2 && !(i in (10,11,12,13,15,16,17)) && return false
+                return semi || !(i in (12,13,16,17,20,21))
+            end
+            organ = group === :immediate ? (23:26) : group === :cycle_delayed ? (34:37) : (52:55)
+            i in organ && return true
+            states == 1 && return false
+            return semi || !(i in (29,30,32,33,40,41,43,44,47,48,50,51))
+        end
+    end
+    if !advanced
+        specs = filter(s -> group === :global ? !haskey(_SIMPLE_GLOBAL_DEFAULTS,s.name) : !haskey(_SIMPLE_ZONE_DEFAULTS,s.index), specs)
+    end
     priority = group === :global ? :axillary_probability :
         group === :delayed ? :delayed_initial_state_0_probability : Symbol(group, :_initial_probability)
     return [s.name => _lateral_law_label(s, group) for s in
@@ -247,6 +267,46 @@ end
 
 function _lateral_panel(session, draft, error, age_field, selected_production)
     production, select_copy = _lateral_production_selector(session, draft, selected_production)
+    toggle_zone = Observable{Any}(nothing)
+    on(session, toggle_zone) do action
+        _guard(error) do
+            p = Int(action["production"])
+            p == selected_production[] || return
+            if haskey(action,"advanced")
+                draft[] = _set_advanced(draft[],p,action["advanced"])
+            elseif haskey(action,"states")
+                draft[] = _set_branch_states(draft[],p,Symbol(action["mechanism"]),Int(action["states"]))
+            elseif haskey(action,"mechanism")
+                draft[] = _set_mechanism_enabled(draft[], p, Symbol(action["mechanism"]), action["enabled"])
+            else
+                draft[] = _set_zone_enabled(draft[], p, Int(action["zone"]), action["enabled"])
+            end
+        end
+    end
+    zone_switches = map(session, draft, selected_production) do d, p
+        p in eachindex(d.parameters.lateral_productions) || return DOM.span()
+        inputs = map(enumerate(("Preformed zone enabled","Neoformed zone enabled")) |> collect) do (z,label)
+            enabled = !((p,z) in d.disabled_zones)
+            DOM.label(DOM.input(; type="checkbox", (enabled ? (;checked=true) : (;))...,
+                onchange=js"event => $(toggle_zone).notify({production: $p, zone: $z, enabled: event.target.checked})"), label)
+        end
+        mechanisms = map(_LATERAL_FATES) do (f,name)
+            enabled = !((p,f) in d.disabled_mechanisms)
+            n = get(d.branch_states,(p,f),0)
+            labels = f === :delayed ? ("Systematic", "Two states", "Three states") : ("Systematic", "Two states")
+            choices = map(enumerate(labels) |> collect) do (i, label)
+                DOM.label(DOM.input(; type="radio", name="states-$p-$f", value=i,
+                    (n == i ? (;checked=true) : (;))..., (enabled ? (;) : (;disabled=true))...,
+                    onchange=js"event => $(toggle_zone).notify({production: $p, mechanism: $(String(f)), states: Number(event.target.value)})"), label)
+            end
+            DOM.fieldset(DOM.legend(DOM.label(DOM.input(; type="checkbox", (enabled ? (;checked=true) : (;))...,
+                onchange=js"event => $(toggle_zone).notify({production: $p, mechanism: $(String(f)), enabled: event.target.checked})"), "$name branching")),
+                n == 0 ? DOM.small("As stored in FPA") : DOM.span(), choices...; class="ra-mechanism")
+        end
+        advanced = DOM.label(DOM.input(; type="checkbox", (p in d.simple_productions ? (;) : (;checked=true))...,
+            onchange=js"event => $(toggle_zone).notify({production: $p, advanced: event.target.checked})"), "Advanced")
+        DOM.div(DOM.div(advanced, inputs...; class="ra-tools"), DOM.div(mechanisms...; class="ra-tools"))
+    end
     zone = Dropdown([0 => "Across the production", 1 => "Preformed zone", 2 => "Neoformed zone"];
         option_to_string=last, ariaLabel="Bearer zone")
     fate = Dropdown(_LATERAL_FATES; option_to_string=last, ariaLabel="Branching mechanism")
@@ -261,6 +321,14 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
     copy_name = TextField(""; ariaLabel="New production name")
     new_name = TextField(""; ariaLabel="Production name to add")
     model = Dropdown(["Markov", "Semi-Markov"]; ariaLabel="Branching model")
+    model_choices = map(session, model.option_index) do selected
+        choices = map(enumerate(("Markov", "Semi-Markov")) |> collect) do (i, label)
+            DOM.label(DOM.input(; type="radio", name="branching-model", value=i,
+                (i == selected ? (;checked=true) : (;))...,
+                onchange=js"event => $(model.option_index).notify(Number(event.target.value))"), label)
+        end
+        DOM.fieldset(DOM.legend("Model for both zones"), choices...; class="ra-mechanism")
+    end
     cut = Dropdown([:position => "By position at a fixed age", :age => "By age at a fixed position"];
         option_to_string=last, ariaLabel="Slice direction")
     modes = ["Step", "Linear", "Legacy linear (2)"]
@@ -296,24 +364,30 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
         spec = specs[i]
         z = first(zone.value[])
         parameter = _lateral_parameter(draft[], p, z, spec.name)
-        applied_model = z == 0 ? nothing : items[p].branching_models[_lateral_model_slot(family)]
+        applied_model = z == 0 ? nothing : items[p].branching_models[_editor_model_slot(family)]
         isnothing(applied_model) || (model.option_index[] = Int(applied_model) + 1)
         outer.option_index[] = Int(parameter.interpolation) + 1
         context[] = (; production=p, zone=z, family, spec, parameter, applied_model)
         notice[] = ""
     end
     function change_group!(_)
-        options = _lateral_law_options(group())
+        family = group()
+        d, p = draft[], first(production.value[])
+        checkbounds(Bool, d.parameters.lateral_productions, p) || return read_selection!(nothing)
+        states = get(d.branch_states, (p, family), 0)
+        semi = family !== :global && d.parameters.lateral_productions[p].branching_models[_editor_model_slot(family)] != AMAPSim.MarkovModel
+        options = _lateral_law_options(family, states, semi, !(p in d.simple_productions))
         if options != law.options[]
+            previous = law.value[]
             law.option_index[] = 1
             law.options[] = Any[options...]
+            retained = findfirst(==(previous), options)
+            isnothing(retained) || (law.option_index[] = retained)
         end
         read_selection!(nothing)
     end
-    for obs in (draft, production.value, law.value)
-        on(read_selection!, session, obs)
-    end
-    for obs in (zone.value, fate.value)
+    on(read_selection!, session, law.value)
+    for obs in (zone.value, fate.value, draft, production.value)
         on(change_group!, session, obs)
     end
     read_selection!(nothing)
@@ -453,9 +527,14 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
         isnothing(c) && return ""
         notes = String[]
         if c.family === :cycle_delayed
-            push!(notes, "In the historical engine, Markov enables branching at the end of the cycle. Semi-Markov leaves it inactive.")
+            push!(notes, "The historical simulator runs the Markov end-of-cycle algorithm when the traumatic model is Markov. Setting the traumatic model to Semi-Markov suppresses end-of-cycle emissions.")
         elseif c.family in (:traumatic, :delayed)
-            push!(notes, "Delayed and traumatic branching share this model in the historical engine.")
+            push!(notes, "AmapSimEdit saves separate delayed and traumatic settings. The historical simulator uses the delayed setting to choose the algorithm for both mechanisms.")
+        end
+        if c.family === :delayed && c.applied_model !== AMAPSim.MarkovModel &&
+                get(draft[].branch_states, (c.production, :delayed), 0) in (2, 3)
+            states = draft[].branch_states[(c.production, :delayed)] == 2 ? "0 and 1" : "0, 1 and 2"
+            push!(notes, "For each state ($states), select Residence trials and Minimum residence time under Production law. Each zone has its own curves.")
         end
         if c.family !== :cycle_delayed && occursin("residence", String(c.spec.name)) &&
                 c.applied_model === AMAPSim.MarkovModel
@@ -512,10 +591,196 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
             zone.option_index[] = event.zone + 1
             cut.option_index[] = 1
         end
-        law.option_index[] = findfirst(option -> first(option) == event.law, law.options[])
+        i = findfirst(option -> first(option) == event.law, law.options[])
+        if isnothing(i)
+            notice[] = "This emission law is fixed by the selected branching mode."
+        else
+            law.option_index[] = i
+        end
         age.value[] = event.age
         position.value[] = event.position
-        Bonito.evaljs(session, js"""document.getElementById('ra-productions').scrollIntoView()""")
+        Bonito.evaljs(session, js"""location.hash = '#ra-productions'; document.getElementById('ra-productions').scrollIntoView()""")
+    end
+    transition_edit = Observable{Any}(nothing)
+    on(session, transition_edit) do request
+        edit("Diagram value saved.") do c
+            a, r = coords(c)
+            (c.production, c.zone, a, r) == Tuple(request[k] for k in ("production","zone","age","position")) ||
+                throw(ArgumentError("The selected production or coordinates changed."))
+            key = Symbol(request["law"])
+            get(draft[].branch_states, (c.production,c.family), 0) == request["states"] &&
+                Int(c.applied_model) == request["model"] &&
+                any(option -> first(option) === key, law.options[]) ||
+                throw(ArgumentError("This transition is unavailable."))
+            v = request["value"]
+            if endswith(String(key), "_minimum_residence") || endswith(String(key), "_residence_trial_count")
+                c.applied_model != AMAPSim.MarkovModel && v isa Real && isfinite(v) && isinteger(v) ||
+                    throw(ArgumentError("Enter a whole number for the semi-Markov residence law."))
+                endswith(String(key), "_minimum_residence") && v < 0 &&
+                    throw(ArgumentError("Minimum residence time must be nonnegative."))
+            else
+                v isa Real && isfinite(v) && 0 <= v <= 1 || throw(ArgumentError("Enter a probability between 0 and 1."))
+            end
+            if request["states"] == 3 && key in (:delayed_initial_state_0_probability, :delayed_initial_state_1_probability)
+                other = key === :delayed_initial_state_0_probability ? :delayed_initial_state_1_probability : :delayed_initial_state_0_probability
+                other_value = AMAPSim.valueat(_lateral_parameter(draft[], c.production, c.zone, other), a-1, r-1)
+                v + other_value <= 1 + eps(Float32) || throw(ArgumentError("The initial probabilities of states 0 and 1 must add up to at most 1."))
+            end
+            field = _lateral_parameter(draft[], c.production, c.zone, key)
+            _lateral_set_point(draft[], field.provenance.legacy_index, a, r,
+                request["complement"] ? 1-v : v)
+        end
+    end
+    transition_diagram = map(session, context, age.value, position.value) do c, a, r
+        isnothing(c) && return DOM.span()
+        d = draft[]
+        states = get(d.branch_states, (c.production, c.family), 0)
+        states in (2,3) || return DOM.span()
+        (c.production, c.family) in d.disabled_mechanisms && return DOM.span()
+        (c.production, c.zone) in d.disabled_zones && return DOM.span()
+        inputs = []
+        height = states == 2 ? 190 : 310
+        display_probability(v) = string(round(v; sigdigits=4))
+        function probability_input(caption, key, complement; attrs...)
+            field = _lateral_parameter(d, c.production, c.zone, key)
+            valid = _valid_lateral_coord(a) && _valid_lateral_coord(r)
+            stored = valid ? AMAPSim.valueat(field, Int(a)-1, Int(r)-1) : NaN
+            shown = complement ? 1-stored : stored
+            limit = if valid && states == 3 && key in (:delayed_initial_state_0_probability, :delayed_initial_state_1_probability)
+                other = key === :delayed_initial_state_0_probability ? :delayed_initial_state_1_probability : :delayed_initial_state_0_probability
+                min(1, 1-AMAPSim.valueat(_lateral_parameter(d,c.production,c.zone,other), Int(a)-1, Int(r)-1)+eps(Float32))
+            else
+                1
+            end
+            return DOM.input(; type="number", min=0, max=limit, step="any",
+                value=valid ? display_probability(shown) : "",
+                title=valid ? string(shown) : "", (valid ? (;) : (;disabled=true))...,
+                ariaLabel="Probability $caption", attrs...,
+                onkeydown=js"""event => {
+                    if (event.key === 'Enter' && event.target.reportValidity()) event.target.blur();
+                    if (event.key === 'Escape') {event.target.value = event.target.defaultValue; event.target.blur();}
+                }""",
+                onchange=js"""event => {
+                    const el = event.target;
+                    if (!el.value || !el.reportValidity()) {el.value = el.defaultValue; return;}
+                    if (el.value === el.defaultValue) return;
+                    $(transition_edit).notify({production: $(c.production), zone: $(c.zone), age: $a,
+                        position: $r, law: $(String(key)), value: el.valueAsNumber,
+                        states: $states, model: $(Int(c.applied_model)), complement: $complement});
+                }""")
+        end
+        function edge(caption, key, path, x, y; complement=key === :delayed_state_1_to_0_probability)
+            i = findfirst(option -> first(option) === key, law.options[])
+            isnothing(i) && return SVG.g()
+            push!(inputs, probability_input(caption,key,complement; class="ra-edge-value",
+                style="left:$(100*x/460)%;top:$(100*y/height)%"))
+            SVG.g(SVG.title(caption), SVG.path(; d=path, var"data-part"="edge-hit"),
+                SVG.path(; d=path, var"data-part"="edge-line"); role="button", tabindex="0", ariaLabel=caption,
+                ariaPressed=c.spec.name === key, var"data-part"="state-edge",
+                onclick=js"() => $(law.option_index).notify($i)",
+                onkeydown=js"event => { if (['Enter',' '].includes(event.key)) {event.preventDefault(); $(law.option_index).notify($i)} }")
+        end
+        initial_key = c.family === :delayed ? :delayed_initial_state_1_probability : Symbol(c.family, :_initial_probability)
+        initial_fields = []
+        for n in 0:states-1
+            if n == 2
+                valid = _valid_lateral_coord(a) && _valid_lateral_coord(r)
+                remaining = if valid
+                    p0, p1 = (AMAPSim.valueat(_lateral_parameter(d,c.production,c.zone,k), Int(a)-1, Int(r)-1)
+                        for k in (:delayed_initial_state_0_probability,initial_key))
+                    max(0,1-p0-p1)
+                else
+                    nothing
+                end
+                push!(initial_fields, _field("State 2 (remainder)", DOM.output(valid ? display_probability(remaining) : "–";
+                    title=valid ? string(remaining) : "", ariaLabel="Remaining initial probability")))
+            else
+                key = states == 3 && n == 0 ? :delayed_initial_state_0_probability : initial_key
+                push!(initial_fields, _field("State $n", probability_input("Initial state $n", key, states == 2 && n == 0)))
+            end
+        end
+        initial_row = DOM.fieldset(DOM.legend("Initial state probabilities"), initial_fields...; class="ra-initial-row")
+        semi = c.applied_model != AMAPSim.MarkovModel
+        residence_fields = []
+        function state(n, name, x, y)
+            prefix = c.family === :delayed ? "delayed_state_$n" :
+                string(c.family, n == 0 ? "_unbranched" : "_branched")
+            minimum_key = Symbol(prefix, "_minimum_residence")
+            trials_key = Symbol(prefix, "_residence_trial_count")
+            idx = findfirst(opt -> first(opt) === minimum_key, law.options[])
+            selected = c.spec.name in (minimum_key, trials_key)
+            attrs = if semi && !isnothing(idx)
+                if selected && _valid_lateral_coord(a) && _valid_lateral_coord(r)
+                    fields = map(((minimum_key,"Minimum residence time"), (trials_key,"Residence trials"))) do (key,label)
+                        field = _lateral_parameter(d,c.production,c.zone,key)
+                        v = AMAPSim.valueat(field, Int(a)-1, Int(r)-1)
+                        _field(label, DOM.input(; type="number", step=1, value=string(v), required=true,
+                            (key === minimum_key ? (; min=0) : (;))..., ariaLabel=label,
+                            onkeydown=js"event => { if(event.key === 'Enter' && event.target.reportValidity()) event.target.blur(); }",
+                            onchange=js"""event => {
+                                const el = event.target;
+                                if (!el.reportValidity()) {el.value = el.defaultValue; return;}
+                                $(transition_edit).notify({production: $(c.production), zone: $(c.zone), age: $a,
+                                    position: $r, law: $(String(key)), value: el.valueAsNumber,
+                                    states: $states, model: $(Int(c.applied_model)), complement: false});
+                            }"""))
+                    end
+                    push!(residence_fields, DOM.fieldset(DOM.legend("Residence · state $n · $name"),
+                        fields...; class="ra-tools"))
+                end
+                (;role="button", tabindex="0", ariaLabel="Edit residence for state $n", ariaPressed=selected,
+                    onclick=js"() => $(law.option_index).notify($idx)",
+                    onkeydown=js"event => { if (['Enter',' '].includes(event.key)) {event.preventDefault(); $(law.option_index).notify($idx)} }")
+            else
+                (;)
+            end
+            SVG.g(SVG.rect(; x=x-65, y=y-23, width=130, height=46, rx=23),
+                SVG.text("State $n"; x, y=y-4, var"data-part"="state-number"),
+                SVG.text(name; x, y=y+13); var"data-part"="state", attrs...)
+        end
+        # The clockwise cycle and outer loops follow markov3 in AmapSimEdit.
+        keys = (:delayed_state_0_to_1_probability, :delayed_state_1_to_0_probability,
+            :delayed_state_2_to_0_probability)
+        tips = SVG.defs(SVG.marker(SVG.path(; d="M0 0 L8 4 L0 8 Z", fill="context-stroke");
+                id="ra-state-tip", viewBox="0 0 8 8", refX=7, refY=4, markerWidth=4, markerHeight=4, orient="auto"))
+        if states == 2
+            stay = c.family === :delayed ? (:delayed_state_0_stay_probability, :delayed_state_1_stay_probability) :
+                (Symbol(c.family, :_unbranched_state_probability), Symbol(c.family, :_branched_state_probability))
+            paths = ("M151 83 Q230 24 308 83", "M308 111 Q230 179 151 111")
+            crossing(i, caption, y) = semi ? SVG.path(; d=paths[i], var"data-part"="edge-line", color="#527060") :
+                edge(caption, stay[i], paths[i], 230, y; complement=true)
+            diagram = SVG.svg(tips, state(0,"Unbranched",92,96), state(1,"Branched",368,96),
+                crossing(1,"0 → 1",54), crossing(2,"1 → 0",145),
+                edge(semi ? "Residence in 0" : "↺ Stay in 0", stay[1], "M61 74 C9 3 133 0 111 71", 74,25),
+                edge(semi ? "Residence in 1" : "↺ Stay in 1", stay[2], "M348 72 C328 0 449 4 399 73",386,25);
+                viewBox="0 0 460 190", var"data-part"="state-cycle")
+            return DOM.section(DOM.h3("Two-state branching"),
+                DOM.p(semi ? "The states alternate when residence ends. Select a state to edit its residence time and trials. Edit its probability on the loop." :
+                    "Edit a loop to change the probability of staying. The outgoing arrow takes the remaining probability."),
+                initial_row, DOM.div(diagram, inputs...; class="ra-editable-cycle"), residence_fields...; ariaLabel="Two-state transition diagram")
+        end
+        diagram = SVG.svg(tips,
+            state(0, "Unbranched", 92, 96), state(1, "Branch type 1", 368, 96),
+            state(2, "Branch type 2", 230, 219),
+            edge("0 → 1", keys[1], "M151 83 Q230 24 308 83", 230, 54),
+            edge("1 → 2", keys[2], "M363 121 Q359 180 292 211", 344, 170),
+            edge("2 → 0", keys[3], "M168 212 Q103 182 95 122", 118, 170),
+            edge("↺ Stay in 0", :delayed_state_0_stay_probability, "M61 74 C9 3 133 0 111 71", 74, 25),
+            edge("↺ Stay in 1", :delayed_state_1_stay_probability, "M348 72 C328 0 449 4 399 73", 386, 25),
+            edge("↺ Stay in 2", :delayed_state_2_stay_probability, "M254 243 C289 306 171 306 205 243", 230, 288);
+            viewBox="0 0 460 310", var"data-part"="state-cycle", ariaLabel="Delayed branching state diagram")
+        middle_law = _lateral_parameter(d, c.production, c.zone, keys[2])
+        middle = if _valid_lateral_coord(a) && _valid_lateral_coord(r)
+            stored = AMAPSim.valueat(middle_law, Int(a)-1, Int(r)-1)
+            "At this age and position, AmapSimEdit displays 1 → 2 = $(round(1-stored; sigdigits=6))."
+        else
+            ""
+        end
+        DOM.section(DOM.h3("Delayed branching transitions"),
+            DOM.p(semi ? "Select a state to edit its residence time and trials, or an arrow to open its law." : "Edit a probability on the diagram. Press Enter or leave the field to save. Select an arrow to open its law."),
+            initial_row, DOM.div(diagram, inputs...; class="ra-editable-cycle"), residence_fields...,
+            DOM.small("$middle Select 1 → 2 to edit its complementary FPA law, 1 → 0.");
+            ariaLabel="Three-state transition diagram")
     end
     panel = DOM.section(DOM.h2("Lateral productions"),
         DOM.details(DOM.summary("Add a lateral production"),
@@ -523,7 +788,7 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
         DOM.div(_field("Lateral production", production),
             DOM.div(_field("Bearer zone", zone); style=controls_style),
             DOM.div(_field("Branching mechanism", fate); style=surface_style); class="ra-tools"),
-        DOM.p(bearer; style=controls_style),
+        zone_switches, transition_diagram, DOM.p(bearer; style=controls_style),
         DOM.details(DOM.summary("Role in structure–function models"),
             DOM.div(_field("Botanical role for PlantSimEngine", role), set_role; class="ra-tools"),
             DOM.p("Save the project to pass this role to a functional model. The FPA stores the growth laws.");
@@ -533,15 +798,14 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
             DOM.div(_field("New production name", copy_name), duplicate; class="ra-tools"); style=controls_style),
         delete_form, DOM.div(notice; role="status"),
         DOM.div(DOM.div(
+            DOM.div(DOM.div(model; style="display:none"), model_choices, set_model, DOM.p(mode_note); style=surface_style),
             _field("Production law", law),
             DOM.div(_field("Bearer physiological age", age),
                 DOM.div(_field("Position on the bearer", position); style=surface_style),
                 _field("Lateral law value", value); class="ra-tools"),
             DOM.div(apply, remove, DOM.div(remove_age; style=surface_style); class="ra-tools"),
             DOM.div(_field("Interpolation between ages", outer), outer_apply; class="ra-tools"),
-            DOM.div(DOM.div(_field("Interpolation between positions", inner), inner_apply; class="ra-tools"),
-                DOM.div(_field("Model for both zones", model), set_model; class="ra-tools"),
-                DOM.p(mode_note); style=surface_style)),
+            DOM.div(DOM.div(_field("Interpolation between positions", inner), inner_apply; class="ra-tools"); style=surface_style)),
             DOM.div(DOM.div(_field("Slice direction", cut); style=surface_style),
                 DOM.div(figure; class="ra-curve"),
                 DOM.p("Green dots mark the FPA control points. The diamond shows the value at the selected coordinate."),

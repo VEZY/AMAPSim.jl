@@ -32,7 +32,7 @@ function _reference_column_controls(session, draft, rule, errors)
             }""")
     end
     controls = map(session, draft, rule) do d, selected
-        d.reference_columns isa CFGTable && return DOM.p("Column order comes from the imported CFG.")
+        d.reference_columns isa CFGTable && return DOM.p("Production columns follow the enabled zones and branching mechanisms. Custom CFG columns keep their saved order.")
         visible = _visible_reference_columns(d, selected)
         shown = [only(s for s in RULES if s.index == index) for index in visible]
         available = sort([s for s in RULES if !(s.index in visible)]; by=rule_name)
@@ -88,27 +88,68 @@ const _CFG_ZONE_WIDGETS = Dict(
     "IpbBrch"=>:immediate_unbranched_state_probability, "IpbNonBrch"=>:immediate_branched_state_probability,
     "IpbInit"=>:immediate_initial_probability)
 
+const _CFG_FAMILIES = ((:delayed,:delayed_type_1_minimum_jump,"D"),
+    (:immediate,:immediate_minimum_jump,"I"), (:cycle_delayed,:cycle_delayed_minimum_jump,"CD"),
+    (:traumatic,:traumatic_minimum_jump,"T"))
+
+function _production_columns(p,name,zones,mechanisms,states)
+    columns = CFGColumn[]
+    for z in 1:2, (family,law,suffix) in _CFG_FAMILIES
+        ((p,z) in zones || (p,family) in mechanisms) && continue
+        laws = [law]
+        family === :delayed && get(states,(p,family),0) == 3 && push!(laws,:delayed_type_2_minimum_jump)
+        push!(columns, CFGColumn("$name-Z$z-$suffix",p,z,laws,0,true))
+    end
+    return columns
+end
+
+function _legacy_automatic_column(c, productions)
+    p,z = c["production"],c["zone"]
+    p in eachindex(productions) && z in 1:2 && !isempty(c["laws"]) || return false
+    return any(_CFG_FAMILIES) do (_,law,suffix)
+        c["title"] == "$(productions[p].name)-Z$z-$suffix" && first(c["laws"]) == String(law)
+    end
+end
+
+function _current_cfg_columns(d)
+    columns = CFGColumn[]
+    for (p,lp) in pairs(d.parameters.lateral_productions)
+        append!(columns,_production_columns(p,lp.name,d.disabled_zones,d.disabled_mechanisms,d.branch_states))
+    end
+    append!(columns,filter(c -> !c.automatic,d.reference_columns.columns))
+    return columns
+end
+
 function _cfg_fields(d, col)
     col.axis > 0 && return [d.parameters.legacy[col.axis]]
     col.production in eachindex(d.parameters.lateral_productions) || return []
+    if !col.automatic && !isempty(col.laws)
+        p, z = col.production, col.zone
+        family = z == 0 ? :global : _emission_family(only(col.laws))
+        ((p,z) in d.disabled_zones || (p,family) in d.disabled_mechanisms) && return []
+        states = get(d.branch_states,(p,family),0)
+        semi = z != 0 && d.parameters.lateral_productions[p].branching_models[_editor_model_slot(family)] != AMAPSim.MarkovModel
+        options = _lateral_law_options(family,states,semi,!(p in d.simple_productions))
+        any(option -> first(option) == only(col.laws), options) || return []
+    end
     return [_lateral_parameter(d, col.production, col.zone, law) for law in col.laws]
 end
 
 function _cfg_overview(d, selected_age, age_field, jump)
-    columns = d.reference_columns.columns
+    columns = _current_cfg_columns(d)
     fields = [_cfg_fields(d, c) for c in columns]
     knots(f) = f isa AMAPSim.ParameterSurface ? f.physiological_ages : f.positions
     ages = sort!(unique(Int[a+1 for group in fields for f in group for a in knots(f)]))
     rows = map(ages) do age
         cells = map(eachindex(columns)) do i
-            isempty(fields[i]) && return DOM.td("Unavailable"; title="This legacy control has no matching law in the loaded model.")
+            isempty(fields[i]) && return DOM.td("Unavailable"; title="No editable law in the current production settings.")
             buttons = map(eachindex(fields[i])) do j
                 f = fields[i][j]
                 age-1 in knots(f) || return DOM.span()
                 raw = f isa AMAPSim.ParameterSurface ? AMAPSim.valueat(f, age-1, 0) : AMAPSim.valueat(f, age-1)
                 DOM.button(string(round(raw/f.provenance.conversion; sigdigits=6)); type="button",
                     ariaLabel="$(columns[i].title) at age $age, law $j",
-                    onclick=js"() => $(jump).notify({column: $i, law: $j, age: $age})")
+                    onclick=js"() => $(jump).notify({column: $i, title: $(columns[i].title), index: $(f.provenance.legacy_index), age: $age})")
             end
             DOM.td(buttons...)
         end

@@ -76,7 +76,7 @@ function _organ_panel(session, draft, error, age_field, open_rule, open_surface)
         class="ra-panel", id="ra-organs")
     function open_symbol(a)
         age.value[] = Float64(a)
-        Bonito.evaljs(session, js"""document.getElementById('ra-organs').scrollIntoView()""")
+        Bonito.evaljs(session, js"""location.hash = '#ra-organs'; document.getElementById('ra-organs').scrollIntoView()""")
     end
     return panel, open_symbol
 end

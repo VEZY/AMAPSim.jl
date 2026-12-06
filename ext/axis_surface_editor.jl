@@ -188,7 +188,7 @@ function _axis_surface_panel(session, draft, error)
         choice.option_index[] = i
         age.value[] = Float64(a)
         rank.value[] = Float64(r)
-        Bonito.evaljs(session, js"""document.getElementById('ra-axis-surfaces').scrollIntoView()""")
+        Bonito.evaljs(session, js"""location.hash = '#ra-axis-surfaces'; document.getElementById('ra-axis-surfaces').scrollIntoView()""")
     end
     return panel, open_surface
 end

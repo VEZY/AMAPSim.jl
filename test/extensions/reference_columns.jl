@@ -57,3 +57,26 @@ end
     reduced = ext._lateral_remove(imported, 1)
     @test [c.production for c in reduced.reference_columns.columns] == [1,1]
 end
+
+@testset "CFG columns follow the current production" begin
+    ext = Base.get_extension(AMAPSim, :AMAPSimReferenceAxisExt)
+    path = joinpath(pkgdir(AMAPSim), "test/fixtures/native_originals/merisier")
+    imported = ext._axis_import_cfg(ext.AxisDraft(read(path*".fpa"), "merisier.fpa"), read(path*".cfg"))
+    custom = ext.CFGColumn("Length",0,0,Symbol[],115)
+    push!(imported.reference_columns.columns, custom)
+    for n in (3,2,3)
+        imported = ext._set_branch_states(imported,1,:delayed,n)
+        reopened = ext._axis_read_project(ext._axis_project(imported))
+        columns = ext._current_cfg_columns(reopened)
+        @test last(columns).title == "Length"
+        for z in 1:2
+            c = only(c for c in columns if c.production == 1 && c.zone == z && endswith(c.title,"-D"))
+            laws = [:delayed_type_1_minimum_jump, :delayed_type_2_minimum_jump][1:n-1]
+            @test c.laws == laws
+            @test ext._cfg_fields(reopened,c) == [ext._lateral_parameter(reopened,1,z,law) for law in laws]
+        end
+    end
+    off = ext._set_zone_enabled(imported,1,1,false)
+    @test all(c -> c.production != 1 || c.zone != 1, ext._current_cfg_columns(off))
+    @test last(ext._current_cfg_columns(off)).title == "Length"
+end

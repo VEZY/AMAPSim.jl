@@ -37,7 +37,7 @@ function _with_branch_sections(d, disabled)
     all(k -> any(s -> s.key == k, _BRANCH_SWITCHES), disabled) ||
         throw(ArgumentError("Unknown branch section."))
     return AxisDraft(d.bytes, d.filename, d.parameters, d.labels, d.product_symbols, d.drawing,
-        d.reference_columns, d.metamorphosis_mode, d.semi_markov_backup, disabled)
+        d.reference_columns, d.metamorphosis_mode, d.semi_markov_backup, disabled, d.disabled_zones, d.disabled_mechanisms, d.branch_states, d.simple_productions)
 end
 
 function _branch_size_record(d)
@@ -46,7 +46,7 @@ function _branch_size_record(d)
     for (p,production) in pairs(d.parameters.lateral_productions)
         first(production.global_parameters.nature.source_values) in (2,22) || continue
         for (z,zone) in pairs(production.zones)
-            if d.reference_columns isa CFGTable && (p,z) in d.reference_columns.disabled_zones
+            if (p,z) in d.disabled_zones
                 continue
             end
             for curve in zone.branching.immediate_minimum_jump.curves, v in curve.source_values
@@ -58,7 +58,7 @@ function _branch_size_record(d)
 end
 
 function _effective_branch_draft(d)
-    isempty(d.disabled_branch_sections) && return d
+    isempty(d.disabled_branch_sections) && isempty(d.disabled_zones) && isempty(d.disabled_mechanisms) && isempty(d.branch_states) && isempty(d.simple_productions) && return d
     edits = Pair{UnitRange{Int},String}[]
     for s in _BRANCH_SWITCHES
         s.key in d.disabled_branch_sections || continue
@@ -67,6 +67,8 @@ function _effective_branch_draft(d)
             push!(edits, _metamorphosis_record_span(d,i) => record)
         end
     end
+    _append_disabled_zone_records!(edits, d)
+    isempty(edits) && return d
     sort!(edits; by=e -> first(first(e)))
     return _axis_edit(d, 0, edits)
 end

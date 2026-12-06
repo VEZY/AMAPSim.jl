@@ -2,7 +2,7 @@ module AMAPSimReferenceAxisExt
 
 using AMAPSim, Bonito
 import Makie
-import TOML
+import TOML, ZipArchives
 import AMAPSim: reference_axis_editor
 
 include("workshop_symbols.jl")
@@ -36,6 +36,7 @@ function rule_unit(s)
 end
 
 function _axis_open(bytes, filename)
+    endswith(lowercase(filename), ".zip") && return _open_fpa_bundle(bytes)
     endswith(lowercase(filename), ".toml") && return _axis_read_project(String(copy(bytes)))
     return AxisDraft(bytes, basename(filename))
 end
@@ -57,6 +58,8 @@ function _guard(f, message)
 end
 
 include("reference_columns.jl")
+include("fpa_bundle.jl")
+include("control_age_moves.jl")
 
 function _overview(d, selected, selected_age, age_field, jump)
     d.reference_columns isa CFGTable && return _cfg_overview(d, selected_age, age_field, jump)
@@ -154,19 +157,26 @@ function _workshop(session, initial, historical_replay)
     function open_rule(index, reference_age=nothing)
         isnothing(reference_age) || (age.value[] = Float64(reference_age))
         rule_choice.option_index[] = only(findall(==(index), indices))
-        Bonito.evaljs(session, js"""document.getElementById('ra-axis-editor').scrollIntoView()""")
+        Bonito.evaljs(session, js"""location.hash = '#ra-axis-editor'; document.getElementById('ra-axis-editor').scrollIntoView()""")
     end
     jump = Observable{Any}(nothing)
     on(session, jump) do target
         if haskey(target, "column")
-            c = draft[].reference_columns.columns[Int(target["column"])]
+            draft[].reference_columns isa CFGTable || return
+            columns = _current_cfg_columns(draft[])
+            i = Int(target["column"])
+            checkbounds(Bool,columns,i) || return
+            c = columns[i]
+            c.title == target["title"] || return
+            j = findfirst(f -> f.provenance.legacy_index == target["index"], _cfg_fields(draft[],c))
+            isnothing(j) && return
             a = target["age"]
             if c.axis in (94,95,122)
                 open_surface(c.axis, a, 1)
             elseif c.axis > 0
                 open_rule(c.axis, a)
             else
-                open_emission(c.production, (; law=c.laws[Int(target["law"])], zone=c.zone, age=a, position=1))
+                open_emission(c.production, (; law=c.laws[j], zone=c.zone, age=a, position=1))
             end
         else
             open_rule(Int(target["curve"]), target["age"])
@@ -198,31 +208,51 @@ function _workshop(session, initial, historical_replay)
         end
     end
     lateral_panel, open_emission = _lateral_panel(session, draft, error, age, selected_production)
+    export_pair = _button(session, "Export FPA + CFG (.zip)") do _
+        _guard(error) do
+            d = draft[]
+            bytes = _fpa_bundle(d)
+            filename = splitext(basename(d.filename))[1]*"-edit.zip"
+            Bonito.evaljs(session, js"""(() => {
+                const url = URL.createObjectURL(new Blob([$bytes], {type:'application/zip'}));
+                const link = document.createElement('a');
+                link.href = url; link.download = $filename; link.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            })()""")
+        end
+    end
+    plant, growth = _growth_unit_panel(session, draft, error, age, open_rule)
     return DOM.main(Bonito.Asset(joinpath(@__DIR__, "reference_axis.css")), Bonito.Asset(joinpath(@__DIR__, "axis_curve_editor.css")),
         DOM.header(DOM.h1("Botanical workshop"), DOM.p(map(d->d.parameters.source.plant_name, session, draft); class="ra-plant-name"),
             DOM.details(DOM.summary("New plant"),
                 DOM.div(_field("Plant name", plant_name), _field("Starting architecture", initialization),
                     create; class="ra-tools"); class="ra-new"),
-            DOM.div(file_input(".fpa,.toml", "Open FPA or project"),
+            DOM.details(DOM.summary("Project files"), DOM.div(file_input(".fpa,.toml,.zip", "Open FPA or project"),
                 file_input(".cfg", "Import calibration table (CFG)"),
                 file_input(".headeropf", "Import organ shapes (.headeropf)"),
+                export_pair,
                 _download(map(_axis_project, session, draft),
                     map(d->splitext(d.filename)[1]*".axis.toml", session, draft), "Save project"),
                 _download(map(d->_effective_branch_draft(d).bytes, session, draft),
                     map(d->splitext(d.filename)[1]*"-edit.fpa", session, draft), "Export FPA");
-                class="ra-tools"),
+                class="ra-tools"); class="ra-new"),
             DOM.div(restore; style=map(p -> isnothing(p) ? "display:none" : "", session, previous)),
-            DOM.nav(DOM.a("Axis and growth cycles"; href="#ra-cycles"), DOM.a("Metamorphosis"; href="#ra-metamorphosis"),
+            _field("Current physiological age", NumberInput(age.value, Dict{Symbol,Any}(:min=>1, :step=>1, :ariaLabel=>"Current physiological age"))),
+            DOM.nav(DOM.a("Plant"; href="#ra-plant"),
+                DOM.a("Branch"; href="#ra-branches"),
+                DOM.a("Growth unit"; href="#ra-cycles"),
+                DOM.a("Organ"; href="#ra-organs"),
+                DOM.a("Lateral production"; href="#ra-productions"),
                 DOM.a("Reference axis"; href="#ra-axis-laws"),
-                DOM.a("Branches"; href="#ra-branches"), DOM.a("Organs"; href="#ra-organs"),
-                DOM.a("Axis surfaces"; href="#ra-axis-surfaces"), DOM.a("Lateral productions"; href="#ra-productions"),
                 DOM.a("Simulation"; href="#ra-simulate");
                 class="ra-nav", ariaLabel="Workshop sections")),
         DOM.div(map(s -> isempty(s) ? DOM.span() : DOM.div(s; class="ra-error"), session, error); role="alert"),
-        DOM.div(_growth_unit_panel(session, draft, error, age, open_rule); id="ra-cycles"),
+        DOM.div(plant; id="ra-plant"),
+        DOM.div(growth; id="ra-cycles"),
         _metamorphosis_panel(session, draft, age, jump),
         DOM.div(DOM.section(DOM.h2("Control ages"),
                 DOM.p("Select an age to inspect it, or select a table value to open its curve at that age. Bold values are control points."),
+                _age_move_panel(session, draft, error, age),
                 _reference_column_controls(session, draft, rule, error),
                 DOM.div(table; class="ra-scroll"),
                 DOM.a("Edit bud metamorphosis at the selected age"; href="#ra-metamorphosis"); class="ra-panel"),

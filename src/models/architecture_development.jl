@@ -1909,6 +1909,7 @@ function _add_hierarchy_node!(
     link=:/,
     index,
     attributes,
+    initial_status=NamedTuple(),
 )
     status = PlantSimEngine.add_organ!(
         parent_node,
@@ -1918,8 +1919,7 @@ function _add_hierarchy_node!(
         node_scale;
         index=index,
         attributes=attributes,
-        initial_status=haskey(attributes, :OrganIndex) ?
-            _organ_initial_status(attributes, typeof(attributes[:EmissionTime])) : NamedTuple(),
+        initial_status=initial_status,
     )
     # add_organ! returns the canonical registry Status, not a kernel-local view.
     return PlantSimEngine.source_node(context, status)
@@ -2287,6 +2287,9 @@ function _materialize_apical_test!(
             index=1,
             link=:/,
             attributes,
+            initial_status=_organ_initial_status(
+                attributes, typeof(event.time), state.organ_symbol, status.amapsim_parameters,
+            ),
         )
     else
         nothing
@@ -5957,7 +5960,7 @@ function _organ_applications(::Type{T}, sets) where {T}
     scales = Symbol[]
     for parameters in sets
         isnothing(parameters) && continue
-        push!(scales, AMAPSIM_MTG_SYMBOLS.internode, AMAPSIM_MTG_SYMBOLS.leaf)
+        push!(scales, AMAPSIM_MTG_SYMBOLS.internode)
         append!(scales, (lp.organ_symbol for lp in parameters.lateral_productions))
     end
     isempty(scales) && return ()
@@ -5965,7 +5968,14 @@ function _organ_applications(::Type{T}, sets) where {T}
         name=:amapsim_organ_birth, on=PlantSimEngine.Many(scale=Tuple(unique!(scales)))),)
 end
 
-function _organ_initial_status(attributes, ::Type{T}) where {T}
+function _organ_initial_status(attributes, ::Type{T}, product, parameters) where {T}
+    # A bud can be redirected after model preparation. For an undeclared
+    # product retain the MTG data and let the botanical planner validate the
+    # bearer. PSE has no prepared inputs for that symbol.
+    if product !== AMAPSIM_MTG_SYMBOLS.internode &&
+       !any(lp -> lp.organ_symbol === product, parameters.lateral_productions)
+        return NamedTuple()
+    end
     data = Dict{Symbol,Any}()
     for name in keys(PlantSimEngine.inputs_(_OrganBirth{T}()))
         haskey(attributes, name) || continue

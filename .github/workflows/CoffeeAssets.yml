@@ -67,7 +67,7 @@ jobs:
       - name: Preserve resolver or generation evidence
         if: ${{ always() }}
         timeout-minutes: 3
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: amapsim-${{ inputs.mode }}-${{ github.sha }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/amapsim-coffee

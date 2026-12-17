@@ -1,6 +1,6 @@
 # Feuille de route AMAPSim.jl
 
-Mise à jour du **1er décembre 2026**. Ce document est l'unique feuille de route
+Mise à jour du **17 décembre 2026**. Ce document est l'unique feuille de route
 active du projet. Les acquis, décisions et travaux restants des neuf anciens
 plans et journaux temporaires ont été consolidés ici. Ces documents ont été
 retirés du repository ; leurs anciennes cases à cocher, propositions d'API
@@ -25,9 +25,23 @@ pour leurs hypothèses scientifiques. L'interface utilise ces mêmes objets.
 Le mode fidèle aux règles AMAPsim reste reproductible. Les améliorations sont
 des modèles ou options explicites, avec leurs propres validations.
 
-## Prochains jalons au 1er décembre 2026
+## Intégration du 17 décembre 2026
 
-La base de travail vérifiée associe PlantSimEngine `9c373255b` (PR #247) aux
+Poursuivre le travail dans `codex/amapsim-pse247-guide`, dérivée de
+`codex/amapsim-pse247` au commit `d5a53a3`. La révision testée de
+[PlantSimEngine #247](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/247)
+est `8df0ec976`. Elle a supprimé `birth_status_types`. Les champs d'un produit
+sont désormais déclarés par les entrées du modèle d'organe. Les annotations
+structurelles restent accessibles sur le MTG.
+
+Voir le [bilan de qualification](dev/evidence/pse247-2026-12-17/README.md)
+pour les mesures, les branches déjà intégrées et les exclusions. Le
+[guide Bonito](docs/README.md) propose un parcours de calibration et une
+galerie produite par simulation.
+
+## État de référence au 1er décembre 2026
+
+La base de travail vérifiée à cette date associe PlantSimEngine `9c373255b` (PR #247) aux
 adaptations AMAPSim `8c408eb` (PR #14). Cette dernière documente 77 points de
 contrôle identiques entre Julia ordinaire et JuliaC pour cinq scénarios Branch46
 et Merisier, sur **l'ancien commit PSE `9f1dd76`**. La PR AMAPSim #13 traite

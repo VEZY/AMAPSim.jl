@@ -20,12 +20,10 @@ parameters.source.sha256
 parameters.source.plant_name
 ```
 
-The normalized Julia objects are immutable. The current supported editing
-workflow is therefore to revise a copy of the `.fpa` file, parse it again, and
-review the resulting validation or scientific differences. This keeps the
-positional legacy representation and the biological decision in the same
-reviewable artifact. A future parameter editor should build on this contract
-rather than mutating a running simulation invisibly.
+Open a working copy in the [reference-axis workshop](first-plant.md).
+Save the project to preserve labels, roles and drawing choices. Export an
+FPA for the numerical model, then parse the file and rerun the comparison
+from the same starting state. A running simulation retains its own state.
 
 ## Work from botanical groups, not record numbers
 

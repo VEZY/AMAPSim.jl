@@ -1,0 +1,93 @@
+# 2. Build the axes one order at a time
+
+Use the [local workshop](first-plant.md) with **Julia architecture
+(PlantSimEngine)**, seed **1**, stages **0–3** and **Skeleton**. The four
+small FPA files below are editable checkpoints. Open each through
+**Open FPA or project**. You can also run the script at the bottom of the page.
+
+```@example checkpoints
+using AMAPSim # hide
+include(joinpath(pkgdir(AMAPSim), "docs", "checkpoints.jl")) # hide
+checkpoint_views(("axis" => "A · Main axis", "delayed" => "B · Delayed", "immediate" => "C · Immediate", "tertiary" => "D · Third level")) # hide
+```
+
+These views use the same scale at stage 3. Brown marks the founding axis,
+green the first laterals and orange the new order on the lower left of D.
+Each dot marks the end of one segment. Compare B with C for **timing**,
+then B with D for **order**.
+
+## A. Keep just the main axis
+
+Choose **New plant → Single axis**, name it *Field tree* and keep initial
+physiological age 1. Simulate. Three successive segments form the founding
+axis, order 0. [Download the axis](assets/tree-axis.fpa).
+
+In a real calibration first match the **number** of growth units and
+metamers per unit. In **Shoot development**, separate preformed and
+neoformed tests, their shifts and probabilities of elongation. Keep a single
+cycle until observed rest boundaries justify additional cycles.
+Change rhythm only after you know which observed interval a stage represents.
+
+## B. Allow a secondary axis
+
+In **Lateral productions** choose **Add a lateral production**, enter
+*Side shoots* and confirm. Simulate first. The new production starts with zero
+axillary probability. In **Across the production**, set **Axillary probability**
+at bearer age 1 to **1** and **Apply value**. Leave the other defaults in place.
+Simulate again. Now one delayed shoot starts at each of ranks 1, 2 and 3.
+[Download the delayed model](assets/tree-delayed.fpa).
+
+For real data, count eligible sites first. If 12 of 20 comparable sites
+with known fate have a visible shoot, 0.60 is an estimate of **realized**
+branching. It estimates axillary probability only if there is one potential
+slot, conditional emission is certain and no branches have been lost.
+Otherwise separate bud availability, activation and subsequent survival.
+
+## C. Change timing without changing branch order
+
+Start from B. Under **Preformed zone → Immediate**, set **Initial branching
+probability** at bearer age 1 and position 1 to **1**. Apply and simulate.
+Both models have four axes. The earlier starts allow more extension before
+stage 3. [Download the immediate model](assets/tree-immediate.fpa).
+
+## D. Let a lateral branch in turn
+
+Return to **B**. Change the maximum order of nature-zero branching
+(`rtmaxbrazero`, record 11) from 1 to 2 at age 1.
+[Open the prepared third-order example](assets/tree-tertiary.fpa) to try
+that single change directly. The third level has order 2, because the
+founder has order 0. At stage 3 three new axes of order 2 already exist.
+An axis may still be a bud awaiting its first segment.
+
+For a real species, fit that third level only on eligible **secondary**
+shoots. Record their ages and positions at bud break and the length of the
+rest. In the [coffee example](52-coffee-parameterization.md) those shoots
+have their own delay and restricted positions. Simply raising the order
+limit would miss this pattern.
+
+## Check the four outcomes
+
+```@example axes
+using AMAPSim
+function measure_tree(case)
+    path = joinpath(pkgdir(AMAPSim), "docs", "src", "assets", "tree-$case.fpa")
+    tree = generate_plant(path; stage=3, seed=1, outputs=:none)
+    build_geometry!(tree)
+    axes = filter(r -> r.symbol == :Axis, snapshot_table(tree; attributes=(:Order,)))
+    (; case, axes=length(axes), order=maximum(r.attr_Order for r in axes),
+       segments=length(geometry_table(tree)))
+end
+results = measure_tree.(["axis", "delayed", "immediate", "tertiary"])
+@assert getproperty.(results, :segments) == [3, 6, 9, 7] # hide
+@assert getproperty.(results, :order) == [0, 1, 1, 2] # hide
+results
+```
+
+| Checkpoint | Axes | Highest order | Segments |
+|---|---:|---:|---:|
+| A · Main axis | 1 | 0 | 3 |
+| B · Delayed | 4 | 1 | 6 |
+| C · Immediate | 4 | 1 | 9 |
+| D · Third level | 7 | 2 | 7 |
+
+Keep a copy of the best branching model. [Add shape and foliage](shape.md).

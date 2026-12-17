@@ -1,0 +1,4 @@
+plant_id,visit,axis_id,bearer_axis_id,bearer_rank,order,category,flush,rank_from_base,internode_cm,base_diameter_mm,insertion_deg,bud_fate,leaf_blade_cm,leaf_width_cm,petiole_cm
+demo01,1,A,,0,0,leader,1,1,4.0,4.2,0,dormant,8.0,3.8,1.1
+demo01,1,A,,0,0,leader,1,2,4.2,4.0,0,immediate,8.2,3.9,1.2
+demo01,1,B,A,2,1,lateral,1,1,2.1,2.3,52,unknown,5.1,2.1,0.8

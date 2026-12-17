@@ -1,3 +1,4 @@
+import AMAPSim
 using SHA
 using TOML
 
@@ -184,7 +185,7 @@ function check_workflow_environment_evidence(docs_root=@__DIR__)
         for marker in (
             markers...,
             "if: \${{ always() }}",
-            "actions/upload-artifact@v4",
+            "actions/upload-artifact@v7",
             "if-no-files-found: error",
         )
             occursin(marker, source) || error(
@@ -618,8 +619,8 @@ function check_documentation_asset_ledger(docs_root=@__DIR__)
         "Documentation asset roots must be exactly src/assets and src/coffee-assets",
     )
     rows = get(ledger, "assets", nothing)
-    rows isa Vector && length(rows) == 30 || error(
-        "Documentation asset ledger must contain exactly 30 assets",
+    rows isa Vector && length(rows) == 55 || error(
+        "Documentation asset ledger must contain exactly 55 assets",
     )
 
     resolved_roots = Dict{String,String}()
@@ -791,7 +792,7 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
     occursin("class=\"VPHome\"", home_html) || error(
         "Documentation home page does not use Bonito's landing-page layout",
     )
-    occursin("Plant architecture, grown from bud-scale rules", home_html) || error(
+    occursin("Grow a plant from the bud up", home_html) || error(
         "Documentation home page is missing its hero message",
     )
     occursin("class=\"VPFeatures\"", home_html) || error(
@@ -803,9 +804,22 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
     occursin("12-native-quickstart.html", home_html) || error(
         "Documentation home page does not link the native API quickstart",
     )
-    occursin("coffee-assets/coffee-final-perspective.png", home_html) || error(
+    occursin("assets/coffee-final.webp", home_html) || error(
         "Documentation home page is missing its generated plant example",
     )
+
+    for target in ("first-plant.html", "gallery.html", "assets/guide.js", "assets/guide.css")
+        occursin(target, home_html) || error("Home is missing $target")
+    end
+    catalogue = read(joinpath(build_dir, "catalogue.html"), String)
+    for field in AMAPSim.Modeling.legacy_parameter_schema()
+        occursin(string(field.legacy_name), catalogue) || error("Missing $(field.name)")
+    end
+    for name in ("coffee", "rauh", "merisier", "CheryTree", "Coco", "fagus", "eucapf2", "pinmar", "pinoir")
+        for suffix in (".webp", "-final.webp")
+            isfile(joinpath(build_dir, "assets", name * suffix)) || error("Missing frame set for $name")
+        end
+    end
 
     editor_path = joinpath(build_dir, "66-native-editor.html")
     isfile(editor_path) || error(

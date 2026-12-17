@@ -6,68 +6,40 @@ DocMeta.setdocmeta!(AMAPSim, :DocTestSetup, :(using AMAPSim); recursive = true)
 
 const home = (
     name = "AMAPSim.jl",
-    text = "Plant architecture, grown from bud-scale rules",
-    tagline = "Define reusable plant models, compose heterogeneous scenes with " *
-              "PlantSimEngine, or bring historical FPA parameters into the same Julia workflow.",
-    image = "assets/amapsim-architecture.svg",
+    text = "Grow a plant from the bud up",
+    tagline = "Turn field observations into branching rules. Simulate a plant in Julia, follow each shoot through time and inspect the resulting architecture in 3D.",
+    image = "assets/coffee-final.webp",
     actions = [
-        (text = "Define a scene", link = "12-native-quickstart.html", theme = "brand"),
-        (
-            text = "Open the editor",
-            link = "66-native-editor.html",
-            theme = "alt",
-        ),
-        (
-            text = "View on GitHub",
-            link = "https://github.com/VEZY/AMAPSim.jl",
-            theme = "alt",
-        ),
+        (text="Build your first plant", link="first-plant.html", theme="brand"),
+        (text="Explore the gallery", link="gallery.html", theme="alt"),
     ],
     features = [
-        (
-            icon = "🌱",
-            title = "Stable botanical identities",
-            details = "Name axis categories yourself and keep axis, meristem, and growth-unit physiological ages distinct.",
-            link = "37-axis-categories.html",
-        ),
-        (
-            icon = "⚙️",
-            title = "Replaceable models",
-            details = "Attach named applications, override one template, plant, or object, and predeclare biological switching.",
-            link = "56-model-replacement.html",
-        ),
-        (
-            icon = "📄",
-            title = "Heterogeneous scenes",
-            details = "Reuse a template across plants or compile unrelated species and model sets into one runtime.",
-            link = "39-templates-and-scenes.html",
-        ),
-        (
-            icon = "🌳",
-            title = "Safe model exchange",
-            details = "Share versioned TOML backed by an explicit model registry, without evaluating code.",
-            link = "44-native-toml.html",
-        ),
-        (
-            icon = "🔬",
-            title = "One-way legacy import",
-            details = "Read FPA with full provenance while keeping RAP compatibility claims outside the native API.",
-            link = "40-parameters.html",
-        ),
-        (
-            icon = "🔗",
-            title = "Open Julia ecosystem",
-            details = "Compile to PlantSimEngine, reconstruct with PlantGeom, and inspect ordinary MTG and Tables objects.",
-            link = "55-architecture-model.html",
-        ),
+        (title="Read a plant", details="Distinguish a flush, an axis and a branch. Follow one bud from a field sketch to a multiscale graph.", link="origins.html"),
+        (title="Calibrate a species", details="Start with the main axis. Add laterals, leaf blades and curvature as the measurements allow.", link="field.html"),
+        (title="Look up a parameter", details="Find a law by its botanical name or FPA identifier. Check the units, allowed values and position in the file.", link="catalogue.html"),
     ],
 )
 
 const pages = [
     "Home" => "index.md",
+    "Your first plant" => "first-plant.md",
+    "Growth gallery" => [
+        "Compare models" => "gallery.md",
+        "Arabica coffee" => "coffee.md",
+        "Wild cherry" => "cherry.md",
+        "Rauh architecture" => "rauh.md",
+        "Historical plant collection" => "collection.md",
+    ],
+    "Calibrate a species" => [
+        "1. Record a plant" => "field.md",
+        "2. Build the axes" => "axes.md",
+        "3. Give organs shape" => "shape.md",
+        "4. Test predictions" => "evaluate.md",
+    ],
     "Getting started" => "10-getting-started.md",
     "Native API quickstart" => "12-native-quickstart.md",
     "Botanical foundations" => [
+        "From AMAP to the MTG" => "origins.md",
         "Reading a plant" => "20-botanical-concepts.md",
         "Growth and branching" => "25-growth-and-branching.md",
         "Architecture through ontogeny" => "30-architecture-and-ontogeny.md",
@@ -78,6 +50,7 @@ const pages = [
         "Child-axis initiation" => "41-axis-initiation.md",
     ],
     "Model and parameters" => [
+        "Search all FPA laws" => "catalogue.md",
         "Parameters and legacy files" => "40-parameters.md",
         "Parameterization workflow" => "42-parameterization-workflow.md",
         "Parameter units" => "43-parameter-units.md",
@@ -130,6 +103,7 @@ makedocs(;
         devbranch = "main",
         devurl = "dev",
         home = home,
+        assets = ["assets/guide.css", "assets/guide.js"],
         description = "A Julia implementation of the AMAPSim plant architecture model.",
     ),
     pages,

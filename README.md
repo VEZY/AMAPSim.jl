@@ -3,6 +3,12 @@
 AMAPSim.jl is a Julia implementation of the AMAPSim plant architecture model,
 built around PlantSimEngine, MultiScaleTreeGraph, and PlantGeom.
 
+Start with [your first plant](docs/src/first-plant.md), then
+[record a plant in the field](docs/src/field.md) and
+[build its branching orders](docs/src/axes.md).
+The [Bonito site](docs/README.md) includes interactive growth sequences,
+a searchable catalogue of FPA laws and worked calibration examples.
+
 The [project roadmap](ROADMAP.md) distinguishes implemented features from the
 remaining legacy-parity, performance, interface, and coupling work. It replaces
 the superseded temporary plans, which have been removed from the repository.

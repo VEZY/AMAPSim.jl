@@ -1,0 +1,87 @@
+# The historical plant collection
+
+These five-frame sequences use the **Julia architecture engine** with
+seed 1. They come from the separate AMAPsim database
+`AmapSimEnv/bdd/ParameterFiles.Plant`. Each plate starts at zero and
+ends at the indicated stage. Sizes cannot be compared between plates.
+The names reproduce file labels. Site, cultivar and calibration samples
+are unverified.
+
+## Coconut palm · Coco.fpa
+
+```@raw html
+<div data-growth="Coconut palm" data-end="2" data-rows="1"><img alt="Coconut palm at stage 2" src="assets/Coco-final.webp"></div>
+```
+
+This early fragment shows the appearance of a long frond with many leaflets.
+Nearly all of the 1,319 segments appear between stages 1 and 1.5.
+
+## Eucalyptus · eucapf2.fpa
+
+```@raw html
+<div data-growth="Eucalyptus PF1" data-end="16" data-rows="1"><img alt="Eucalyptus PF1 at stage 16" src="assets/eucapf2-final.webp"></div>
+```
+
+Watch for the insertion of leaves and the growth of side branches.
+The final frame contains 215 records. This profile is distinct from the
+whole-plant file with ten productions.
+
+## Beech · fagus.fpa
+
+```@raw html
+<div data-growth="Fagus" data-end="6" data-rows="1"><img alt="Fagus at stage 6" src="assets/fagus-final.webp"></div>
+```
+
+Trace the changing direction of the leader and the distribution of leaves
+on the laterals. The final frame contains 245 records.
+
+## Maritime pine · pinmar.fpa
+
+```@raw html
+<div data-growth="Maritime pine" data-end="4" data-rows="1"><img alt="Maritime pine at stage 4" src="assets/pinmar-final.webp"></div>
+```
+
+The skeleton shows the spacing of successive tiers. The final frame contains
+560 records. Limit this example to the displayed range. A later historical
+run encountered cycle probabilities whose rounded sum exceeded one.
+
+## Black pine · pinoir.fpa
+
+```@raw html
+<div data-growth="Black pine" data-end="3" data-rows="1"><img alt="Black pine at stage 3" src="assets/pinoir-final.webp"></div>
+```
+
+Use the skeleton to compare extension and branching with maritime pine.
+The last frame contains 153 records. Neither pine assigns botanical
+identities to the generic drawing symbols in this gallery.
+
+## Second cherry profile · CheryTree.fpa
+
+```@raw html
+<div data-growth="Cherry variant" data-end="4" data-rows="1"><img alt="Cherry variant at stage 4" src="assets/CheryTree-final.webp"></div>
+```
+
+This file calls the plant *merisier*. It produces 354 records at stage 4.
+Compare against the same engine and seed with `merisier.fpa` before
+attributing any difference to the parameter files.
+
+## Reproduce a sequence
+
+Set `folder` to your own database directory. The original files remain
+separate. The rendering code in `docs/archived_growth.jl` gives named
+leaf and leaflet productions illustrative blades with fixed aspect ratios.
+The pine plates show centrelines.
+
+```julia
+using AMAPSim
+tree = generate_plant(joinpath(folder, "fagus.fpa"); stage=0, seed=1, outputs=:none)
+for t in range(0, 6; length=5)
+    advance_to!(tree.simulation, t)
+    build_geometry!(tree)
+    @show t length(geometry_table(tree))
+end
+```
+
+Two inputs have no plate. The parser rejects a negative maximum count
+in `cecropia.fpa` at line 59. The whole-plant `Eucapf1Plante.fpa` run
+encountered a negative event time. The review retained both files unchanged.

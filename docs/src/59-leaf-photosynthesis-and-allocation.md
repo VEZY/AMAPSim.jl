@@ -20,7 +20,7 @@ to run it.
 !!! compat "Native output histories require the corrected PlantSimEngine revision"
 
     The example project's `Project.toml` pins PlantSimEngine commit
-    `9c373255b6f8cf6332c056f66e0cf9f6a8ee43e5` from PR #247. It includes the merged
+    `8df0ec97686893a883be5d156ee848938c97518d` from PR #247. It includes the merged
     [newborn retained-stream fix (#224)](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/224)
     and [manual-call membership correction (#225)](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/225).
     The second correction keeps a named request's birth and removal boundaries

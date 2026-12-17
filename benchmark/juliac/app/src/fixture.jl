@@ -155,9 +155,9 @@ function history_records(simulation)
         for (key, stream) in pairs(PSE.outputs(simulation))]
     return sort!(rows; by=row -> repr(row.key))
 end
-function fingerprint(simulation, fixture)
+function fingerprint(simulation, fixture; snapshot_v2=false)
     native = Tuple(let state = Adapter.native_state(fixture.model, id)
-        (id=id, digest=Bench.fingerprint(state.native),
+        (id=id, digest=Bench.fingerprint(state.native; snapshot_v2),
          registered=_digest(state.registered), geometry=state.geometry,
          coupled_pending=state.coupled_pending,
          callback_active=state.growth_runtime[] !== nothing)

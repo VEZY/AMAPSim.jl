@@ -58,6 +58,9 @@ function value_bytes!(io, value)
         for item in value;value_bytes!(io,item);end
     else
         names=fieldnames(typeof(value))
+        if value isa N.NativeAMAPPlantEngine.PlantAxis && get(io, :amap_snapshot_v2, false)
+            names = filter(!=(:emission), names)
+        end
         write(io, UInt8(10), UInt64(length(names)))
         value_bytes!(io,nameof(typeof(value)))
         for name in names
@@ -66,8 +69,10 @@ function value_bytes!(io, value)
     end
     return nothing
 end
-function fingerprint(native)
-    io=IOBuffer()
+function fingerprint(native; snapshot_v2=false)
+    buffer = IOBuffer()
+    # Full comparisons include emission. Only frozen v2 records predate it.
+    io = snapshot_v2 ? IOContext(buffer, :amap_snapshot_v2 => true) : buffer
     # Immutable compiled input tables are pinned separately by input/source hashes.
     # Capture every changing field, including raw arenas, RNG, queue and trace.
     for name in fieldnames(typeof(native.plant))
@@ -75,7 +80,7 @@ function fingerprint(native)
         value_bytes!(io,name)
         value_bytes!(io,getfield(native.plant,name))
     end
-    bytes2hex(sha256(take!(io)))
+    bytes2hex(sha256(take!(buffer)))
 end
 function write_report(path,data)
     open(path*".partial","w") do io;TOML.print(io,data;sorted=true);end

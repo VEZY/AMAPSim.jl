@@ -19,6 +19,45 @@ function _configuration(case)
     return config
 end
 
+function _ordinary_records(case)
+    config = _configuration(case)
+    fixture = F.construct(config)
+    F.admission(fixture)
+    simulation = F.prepare_baseline(fixture,config)
+    reference = readlines(joinpath(@__DIR__,"app","src","reference_cases",case.label*".samples"))
+    @test length(reference) == case.steps + 1
+    expected = IOBuffer()
+    sizes = Int[]
+    observed = String[]
+    for tick in 0:case.steps
+        tick > 0 && PSE.step!(simulation)
+        checkpoint = IOBuffer()
+        C.emit_ordinary(checkpoint,simulation,fixture,config)
+        bytes = take!(checkpoint)
+        canonical = IOBuffer()
+        F.Bench.value_bytes!(canonical,F.fingerprint(simulation,fixture; snapshot_v2=true))
+        fields = take!(canonical)
+        row = string(tick," ",length(bytes)," ",bytes2hex(sha256(bytes))," ",
+            length(fields)," ",bytes2hex(sha256(fields)))
+        @test row == reference[tick+1]
+        push!(observed,row)
+        push!(sizes,length(bytes))
+        write(expected,bytes)
+    end
+    expected_bytes = take!(expected)
+    F.verify_sources(config)
+    return (; config, fixture, simulation, reference, observed, sizes, expected_bytes)
+end
+
+"""Compare both independent encodings to the frozen v2 rows without a compiler."""
+function check_ordinary_matrix()
+    return @testset "Ordinary AMAPSim against 77 frozen checkpoints" begin
+        for case in values(MATRIX_CASES)
+            _ordinary_records(case)
+        end
+    end
+end
+
 function check_matrix(executable; destination)
     ispath(destination) && throw(ArgumentError("Use a new matrix records directory."))
     mkpath(destination)
@@ -26,31 +65,7 @@ function check_matrix(executable; destination)
     binary_sha = bytes2hex(sha256(read(executable)))
     results = NamedTuple[]
     for case in values(MATRIX_CASES)
-        config = _configuration(case)
-        fixture = F.construct(config)
-        F.admission(fixture)
-        simulation = F.prepare_baseline(fixture,config)
-        reference = readlines(joinpath(@__DIR__,"app","src","reference_cases",case.label*".samples"))
-        @test length(reference) == case.steps + 1
-        expected = IOBuffer()
-        sizes = Int[]
-        observed = String[]
-        for tick in 0:case.steps
-            tick > 0 && PSE.step!(simulation)
-            checkpoint = IOBuffer()
-            C.emit_ordinary(checkpoint,simulation,fixture,config)
-            bytes = take!(checkpoint)
-            canonical = IOBuffer()
-            F.Bench.value_bytes!(canonical,F.fingerprint(simulation,fixture))
-            fields = take!(canonical)
-            row = string(tick," ",length(bytes)," ",bytes2hex(sha256(bytes))," ",
-                length(fields)," ",bytes2hex(sha256(fields)))
-            @test row == reference[tick+1]
-            push!(observed,row)
-            push!(sizes,length(bytes))
-            write(expected,bytes)
-        end
-        expected_bytes = take!(expected)
+        (; config, fixture, simulation, reference, observed, sizes, expected_bytes) = _ordinary_records(case)
         @test bytes2hex(sha256(read(executable))) == binary_sha
         actual = read(Cmd([executable,case.label]))
         @test actual == expected_bytes

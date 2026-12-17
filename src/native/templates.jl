@@ -376,13 +376,6 @@ struct _NativeSceneStatusInitializer{P}
     plants::P
 end
 
-@static if isdefined(PlantSimEngine, :birth_status_types)
-    function PlantSimEngine.birth_status_types(initializer::_NativeSceneStatusInitializer, objects)
-        any(plant -> !isnothing(_native_amapsim_parameters(plant)), initializer.plants) || return nothing
-        return _architecture_birth_status_types(Float64, objects)
-    end
-end
-
 function (initializer::_NativeSceneStatusInitializer)(node)
     plants = initializer.plants
     plant_node = if symbol(node) == AMAPSIM_MTG_SYMBOLS.plant
@@ -477,10 +470,11 @@ function compile_scene(scene::SceneDefinition)
         )
     end
 
+    products = _organ_applications(Float64, map(_native_amapsim_parameters, scene.plants))
     model = PlantSimEngine.CompositeModel(
         root;
         instances=Tuple(runtime_instances),
-        applications=_lower_applications(scene.applications),
+        applications=(_lower_applications(scene.applications)..., products...),
         environment=scene.environment,
         kind=_native_compilation_kind,
         status=_NativeSceneStatusInitializer(scene.plants),

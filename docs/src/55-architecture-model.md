@@ -15,6 +15,15 @@ stream, a registry of
 trace. No
 mutable botanical state is stored in the model object itself.
 
+For parameterized plants, the `amapsim_organ_birth` process declares
+the status fields needed when an internode, leaf or other product appears.
+Inspect `Length`, `Width`, `Thickness`, `OrganIndex`, birth and emission
+times, physiological age, and lateral provenance in the product status.
+Zero in a bearer ID or whorl rank means that there is no lateral origin.
+Read structural annotations such as insertion angles, phyllotaxy and
+growth-unit indices on the MTG nodes. A graph attribute alone does not
+declare a PlantSimEngine input.
+
 The increment is required because it explicitly advances AMAPSim's legacy
 virtual developmental coordinate. [`build_model`](@ref) does not silently
 select a calendar or thermal duration:

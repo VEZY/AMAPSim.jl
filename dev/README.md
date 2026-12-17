@@ -37,8 +37,11 @@ AMAPSim uses separate dependency contracts:
 - `docs/` isolates Documenter, Bonito, and WGLMakie;
 - `benchmark/` owns BenchmarkTools and the performance harness.
 
-Normal installation and CI use registered PlantSimEngine 0.15, PlantGeom 0.20,
-MultiScaleTreeGraph 0.16, and PlantMeteo 0.9. From the repository root:
+The root and documentation projects pin development revisions of
+PlantSimEngine and PlantGeom in `[sources]`. For the PR #247 integration,
+check these revisions in the active manifest. A compatible version number
+alone cannot identify the changes to organ creation. In a separate Julia
+environment only the active project's sources apply. From the repository root:
 
 ```sh
 julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.test()'

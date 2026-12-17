@@ -2,7 +2,7 @@
 
 julia_version = "1.13.1"
 manifest_format = "2.1"
-project_hash = "acbf7ea8fb914fa5f9bbb5975274541bc829abe8"
+project_hash = "4560d053f2bad46d052253e85f53975d99c2a2f7"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
@@ -1824,8 +1824,8 @@ version = "0.9.1"
 
 [[deps.PlantSimEngine]]
 deps = ["CSV", "DataFrames", "Dates", "JSON", "Markdown", "MultiScaleTreeGraph", "PlantMeteo", "Random", "Statistics", "Tables", "Term"]
-git-tree-sha1 = "1fee2d7e30771852aa0c79d2920785b2ffaed7af"
-repo-rev = "9c373255b6f8cf6332c056f66e0cf9f6a8ee43e5"
+git-tree-sha1 = "9795b7c7c1440bc0eca24490ddf5fdd49c194f6c"
+repo-rev = "8df0ec97686893a883be5d156ee848938c97518d"
 repo-url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl.git"
 uuid = "9a576370-710b-4269-adf9-4f603a9c6423"
 version = "0.15.1"

@@ -7,9 +7,11 @@ The increment is a developmental coordinate, not a physical day.
 
 ## Resolve the environments
 
-Use Julia 1.13 and a writable checkout. The build project is
+For a new safe native build use Julia 1.13.4, matching
+[the PR #247 integration jobs](https://github.com/VirtualPlantLab/PlantSimEngine.jl/commit/87fbca8c4c5cac3fdeaa22dd4d22c46d784d50b5).
+Use a writable checkout. The build project is
 `benchmark/juliac/Project.toml`; the application project is `app/Project.toml`.
-Both pin PSE `9f1dd76e2c4fa75523f7b99d594674e0d3568245` and PlantGeom
+Both pin PSE `8df0ec97686893a883be5d156ee848938c97518d` and PlantGeom
 `1e00511430def53c2a24790f4a8b9a57aa39fac2`. The build project selects stock
 JuliaC 0.3.12. Resolve each project in its own Kaimon session before loading it:
 
@@ -95,6 +97,21 @@ Invoking the executable without arguments selects that default case. Explicit
 labels are `branch46-1-all`, `branch46-1-none`, `branch46-4-all`,
 `branch46-4-none` and `merisier`.
 
+## Replay the frozen records without JuliaC
+
+In an ordinary Kaimon session at the checkout root, run
+
+```julia
+include("benchmark/juliac/downstream_amapsim_matrix_checks.jl")
+DownstreamAMAPSimMatrixChecks.check_ordinary_matrix()
+```
+
+This checks all 77 checkpoints, including the two byte counts and SHA-256
+digests per row. Snapshot v2 predates the workshop's `PlantAxis.emission`
+trace. The compiled encoder and independent host fingerprint both leave this
+one field out of v2. The default benchmark and ordinary repeatability checks
+still include it. The original reference files are unchanged.
+
 ## Coverage and observed results
 
 Records cover the changing native-plant arenas and event counters, scientific
@@ -105,12 +122,17 @@ internals and coupled carbon/physiology scenarios are outside this record format
 Targeted preparation checks separately cover borrowed Ref identity and equal
 cross-type versus genuinely changed geometries.
 
+The historical qualification used PSE
+`9f1dd76e2c4fa75523f7b99d594674e0d3568245`. See the
+[December review](../../dev/evidence/pse247-2026-12-17/README.md) for ordinary
+execution on the new pin. A fresh JuliaC qualification is still needed.
+
 On Julia 1.13.3 for macOS aarch64, the five-case executable completed 268
 assertions with zero verifier diagnostics. All 77 native checkpoints matched
 fresh ordinary execution and the maintained reference records exactly. The same
 binary served all five cases. The preceding default-case control also passed 98
-ordinary assertions. Compiler runtime sources matched the PSE pin above; the
-application, build and actual compiler had the same scientific dependency graph.
+ordinary assertions. Compiler runtime sources matched the historical PSE pin.
+The application, build and actual compiler had the same scientific dependency graph.
 A separately tested formatter-only follow-up preserves Julia's complete type
 spelling outside the compiled Float32/Float64 domain (16 assertions and a tiny
 stock build). These are functional results under load, without a relocation or

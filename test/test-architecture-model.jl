@@ -4881,18 +4881,33 @@ end
     @test rand(copy(plant.status.rng)) == next_random
 end
 
-@testitem "Growth status types allow other plants in the scene" setup=[BotanicalArchitectureFixtures] begin
+@testitem "Product declarations respect the plants in the scene" setup=[BotanicalArchitectureFixtures] begin
     using PlantSimEngine
 
-    if isdefined(PlantSimEngine, :birth_status_types)
-        symbols = AMAPSim.AMAPSIM_MTG_SYMBOLS
-        neighbor = Object(:neighbor; scale=symbols.plant, status=Status(annotation="reference"))
-        parameters = BotanicalArchitectureFixtures.parameters()
-        for T in (Float32, Float64)
-            initializer = AMAPSim._StatusInitializer{T}(one(T), parameters, 7, nothing, nothing, nothing)
-            declarations = PlantSimEngine.birth_status_types(initializer, (neighbor,))
-            @test declarations[symbols.growth_unit][:BirthTime] === T
-            @test declarations[symbols.growth_unit][:SympodialPlanar] === Bool
+    parameters = BotanicalArchitectureFixtures.parameters()
+    topology = build_initial_topology(parameters)
+    @test_throws ArgumentError build_model(topology; development_increment=1.0, parameters=Dict(1 => :invalid))
+    model = build_model(topology; development_increment=1.0, parameters=Dict(1 => parameters, 2 => :unused))
+    @test only(model_objects(model; scale=:Plant)).status.amapsim_parameters === parameters
+end
+
+@testitem "Prepared PSE accepts new MTG nodes and typed product dimensions" setup=[BotanicalArchitectureFixtures] begin
+    using PlantSimEngine, MultiScaleTreeGraph
+
+    parameters = BotanicalArchitectureFixtures.parameters()
+    for T in (Float32, Float64)
+        topology = build_initial_topology(parameters)
+        model = build_model(topology; development_increment=one(T), parameters, time_type=T)
+        run!(model; outputs=:none)
+        internodes = filter(o -> hasproperty(o.status, :EmissionTime) &&
+            o.status.EmissionTime > 0, collect(model_objects(model; scale=:Internode)))
+        @test !isempty(internodes)
+        for organ in internodes
+            @test organ.status.EmissionTime isa T
+            @test organ.status.Length isa Float64
+            @test organ.status.OrganIndex == source_node(model, organ)[:OrganIndex]
         end
+        units = model_objects(model; scale=:GrowthUnit)
+        @test any(o -> source_node(model, o)[:BirthTime] isa T, units)
     end
 end

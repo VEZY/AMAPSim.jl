@@ -1918,9 +1918,8 @@ function _add_hierarchy_node!(
         node_scale;
         index=index,
         attributes=attributes,
-        # Growth supplies its initial values explicitly; MTG annotations alone
-        # are no longer imported into the canonical runtime Status by PSE.
-        initial_status=attributes,
+        initial_status=haskey(attributes, :OrganIndex) ?
+            _organ_initial_status(attributes, typeof(attributes[:EmissionTime])) : NamedTuple(),
     )
     # add_organ! returns the canonical registry Status, not a kernel-local view.
     return PlantSimEngine.source_node(context, status)
@@ -5920,82 +5919,61 @@ struct _StatusInitializer{T<:Real}
     rng_factory::Any
 end
 
-@static if isdefined(PlantSimEngine, :birth_status_types)
-    # The architecture model puts part of each new object's state directly in
-    # initial_status. These fields may first appear after the first growth event.
-    function PlantSimEngine.birth_status_types(initializer::_StatusInitializer{T}, objects) where {T}
-        isnothing(initializer.parameter_specification) && return nothing
-        return _architecture_birth_status_types(T, objects)
+# PSE prepares status from the declared model inputs, including scales that
+# have no instances yet. Only organ dimensions and their origin are runtime
+# inputs. Structural annotations and placement remain on the MTG.
+abstract type AbstractOrganBirthModel <: PlantSimEngine.AbstractModel end
+struct _OrganBirth{T} <: AbstractOrganBirthModel end
+PlantSimEngine.process_(::Type{<:AbstractOrganBirthModel}) = :amapsim_organ_birth
+function PlantSimEngine.inputs_(::_OrganBirth{T}) where {T}
+    # The collar and primary axis have no lateral bearer. Ranks and IDs are
+    # one-based, so zero denotes absence in the runtime projection.
+    return (
+        Length=PlantSimEngine.Required(Float64),
+        Width=PlantSimEngine.Required(Float64),
+        Thickness=PlantSimEngine.Required(Float64),
+        OrganIndex=PlantSimEngine.Required(Int),
+        BirthTime=PlantSimEngine.Default(zero(T)),
+        EmissionTime=PlantSimEngine.Default(zero(T)),
+        PhysiologicalAge=PlantSimEngine.Default(0.0),
+        LateralProductionIndex=PlantSimEngine.Default(0),
+        WhorlSlot=PlantSimEngine.Default(0), WhorlSize=PlantSimEngine.Default(0),
+        BearerPhytomerID=PlantSimEngine.Default(0), BearerAxisID=PlantSimEngine.Default(0),
+        BearerAxisPhytomerIndex=PlantSimEngine.Default(0),
+        BearerAxisInternodeIndex=PlantSimEngine.Default(0),
+        BearerInternodeID=PlantSimEngine.Default(0),
+    )
+end
+PlantSimEngine.outputs_(::_OrganBirth) = NamedTuple()
+function PlantSimEngine.run!(::_OrganBirth, status, environment, constants, context)
+    status.LateralProductionIndex == 0 && return nothing
+    1 <= status.WhorlSlot <= status.WhorlSize || throw(ArgumentError(
+        "Invalid whorl slot for lateral organ on axis $(status.BearerAxisID)",
+    ))
+    return nothing
+end
+
+function _organ_applications(::Type{T}, sets) where {T}
+    scales = Symbol[]
+    for parameters in sets
+        isnothing(parameters) && continue
+        push!(scales, AMAPSIM_MTG_SYMBOLS.internode, AMAPSIM_MTG_SYMBOLS.leaf)
+        append!(scales, (lp.organ_symbol for lp in parameters.lateral_productions))
     end
+    isempty(scales) && return ()
+    return (PlantSimEngine.ModelSpec(_OrganBirth{T}();
+        name=:amapsim_organ_birth, on=PlantSimEngine.Many(scale=Tuple(unique!(scales)))),)
+end
 
-    function _architecture_birth_status_types(::Type{T}, objects) where {T}
-        symbols = AMAPSIM_MTG_SYMBOLS
-        object_counts = (DevelopmentSiteCount=Int, PhytomerCount=Int)
-        sympody = (SympodialTransition=Bool, SympodialPlanar=Bool)
-        provenance = (LateralProductionIndex=Int, WhorlSlot=Int, WhorlSize=Int,
-            BearerPhytomerID=Int, BearerAxisID=Int,
-            BearerAxisPhytomerIndex=Int, BearerAxisInternodeIndex=Int, BearerInternodeID=Int)
-        families = Dict{Symbol,Dict{Symbol,Type}}()
-        function add_family!(scale, fields)
-            types = get!(Dict{Symbol,Type}, families, scale)
-            for (name, field_type) in pairs(fields)
-                types[name] = Union{get(types, name, Union{}),field_type}
-            end
-            return types
-        end
-
-        add_family!(symbols.growth_unit, (; GrowthUnitIndex=Int, PhysiologicalAge=Float64,
-            BirthTime=T, object_counts..., sympody...))
-        add_family!(symbols.growth_cycle, (; CycleIndex=Int, BirthTime=T, object_counts..., sympody...))
-        add_family!(symbols.zone, (; ZoneIndex=Int, ZoneKind=String, object_counts...))
-        add_family!(symbols.phytomer, (ZonePhytomerIndex=Int, GrowthUnitPhytomerIndex=Int,
-            CyclePhytomerIndex=Int, AxisPhytomerIndex=Int, LegacyZoneTestIndex=Int,
-            LegacyGrowthUnitTestIndex=Int, LegacyCycleTestIndex=Int, LegacyAxisTestIndex=Int,
-            GrowthUnitInternodeIndex=Int, CycleInternodeIndex=Int, AxisInternodeIndex=Int,
-            BranchingState=String, BirthTime=T))
-        add_family!(symbols.axis, (; Order=Int, ReiterationOrder=Int, Nature=Int,
-            InitialPhyllotaxyAngle=Float64, Phyllotaxy=Float64, State=String, BirthTime=T,
-            BranchingType=String, InitialPhysiologicalAge=Float64, AxisCategory=Symbol,
-            BranchEmissionAge=Float64, BranchEmissionPosition=Float64, BranchEmissionZone=Int, BranchEmissionLaw=Symbol,
-            object_counts..., provenance...))
-        add_family!(symbols.annual_shoot, (AnnualShootIndex=Int, BirthTime=T))
-        add_family!(symbols.bud, (State=String, BirthTime=T, BranchingType=String,
-            CurrentPhysiologicalAge=Float64))
-
-        product = Dict{Symbol,Type}(pairs((; OrganIndex=Int, EmissionTime=T, BirthTime=T,
-            PhysiologicalAge=Float64, Length=Float64, Width=Float64, Thickness=Float64,
-            YInsertionAngle=Float64, InsertionPositionFromTip=Int, Phyllotaxy=Float64,
-            SympodialBoundary=String, SympodialInitialAngle=Float64, SympodialAngle=Float64,
-            provenance..., sympody...)))
-        products = Set((symbols.internode, symbols.leaf))
-        for object in objects
-            status = object.status
-            if object.scale === symbols.plant
-                hasproperty(status, :amapsim_parameters) || continue
-                parameters = status.amapsim_parameters
-                isnothing(parameters) && continue
-                union!(products, (p.organ_symbol for p in parameters.lateral_productions))
-            elseif object.scale === symbols.axis
-                # The first organ of an imported axis inherits its live geometry,
-                # initial age and lateral provenance, with the imported value types.
-                for key in (:InitialPhysiologicalAge, :Phyllotaxy, :YInsertionAngle,
-                    :InsertionPositionFromTip, :BirthTime, keys(provenance)...)
-                    hasproperty(status, key) || continue
-                    value = getproperty(status, key)
-                    value === nothing && continue
-                    if ismissing(value) && key ∉ (:Phyllotaxy, :YInsertionAngle, :InsertionPositionFromTip)
-                        continue
-                    end
-                    field = key === :InitialPhysiologicalAge ? :PhysiologicalAge : key
-                    product[field] = Union{product[field],typeof(value)}
-                end
-            end
-        end
-        for scale in products
-            add_family!(scale, product)
-        end
-        return families
+function _organ_initial_status(attributes, ::Type{T}) where {T}
+    data = Dict{Symbol,Any}()
+    for name in keys(PlantSimEngine.inputs_(_OrganBirth{T}()))
+        haskey(attributes, name) || continue
+        value = attributes[name]
+        data[name] = name in (:BirthTime, :EmissionTime) ? T(value) :
+            name === :PhysiologicalAge ? Float64(value) : value
     end
+    return data
 end
 
 function (initializer::_StatusInitializer{T})(node) where {T<:Real}
@@ -6380,6 +6358,14 @@ function build_model(
             calls=architecture_calls,
         )
     end
+    # Resolve each callback only once, including custom product symbols.
+    if !isnothing(parameters) && !(parameters isa AMAPSimParameters)
+        # Restrict dictionaries to this scene and validate their values before
+        # looking for lateral productions. A shared dictionary can cover more plants.
+        parameters = Dict(index(node) => _parameters_for_plant(parameters, node)
+            for node in scene_nodes if symbol(node) == AMAPSIM_MTG_SYMBOLS.plant)
+    end
+    products = _organ_applications(T, parameters isa AbstractDict ? values(parameters) : (parameters,))
     status = _StatusInitializer{T}(
         development_increment,
         parameters,
@@ -6391,7 +6377,7 @@ function build_model(
     return PlantSimEngine.CompositeModel(
         scene;
         status=status,
-        applications=(application_tuple..., architecture),
+        applications=(application_tuple..., architecture, products...),
         environment=environment,
     )
 end

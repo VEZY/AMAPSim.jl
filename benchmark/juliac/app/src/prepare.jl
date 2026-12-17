@@ -49,7 +49,7 @@ function witness_records(simulation, fixture, config)
     (length(bytes), bytes2hex(F.sha256(bytes))) == (expected.bytes,expected.sha256) ||
         error("Private AMAP adapter changed the official scientific checkpoint.")
     canonical = IOBuffer()
-    F.Bench.value_bytes!(canonical,F.fingerprint(simulation,fixture))
+    F.Bench.value_bytes!(canonical,F.fingerprint(simulation,fixture; snapshot_v2=true))
     canonical_bytes = take!(canonical)
     (length(canonical_bytes),bytes2hex(F.sha256(canonical_bytes))) ==
         (expected.canonical_bytes,expected.canonical_sha256) ||

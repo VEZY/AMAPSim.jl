@@ -27,6 +27,11 @@ function _emit(io,x::Tuple)
 end
 @generated function _emit(io,x::T) where T
     fields=fieldnames(T)
+    # The v2 wire format predates the workshop's branch provenance.
+    # Preserve the order and identity of every other field.
+    if T === F.Native.NativeAMAPPlantEngine.PlantAxis
+        fields = filter(!=(:emission), fields)
+    end
     calls=[:(_emit(io,$(QuoteNode(name)));_emit(io,getfield(x,$i))) for (i,name) in enumerate(fields)]
     return quote
         write(io,UInt8(10),UInt64($(length(fields))))

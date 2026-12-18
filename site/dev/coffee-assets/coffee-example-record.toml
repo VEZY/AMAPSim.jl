@@ -31,15 +31,15 @@ sha256 = "56f80f1070ee503bee255e2ba841cfc696ed466904e68ec533c0a648241344c1"
 
 [artifacts."coffee-ensemble-summary.csv"]
 bytes = 5381
-sha256 = "faf006f8e9ddd70ae2baf9c08c190f166e9b68780045f7ae4c7cee11ff85ae47"
+sha256 = "e5bd34387217d82ad503fe0d525ae44b129f8b5550bb99f62fc8d13e9ec4a140"
 
 [artifacts."coffee-final-front.svg"]
 bytes = 339256
 sha256 = "71266288c21c54b5a618f1eb46c93a2ab85307e10d11ed179f9fef1889a82c7d"
 
 [artifacts."coffee-final-organs.csv"]
-bytes = 263976
-sha256 = "5d55cbc1ba6ba833f178a7b13640239907d0be40ac43ef86d933747cb37bb40a"
+bytes = 257541
+sha256 = "fd2397dc3699b0bdecbec4834d87963085c90d8780d888f396833cd9a48e6c41"
 
 [artifacts."coffee-final-perspective.svg"]
 bytes = 338771
@@ -54,16 +54,16 @@ bytes = 339273
 sha256 = "12d3a8d4310359612fefcee02713341f51c3f96547579aa1404b29f289dd65ad"
 
 [artifacts."coffee-final.mtg"]
-bytes = 1422039
-sha256 = "4f4072c3226bacd53e89f80d52cafcb099a5a1c7860d2b73a8d8c4a352612946"
+bytes = 1473343
+sha256 = "67ad93fb4a2d11577def2d385e06585577e9a02a6b5ed1e03367ef11b49a22fd"
 
 [artifacts."coffee-final.opf"]
-bytes = 5890898
-sha256 = "b5c031621bae54374fd99d9b5f5c77b76e5af684131c93a598c9fb80aa21ab19"
+bytes = 6026549
+sha256 = "a575dcbb05cc3fc553867b162a31104a4e34973236aa0dd8b529cb32742ffc5a"
 
 [artifacts."coffee-geometry-summary.csv"]
 bytes = 841
-sha256 = "bd603305daa799fbac9a9f4a6e76685b0e84b9405333bc7d4110648881dbcd09"
+sha256 = "a80c8ea2b934ec2926d3be616fc5ad167ad027257354120672a3b532b50aa5a4"
 
 [artifacts."coffee-horizon-1.svg"]
 bytes = 11694
@@ -82,8 +82,8 @@ bytes = 2792
 sha256 = "db2e208a8ec43976007f9c5c0ec1319ccb8a4c6f7d05331e1e0a344be29bfe00"
 
 [artifacts."coffee-plantgeom-comparison.csv"]
-bytes = 2146
-sha256 = "5792a4dc6a0e3239cf985b8b3d2b0483180cd7e4f68ccbd7a62a268744cf9c60"
+bytes = 2144
+sha256 = "18b603e85f84668630bec8f583cef03b02fadcbd173dace066f7ebaedd118552"
 
 [artifacts."coffee-plantgeom-reference-front.svg"]
 bytes = 1251041
@@ -94,8 +94,8 @@ bytes = 1255182
 sha256 = "b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969"
 
 [artifacts."coffee-run-manifest.toml"]
-bytes = 96676
-sha256 = "d093adceef19bd09560b86f2e99d3b93750367e41873c6013e2eb4b333fade30"
+bytes = 96449
+sha256 = "441746303fcb9ccb5567d4b8368ac31b2d420300b9771cdc4dcbc0ac1077ed5d"
 
 [artifacts."coffee-topology-summary.csv"]
 bytes = 1742
@@ -170,23 +170,23 @@ organ_symbol = "Leaf"
 [environment]
 amapsim_version = "0.1.0"
 julia_version = "1.12.1"
-plantgeom_version = "0.20.0"
+plantgeom_version = "0.21.0"
 
     [environment.package_versions]
     AMAPSim = "0.1.0"
     Distributions = "0.25.131"
     MultiScaleTreeGraph = "0.16.0"
-    PlantGeom = "0.20.0"
+    PlantGeom = "0.21.0"
     PlantSimEngine = "0.15.0"
     Tables = "1.14.0"
 
     [environment.project_files."Manifest.toml"]
     relative_path = "Manifest.toml"
-    sha256 = "6c4fa72fef0af16ae2c02cc9d503fe8b003ed7a8cdd13eda632b9afb64df4039"
+    sha256 = "7c35577a81662c18903114b56350ec3bb5f26293b5968f3465f359b76001201b"
 
     [environment.project_files."Project.toml"]
     relative_path = "Project.toml"
-    sha256 = "bee94d2ad91d54eba5274d2e04addae9d0904f7f3c4300874976bb8aa8bfb0c6"
+    sha256 = "d5b92c5ca4532d9bd15614dcd4a9649c224e3fa34716a557dbd0f29d4e612f72"
 
 [final_architecture]
 abscised_leaf_axis_count = 0
@@ -370,7 +370,7 @@ horizon = 5.0
     primary_branch_count = 55
     primary_branch_metamer_count = 936
     primary_branch_pair_count = 22
-    primary_insertion_angle_degrees_median = 51.443739675807585
+    primary_insertion_angle_degrees_median = 51.44373967580759
     primary_leaf_retention = [0.8484848484848485, 0.9813829787234043, 0.9893048128342246, 0.9707446808510638, 0.9903846153846154]
     primary_length_cm_maximum = 115.49999999999993
     primary_length_cm_median = 56.09999999999998

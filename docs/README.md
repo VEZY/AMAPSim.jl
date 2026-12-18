@@ -1,5 +1,10 @@
 # Build and review the AMAPSim guide
 
+The [published guide](https://vezy.github.io/AMAPSim.jl/) follows `main`.
+The Docs workflow builds and checks the site, then publishes the verified
+`docs/build` directory through GitHub Pages. Pull requests, tags and manual
+workflow runs validate the site without replacing the public version.
+
 Use the docs project in a fresh Kaimon session and work from the repository
 root. The docs project points at the local AMAPSim checkout and pins
 PlantSimEngine and PlantGeom. The static export includes the growth controls

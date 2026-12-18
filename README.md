@@ -3,13 +3,15 @@
 AMAPSim.jl is a Julia implementation of the AMAPSim plant architecture model,
 built around PlantSimEngine, MultiScaleTreeGraph, and PlantGeom.
 
-Start with [your first plant](docs/src/first-plant.md), then
-[record a plant in the field](docs/src/field.md) and
-[build its branching orders](docs/src/axes.md).
-The [Bonito site](docs/README.md) includes interactive growth sequences,
-a searchable catalogue of FPA laws, [PlantGeom reference meshes](docs/src/meshes.md)
-and worked calibration examples. The [local collection](docs/README.md#reference-mesh-library)
-adds a curated selection of AMAPsim SMB drawings to PlantGeom's six built-in shapes.
+Start with [your first plant](https://vezy.github.io/AMAPSim.jl/first-plant.html), then
+[record a plant in the field](https://vezy.github.io/AMAPSim.jl/field.html) and
+[build its branching orders](https://vezy.github.io/AMAPSim.jl/axes.html).
+The [AMAPSim guide](https://vezy.github.io/AMAPSim.jl/) includes
+[growth sequences](https://vezy.github.io/AMAPSim.jl/gallery.html), a searchable
+catalogue of FPA laws and worked calibration examples. Explore 818 historical
+drawings and ten procedural shapes in the
+[PlantGeom mesh library](https://vezy.github.io/AMAPSim.jl/meshes.html)
+or [build the guide locally](docs/README.md).
 
 The [project roadmap](ROADMAP.md) distinguishes implemented features from the
 remaining legacy-parity, performance, interface, and coupling work. It replaces

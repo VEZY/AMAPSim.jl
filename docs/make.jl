@@ -115,9 +115,3 @@ include(joinpath(pkgdir(PlantGeom), "docs", "export_organ_library.jl"))
 const MESH_COUNT = export_organ_library(joinpath(@__DIR__, "build", "organ-library"))
 include(joinpath(@__DIR__, "check_static_export.jl"))
 check_static_export()
-
-# Manual branch validation builds and checks the complete site without publishing.
-if get(ENV, "CI", "false") == "true" &&
-   get(ENV, "GITHUB_EVENT_NAME", "") != "workflow_dispatch"
-    deploydocs(; repo = "github.com/VEZY/AMAPSim.jl")
-end

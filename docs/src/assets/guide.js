@@ -50,12 +50,15 @@ function mountGrowth(figure, title, end, rows, autoplay) {
 }
 
 function mountOrganLibrary(frame) {
-  const mesh = new URLSearchParams(location.search).get("mesh");
-  if (mesh) {
-    const url = new URL(frame.src);
-    url.searchParams.set("mesh", mesh);
-    frame.src = url.href;
-  }
+  const params = new URLSearchParams(location.search);
+  const url = new URL(frame.src);
+  const mesh = params.get("mesh");
+  const skeleton = params.get("skeleton");
+  if (mesh && /^[A-Za-z0-9][\w.-]*$/.test(mesh)) url.searchParams.set("mesh", mesh);
+  if (["compound", "blade", "traced", "procedural", "none"].includes(skeleton))
+    url.searchParams.set("skeleton", skeleton);
+  if (params.get("overlay") === "skeleton") url.searchParams.set("overlay", "skeleton");
+  if (url.href !== frame.src) frame.src = url.href;
   // Keep the frame tall enough for the current results. Browsers may
   // isolate local files, in which case the frame has its own scrollbar.
   if (!window.ResizeObserver) return;

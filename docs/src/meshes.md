@@ -1,27 +1,57 @@
 # Reference meshes
 
-Choose a shape, drag it to inspect both faces and use **Save OBJ** for a
-copy in local coordinates. **Copy Julia** gives you the same shape after
-`using PlantGeom`. You can search by model name, species or drawing code.
-
-Try **Bipinnate leaf** and turn on **Skeleton**. First bend the main rachis.
-Click a blue pinna and bend it to see its seven leaflets follow. Pick one
-yellow leaflet to twist it on its own. You can also choose the axis under
-**Edit**. Turn on **Wind** and adjust its strength while changing the
-angles. Wind animates the preview only. Julia and OBJ keep the static pose.
-
-Compare **Pinnate leaf**, with leaflets directly on the rachis,
-**Palmate leaf**, where five leaflets share one attachment, and **Lobed
-leaf**, where the tissue between the lobes forms a single blade.
+Search by model, species or drawing code. Turn on **Skeleton** to see
+where a leaf bends, then try **Wind** while you adjust the angles.
 
 ```@raw html
-<iframe id="plantgeom-organ-library" title="PlantGeom organ library" src="organ-library/index.html" width="100%" height="1120" style="border:0" allow="clipboard-write"></iframe>
+<p>Inspect <a href="?mesh=feujaca&amp;skeleton=compound&amp;overlay=skeleton#plantgeom-organ-library">a leaf with 24 side axes</a> or <a href="?mesh=feucafe&amp;skeleton=blade&amp;overlay=skeleton#plantgeom-organ-library">a coffee blade</a>.</p>
+<iframe loading="lazy" id="plantgeom-organ-library" title="PlantGeom organ library" src="organ-library/index.html" width="100%" height="1120" style="border:0" allow="clipboard-write"></iframe>
 ```
+
+**Copy Julia** gives you the expression to run after `using PlantGeom`.
+**Save OBJ** exports the same static pose in local coordinates. Wind
+animates the preview only.
 
 The AMAPSim symbol library, AMAP (CIRAD), is distributed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The gallery
 keeps the credit and conversion details in each exported OBJ. The ten
 procedural examples are part of PlantGeom under the MIT licence.
+
+## Bend an existing drawing
+
+In the **Skeleton** filter, choose **Estimated compound** and select
+`feujaca`. Turn on **Skeleton** below the drawing. Change **Main bend** to
+move all 24 side axes together. Now choose **Axis 3** under **Edit** or
+click its line. Adjust **Axis bend** and **Axis twist** to change just
+that part of the leaf.
+
+To try this in Julia, give the third blade 35° of extra bend and 10° of
+twist. The other blades keep their original angles.
+
+```@example mesh-library
+using AMAPSim, PlantGeom
+
+bends = zeros(24)
+twists = zeros(24)
+bends[3] = 35
+twists[3] = 10
+leaf = reference_mesh("feujaca"; leaflet_bend=bends, leaflet_twist=twists)
+leaf.name
+```
+
+Switch the filter to **Estimated blade** and select `feucafe`. Here a
+single estimated midrib guides the whole coffee blade.
+
+```@example mesh-library
+coffee = reference_mesh("feucafe"; bend=15, twist=8)
+coffee.name
+```
+
+PlantGeom estimates these axes from geometry. A side axis can follow a
+lobe or a leaflet. The angles add to the existing curvature, and the load
+that produced it is unknown. Some drawings omit the rachis or leave gaps
+at the attachments. Thin lines bridge those gaps in the parametric
+preview only. The Julia mesh and OBJ keep the original triangles.
 
 ## Give a shoot a shape
 
@@ -31,8 +61,6 @@ internode 4 cm long and 3 mm wide. The stem is a tube generated from its
 dimensions. It needs no drawing file.
 
 ```@example mesh-library
-using AMAPSim, PlantGeom
-
 shoot = build_initial_topology(internode_length=4.0, internode_width=0.3)
 build_geometry!(shoot; internode_sides=8, cap_ends=true)
 stem = shoot.internode[:geometry]
@@ -53,8 +81,15 @@ leaves = mesh_catalogue(; historical=false, organ=:leaf)
 [(leaf.name, leaf.modes) for leaf in leaves]
 ```
 
-To reproduce the bipinnate example in Julia, change the third of eight
-pinnae to 55°. The rest of the leaf follows the same settings as before.
+Clear the filters, choose **Bipinnate leaf** and turn on **Skeleton**.
+Bend the main rachis. Click a blue pinna and bend it to see its seven
+leaflets follow. Pick one yellow leaflet to twist it on its own.
+
+Compare **Pinnate leaf**, with leaflets directly on the rachis,
+**Palmate leaf**, where five leaflets share one attachment, and **Lobed
+leaf**, where the tissue between the lobes forms a single blade.
+
+In Julia, give the third of eight pinnae a bend of 55°.
 
 ```@example mesh-library
 leaf = reference_mesh(:bipinnate; bend=18, twist=8,

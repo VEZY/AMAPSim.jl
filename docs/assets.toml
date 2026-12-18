@@ -477,7 +477,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/guide.js"
-sha256 = "3c39d96368816a9d1a4c3506b214ae5986dbeeec1de494a0e0c25f58545bb932"
+sha256 = "89d96e89fc4b6430ba37ee217eb735e1ec3c80a87a9047daabb8a605d703197d"
 media_type = "text/javascript"
 license = "MIT"
 provenance_kind = "script"

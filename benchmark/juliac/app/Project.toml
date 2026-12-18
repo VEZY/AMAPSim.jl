@@ -15,7 +15,7 @@ TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 [sources]
 AMAPSim = {path = "../../.."}
 PlantSimEngine = {url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl", rev = "8df0ec97686893a883be5d156ee848938c97518d"}
-PlantGeom = {url = "https://github.com/VEZY/PlantGeom.jl", rev = "58f836495c32f53a4b0b6b857f3ba6cba27ec007"}
+PlantGeom = {url = "https://github.com/VEZY/PlantGeom.jl", rev = "aba36634aa3854427c8dd3faf092f869b693d617"}
 
 [compat]
 PlantSimEngine = "0.15.1"

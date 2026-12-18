@@ -1,4 +1,5 @@
 using Test
+import JSON
 
 const DOCS_ROOT = normpath(joinpath(@__DIR__, ".."))
 include(joinpath(DOCS_ROOT, "make.jl"))
@@ -11,6 +12,7 @@ include(joinpath(DOCS_ROOT, "make.jl"))
     @test isfile(joinpath(DOCS_ROOT, "build", "65-interactive-visualization.html"))
     page = read(joinpath(DOCS_ROOT, "build", "meshes.html"), String)
     @test occursin("organ-library/index.html", page)
+    @test occursin("id=\"plantgeom-organ-library\"", page)
     library = joinpath(DOCS_ROOT, "build", "organ-library")
     @test isfile(joinpath(library, "index.html"))
     @test MESH_COUNT == length(PlantGeom.mesh_catalogue()) == 828
@@ -22,6 +24,30 @@ include(joinpath(DOCS_ROOT, "make.jl"))
     @test occursin("pinnate", data) && occursin("palmate", data)
     @test occursin("bipinnate", data) && occursin("branch_bend", data)
     @test occursin("fleu101", data) && occursin("feumeri", data)
+    @testset "PlantGeom guide examples" begin
+        @test occursin("id=\"skeleton\"", read(joinpath(library, "index.html"), String))
+        rows = JSON.parse(chopsuffix(chopprefix(strip(data), "window.plantCatalogue="), ";"))
+        catalogue = Dict(row["name"] => row for row in rows)
+        @test length(catalogue) == MESH_COUNT
+        @test Set(row["skeleton"] for row in rows) ==
+              Set(["compound", "blade", "traced", "procedural", "none"])
+        html = replace(page, "&amp;" => "&")
+        for (name, guide) in (("feujaca", "compound"), ("feucafe", "blade"))
+            @test occursin("?mesh=$name&skeleton=$guide&overlay=skeleton#plantgeom-organ-library", html)
+            row = catalogue[name]
+            @test row["skeleton"] == guide
+            @test "parametric" in row["modes"]
+            chunk = strip(read(joinpath(library, row["chunk"]), String))
+            payload = chopsuffix(chopprefix(chunk, "Object.assign(window.plantShapes,"), ");")
+            drawing = JSON.parse(payload)[name]
+            @test !isempty(drawing["points"])
+            if guide == "compound"
+                @test count(axis -> axis["id"] > 0, drawing["bindings"]["axes"]) == 24
+            else
+                @test length(drawing["guide"]) > 1
+            end
+        end
+    end
     editor_path = joinpath(DOCS_ROOT, "build", "66-native-editor.html")
     @test isfile(editor_path)
     @test occursin("amapsim-scene-editor", read(editor_path, String))

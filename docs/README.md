@@ -66,6 +66,9 @@ include(joinpath(pkgdir(AMAPSim), "docs", "test", "runtests.jl"))
 ```
 
 Open `meshes.html?mesh=bipinnate` to try the recursive skeleton and wind.
+Use `meshes.html?mesh=feujaca&skeleton=compound&overlay=skeleton` to
+inspect the 24 estimated side axes, or change the drawing to `feucafe`
+and the filter to `skeleton=blade` for a single estimated midrib.
 Search for `mod_Rauh` and `merisier`, rotate the mesh, and export an OBJ
 to check its surface in an external viewer. The OBJ has the same local
 coordinates as the static Julia mesh. Use `mesh_catalogue(; species="Wild cherry")`

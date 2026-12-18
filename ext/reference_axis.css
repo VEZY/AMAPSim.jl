@@ -105,3 +105,6 @@
 .ra-fate-tabs button { background: transparent; color: inherit; border: 0; border-radius: 0; border-bottom: 3px solid transparent; padding: .5rem .65rem; }
 .ra-fate-tabs button[aria-selected="true"] { border-color: #245c40; font-weight: 650; }
 .ra-fate-tabs small:not(:empty) { margin-left: .35rem; font-size: .75em; }
+.ra-mechanism-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem .85rem; margin-block: .65rem; background: #edf3ee; border-radius: .5rem; cursor: pointer; }
+.ra-mechanism-heading span { display: inline-flex; align-items: center; gap: .45rem; font-weight: 600; }
+.ra-mechanism-heading input { accent-color: #245c40; width: 1.15rem; height: 1.15rem; }

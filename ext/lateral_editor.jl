@@ -309,16 +309,21 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
             return DOM.div(advanced, inputs...; class="ra-tools")
         end
         enabled = !((p,f) in d.disabled_mechanisms)
+        activation = DOM.label(DOM.strong("$name branching"),
+            DOM.span(DOM.input(; type="checkbox", role="switch", ariaLabel="Enable $(lowercase(name)) branching",
+                (enabled ? (;checked=true) : (;))...,
+                onchange=js"event => $(toggle_zone).notify({production: $p, mechanism: $(String(f)), enabled: event.target.checked})"),
+                enabled ? "On" : "Off"); class="ra-mechanism-heading")
+        enabled || return activation
         n = get(d.branch_states,(p,f),0)
         labels = f === :delayed ? ("Systematic", "Two states", "Three states") : ("Systematic", "Two states")
         choices = map(enumerate(labels) |> collect) do (i, label)
             DOM.label(DOM.input(; type="radio", name="states-$p-$f", value=i,
-                (n == i ? (;checked=true) : (;))..., (enabled ? (;) : (;disabled=true))...,
+                (n == i ? (;checked=true) : (;))...,
                 onchange=js"event => $(toggle_zone).notify({production: $p, mechanism: $(String(f)), states: Number(event.target.value)})"), label)
         end
-        DOM.fieldset(DOM.legend(DOM.label(DOM.input(; type="checkbox", (enabled ? (;checked=true) : (;))...,
-            onchange=js"event => $(toggle_zone).notify({production: $p, mechanism: $(String(f)), enabled: event.target.checked})"), "Enable $(lowercase(name)) branching")),
-            n == 0 ? DOM.small("As stored in FPA") : DOM.span(), choices...; class="ra-mechanism")
+        DOM.div(activation, DOM.fieldset(DOM.legend("Branching pattern"),
+            n == 0 ? DOM.small("As stored in FPA") : DOM.span(), choices...; class="ra-mechanism"))
     end
     zone = Dropdown([1 => "Preformed zone", 2 => "Neoformed zone"];
         option_to_string=last, ariaLabel="Bearer zone")
@@ -338,7 +343,7 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
                 (i == selected ? (;checked=true) : (;))...,
                 onchange=js"event => $(model.option_index).notify(Number(event.target.value))"), label)
         end
-        DOM.fieldset(DOM.legend("Model for both zones"), choices...; class="ra-mechanism")
+        DOM.fieldset(DOM.legend("State transitions · both bearer zones"), choices...; class="ra-mechanism")
     end
     cut = Dropdown([:position => "By position at a fixed age", :age => "By age at a fixed position"];
         option_to_string=last, ariaLabel="Slice direction")
@@ -591,6 +596,15 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
     end
     surface_style = map(show -> show ? "" : "display:none", session, surface)
     controls_style = map(c -> isnothing(c) ? "display:none" : "", session, context)
+    visibility = map(session, context, draft) do c, d
+        valid = !isnothing(c)
+        is_global = valid && c.family === :global
+        mechanism = valid && !is_global && !((c.production, c.family) in d.disabled_mechanisms)
+        state_model = mechanism && get(d.branch_states, (c.production, c.family), 0) != 1
+        zone_active = mechanism && !((c.production, c.zone) in d.disabled_zones)
+        (; production=is_global, mechanism, state_model, calibration=is_global || zone_active, inactive_zone=mechanism && !zone_active)
+    end
+    show_part(key) = map(v -> getproperty(v, key) ? "" : "display:none", session, visibility)
     function open_emission(p, event)
         p in eachindex(draft[].parameters.lateral_productions) || return
         family = any(s -> s.name == event.law, _lateral_rules(:global)) ? :global : _emission_family(event.law)
@@ -811,9 +825,11 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
                 tabs[next].click();
             }"""),
         tab_settings,
-        DOM.div(DOM.div(model; style="display:none"), model_choices, set_model, DOM.p(mode_note); style=surface_style),
-        DOM.div(_field("Bearer zone", zone); style=surface_style),
-        transition_diagram, DOM.p(bearer; style=controls_style),
+        DOM.div(DOM.div(model; style="display:none"), model_choices, set_model, DOM.p(mode_note); style=show_part(:state_model)),
+        DOM.div(_field("Bearer zone", zone); style=show_part(:mechanism)),
+        DOM.p("This bearer zone is off in Production settings."; style=show_part(:inactive_zone)),
+        transition_diagram, DOM.p(bearer; style=show_part(:calibration)),
+        DOM.div(
         DOM.details(DOM.summary("Role in structure–function models"),
             DOM.div(_field("Botanical role for PlantSimEngine", role), set_role; class="ra-tools"),
             DOM.p("Save the project to pass this role to a functional model. The FPA stores the growth laws.");
@@ -821,7 +837,7 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
         DOM.details(DOM.summary("Duplicate production"),
             DOM.p("The copy inherits the laws of both zones. Both the copy and the original participate in the simulation."),
             DOM.div(_field("New production name", copy_name), duplicate; class="ra-tools"); style=controls_style),
-        delete_form, DOM.div(notice; role="status"),
+        delete_form; style=show_part(:production)), DOM.div(notice; role="status"),
         DOM.div(DOM.div(
             _field("Production law", law),
             DOM.div(_field("Bearer physiological age", age),
@@ -833,7 +849,7 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
             DOM.div(DOM.div(_field("Slice direction", cut); style=surface_style),
                 DOM.div(figure; class="ra-curve"),
                 DOM.p("Green dots mark the FPA control points. The diamond shows the value at the selected coordinate."),
-                knots); class="ra-lateral-grid", style=controls_style);
+                knots); class="ra-lateral-grid", style=show_part(:calibration));
         class="ra-panel")
     return panel, open_emission
 end

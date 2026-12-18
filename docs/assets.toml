@@ -173,7 +173,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/coffee-assets/coffee-example-record.toml"
-sha256 = "895cadd23e37c7a240e1c574b15946ec6579af5b8dab12e35c7324898e3ea7e1"
+sha256 = "65f0ba086ec9d26c5deb86a25f03c31e1966cf99c757b78a6c4c4ec30fd71418"
 media_type = "application/toml"
 license = "MIT"
 provenance_kind = "generation_record"

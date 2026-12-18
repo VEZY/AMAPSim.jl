@@ -1,26 +1,17 @@
 module AMAPSimMakieExt
 
-using AMAPSim
-import Makie
+import AMAPSim
+import AMAPSim: AMAPSimTopology, GeneratedPlant, visualize
 import MultiScaleTreeGraph
 import PlantGeom
-
-import AMAPSim: AMAPSimTopology, GeneratedPlant, visualize
 using MultiScaleTreeGraph: Node
 
 _visualization_root(topology::AMAPSimTopology) = topology.scene
+_visualization_root(result::GeneratedPlant) = result.topology.scene
 _visualization_root(node::Node) = MultiScaleTreeGraph.get_root(node)
 
-"""
-    visualize(plant; reconstruct_geometry=true, geometry_options=NamedTuple(), kwargs...)
-
-Visualize an `AMAPSimTopology` or an ordinary MTG node through
-`PlantGeom.plantviz`. By default, rebuild AMAPSim internode geometry first.
-Pass `reconstruct_geometry=false` to render geometry already stored on the MTG,
-or pass `build_geometry!` keywords in `geometry_options`.
-"""
-function visualize(
-    plant::Union{AMAPSimTopology,Node};
+function _plot_plant(
+    plant;
     reconstruct_geometry::Bool=true,
     geometry_options::NamedTuple=NamedTuple(),
     kwargs...,
@@ -32,23 +23,22 @@ function visualize(
 end
 
 """
-    visualize(result::GeneratedPlant; reconstruct_geometry=true,
-              geometry_options=NamedTuple(), kwargs...)
+    plantviz(plant::Union{AMAPSimTopology,GeneratedPlant};
+             reconstruct_geometry=true, geometry_options=NamedTuple(), kwargs...)
 
-Visualize a generated plant while using its retained parameter set by default
-when geometry is reconstructed. Explicit entries in `geometry_options` are
-forwarded to `AMAPSim.build_geometry!`.
+Rebuild the geometry with `AMAPSim.build_geometry!` and plot the whole scene.
+A generated plant supplies its own parameters. Pass reconstruction keywords in
+`geometry_options`, or set `reconstruct_geometry=false` to keep existing meshes.
+Other keywords go to PlantGeom's MTG recipe.
 """
-function visualize(
-    result::GeneratedPlant;
-    reconstruct_geometry::Bool=true,
-    geometry_options::NamedTuple=NamedTuple(),
-    kwargs...,
-)
-    if reconstruct_geometry
-        AMAPSim.build_geometry!(result; geometry_options...)
-    end
-    return PlantGeom.plantviz(_visualization_root(result.topology); kwargs...)
+function PlantGeom.plantviz(plant::Union{AMAPSimTopology,GeneratedPlant}; kwargs...)
+    return _plot_plant(plant; kwargs...)
 end
+
+# Older callers could request reconstruction even from a bare MTG node.
+# Keep that convention local to visualize. PlantGeom owns the MTG recipe.
+visualize(plant::Union{AMAPSimTopology,GeneratedPlant}; kwargs...) =
+    PlantGeom.plantviz(plant; kwargs...)
+visualize(node::Node; kwargs...) = _plot_plant(node; kwargs...)
 
 end

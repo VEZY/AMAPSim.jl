@@ -16,7 +16,7 @@ scheduling, geometry, tables, and visualization mechanisms.
 | Geometry | AMAPSim dimension and orientation attributes, hierarchy-to-organ bridge | PlantGeom organ creation, procedural geometry, scene invalidation, and rendering boundary |
 | Outputs | Stable public schemas, MTG-versus-OPF policy, centimetre boundary, provenance, overwrite rules | Tables interface, TOML, MultiScaleTreeGraph MTG I/O, PlantGeom OPF I/O |
 | High-level workflow | Legacy-horizon advancement, transparent generation result, and thin CLI orchestration | PlantSimEngine runtime and ArgParse in the separate application environment |
-| Visualization | Thin `visualize` entry point and reconstruction defaults | PlantGeom visualization and optional Makie backend |
+| Visualization | `plantviz` methods for topologies and generated plants, with reconstruction defaults | PlantGeom visualization and optional Makie backend |
 
 ## Per-plant mutable state
 

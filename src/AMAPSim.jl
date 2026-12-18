@@ -2,6 +2,7 @@ module AMAPSim
 
 import MultiScaleTreeGraph
 import PlantGeom
+using PlantGeom: plantviz
 import PlantSimEngine
 import Tables
 import TOML
@@ -10,9 +11,9 @@ import LinearAlgebra
 """
     visualize(plant; kwargs...)
 
-Visualize an AMAPSim topology through PlantGeom. This optional function gains
-methods only after Makie or a Makie backend is loaded; Makie is not a core
-AMAPSim dependency.
+Compatibility entry point for older scripts. Use `plantviz(topology)` or
+`plantviz(result)` after loading a Makie backend. For a bare MTG node,
+`visualize` also reconstructs geometry by default and plots the root scene.
 """
 function visualize end
 
@@ -147,6 +148,7 @@ export AMAPSimParameters,
     import_fpa,
     load_editor_toml!,
     migrate_plant,
+    plantviz,
     read_parameters,
     read_reference_axis_project,
     read_native_scene,

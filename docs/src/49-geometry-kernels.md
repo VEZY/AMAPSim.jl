@@ -295,23 +295,25 @@ coordinate-level reference comparisons are still pending. The generated
 geometry is already consumable by PlantGeom's optional Makie extension;
 neither AMAPSim nor this reconstruction function loads Makie.
 
-## Optional visualization
+## [Optional visualization](@id plot-amapsim)
 
-Load a Makie backend to activate AMAPSim's thin visualization extension:
+Load a Makie backend to plot an `AMAPSimTopology` or a `GeneratedPlant`.
+The example sets the number of sides on each internode before drawing
+the scene in green.
 
 ```julia
 using CairoMakie
 
-figure, axis, plot = visualize(
+figure, axis, plot = plantviz(
     topology;
     geometry_options=(internode_sides=8,),
     color=:forestgreen,
 )
 ```
 
-[`visualize`](@ref AMAPSim.visualize) rebuilds the AMAPSim geometry by default, then delegates
-the actual rendering to `PlantGeom.plantviz`. Pass
-`reconstruct_geometry=false` when the MTG already contains the geometry that
-should be rendered. Makie and concrete backends remain outside AMAPSim's core
-dependencies; CairoMakie is used only by the separate extension test
-environment.
+AMAPSim extends and re-exports `PlantGeom.plantviz`. By default both methods
+call [`build_geometry!`](@ref) with the keywords in `geometry_options`.
+A generated plant supplies its own parameters. Pass
+`plantviz(topology; reconstruct_geometry=false)` to keep the current meshes.
+For a bare MTG, call `build_geometry!(scene)` first and then `plantviz(scene)`
+to use PlantGeom's existing recipe.

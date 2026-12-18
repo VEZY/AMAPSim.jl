@@ -195,17 +195,18 @@ boundary.
 ## Optional visualization
 
 Install and load the Makie backend appropriate for the current environment,
-then call AMAPSim's extension:
+then plot the topology with PlantGeom's `plantviz`.
 
 ```julia
 using CairoMakie
 
-figure, axis, plot = visualize(topology)
+figure, axis, plot = plantviz(topology)
 ```
 
-AMAPSim delegates rendering to PlantGeom. Makie and its concrete backends are
-therefore absent from the main project and loaded only when visualization is
-requested.
+AMAPSim re-exports `PlantGeom.plantviz`. Pass the result of
+[`generate_plant`](@ref) directly to `plantviz(result)` to use the plant's
+own parameters during reconstruction. See [Optional visualization](@ref
+plot-amapsim) for mesh and colour options.
 
 ## Run the same workflow from the terminal
 

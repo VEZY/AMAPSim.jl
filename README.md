@@ -145,8 +145,9 @@ an explicit plant-level light vector, for example
 AMAPSim does not infer this directional signal from PlantMeteo or from a
 generated plant's simulation environment.
 
-Load a Makie backend such as CairoMakie to activate the optional
-`visualize(topology)` extension. Makie is not a core dependency.
+Load a Makie backend such as CairoMakie and call `plantviz(topology)` or
+`plantviz(result)`. AMAPSim re-exports PlantGeom's function and adds both
+methods when Makie loads.
 
 All source insertion modes 1 through 8 now have live reconstruction paths.
 Modes 2 and 5 were checked against reviewed synthetic legacy captures and

@@ -46,8 +46,8 @@ add_initial_plant!(
 )
 
 build_geometry!(topology.scene; internode_sides=8)
-figure, axis, plot = visualize(
-    topology.scene;
+figure, axis, plot = plantviz(
+    topology;
     reconstruct_geometry=false,
     color=:forestgreen,
 )
@@ -68,10 +68,10 @@ coordinates = geometry_table(topology.scene)
 )
 ```
 
-For a simulated architecture, replace the synthetic topologies with the MTG
-owned by the corresponding PlantSimEngine simulation, call
-[`build_geometry!`](@ref) after the requested execution horizon, and pass the
-scene or plant node to [`visualize`](@ref). See [Getting started](@ref
+For a simulated architecture, call `plantviz(result)` on the generated plant
+after the requested execution horizon. If you have only the MTG from a
+PlantSimEngine simulation, call [`build_geometry!`](@ref) on the scene
+and pass that scene to `plantviz`. See [Getting started](@ref
 getting-started) for the current simulation boundary and [Geometry
 kernels](@ref geometry-kernels) for the reconstruction options.
 

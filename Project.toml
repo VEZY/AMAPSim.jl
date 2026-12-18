@@ -7,6 +7,7 @@ authors = ["Rémi Vezy <VEZY@users.noreply.github.com>"]
 projects = ["test", "dev", "benchmark"]
 
 [deps]
+Artifacts = "56f22d72-fd6d-98f1-02f0-08ddc0907c33"
 ZipArchives = "49080126-0e18-4c2a-b176-c102e4b3760c"
 DataStructures = "864edb3b-99cc-5e75-8d2d-829cb0a9cfe8"
 Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
@@ -34,6 +35,7 @@ AMAPSimMakieExt = "Makie"
 AMAPSimReferenceAxisExt = ["Bonito", "Makie"]
 
 [compat]
+Artifacts = "1"
 ZipArchives = "2"
 Bonito = "5"
 DataStructures = "0.19"

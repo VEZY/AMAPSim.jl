@@ -5,6 +5,8 @@ at a time with **Compare with starting model**. Keep the camera, stage,
 engine and seed fixed. The following numbers illustrate how to debug a
 model before fitting a particular species.
 
+Inspect the [reference mesh library](meshes.md) before choosing a blade, stem or flower.
+
 ## Length, taper and slenderness
 
 In **Control ages**, open the initial length curve at age 1. Change 1 to

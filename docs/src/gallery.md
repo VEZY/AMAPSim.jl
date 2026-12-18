@@ -1,5 +1,7 @@
 # Compare growing plants
 
+Explore individual organs in the [reference mesh library](meshes.md).
+
 Watch the timing of the first laterals, the spacing between successive
 tiers and the appearance of the leaves. Each sequence uses a fixed camera.
 Scale and virtual time differ between sequences. Use **Play** or drag

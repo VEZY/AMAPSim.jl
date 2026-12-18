@@ -1,4 +1,5 @@
 [deps]
+JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
 AMAPSim = "976a412c-0a3f-5fcc-b76f-370f5516f661"
 Bonito = "824d6782-a2ef-11e9-3a09-e5662e0c26f8"
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
@@ -10,6 +11,7 @@ PlantSimEngine = "9a576370-710b-4269-adf9-4f603a9c6423"
 WGLMakie = "276b4fcb-3e11-5398-bf8b-a0c2d153d008"
 
 [compat]
+JSON = "1"
 MultiScaleTreeGraph = "0.16"
 PlantGeom = "0.20"
 PlantMeteo = "0.9"

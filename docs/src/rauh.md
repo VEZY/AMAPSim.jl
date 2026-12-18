@@ -12,6 +12,8 @@ for the distinction between architectural strategy and species-specific form.
 
 ## Look for the first flowers
 
+Open the [reference mesh library](meshes.md) and search for `mod_Rauh` in the historical collection to compare the drawings.
+
 Move the slider from stage 1 to 1.167. Five pale flowers appear on the
 lower branches. The `inflo` production uses drawing symbol 5 (`fleu101`).
 Its width scales the entire flower. The stalk spans just 7.5% of that width.

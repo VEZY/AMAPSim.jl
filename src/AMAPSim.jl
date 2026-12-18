@@ -1,5 +1,6 @@
 module AMAPSim
 
+import Artifacts
 import MultiScaleTreeGraph
 import PlantGeom
 using PlantGeom: plantviz
@@ -89,6 +90,7 @@ include("native/registry.jl")
 include("native/toml_exchange.jl")
 include("models/architecture_development.jl")
 include("native/fpa_import.jl")
+include("geometry/mesh_library.jl")
 include("geometry/reconstruction.jl")
 include("outputs/mtg.jl")
 include("outputs/tables.jl")
@@ -138,7 +140,9 @@ export AMAPSimParameters,
     growth_intent_key,
     import_fpa,
     load_editor_toml!,
+    mesh_catalogue,
     plantviz,
+    reference_mesh,
     read_parameters,
     read_reference_axis_project,
     read_native_scene,

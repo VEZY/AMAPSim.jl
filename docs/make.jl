@@ -25,6 +25,7 @@ const pages = [
     "Your first plant" => "first-plant.md",
     "Growth gallery" => [
         "Compare models" => "gallery.md",
+        "Reference meshes" => "meshes.md",
         "Arabica coffee" => "coffee.md",
         "Wild cherry" => "cherry.md",
         "Rauh architecture" => "rauh.md",
@@ -103,12 +104,16 @@ makedocs(;
         devbranch = "main",
         devurl = "dev",
         home = home,
-        assets = ["assets/guide.css", "assets/guide.js"],
+        assets = ["assets/guide.css", "assets/guide.js", "assets/meshes.css", "assets/meshes.js"],
         description = "A Julia implementation of the AMAPSim plant architecture model.",
     ),
     pages,
 )
 
+include(joinpath(@__DIR__, "mesh_gallery.jl"))
+const LOCAL_DRAWINGS = get(ENV, "AMAPSIM_DOCS_MESHES", "false") == "true" &&
+                       get(ENV, "CI", "false") != "true"
+const MESH_COUNT = export_mesh_gallery(joinpath(@__DIR__, "build"); historical=LOCAL_DRAWINGS)
 include(joinpath(@__DIR__, "check_static_export.jl"))
 check_static_export()
 

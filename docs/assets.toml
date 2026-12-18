@@ -604,3 +604,23 @@ provenance_kind = "workshop"
 publication_status = "published"
 provenance = "Teaching model from the reference-axis workshop. See the steps in axes.md."
 redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/meshes.css"
+sha256 = "456fd99c3bbebae118230ed80bba2274981b92ef67a4710b1982d0287a2674b9"
+media_type = "text/css"
+license = "MIT"
+provenance_kind = "stylesheet"
+publication_status = "published"
+provenance = "Original styles for the reference mesh library."
+redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/meshes.js"
+sha256 = "4b299fd7fc3014fb4ea5d6c91ddaaadfe9dc2bfeed55f9e21325744cb6687c2c"
+media_type = "text/javascript"
+license = "MIT"
+provenance_kind = "script"
+publication_status = "published"
+provenance = "Original interactive mesh viewer, filter and OBJ exporter."
+redistribution = "Included under the repository MIT license."

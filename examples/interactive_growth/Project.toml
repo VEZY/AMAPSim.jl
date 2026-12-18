@@ -21,7 +21,7 @@ Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 AMAPSim = {path = "../.."}
 # Use the same execution and geometry revisions as the coupled-growth worktree.
 PlantSimEngine = {url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl.git", rev = "8df0ec97686893a883be5d156ee848938c97518d"}
-PlantGeom = {url = "https://github.com/VEZY/PlantGeom.jl", rev = "d8ab730f01fac6d35b7dd9262b4984246271dd4c"}
+PlantGeom = {url = "https://github.com/VEZY/PlantGeom.jl", rev = "7d38a2fdcbd90b41ea37ff79cc452244403f50ae"}
 
 [compat]
 ArchimedLight = "0.2"

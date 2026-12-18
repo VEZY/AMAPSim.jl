@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "raw_traversal_reordering_preserves_persisted_slot_identity": true,
+    "missing_branch_slot_rejected": true,
+    "negative_slot_rejected": true,
+    "duplicate_attachment_slot_rejected": true,
+    "unbranched_root_backward_compatibility": true,
+    "changed_slot_changes_correspondence": true,
+    "old_unbranched_smoke_still_passes": true
+  },
+  "assertions": 7
+}

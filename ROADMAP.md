@@ -1,6 +1,6 @@
 # Feuille de route AMAPSim.jl
 
-Mise à jour du **17 décembre 2026**. Ce document est l'unique feuille de route
+Mise à jour du **18 décembre 2026**. Ce document est l'unique feuille de route
 active du projet. Les acquis, décisions et travaux restants des neuf anciens
 plans et journaux temporaires ont été consolidés ici. Ces documents ont été
 retirés du repository ; leurs anciennes cases à cocher, propositions d'API
@@ -25,10 +25,14 @@ pour leurs hypothèses scientifiques. L'interface utilise ces mêmes objets.
 Le mode fidèle aux règles AMAPsim reste reproductible. Les améliorations sont
 des modèles ou options explicites, avec leurs propres validations.
 
-## Intégration du 17 décembre 2026
+## Intégration du 18 décembre 2026
 
-Poursuivre le travail dans `codex/amapsim-pse247-guide`, dérivée de
-`codex/amapsim-pse247` au commit `d5a53a3`. La révision testée de
+La branche de travail est `main`. Elle intègre la branche de qualification
+`codex/amapsim-pse247` à partir de `d5a53a3`, les modifications de l’atelier,
+le guide et les [contrôles historiques](dev/evidence/cpp-julia-equivalent-2026-10-28/README.md).
+Le [test à travail équivalent](dev/evidence/merisier-2026-12-18/README.md)
+distingue le coût du pilotage de la plante de celui des objets individuels.
+La révision testée de
 [PlantSimEngine #247](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/247)
 est `8df0ec976`. Elle a supprimé `birth_status_types`. Les champs d'un produit
 sont désormais déclarés par les entrées du modèle d'organe. Les annotations

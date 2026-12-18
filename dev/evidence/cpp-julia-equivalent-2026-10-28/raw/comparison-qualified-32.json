@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "cpp_report": "/private/tmp/amapsim-equivalent-20261028/cpp-qualified-32/result.json",
+  "julia_report": "/private/tmp/amapsim-equivalent-20261028/julia-final-32.toml",
+  "cpp_report_sha256": "d9878802783b5aef270dd062849299cef58b7b3bdef55000cb0d35d476bcdeda",
+  "julia_report_sha256": "7a1ded2038487d5a9db63c6c2dd6287abda5a9e049c365f8aa89496b85bcd81c",
+  "input_sha256": "bad9b98c2e8a0731d786d612883568a2c8219ec61bd4fc7fa133a97339720228",
+  "stage": 32.0,
+  "seed": 7,
+  "passed": true,
+  "gates": {
+    "same_input_hash": true,
+    "cpp_input_unchanged": true,
+    "julia_input_unchanged": true,
+    "same_stage": true,
+    "same_seed": true,
+    "julia_complete": true,
+    "julia_geometry_enabled": true,
+    "cpp_repeat_equality": true,
+    "cpp_snapshot_hash": true,
+    "cpp_binary_hash": true,
+    "cpp_build_manifest_hash": true,
+    "cpp_observed_horizons": true,
+    "julia_observed_horizons": true,
+    "cpp_valid_phase_timings": true,
+    "julia_valid_phase_metrics": true,
+    "julia_repeat_equality": true,
+    "julia_warm_counters": true,
+    "native_sample_count": true,
+    "warm_sample_count": true,
+    "axis_coverage_equal": true,
+    "exact_axis_values_equal": true,
+    "organ_coverage_equal": true,
+    "geometry_values_within_tolerance": true
+  },
+  "errors": [],
+  "native_samples": 7,
+  "warm_julia_samples": 7,
+  "minimum_native_samples": 7,
+  "minimum_warm_samples": 7,
+  "tolerance": {
+    "absolute": 1e-06,
+    "relative": 1e-06,
+    "formula": "abs(julia - cpp) <= absolute + relative * abs(cpp)",
+    "units": "unchanged native model length units; no alignment or rescaling"
+  },
+  "topology_contract": "all shared axis fields exact; rooted graph correspondence preserves bearer rank, LP and persisted whorl slot at each attachment; branch slots are mandatory and raw traversal order is not used; no birth-time or physiological-age exclusion",
+  "semantics": {
+    "axis_coverage_equal": true,
+    "exact_axis_values_equal": true,
+    "cpp_axis_count": 1,
+    "julia_axis_count": 1,
+    "missing_julia_axis_paths": [],
+    "extra_julia_axis_paths": [],
+    "axis_difference_count": 0,
+    "axis_differences": [],
+    "organ_coverage_equal": true,
+    "cpp_organ_count": 64,
+    "julia_organ_count": 64,
+    "missing_julia_organs": [],
+    "extra_julia_organs": [],
+    "geometry_values_within_tolerance": true,
+    "geometry_statistics": {
+      "base": {
+        "checked_values": 192,
+        "mismatches": 0,
+        "max_absolute_error": 1.1418251326666962e-06,
+        "max_tolerance_fraction": 0.31734343028145634
+      },
+      "tip": {
+        "checked_values": 192,
+        "mismatches": 0,
+        "max_absolute_error": 1.1418251326666962e-06,
+        "max_tolerance_fraction": 0.31734343028145634
+      },
+      "length": {
+        "checked_values": 64,
+        "mismatches": 0,
+        "max_absolute_error": 1.4901161138336505e-09,
+        "max_tolerance_fraction": 0.0013546510107409666
+      },
+      "diameter_bottom": {
+        "checked_values": 64,
+        "mismatches": 0,
+        "max_absolute_error": 2.2351741811588166e-10,
+        "max_tolerance_fraction": 0.00022130437442113572
+      },
+      "diameter_top": {
+        "checked_values": 64,
+        "mismatches": 0,
+        "max_absolute_error": 2.2351741811588166e-10,
+        "max_tolerance_fraction": 0.00022130437442113572
+      }
+    },
+    "geometry_differences": []
+  },
+  "timing_contract": "process CPU includes process threads; warm Julia phases and fresh native processes; setup, growth+geometry and cold compilation kept distinct; ratios are implementation comparisons including internal representation costs",
+  "medians": {
+    "cpp": {
+      "growth_seconds": 9.1e-05,
+      "geometry_seconds": 0.000354,
+      "growth_geometry_seconds": 0.000447,
+      "growth_cpu_seconds": 9e-05,
+      "geometry_cpu_seconds": 0.000354,
+      "growth_geometry_cpu_seconds": 0.000442,
+      "total_seconds": 0.000922
+    },
+    "julia": {
+      "growth_seconds": 0.007891584,
+      "geometry_seconds": 0.00290475,
+      "growth_geometry_seconds": 0.010850166000000001,
+      "growth_cpu_seconds": 0.007892,
+      "geometry_cpu_seconds": 0.002905,
+      "growth_geometry_cpu_seconds": 0.010835000000000001,
+      "total_seconds": 0.011784126
+    }
+  },
+  "julia_over_cpp": {
+    "growth_seconds": 86.72070329670329,
+    "geometry_seconds": 8.205508474576272,
+    "growth_geometry_seconds": 24.27330201342282,
+    "growth_cpu_seconds": 87.68888888888888,
+    "geometry_cpu_seconds": 8.206214689265536,
+    "growth_geometry_cpu_seconds": 24.513574660633484,
+    "total_seconds": 12.781047722342734
+  }
+}

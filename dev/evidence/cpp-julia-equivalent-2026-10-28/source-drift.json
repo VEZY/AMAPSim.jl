@@ -1,0 +1,19 @@
+{
+  "AMAPSim": {
+    "all_initial_source_hashes_match_recorded_commit": true,
+    "initial_commit_mismatches": [],
+    "live_source_files_changed_since_load": [
+      "src/models/architecture_development.jl"
+    ]
+  },
+  "PlantSimEngine": {
+    "all_initial_source_hashes_match_recorded_commit": true,
+    "initial_commit_mismatches": [],
+    "live_source_files_changed_since_load": []
+  },
+  "MultiScaleTreeGraph": {
+    "all_initial_source_hashes_match_recorded_commit": true,
+    "initial_commit_mismatches": [],
+    "live_source_files_changed_since_load": []
+  }
+}

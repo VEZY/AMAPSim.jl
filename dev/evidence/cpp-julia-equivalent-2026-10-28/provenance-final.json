@@ -1,0 +1,18 @@
+{
+  "AMAPSim": {
+    "current_revision": "eb201d83e7f5f5b9eca305787792150e44b6c750",
+    "current_status": "M ROADMAP.md\n?? benchmark/compare_equivalent.py\n?? benchmark/equivalent_simulation.jl\n?? benchmark/fixtures/\n?? benchmark/time_legacy_equivalent.py\n?? dev/evidence/cpp-julia-equivalent-2026-10-28/",
+    "final_live_source_files_differing_from_measured_inventory": []
+  },
+  "PlantSimEngine": {
+    "current_revision": "91317b622ff051de39791598640c288671a95151",
+    "current_status": "",
+    "final_live_source_files_differing_from_measured_inventory": []
+  },
+  "MultiScaleTreeGraph": {
+    "current_revision": "8e2295112a1e00e37a23d85c59be1fd76d8881aa",
+    "current_status": "?? TEMP_0_17_CLEANUP_GOAL.md",
+    "final_live_source_files_differing_from_measured_inventory": []
+  },
+  "owned_benchmark_sessions": "d2df1403 and b91ba587 shut down; process stopped, lifetime guard closed, log handle closed"
+}

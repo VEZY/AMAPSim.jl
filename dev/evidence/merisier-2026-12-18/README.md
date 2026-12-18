@@ -125,6 +125,38 @@ Un couplage radiatif ou carboné qui utilise la géométrie à chaque date
 doit conserver cette fréquence. Les mesures ne couvrent ni ces couplages
 ni l'API MTG publique `generate_plant`.
 
+## Première optimisation à tester sur la PR 247
+
+La révision `8df0ec976` distingue déjà les ajouts seuls des changements
+structurels. Elle réutilise des groupes du plan d’exécution et des cibles.
+Le premier essai viserait les pas qui mêlent naissances et retraits.
+Au pas 11, 1 328 objets naissent et 350 disparaissent. Au pas 12, les
+2 334 objets restent actifs. Les 78,85 et 2,79 ms du tableau incluent
+aussi des travaux botaniques différents.
+
+Dans [`_prepare_structural_compiled_delta`](https://github.com/VirtualPlantLab/PlantSimEngine.jl/blob/8df0ec97686893a883be5d156ee848938c97518d/src/composite_model/compilation.jl#L4500),
+les retraits passent par un `deleteat!` par cible dans des vecteurs triés.
+La fonction parcourt ensuite les liaisons d’entrée et d’appel et reconstruit
+leurs index. Le profil mesure la mise à jour dans son ensemble. Il reste à
+chronométrer séparément ces opérations avant de choisir la suivante.
+
+1. Regrouper les retraits par application, conserver l’ordre des survivants
+   en un passage et fusionner les nouvelles cibles triées. Conserver les
+   identifiants, les états et les historiques. Mesurer ce changement seul.
+2. Pour les processus qui ne lisent que l’organe courant, réutiliser les
+   liaisons des survivants dont le statut et les entrées sont inchangés.
+   Garder le traitement général pour les changements de parent, les sélecteurs
+   de voisinage, les chaînes d’appels et les agrégations sur les descendants.
+3. Vérifier les 12 empreintes par pas des deux sondes et la disponibilité
+   des nouveau-nés pour les processus qui suivent dans le même pas. Refaire
+   les mesures alternées en séparant ajouts seuls, retraits seuls, mélange
+   et population stable. Vérifier aussi les allocations et les petites plantes.
+
+La cible de comparaison est `qualification` avec les mêmes objets actifs,
+les deux modèles et les mêmes sorties. Les 18,16 ms par tableaux constituent
+un repère pour les calculs homogènes. Aucun gain du changement proposé n’a
+encore été mesuré.
+
 ## Rejouer le contrôle local
 
 Dans une session Kaimon neuve à la racine du projet AMAPSim, avec le

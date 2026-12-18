@@ -2,7 +2,8 @@
 
 ## Branche de travail
 
-Continuer dans `codex/amapsim-pse247-guide`. Le point de départ est
+La campagne a été conduite dans `codex/amapsim-pse247-guide`, intégrée
+à `main` le 18 décembre. Le point de départ est
 `codex/amapsim-pse247` (`d5a53a3`), qui contient déjà `main` (`86a3215`),
 `codex/juliac-qualification` (`8c408eb`) et les derniers changements de
 l'atelier botanique. La fusion `8f30592` reprend aussi la mise à jour

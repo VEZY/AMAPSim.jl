@@ -24,4 +24,4 @@ julia = "1.11"
 [sources]
 AMAPSim = {path = ".."}
 PlantSimEngine = {url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl.git", rev = "8df0ec97686893a883be5d156ee848938c97518d"}
-PlantGeom = {url = "https://github.com/VEZY/PlantGeom.jl", rev = "7d38a2fdcbd90b41ea37ff79cc452244403f50ae"}
+PlantGeom = {url = "https://github.com/VEZY/PlantGeom.jl", rev = "74b5f9dbeac85a6ab304a1d0fc5a3bbcf4d19f7c"}

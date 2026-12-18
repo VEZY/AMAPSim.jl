@@ -5,7 +5,11 @@ seed 1. They come from the separate AMAPsim database
 `AmapSimEnv/bdd/ParameterFiles.Plant`. Each plate starts at zero and
 ends at the indicated stage. Sizes cannot be compared between plates.
 The names reproduce file labels. Site, cultivar and calibration samples
-are unverified.
+are unverified. The [PlantGeom library](meshes.md) supplies the original
+drawings wherever the corresponding `.dta` table could be checked.
+Drawings by AMAP (CIRAD), AMAPSim symbol library,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), scaled and
+oriented by AMAPSim.
 
 ## Coconut palm · Coco.fpa
 
@@ -15,6 +19,8 @@ are unverified.
 
 This early fragment shows the appearance of a long frond with many leaflets.
 Nearly all of the 1,319 segments appear between stages 1 and 1.5.
+The table splits each leaflet into a base, a middle and a tip. The left
+and right sides have separate drawings. The rachis uses `rachcoco`.
 
 ## Eucalyptus · eucapf2.fpa
 
@@ -24,7 +30,9 @@ Nearly all of the 1,319 segments appear between stages 1 and 1.5.
 
 Watch for the insertion of leaves and the growth of side branches.
 The final frame contains 215 records. This profile is distinct from the
-whole-plant file with ten productions.
+whole-plant file with ten productions. No matching drawing table was
+verified for `eucapf2`. The gallery gives named leaf productions a generic
+PlantGeom broadleaf with an illustrative aspect ratio.
 
 ## Beech · fagus.fpa
 
@@ -33,7 +41,8 @@ whole-plant file with ten productions.
 ```
 
 Trace the changing direction of the leader and the distribution of leaves
-on the laterals. The final frame contains 245 records.
+on the laterals. The final frame contains 245 records. The original beech
+table uses `feuipopulus` for symbol 2, despite the drawing's poplar name.
 
 ## Maritime pine · pinmar.fpa
 
@@ -52,8 +61,9 @@ run encountered cycle probabilities whose rounded sum exceeded one.
 ```
 
 Use the skeleton to compare extension and branching with maritime pine.
-The last frame contains 153 records. Neither pine assigns botanical
-identities to the generic drawing symbols in this gallery.
+The last frame contains 153 records. Both drawing tables assign the
+`aigu101` needle to symbol 11. It appears only when a growth unit selects
+that symbol. Stems are shown as centrelines to make branching legible.
 
 ## Second cherry profile · CheryTree.fpa
 
@@ -62,15 +72,15 @@ identities to the generic drawing symbols in this gallery.
 ```
 
 This file calls the plant *merisier*. It produces 354 records at stage 4.
+Its drawing table matches the wild cherry's leaves, flowers and fruits.
 Compare against the same engine and seed with `merisier.fpa` before
 attributing any difference to the parameter files.
 
 ## Reproduce a sequence
 
 Set `folder` to your own database directory. The original files remain
-separate. The rendering code in `docs/archived_growth.jl` gives named
-leaf and leaflet productions illustrative blades with fixed aspect ratios.
-The pine plates show centrelines.
+separate. The rendering code in `docs/archived_growth.jl` uses each
+reconstructed organ's mesh for the recognized historical drawings.
 
 ```julia
 using AMAPSim

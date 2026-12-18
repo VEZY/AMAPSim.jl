@@ -71,12 +71,12 @@ include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "test_editor
 AMAPSimParameterEditorTests.run_tests()
 ```
 
-The editor looks up each organ’s drawing symbol at the physiological age of its
-growth unit. When a matching `.headeropf` sits beside the FPA, both panes use
-the same library loaded at **Open FPA**. The protected Rauh and Merisier examples
-ship without that library. Their recognized leaf symbols get schematic blades
-with the transverse spans of the corresponding historical meshes. Other organs
-and unrecognized files use tubes. The result label identifies the drawing source.
+The editor looks up each organ's drawing symbol at the physiological age of
+its growth unit. By default, the bundled Rauh and Merisier examples use the
+original leaf, flower, fruit and bud drawings available in PlantGeom.
+Stems use procedural tubes. When a matching `.headeropf` sits beside the FPA,
+both panes use that library at **Open FPA**. The result label identifies
+the drawing source.
 
 ![Rauh baseline and edited draft rendered with the historical symbol library](editor-symbols-preview.png)
 
@@ -131,10 +131,10 @@ The editable controls have explicit meanings:
 - Initial reserves are **gC**, with `0 <= limited <= abundant`.
 - Structural density is **g dry matter/cm³** and construction cost is
   **gC/g dry matter**. Demand is based on native solid-frustum dimensions.
-- Leaf width/diameter is a **dimensionless** multiplier shared by the diamond
-  used for light interception and the rendered leaf. The presets use the
-  transverse mesh span of `feulit2` for Rauh (0.30) and `feumeri` for Merisier
-  (0.378184). The model still uses an illustrative diamond and construction law.
+- **Lamina width / diameter** is a **dimensionless** ratio. Changing it
+  alters the width of the PlantGeom blade for both display and light
+  interception. The model sums the areas of the blade's triangles for
+  carbon exchange. Construction costs still use the native frustum.
 - The integer seed selects architectural randomness. Runs have **1–8 hourly
   intervals** and a final **virtual stage in (0, 2]**. Stage is not calendar age.
 
@@ -194,14 +194,20 @@ include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "test_couple
 AMAPSimCoupledGrowthTests.run_tests()
 ```
 
+### Earlier measurements with diamond blades
+
+These screenshots and pixel-size measurements document the earlier flat
+diamond approximation. Rerun the comparison with the current PlantGeom
+drawings before using the interception or carbon values.
+
 ![Merisier at virtual stage 2 with abundant and limited carbon](coupled-merisier-symbol-width-preview.png)
 
-The abundant Merisier run at seed 1 has 25 visible leaves among 71 potential
+The abundant Merisier run at seed 1 had 25 visible leaves among 71 potential
 organs, consistent with the C++ reference at stage 2. The former width setting
 of 2.0 made the illustrative blades about 5.3 times as wide as the `feumeri`
 symbol. The leaf count follows the architecture. The changing realized area
 also affects the following light and gas-exchange calculation. At the final
-interval the limited plant exposes one leaf of about 0.013 mm². The original
+interval the limited plant exposed one leaf of about 0.013 mm². The original
 2 mm radiation pixels missed it entirely. At 0.0625 and 0.03125 mm per pixel
 its absorbed PPFD was 1353 and 1356 µmol m⁻² s⁻¹, respectively. The viewer
 uses the former resolution at its default spatial scale.

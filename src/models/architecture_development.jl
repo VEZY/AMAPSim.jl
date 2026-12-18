@@ -2081,7 +2081,7 @@ function _materialize_apical_test!(
     scales = AMAPSIM_MTG_SCALES
     growth_unit_node = if plan.starts_growth_unit
         annual_shoot = _ancestor_with_symbol(bud_node, symbols.annual_shoot)
-        _add_hierarchy_node!(
+        unit = _add_hierarchy_node!(
             annual_shoot,
             context,
             symbols.growth_unit,
@@ -2097,6 +2097,11 @@ function _materialize_apical_test!(
                 SympodialPlanar=plan.growth_unit_sympody.planar,
             ),
         )
+        # Keep a lightweight drawing key for later reconstruction without a
+        # parameter set. No meshes or simulation statuses enter the topology.
+        drawing = _drawing_at_age(status.amapsim_parameters, plan.reference_age)
+        isnothing(drawing) || (unit[:DrawingName] = drawing.name)
+        unit
     else
         node = _registered_node(context, state.growth_unit_node_id)
         isnothing(node) && throw(ArgumentError("active growth unit is absent from the MTG"))

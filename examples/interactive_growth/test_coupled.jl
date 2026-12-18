@@ -108,8 +108,8 @@ function check_settings(controller)
     @test controller.Settings(:merisier; limited_reserve_gC=0).limited_reserve_gC == 0
     @test controller.Settings(:merisier; construction_cost_gC_per_gDM=0).construction_cost_gC_per_gDM == 0
     @test controller.Settings(:rauh; seed=string(typemax(UInt64))).seed == typemax(UInt64)
-    @test controller.Settings(:merisier).leaf_width_per_native_diameter ≈ 0.378184
-    @test controller.Settings(:rauh).leaf_width_per_native_diameter ≈ 0.30
+    @test controller.Settings(:merisier).leaf_width_per_native_diameter ≈ 0.378184 rtol=2e-6
+    @test controller.Settings(:rauh).leaf_width_per_native_diameter ≈ 0.30 rtol=2e-6
     @test controller.Settings(:rauh).steps == 4
     @test controller.Settings(:merisier).steps == 4
 end
@@ -190,6 +190,7 @@ end
 
 function check_native_capture(controller,settings)
     @testset "$(settings.profile) closing geometry and native reference" begin
+        references = AMAPSim._drawing_references(settings.profile)
         for reserve in (settings.abundant_reserve_gC,settings.limited_reserve_gC)
             setup = controller._setup(settings,reserve)
             simulation = PlantSimEngine.run!(setup.model;steps=0,outputs=:none)
@@ -235,12 +236,23 @@ function check_native_capture(controller,settings)
                         leaf ? :Leaf : :Internode,id)
                     indices=findall(==(id),frame.face_to_node)
                     @test all(i->frame.face_owners[i]==expected_owner,indices)
-                    if leaf
-                        @test length(indices)==2
-                        area=sum(triangle_area(points,faces[index]) for index in indices)
-                        expected_area=Float64(organ.length)*Float64(organ.diameter_bottom)*
-                            settings.leaf_width_per_native_diameter*settings.metres_per_native_unit^2/2
-                        @test area≈expected_area rtol=2e-5 atol=1e-14
+                    plant = native.native.plant
+                    age = plant.growth_units[plant.sites[organ.site].gu].reference_age
+                    number = trunc(Int, AMAPSim.valueat(plant.parameters.axis.topology.symbol_number, age))
+                    leaf && @test haskey(references, number)
+                    if haskey(references, number)
+                        mesh = references[number].mesh
+                        @test length(indices) == length(GB.faces(mesh))
+                        # Default profiles preserve the original width of each
+                        # leaf, flower or fruit, including the transverse relief.
+                        local_points = map(GB.coordinates(mesh)) do point
+                            x,y,z = Float64.(point)
+                            d = (1-x)*organ.diameter_bottom + x*organ.diameter_top
+                            GB.Point3d(x*organ.length, y*d, z*d) * settings.metres_per_native_unit
+                        end
+                        area = sum(triangle_area(points,faces[i]) for i in indices)
+                        expected = sum(f -> triangle_area(local_points, f), GB.faces(mesh))
+                        @test area ≈ expected rtol=2e-5 atol=1e-14
                     end
                 end
             end

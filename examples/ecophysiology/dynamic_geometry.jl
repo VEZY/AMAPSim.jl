@@ -6,24 +6,10 @@ import MultiScaleTreeGraph
 import PlantGeom
 import PlantSimEngine
 
-export DynamicSceneProvider, MultiPlantSceneProvider, prepare_scene, source_roots, leaf_prototype
+export DynamicSceneProvider, MultiPlantSceneProvider, prepare_scene, source_roots
 export cleanup_source_ids!
 
 const CENTIMETRES_TO_METRES = 0.01
-
-"""A small shared lamina; native Leaf dimensions scale each instance in cm."""
-function leaf_prototype()
-    reference = PlantGeom.lamina_refmesh(
-        "dynamic_native_leaf";
-        length=1.0,
-        max_width=1.0,
-        n_long=8,
-        n_half=2,
-    )
-    return PlantGeom.RefMeshPrototype(
-        reference; normalize=true, warn=false, length_axis=:x,
-    )
-end
 
 function _positive_measure(value, label)
     value isa Real && !(value isa Bool) && isfinite(value) && value > 0 ||
@@ -90,8 +76,8 @@ function _prepare_plant(
                 "expanded dimensions refer to an unknown current plant node ID",
             ))
             node = nodes[id]
-            MultiScaleTreeGraph.symbol(node) in (:Internode, :Leaf) || throw(ArgumentError(
-                "expanded dimensions may only describe native Internode or Leaf products",
+            MultiScaleTreeGraph.symbol(node) in AMAPSim._DRAWABLE_PRODUCTS || throw(ArgumentError(
+                "expanded dimensions must describe a drawable organ product",
             ))
             current isa NamedTuple && length(current) == 3 &&
                 all(name -> haskey(current, name), (:Length, :Width, :Thickness)) ||
@@ -188,8 +174,8 @@ function _prepare_scene(
 end
 
 """
-    DynamicSceneProvider(topology, parameters; dimension_provider=nothing, geometry_seed=7,
-        internode_sides=6, seed_stem_length_cm=1.0,
+    DynamicSceneProvider(topology, parameters; organ_prototypes=nothing,
+        dimension_provider=nothing, geometry_seed=7, internode_sides=6, seed_stem_length_cm=1.0,
         seed_stem_diameter_cm=0.1, domain=(-0.1, -0.1, 0.1, 0.1))
 
 Prepare the initial real radiative scene and retain a callable scene provider
@@ -197,6 +183,11 @@ for `ArchimedLightModel`. `provider(context)` rebuilds the geometry and returns
 the refreshed scene. The provider caches geometry only; biological state and
 physiology remain in AMAPSim and PlantSimEngine statuses. Its dedicated named
 geometry stream never consumes the architecture stream.
+
+AMAPSim chooses the PlantGeom organ shapes. Pass `organ_prototypes` as in
+`build_geometry!` to change them, for example
+`Dict(:Leaf => PlantGeom.organ_prototype("feucafe"; bend=15))`.
+The light solver uses the area of the resulting mesh in square metres.
 
 An optional `dimension_provider(context, exact_live_plant)` returns a dictionary
 from current runtime node IDs to `(Length=..., Width=..., Thickness=...)` in cm.
@@ -236,6 +227,7 @@ end
 function DynamicSceneProvider(
     topology,
     parameters;
+    organ_prototypes=nothing,
     dimension_provider=nothing,
     geometry_seed::Integer=7,
     internode_sides::Integer=6,
@@ -249,14 +241,13 @@ function DynamicSceneProvider(
     stem_length = _positive_measure(seed_stem_length_cm, "seed_stem_length_cm")
     stem_diameter = _positive_measure(seed_stem_diameter_cm, "seed_stem_diameter_cm")
     bounds = _domain(domain)
-    prototypes = Dict(:Leaf => leaf_prototype())
     seed = Int(geometry_seed)
     sides = Int(internode_sides)
     prepared = _prepare_scene(
-        topology, parameters, prototypes, seed, sides, stem_length, stem_diameter, bounds,
+        topology, parameters, organ_prototypes, seed, sides, stem_length, stem_diameter, bounds,
     )
     return DynamicSceneProvider(
-        topology, parameters, prototypes, dimension_provider, seed, sides, stem_length, stem_diameter,
+        topology, parameters, organ_prototypes, dimension_provider, seed, sides, stem_length, stem_diameter,
         bounds, prepared.scene, 1, prepared.seed_stem_used,
     )
 end
@@ -415,7 +406,7 @@ function _prepare_multiple(
 end
 
 """
-    MultiPlantSceneProvider(topologies, parameters; source_ids,
+    MultiPlantSceneProvider(topologies, parameters; source_ids, organ_prototypes=nothing,
         dimension_provider=nothing, geometry_seed=17,
         internode_sides=6, seed_stem_length_cm=1.0,
         seed_stem_diameter_cm=0.1, domain=(-0.1, -0.1, 0.1, 0.1))
@@ -430,6 +421,8 @@ released while an independent integer high-water mark prevents ID reuse. Only
 `source_topology_id` provenance is stamped on live nodes. These source IDs are not substitutes for runtime `ObjectId`s.
 
 `parameters` is one shared AMAPSim parameter set or one set per topology.
+An optional `organ_prototypes` dictionary applies the same PlantGeom overrides
+to all plants. Each plant retains its own organ dimensions and positions.
 Geometry has a dedicated named stream for each plant. Its cache and counters
 carry no biological model state. Collar assumptions and cm-to-m conversion
 match `DynamicSceneProvider`. Plant positions are the authored `X/Y/Z` in cm.
@@ -469,6 +462,7 @@ end
 function MultiPlantSceneProvider(
     topologies, parameters;
     source_ids,
+    organ_prototypes=nothing,
     dimension_provider=nothing,
     geometry_seed::Integer=17,
     internode_sides::Integer=6,
@@ -509,15 +503,15 @@ function MultiPlantSceneProvider(
     stem_length = _positive_measure(seed_stem_length_cm, "seed_stem_length_cm")
     stem_diameter = _positive_measure(seed_stem_diameter_cm, "seed_stem_diameter_cm")
     bounds = _domain(domain)
-    prototypes = Dict(:Leaf => leaf_prototype())
     seed = Int(geometry_seed)
     sides = Int(internode_sides)
     highwaters = _source_id_highwaters(ids)
     prepared = _prepare_multiple(
-        plants, params, ids, highwaters, prototypes, seed, sides, stem_length, stem_diameter, bounds,
+        plants, params, ids, highwaters, organ_prototypes, seed, sides, stem_length, stem_diameter, bounds,
     )
     return MultiPlantSceneProvider(
-        plants, params, ids, highwaters, prototypes, dimension_provider, seed, sides, stem_length, stem_diameter,
+        plants, params, ids, highwaters, organ_prototypes, dimension_provider, seed, sides,
+        stem_length, stem_diameter,
         bounds, prepared.scene, 1, prepared.seed_stem_used,
     )
 end

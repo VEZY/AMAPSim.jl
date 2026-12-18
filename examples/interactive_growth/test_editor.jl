@@ -62,7 +62,10 @@ function run_tests(; live=true, profiles=(:rauh, :merisier))
                     @test !symbols.complete
                     vertices = GB.coordinates(symbols.refs[leaf_id].mesh)
                     @test maximum(p -> p[3], vertices) - minimum(p -> p[3], vertices) ≈ width rtol=1e-6
-                    @test all(p -> iszero(p[2]), vertices)
+                    @test symbols.refs[leaf_id].name == (profile === :rauh ? "feulit2" : "feumeri")
+                    @test any(p -> !iszero(p[2]), vertices)
+                    @test symbols.refs[5].name == (profile === :rauh ? "fleu101" : "fleumeri")
+                    profile === :merisier && @test symbols.refs[9].name == "frumeri"
                     original_length = copy(baseline.parameters.axis.geometry.initial_organ_length.values)
                     original_diameter = copy(baseline.parameters.axis.geometry.initial_organ_diameter.values)
                     Editor.set_draft!(state; length_scale="1.1", diameter_scale="0.9")

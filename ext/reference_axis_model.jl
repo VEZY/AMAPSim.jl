@@ -300,7 +300,7 @@ function _axis_read_project(text::AbstractString)
     r = AMAPSim._read_reference_axis_project(IOBuffer(text))
     profile = if isnothing(r.drawing_profile)
         get(DEMO_SYMBOLS, r.parameters.source.sha256, nothing)
-    elseif r.drawing_profile in ("rauh", "merisier")
+    elseif r.drawing_profile in string.(keys(AMAPSim._DRAWINGS))
         Symbol(r.drawing_profile)
     else
         throw(ArgumentError("Unrecognised drawing profile in workshop project."))

@@ -45,10 +45,11 @@ multipliers can use the current growth-unit age.
    divergence from the parent tangent. Phyllotaxy rotates successive
    insertions around the bearer. For opposite pairs, measure within-pair
    phase separately from rotation between pairs.
-2. In **Organs**, inspect the drawing symbol at age **601**. Change symbol 4
-   to 3, save the assignment and compare the blade outlines. A matched
-   `.headeropf` supplies reference meshes. With no library the workshop
-   offers schematic shapes for known profiles.
+2. In **Organs**, inspect the drawing symbol at age **601**. On the example
+   wild cherry, change symbol 4 (`feumeri2`) to 3 (`feumeri1`), save the
+   assignment and compare the blade outlines. The workshop uses PlantGeom's
+   drawings for the bundled cherry and Rauh models. Opening an FPA with a
+   matching `.headeropf` selects that file's drawings instead.
 3. For a new species photograph a flat blade beside a scale, trace half-width
    at several fractions of blade length, and measure petiole length, curvature
    and roll separately. Compare projected area against measured area.

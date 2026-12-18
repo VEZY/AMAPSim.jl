@@ -12,16 +12,18 @@ for the distinction between architectural strategy and species-specific form.
 
 ## Look for the first flowers
 
-Open the [reference mesh library](meshes.md) and search for `mod_Rauh` in the historical collection to compare the drawings.
+Open the [reference mesh library](meshes.md) and search for `mod_Rauh`
+to compare the drawings.
 
 Move the slider from stage 1 to 1.167. Five pale flowers appear on the
 lower branches. The `inflo` production uses drawing symbol 5 (`fleu101`).
 Its width scales the entire flower. The stalk spans just 7.5% of that width.
-Symbol 6 (`feulit2`) sets the width of the green leaf blades.
+PlantGeom supplies the green blade `feulit2` (symbol 6). It spans 0.30
+across the drawing, so a diameter parameter of 30 cm gives a 9 cm blade.
 
 At stage 4, the historical LP64 replay of `mod_Rauh.fpa` with seed 1
 has 2,129 active organs. The gallery draws 1,652 stem segments, 318
-schematic blades and 159 floral symbols. Each five-petalled symbol
+leaf blades and 159 floral symbols. Each five-petalled symbol
 represents one simulated `inflo` organ.
 
 Use the [cherry replay script](cherry.md) with `mod_Rauh.fpa` and stage

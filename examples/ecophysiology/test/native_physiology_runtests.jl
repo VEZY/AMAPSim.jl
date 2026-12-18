@@ -9,6 +9,7 @@ using PlantBiophysics
 using PlantMeteo
 using PlantSimEngine
 import PlantGeom
+using LinearAlgebra
 
 const ROOT = pkgdir(AMAPSim)
 include(joinpath(ROOT, "dev", "native", "native.jl"))
@@ -38,13 +39,13 @@ function forcing(; par=(450.0, 450.0, 0.0, 450.0), increment=0.5)
 end
 
 function setup(profile; ids=(:tree,), reserve=32.0,
-    par=(450.0,450.0,0.0,450.0), increment=0.5)
+    par=(450.0,450.0,0.0,450.0), increment=0.5, width=nothing)
     leaf_name = getproperty(PROFILES, profile).leaf
     plants = Tuple(Adapter.NativePlant(id, input(profile); seed=1,
         product_symbols=Dict(leaf_name=>:Leaf)) for id in ids)
     positions = Dict(ObjectId(id)=>(0.15*(i-1),0.0,0.0) for (i,id) in pairs(ids))
     surface = Physiology.NativeSurfaceGeometry(metres_per_native_unit=0.0001,
-        leaf_width_per_native_diameter=2.0,
+        leaf_width_per_native_diameter=width,
         domain=(-0.1,-0.1,0.35,0.2), plant_positions_m=positions)
     options = LightOptions(turtle_sectors=8, all_in_turtle=true,
         pixel_size=0.002, scattering=false, toricity=false,
@@ -96,9 +97,33 @@ function opening_records(model)
     return copy(scene.radiation_records)
 end
 
-function check_profile(profile; reserve=32.0)
+# Independent area calculation in drawing coordinates. Rigid placement and
+# the LineTree axis permutation preserve areas. The width override is relative
+# to the profile's main blade and applies to the tapered tips as well.
+function expected_leaf_area(profile, plant, organ, width)
+    gb = PlantGeom.GeometryBasics
+    age = plant.growth_units[plant.sites[organ.site].gu].reference_age
+    id = trunc(Int, AMAPSim.valueat(plant.parameters.axis.topology.symbol_number, age))
+    name = profile === :rauh ? Dict(6=>"feulit2")[id] :
+        Dict(2=>"feumeri", 3=>"feumeri1", 4=>"feumeri2")[id]
+    primary = PlantGeom.reference_mesh(profile === :rauh ? "feulit2" : "feumeri")
+    ylo, yhi = extrema(p -> Float64(p[2]), gb.coordinates(primary.mesh))
+    mesh = PlantGeom.reference_mesh(name).mesh
+    vertices = map(gb.coordinates(mesh)) do p
+        x,y,z = Float64.(p)
+        d = (1-x) * organ.diameter_bottom + x * organ.diameter_top
+        scale = isnothing(width) ? d : width * d / (yhi-ylo)
+        gb.Point3d(x*organ.length, y*scale, z*scale) * 0.0001
+    end
+    return sum(gb.faces(mesh)) do f
+        a,b,c = (vertices[Int(i)] for i in f)
+        norm(cross(b-a, c-a)) / 2
+    end
+end
+
+function check_profile(profile; reserve=32.0, width=nothing)
     @testset "Real native light/photosynthesis/growth: $profile reserve=$reserve" begin
-        result = setup(profile;reserve)
+        result = setup(profile;reserve,width)
         model = result.model
         reference = Native.NativeModel(input(profile);seed=1)
         simulation = nothing
@@ -111,7 +136,8 @@ function check_profile(profile; reserve=32.0)
                 state=Adapter.native_state(model,:tree)
                 organ=state.native.plant.organs[Int(object.id.value[3])]
                 (;length=organ.length,top=organ.diameter_top,bottom=organ.diameter_bottom,
-                    base=organ.base,tip=organ.tip,accepted_status=object.status)
+                    base=organ.base,tip=organ.tip,accepted_status=object.status,
+                    area=expected_leaf_area(profile,state.native.plant,organ,width))
             end for object in model_objects(model;scale=:Leaf))
             simulation = step==1 ? PlantSimEngine.run!(model;steps=1,outputs=:none) :
                 (step!(simulation);simulation)
@@ -144,10 +170,7 @@ function check_profile(profile; reserve=32.0)
                 @test record.diameter_top == prior.top
                 @test record.diameter_bottom == prior.bottom
                 @test record.base == prior.base && record.tip == prior.tip
-                # Independent analytic diamond area, with the single explicit
-                # native-to-metre conversion applied to both diagonals.
-                @test record.area_m2 ≈ Float64(prior.length)*Float64(prior.bottom)*
-                    2.0*(0.0001)^2/2 rtol=1e-6
+                @test record.area_m2 ≈ prior.area rtol=2e-6
                 # An opening leaf may naturally disappear during closing
                 # development. Its retained owning Status still contains the
                 # exchange accepted before that lifecycle removal.
@@ -389,8 +412,8 @@ function run_checks()
     check_surface_units_and_signed_integration()
     check_profile(:merisier)
     check_profile(:rauh)
-    check_profile(:merisier;reserve=1.0e-8)
-    check_profile(:rauh;reserve=1.0e-8)
+    check_profile(:merisier;reserve=1.0e-8,width=2.0)
+    check_profile(:rauh;reserve=1.0e-8,width=2.0)
     check_two_plant_ownership_and_cut()
     check_failed_exchange_guard()
 end

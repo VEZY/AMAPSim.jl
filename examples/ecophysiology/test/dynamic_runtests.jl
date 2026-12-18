@@ -1,4 +1,5 @@
 using AMAPSim, PlantSimEngine, PlantBiophysics, Test
+import MultiScaleTreeGraph, PlantGeom
 include(joinpath(@__DIR__, "..", "dynamic_growth.jl"))
 using Serialization
 
@@ -276,6 +277,30 @@ end
         take!(buffer)
     end
     @test rng_bytes(coupled_plant.rng) == rng_bytes(legacy_plant.rng)
+
+    @testset "PlantGeom drawings reach the radiative scene in metres" begin
+        # Reuse the architecture-only plant to test both shapes on one exact owner.
+        gb = PlantGeom.GeometryBasics
+        leaf_object = first(model_objects(legacy; scale=:Leaf))
+        leaf = source_node(legacy, leaf_object)
+        leaf_id = MultiScaleTreeGraph.node_id(leaf)
+        coffee = PlantGeom.organ_prototype("feucafe"; bend=15)
+        for (name, overrides) in (("broadleaf", nothing), ("feucafe", Dict(:Leaf => coffee)))
+            scene = E.DynamicLightGeometry.prepare_scene(
+                legacy_topology, E.synthetic_parameters(); organ_prototypes=overrides,
+            )
+            @test source_node(legacy, leaf_object) === leaf
+            @test leaf[:geometry].ref_mesh.name == name
+            id = only(k for (k, owner) in PlantGeom.source_owners(scene)
+                if owner !== nothing && owner.source_node_id == leaf_id)
+            placed = MultiScaleTreeGraph.get_node(scene.mtg, id)
+            cm = PlantGeom.refmesh_to_mesh(leaf)
+            metres = PlantGeom.refmesh_to_mesh(placed)
+            @test count(==(id), scene.face2node) == length(gb.faces(cm))
+            @test gb.faces(metres) == gb.faces(cm)
+            @test gb.coordinates(metres) ≈ [0.01 .* p for p in gb.coordinates(cm)] rtol=1e-5
+        end
+    end
 end
 
 

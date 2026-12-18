@@ -84,14 +84,14 @@ function _axis_frames(parameters, stages, seed; compare_sites=false)
         frame = StageSkeleton()
         unspecified = BearingStep[]
         rows = AMAPSim.geometry_table(topology)
-        organ_nodes = AMAPSim.traverse(root, identity; symbol=[:Internode, :Leaf], type=typeof(root))
+        organ_nodes = AMAPSim.traverse(root, identity; symbol=collect(AMAPSim._DRAWABLE_PRODUCTS), type=typeof(root))
         organs = Dict(AMAPSim.node_id(n) => n for n in organ_nodes)
         for row in rows
             push!(frame.points, Makie.Point3f(row.base_x, row.base_y, row.base_z),
                 Makie.Point3f(row.tip_x, row.tip_y, row.tip_z))
             push!(frame.production, origin[row.axis_id])
             organ = organs[row.organ_id]
-            rank = row.organ_symbol === :Leaf ? AMAPSim._internode_axis_index_value(organ) : row.axis_internode_index
+            rank = AMAPSim._internode_axis_index_value(organ)
             age = ages[row.axis_id]
             gu_age = AMAPSim._geometry_reference_age(organ, age - 1)
             symbol_age = trunc(Int, gu_age) + 1
@@ -371,9 +371,9 @@ function _simulation_panel(session, draft, source, selected_production, errors, 
             p = frame.placements[i]
             picked_symbol[] = p.symbol_id
             lib = _workshop_shape_library(d)
-            _, leaf = _organ_shape(lib, d.product_symbols, frame, i)
-            name = leaf ? "Leaf" : "Internode"
-            transverse = leaf ? "transverse scale" : "diameter"
+            kind = _workshop_kind(lib, d.product_symbols, frame, i)
+            name = uppercasefirst(String(kind))
+            transverse = kind === :internode ? "diameter" : "transverse scale"
             cm(x) = string(round(Float64(x); sigdigits=6), " cm")
             length_cm = sqrt(sum(abs2, frame.points[2i] - frame.points[2i-1]))
             path = isempty(frame.segment_sites) ? nothing : frame.segment_sites[i]

@@ -261,9 +261,10 @@ that hierarchy are components of phytomeres and axes; optional modular
 containers such as growth cycles may occur between them. They are not one flat
 organ chain. The bridge therefore creates a temporary organ-only MTG view:
 successor internodes use `:<`, and the first internode of a lateral axis uses
-`:+` from its bearer internode. PlantGeom performs the placement in radians and
-returns procedural `ExtrudedTubeGeometry` objects, which are copied back onto
-the original internodes.
+`:+` from its bearer internode. PlantGeom uses radians for placement and
+returns procedural `ExtrudedTubeGeometry` objects for stems. A historical
+internode can also carry a [leaf, flower or fruit drawing](meshes.md).
+AMAPSim copies the resulting geometry back onto the original nodes.
 
 ```julia
 topology = build_initial_topology(

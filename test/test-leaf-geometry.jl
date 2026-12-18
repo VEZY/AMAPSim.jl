@@ -176,13 +176,14 @@
     @test leaf[:CustomGeometryAttribute] === custom_payload
     @test leaf[:BaseDiameterRatio] == 1.0
     @test leaf[:OrganKind] === :leaf
-    @test leaf[:GeometryPrototype] === :Internode
+    @test leaf[:GeometryPrototype] === :Leaf
     @test leaf[:SourceNodeID] == node_id(leaf)
-    @test leaf[:geometry] isa PlantGeom.ExtrudedTubeGeometry
+    @test leaf[:geometry].ref_mesh.name == "broadleaf"
+    @test only(filter(r -> r.organ_id == node_id(leaf), geometry_table(topology))).geometric_length ≈ leaf[:Length]
 
     @test_throws ArgumentError build_geometry!(
         topology;
-        organ_prototypes=Dict(:Flower => leaf_prototype),
+        organ_prototypes=Dict(:Unknown => leaf_prototype),
     )
 
     nature_two = build_initial_topology(runtime_scaffold=false)
@@ -194,6 +195,55 @@
     @test nature_two.internode[:OrganKind] === :wood
     @test nature_two.internode[:GeometryPrototype] === :Internode
     @test nature_two.internode[:geometry] isa PlantGeom.ExtrudedTubeGeometry
+end
+
+@testitem "Explicit Flower and Fruit products use replaceable PlantGeom defaults" setup=[
+    BotanicalArchitectureFixtures,
+] begin
+    using MultiScaleTreeGraph
+    import PlantGeom
+    using PlantSimEngine
+
+    parsed = BotanicalArchitectureFixtures.parameters(
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=1.0,
+    )
+    @test isnothing(AMAPSim._drawing_profile(parsed))
+    for (role, kind, name, replacement) in (
+        (:Flower, :flower, "blossom", "fleumeri"),
+        (:Fruit, :fruit, "berry", "frumeri"),
+    )
+        parameters = BotanicalArchitectureFixtures.with_organ_symbol(parsed, role)
+        topology = build_initial_topology(parameters)
+        model = build_model(topology; development_increment=0.5, parameters, seed=61)
+        run!(model; outputs=:none)
+        run!(model; outputs=:none)
+        organ = source_node(model, only(model_objects(model; scale=role)))
+        status = model_status(model, organ)
+        build_geometry!(topology)
+        @test organ[:GeometryPrototype] === role
+        @test organ[:OrganKind] === kind
+        @test organ[:geometry].ref_mesh.name == name
+        @test !isempty(PlantGeom.GeometryBasics.faces(PlantGeom.geometry_to_mesh(organ[:geometry])))
+        row = only(r for r in geometry_table(topology) if r.organ_id == node_id(organ))
+        @test row.organ_symbol === role
+        @test row.organ_kind === kind
+        @test isnothing(row.axis_internode_index)
+        @test row.geometric_length ≈ organ[:Length]
+
+        prototype = PlantGeom.organ_prototype(replacement)
+        build_geometry!(topology; organ_prototypes=Dict(role => prototype))
+        @test organ[:geometry].ref_mesh === prototype.ref_mesh
+        @test model_status(model, organ) === status
+        @test symbol(organ) === role
+        organ[:OrganState] = :abscised
+        build_geometry!(topology)
+        @test isnothing(get(node_attributes(organ), :geometry, nothing))
+        @test all(r -> r.organ_id != node_id(organ), geometry_table(topology))
+    end
 end
 
 @testitem "Direct Leaf cleanup is bounded to the requested Plant" setup=[

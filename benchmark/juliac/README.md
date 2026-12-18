@@ -12,7 +12,7 @@ For a new safe native build use Julia 1.13.4, matching
 Use a writable checkout. The build project is
 `benchmark/juliac/Project.toml`; the application project is `app/Project.toml`.
 Both pin PSE `8df0ec97686893a883be5d156ee848938c97518d` and PlantGeom
-`aba36634aa3854427c8dd3faf092f869b693d617`. The build project selects stock
+`098f623d6d3cce341eea724cbb8af5310eea01d3`. The build project selects stock
 JuliaC 0.3.12. Resolve each project in its own Kaimon session before loading it:
 
 ```julia

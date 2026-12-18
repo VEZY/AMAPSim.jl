@@ -28,25 +28,22 @@ function _organ_placement(parameters, node, row, symbol_age)
     return OrganPlacement(row.base_width, row.top_width, direction..., id)
 end
 
-function _stem_prototype(n=10)
-    points = [Makie.Point3f(x, cospi(2k/n)/2, sinpi(2k/n)/2) for x in (0,1) for k in 0:n-1]
-    faces = _ShapeGB.GLTriangleFace[]
-    for i in 1:n
-        j = mod1(i+1, n)
-        push!(faces, (i,j,n+i), (j,n+j,n+i))
-    end
-    for i in 2:n-1
-        push!(faces, (1,i+1,i), (n+1,n+i,n+i+1))
-    end
-    return _ShapeGB.Mesh(points, faces)
-end
+# Build the generic templates once. The organ's two transverse measurements
+# supply the taper during placement, just as for historical drawing symbols.
+const _WORKSHOP_STEM = PlantGeom.extrude_tube_mesh([(0., 0., 0.), (1., 0., 0.)];
+    n_sides=10, torsion=false, cap_ends=true)
+const _WORKSHOP_GENERIC = (
+    # Generic PlantGeom blades use Y for the secondary axis. Convert once
+    # to the drawing table convention before applying the common placement.
+    leaf=AMAPSim._linetree_reference(
+        PlantGeom.reference_mesh(:broadleaf; length=1.0, width=1.0)).mesh,
+    flower=PlantGeom.reference_mesh(:blossom).mesh,
+    fruit=PlantGeom.reference_mesh(:berry).mesh,
+)
 
-const _WORKSHOP_STEM = _stem_prototype()
-# A unit-wide, flat blade only for an explicitly declared leaf with no
-# drawing symbol. The width is the organ's own tapered transverse dimension.
-const _WORKSHOP_BLADE = _ShapeGB.Mesh(
-    Makie.Point3f[(0,0,0), (.4,-.5,0), (1,0,0), (.4,.5,0)],
-    _ShapeGB.GLTriangleFace[(1,2,4), (2,3,4)])
+const _WORKSHOP_COLORS = (leaf="#228b22", flower="#f5c6cb", fruit="#ae2735",
+    bud="#82953a", internode="#a0522d")
+const _WORKSHOP_MATERIALS = map(Makie.to_color, _WORKSHOP_COLORS)
 
 function _place_shape!(points, faces, owners, prototype, origin, tip, data, organ)
     offset = length(points)
@@ -75,17 +72,25 @@ function _edited_organ_shape(shape, appearance)
     return _ShapeGB.Mesh(points, _ShapeGB.faces(shape))
 end
 
+function _workshop_kind(library, roles, frame, i)
+    id = frame.placements[i].symbol_id
+    role = get(roles, frame.production[i], frame.sources[i].symbol)
+    kind = get(AMAPSim._PRODUCT_KINDS, role, :wood)
+    # As in reconstruction, an explicit botanical role can override the
+    # default drawing. A library supplied with the project stays authoritative.
+    !library.complete && kind !== :wood && return kind
+    return get(library.kinds, id, kind === :wood ? :internode : kind)
+end
+
 function _organ_shape(library, roles, frame, i, edited=nothing)
     id = frame.placements[i].symbol_id
-    role = get(roles, frame.production[i], frame.sources[i].symbol == :Leaf ? :Leaf : nothing)
-    leaf = id in library.leaf_ids || role === :Leaf
-    shape = get(library.meshes, id, nothing)
-    if isnothing(shape)
-        if leaf
-            shape = _WORKSHOP_BLADE
-        elseif !library.complete && id in library.stem_ids
-            shape = _WORKSHOP_STEM
-        end
+    kind = _workshop_kind(library, roles, frame, i)
+    shape = if library.complete || get(library.kinds, id, nothing) === kind
+        get(library.meshes, id, nothing)
+    elseif kind === :internode && id in library.stem_ids
+        _WORKSHOP_STEM
+    else
+        get(_WORKSHOP_GENERIC, kind, nothing)
     end
     if !isnothing(shape) && !isnothing(edited) && !isnothing(_appearances(library)) &&
             haskey(library.appearances, id)
@@ -93,7 +98,7 @@ function _organ_shape(library, roles, frame, i, edited=nothing)
             _edited_organ_shape(shape, library.appearances[id])
         end
     end
-    return shape, leaf
+    return shape, kind
 end
 
 # Fit every requested stage once. The envelope of a tapered local bounding box
@@ -131,9 +136,10 @@ function _organ_surfaces(frame, library, roles; show_leaves=true, preview=nothin
     missing_ids = Set{Int}()
     schematic = 0
     edited = Dict{Tuple{Int,_ShapeGB.Mesh},_ShapeGB.Mesh}()
-    base_colors = fill(Makie.to_color(:sienna), length(frame.production))
+    base_colors = fill(_WORKSHOP_MATERIALS.internode, length(frame.production))
     for (i, p) in pairs(frame.placements)
-        shape, leaves[i] = _organ_shape(library, roles, frame, i, edited)
+        shape, kind = _organ_shape(library, roles, frame, i, edited)
+        leaves[i] = kind === :leaf
         appearance = isnothing(_appearances(library)) ? DEFAULT_ORGAN_APPEARANCE :
             get(library.appearances, p.symbol_id, DEFAULT_ORGAN_APPEARANCE)
         if !isnothing(preview) && preview.index == i
@@ -141,8 +147,8 @@ function _organ_surfaces(frame, library, roles; show_leaves=true, preview=nothin
             prototype, _ = _organ_shape(library, roles, frame, i)
             isnothing(prototype) || (shape = _edited_organ_shape(prototype, appearance))
         end
-        base_colors[i] = Makie.to_color(isempty(appearance.color) ?
-            (leaves[i] ? :forestgreen : :sienna) : appearance.color)
+        base_colors[i] = isempty(appearance.color) ? _WORKSHOP_MATERIALS[kind] :
+            Makie.to_color(appearance.color)
         !show_leaves && leaves[i] && continue
         if isnothing(shape)
             push!(missing_ids, p.symbol_id)
@@ -153,7 +159,7 @@ function _organ_surfaces(frame, library, roles; show_leaves=true, preview=nothin
             lines[i] = true
             continue
         end
-        schematic += shape === _WORKSHOP_BLADE
+        schematic += !library.complete && kind !== :internode && get(library.kinds, p.symbol_id, nothing) !== kind
         _place_shape!(points, faces, owners, shape, frame.points[2i-1], frame.points[2i], p, i)
     end
     return (; mesh=_ShapeGB.Mesh(points, faces), owners, lines, leaves, missing_ids, schematic, base_colors)
@@ -202,7 +208,7 @@ function _surface_view(axis)
         missing = sort!(collect(surface[].missing_ids))
         parts = [library_label[]]
         isempty(missing) || push!(parts, "Unbound symbol IDs shown as lines: " * join(missing, ", "))
-        surface[].schematic == 0 || push!(parts, "Schematic leaf blades: $(surface[].schematic)")
+        surface[].schematic == 0 || push!(parts, "Generic PlantGeom organs: $(surface[].schematic)")
         if !show_leaves
             n = count(surface[].leaves)
             push!(parts, n == 1 ? "1 leaf segment hidden in the view. Counts include it." :

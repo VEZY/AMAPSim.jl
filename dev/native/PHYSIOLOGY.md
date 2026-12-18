@@ -79,10 +79,13 @@ whole-PSE rollback; completed model state cannot be treated as an untouched step
 
 FPA native product roles alone do not establish a lamina area. This example
 explicitly maps Rauh's `feuille` and Merisier's `feuilles` product to Leaf, then
-renders a diamond lamina whose width is a supplied multiple of the realized
-native diameter. The conversion from native coordinates to metres and plant
-positions in metres are explicit inputs. The represented mesh surface is the
-area basis for both radiation and assimilation.
+places the PlantGeom drawings of leaves, flowers and fruits in their native
+frames. The original drawing and taper set the width by default. Supply
+`leaf_width_per_native_diameter` to rescale the main blade while preserving
+relative widths across leaf stages. A flower can intercept light without
+acquiring a photosynthesis model. The conversion from native coordinates to
+metres and plant positions in metres are explicit inputs. The area for both
+radiation and assimilation is the sum of the realized leaf triangles.
 
 The demonstration demand law still estimates structural dry mass from the
 native solid-frustum dimensions. It does not derive calibrated leaf mass or

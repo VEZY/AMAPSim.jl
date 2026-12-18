@@ -2,31 +2,20 @@
 # botanical owner and pose computed by AMAPSim for each drawn organ.
 include(joinpath(@__DIR__, "..", "..", "ext", "shared", "fpa_drawing_library.jl"))
 
-# LineTree writes the symbol columns as main, normal, secondary. PlantGeom's
-# local pose is main, secondary, normal. Swap the transverse coordinates once
-# per prototype and retain its authored front under that reflection.
-function preview_reference(ref)
-    points = [GB.Point3d(x, z, y) for (x, y, z) in GB.coordinates(ref.mesh)]
-    faces = [GB.GLTriangleFace(face[1], face[3], face[2]) for face in GB.faces(ref.mesh)]
-    return PlantGeom.RefMesh(ref.name, GB.Mesh(points, faces), ref.material)
-end
-
 function preview_symbols(parameters)
     companion = splitext(parameters.source.path)[1] * ".headeropf"
     if isfile(companion)
         refs = read_fpa_shapes(read(companion))
-        return (; refs=Dict(id => preview_reference(ref) for (id, ref) in refs),
+        return (; refs=Dict(id => AMAPSim._linetree_reference(ref) for (id, ref) in refs),
             label=basename(companion), complete=true)
     end
     profile = get(DEMO_SYMBOLS, parameters.source.sha256, nothing)
     if isnothing(profile)
-        return (; refs=Dict{Int,PlantGeom.RefMesh}(), label="generic organ tubes", complete=false)
+        return (; refs=Dict{Int,PlantGeom.RefMesh}(), label="PlantGeom organ geometry", complete=false)
     end
-    # The profiles distributed without their drawing library get a schematic
-    # blade. Use the reviewed FPA symbol IDs; Nature 2 also occurs in flowers.
-    refs = Dict(id => preview_reference(PlantGeom.lamina_refmesh("schematic blade";
-        length=1.0, max_width=width, n_long=8, n_half=2)) for (id, width) in demo_leaf_widths(profile))
-    return (; refs, label="schematic leaf blades and organ tubes", complete=false)
+    refs = Dict(id => AMAPSim._linetree_reference(ref)
+                for (id, ref) in AMAPSim._drawing_references(profile))
+    return (; refs, label="PlantGeom · AMAPSim drawings", complete=false)
 end
 
 function dress_preview!(nodes, parameters, symbols)
@@ -48,7 +37,10 @@ function dress_preview!(nodes, parameters, symbols)
             symbols.complete && throw(ArgumentError("FPA requests missing shape $id in $(symbols.label)"))
             continue
         end
-        tube = node[:geometry]
+        # Reviewed profiles already have their drawing from build_geometry!.
+        # A local user library always takes priority over that choice.
+        geometry = node[:geometry]
+        !symbols.complete && node[:GeometryPrototype] === Symbol(ref.name) && continue
         len = Float64(node[:Length])
         top = Float64(node[:Width])
         bottom = top * Float64(node[:BaseDiameterRatio])
@@ -62,7 +54,7 @@ function dress_preview!(nodes, parameters, symbols)
             end
         end
         node[:geometry] = PlantGeom.PointMappedGeometry(ref, warp;
-            transformation=tube.transformation)
+            transformation=geometry.transformation)
     end
     return counts
 end

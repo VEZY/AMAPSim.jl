@@ -331,18 +331,12 @@ end
 function _axis_geometry_products(axis)
     organ_is_active(axis) || return Node[]
     candidates = if symbol(axis) == AMAPSIM_MTG_SYMBOLS.axis
-        _axis_owned_nodes(axis, (
-            AMAPSIM_MTG_SYMBOLS.internode,
-            AMAPSIM_MTG_SYMBOLS.leaf,
-            AMAPSIM_MTG_SYMBOLS.phytomer,
-        ))
+        _axis_owned_nodes(axis, (_DRAWABLE_PRODUCTS..., AMAPSIM_MTG_SYMBOLS.phytomer))
     else
         # Retain the former validation of non-axis scopes, including the
         # missing-ancestor error for an orphan drawable organ.
         filter(traverse(axis, identity)) do node
-            symbol(node) in (AMAPSIM_MTG_SYMBOLS.internode,
-                AMAPSIM_MTG_SYMBOLS.leaf,
-                AMAPSIM_MTG_SYMBOLS.phytomer) || return false
+            symbol(node) in (_DRAWABLE_PRODUCTS..., AMAPSIM_MTG_SYMBOLS.phytomer) || return false
             return _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis
         end
     end
@@ -373,26 +367,29 @@ function _axis_geometry_products(axis)
     return products
 end
 
-function _geometry_owner_contract(geometry_owner, organ_prototypes)
+function _geometry_owner_contract(geometry_owner, organ_prototypes, prototypes, parameters, unit)
     if _leaf_geometry_scar(geometry_owner)
         return (organ_kind=:leaf, geometry_symbol=:AbscisedLeafFrame)
     end
     owner_symbol = symbol(geometry_owner)
-    organ_kind = if owner_symbol == AMAPSIM_MTG_SYMBOLS.internode
-        :wood
-    elseif owner_symbol == AMAPSIM_MTG_SYMBOLS.leaf
-        :leaf
-    else
-        throw(ArgumentError(
-            "geometry owner $(node_id(geometry_owner)) must be an Internode or Leaf",
-        ))
-    end
-    geometry_symbol = if owner_symbol == AMAPSIM_MTG_SYMBOLS.leaf &&
-                         organ_prototypes !== nothing &&
-                         haskey(organ_prototypes, AMAPSIM_MTG_SYMBOLS.leaf)
-        AMAPSIM_MTG_SYMBOLS.leaf
-    else
-        AMAPSIM_MTG_SYMBOLS.internode
+    organ_kind = _PRODUCT_KINDS[owner_symbol]
+    drawing = _product_drawing(parameters, unit)
+    geometry_symbol = owner_symbol
+    # A legacy Internode can carry any drawing. Explicit botanical roles
+    # take priority when the FPA drawing describes a different organ.
+    if drawing !== nothing && (owner_symbol === :Internode || organ_kind === drawing.kind)
+        role = _SHAPE_KEYS[drawing.kind]
+        if organ_prototypes !== nothing && haskey(organ_prototypes, role)
+            geometry_symbol = role
+        else
+            geometry_symbol = Symbol(drawing.name)
+            get!(prototypes, geometry_symbol) do
+                _drawing_prototype(drawing.name)
+            end
+        end
+    elseif !haskey(prototypes, owner_symbol)
+        shape = owner_symbol === :Leaf ? :broadleaf : owner_symbol === :Flower ? :blossom : :berry
+        prototypes[owner_symbol] = PlantGeom.organ_prototype(shape)
     end
     return (; organ_kind, geometry_symbol)
 end
@@ -411,8 +408,8 @@ function _geometry_prototypes(
         organ_symbol isa Symbol || throw(ArgumentError(
             "organ prototype keys must be symbols",
         ))
-        organ_symbol in (:Internode, :Leaf) || throw(ArgumentError(
-            "organ prototype key $organ_symbol is unsupported; use :Internode or :Leaf",
+        organ_symbol in (_DRAWABLE_PRODUCTS..., :Bud) || throw(ArgumentError(
+            "unsupported prototype $organ_symbol. Use :Internode, :Leaf, :Flower, :Fruit or :Bud",
         ))
         prototype isa PlantGeom.AbstractMeshPrototype || throw(ArgumentError(
             "prototype for $organ_symbol must be a PlantGeom.AbstractMeshPrototype",
@@ -441,10 +438,7 @@ end
 function _clear_inactive_geometry!(scope)
     changed = false
     for node in traverse(scope, identity)
-        symbol(node) in (
-            AMAPSIM_MTG_SYMBOLS.internode,
-            AMAPSIM_MTG_SYMBOLS.leaf,
-        ) || continue
+        symbol(node) in _DRAWABLE_PRODUCTS || continue
         axis = _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis)
         active = organ_is_active(node) &&
                  (axis === nothing || organ_is_active(axis))
@@ -2035,6 +2029,7 @@ function _build_geometry_view(
         (Schema="AMAPSim.jl geometry view",),
     )
     source_nodes = traverse(scope, identity)
+    prototypes = _geometry_prototypes(internode_sides, cap_ends, organ_prototypes)
     axes = filter(source_nodes) do node
         symbol(node) == AMAPSIM_MTG_SYMBOLS.axis
     end
@@ -2108,6 +2103,9 @@ function _build_geometry_view(
                 owner_contract = _geometry_owner_contract(
                     source_organ,
                     organ_prototypes,
+                    prototypes,
+                    parameters,
+                    growth_unit_owner[source_organ],
                 )
                 organ_kind = owner_contract.organ_kind
                 geometry_symbol = owner_contract.geometry_symbol
@@ -2329,6 +2327,11 @@ function _build_geometry_view(
                     "computed internode base-diameter ratio must be finite",
                 ))
                 attributes[:BaseDiameterRatio] = base_ratio
+                # Both transverse axes of a LineTree drawing are expressed
+                # in local diameters, even when a tissue thickness is known.
+                if haskey(_DRAWING_NAMES, geometry_symbol)
+                    attributes[:Thickness] = current_width
+                end
                 attributes[:OrganKind] = organ_kind
                 # A removed Leaf contributes only a frame/length anchor. An
                 # unmatched view symbol lets PlantGeom propagate that frame
@@ -2473,11 +2476,6 @@ function _build_geometry_view(
         ))
     end
 
-    prototypes = _geometry_prototypes(
-        internode_sides,
-        cap_ends,
-        organ_prototypes,
-    )
     source_bending_hook = if parameters === nothing
         _stored_gravity_bending_hook
     else
@@ -2542,8 +2540,8 @@ end
                     rng=Xoshiro(0), policy=StandardSampling(), parameters=nothing,
                     light_direction=nothing, organ_prototypes=nothing)
 
-Build PlantGeom geometry for every realized AMAPSim woody internode and native
-leaf below `plant`. The simulation's multiscale botanical hierarchy is left
+Build PlantGeom geometry for the active internodes, leaves, flowers and fruits
+below `plant`. The simulation's multiscale botanical hierarchy is left
 unchanged. AMAPSim creates a temporary organ-only MTG view, delegates placement
 and mesh construction to PlantGeom, then copies each resulting geometry object
 to its botanical owner. A native `Leaf` owns its dimensions, lifecycle state,
@@ -2554,15 +2552,16 @@ initialization internodes marked `RuntimeScaffold=true` retain their topology
 and truncated-node attributes but are excluded because the legacy AMAPSim seed
 contains no developed internode geometry.
 
-Pass an `organ_prototypes` dictionary to opt into organ-specific geometry.
-The supported keys are `:Internode` and `:Leaf`. When a `:Leaf` prototype is
-provided, a native leaf is represented as `:Leaf` in the temporary view and
-reconstructed directly from that prototype. For example, use
+PlantGeom supplies a tube for wood, a broadleaf for a Leaf, a blossom for a
+Flower and a berry for a Fruit. Recognized Rauh, cherry, beech, coconut and
+pine files select the original drawing for each growth unit. Their botanical
+owners and PlantSimEngine scales stay unchanged.
+
+Pass `organ_prototypes` to replace individual shapes by role (`:Internode`,
+`:Leaf`, `:Flower`, `:Fruit`, or a drawing of a `:Bud`). For example, use
 `Dict(:Leaf => PlantGeom.organ_prototype(:broadleaf; bend=15))` to give
-each leaf a blade that bends 15 degrees along its midrib. PlantGeom uses
-the dimensions and orientation of each organ. Omitting the dictionary
-preserves the historical tube fallback while the native Leaf remains the
-geometry owner.
+each leaf a blade that bends 15 degrees along its midrib. The other
+organs keep their defaults. Developmental buds remain structural nodes.
 
 The current validated slice applies length, top and basal diameter, branch
 insertion angle, phyllotaxy, and sympodial deviation in radians. Negative

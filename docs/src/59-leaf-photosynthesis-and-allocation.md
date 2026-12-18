@@ -209,10 +209,17 @@ radiative-to-botanical area conversion.
 | `A` | Accepted net assimilation per that same surface, in μmol CO₂ m⁻² s⁻¹ |
 | `carbon_step_gC` | Signed net carbon exchange of one leaf over one interval, in gC |
 
-Geometry is materialized in the radiative copy and converted from centimetres
-to metres once at the scene boundary. A botanical leaf-area estimate remains a
-separate quantity; it is not substituted for the surface used to normalize
-radiation. Projected area is also a different quantity.
+The scene provider uses the same [PlantGeom shapes](meshes.md) as
+`build_geometry!`. It converts the radiative copy from centimetres to metres
+once at the scene boundary. ArchimedLight sums the areas of the triangles
+in the resulting mesh. Projected area and botanical leaf-area estimates
+remain separate quantities.
+
+To try a different blade, pass
+`organ_prototypes=Dict(:Leaf => PlantGeom.organ_prototype(:broadleaf; bend=15))`
+when constructing `DynamicSceneProvider` or `MultiPlantSceneProvider`. A
+change in shape can alter both the surface area and the light intercepted by
+neighbouring organs. Rerun the light calculation before comparing carbon gains.
 
 The PAR conversion uses `4.57` μmol photons per joule of PAR as an explicit
 spectral approximation. It is a tutorial assumption. `A` is bound from the
@@ -339,13 +346,16 @@ only(last(rauh_limited.frames).plants)
 only(last(merisier_limited.frames).plants)
 ```
 
-The FPA bytes and all numeric parameter groups remain unchanged. The example
-adds one explicit botanical role: Rauh production 3, named `feuille`, or
-Merisier production 2, named `feuilles`, realizes native `Leaf` products. This
-annotation is exposed in `mapping`, alongside `raw_parameters` and the effective
-`parameters`. It does not reinterpret every production of Nature 2 as a leaf.
-Rauh's production 2, `inflo`, retains its generic historical carrier; this
-example assigns it no inflorescence physiology.
+Compare the [Rauh](rauh.md) and [wild cherry](cherry.md) leaves in the
+gallery. The light scene uses the same PlantGeom drawings, including
+`feulit2` for Rauh and `feumeri2` for the young cherry. Rauh's `inflo`
+production carries a flower mesh (`fleu101`) and keeps its historical
+internode role. It casts shade without running leaf gas exchange.
+
+Only Rauh production 3 (`feuille`) or Merisier production 2 (`feuilles`)
+receives the explicit `Leaf` role. You can inspect this choice in `mapping`,
+alongside `raw_parameters` and the effective `parameters`. The FPA bytes and
+all numeric parameter groups remain unchanged.
 
 Each forcing row lasts one physical hour and advances the virtual
 developmental coordinate by `0.5`: `1.5 / 3` for Rauh and `2.0 / 4` for
@@ -364,15 +374,17 @@ Under carbon limitation, the relevant checks are organ-wise deferral, unique
 intention/payment keys and the signed carbon balance at every interval;
 equality with the unrestricted architecture RNG is not promised.
 
-The two limited cases exercise different carbon outcomes. Rauh has one active
-leaf during intervals 2 and 3; its native pruning removes that leaf at the end
-of interval 3. Its net leaf exchange is negative, with about `0.00498` gC paid
-from the reserve. This demonstrates signed accounting through physiology and
-pruning, without claiming that photosynthesis finances its growth. In the
-Merisier case, positive net exchange funds further construction: cumulative
-construction reaches `0.001825` gC, above the `0.0002875` gC initial reserve,
-while some organ intentions are deferred. Neither outcome is a prediction of
-these plants under field conditions.
+In each final frame, compare `construction_gC` with the initial reserve.
+If construction costs exceed that reserve, net carbon uptake has funded
+additional growth. Check `deferred_attempts` to see whether some organs
+still had to wait for funding. Negative leaf exchange also draws on the
+reserve. The outcome depends on the chosen geometry and forcing.
+
+In the separate `native_growth.jl` example, `NativeSurfaceGeometry` also
+uses the original drawing for each recognized organ. Leave
+`leaf_width_per_native_diameter` unset to preserve the drawing's transverse
+span. Set a ratio to test a different blade width. The light and carbon
+calculations use the area of the resulting triangles in square metres.
 
 ## Two plants with overlapping source identifiers
 
@@ -468,9 +480,10 @@ The deployment fraction rises linearly from `birth_fraction` to one:
 f(t)=f_{birth}+(1-f_{birth})\min(t/T,1).
 ```
 
-Each potential dimension is multiplied by `cbrt(f)`. The planar leaf's surface
-area therefore varies as `f^(2/3)`. A tapered stem attached to a predecessor
-at a different expansion stage need not follow that area ratio.
+Each potential dimension is multiplied by `cbrt(f)`. For a uniformly scaled
+leaf, each triangle's area therefore varies as `f^(2/3)`. A tapered stem
+attached to a predecessor at a different expansion stage need not follow
+that area ratio.
 The fraction is an authored deployment
 coordinate; it is not dry mass or tissue carbon inferred from a leaf mesh.
 This isotropic rule is a kinematic prototype, not calibrated expansion

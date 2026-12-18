@@ -176,6 +176,7 @@ end
         live_node = source_node(result.model, leaf.object_id)
         @test MultiScaleTreeGraph.node_id(live_node) == leaf.runtime_node_id
         @test result.provider.source_ids[index][live_node] == leaf.source_node_id
+        @test live_node[:geometry].ref_mesh.name == "broadleaf"
     end
 
     cache = getproperty(result.light_kernel, :runtime_cache)

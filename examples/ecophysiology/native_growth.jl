@@ -61,14 +61,14 @@ end
 """
     scenario(profile=:merisier; initial_reserve_gC=1.0, kwargs...)
 
-Native development, explicit diamond laminae, ArchimedLight and atmospheric
+Native development, PlantGeom organ meshes, ArchimedLight and atmospheric
 FvCB/Medlyn exchange. All default scientific coefficients are demonstration
 values. The density law describes a solid native frustum, independently of
 the thin display/radiative lamina; neither is a calibrated species allometry.
 """
 function scenario(profile=:merisier; id=:tree, seed=1, steps=4, horizon=2.0,
     par=450.0, duration_seconds=3600.0, initial_reserve_gC=1.0,
-    metres_per_native_unit=0.0001, leaf_width_per_native_diameter=2.0,
+    metres_per_native_unit=0.0001, leaf_width_per_native_diameter=nothing,
     density_gDM_per_cm3=0.5, construction_cost_gC_per_gDM=0.5,
     radiation_pixel_size=0.002, applications=())
     weather = forcing(; steps, horizon, par, duration_seconds)

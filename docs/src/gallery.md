@@ -1,11 +1,16 @@
 # Compare growing plants
 
-Explore individual organs in the [reference mesh library](meshes.md).
-
 Watch the timing of the first laterals, the spacing between successive
 tiers and the appearance of the leaves. Each sequence uses a fixed camera.
 Scale and virtual time differ between sequences. Use **Play** or drag
 the stage control. Each frame comes from a simulation.
+
+Rauh, wild cherry and the [historical collection](collection.md) use the
+original organ drawings from the [PlantGeom reference mesh library](meshes.md)
+where a drawing table is available. AMAPSim scales and orients each mesh.
+Credit for the drawings goes to AMAP (CIRAD), AMAPSim symbol
+library, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Coffee uses the [blade fitted for its teaching model](53-coffee-growth-and-geometry.md).
 
 ```@raw html
 <div class="plates">

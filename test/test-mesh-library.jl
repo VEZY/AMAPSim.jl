@@ -13,6 +13,99 @@
     end
 end
 
+@testitem "Original FPA drawings survive PlantSimEngine reconstruction and topology replay" begin
+    using MultiScaleTreeGraph
+    import PlantGeom
+    gb = PlantGeom.GeometryBasics
+    # In the original .dta files the same number has different meanings in
+    # different profiles. Woody symbols are generated procedurally.
+    cases = (
+        ("mod_Rauh.fpa", :rauh, 5:6, ["fleu101", "feulit2"],
+            (Internode=136, fleu101=5, feulit2=54)),
+        ("merisier.fpa", :merisier, 2:11,
+            ["feumeri", "feumeri1", "feumeri2", "fleumeri", "fleumeri1", "fleumeri2",
+             "fleumeri3", "frumeri", "frumeri1", "apexpisum"],
+            (Internode=46, feumeri2=25)),
+    )
+    for (filename, profile, ids, names, expected) in cases
+        path = joinpath(@__DIR__, "fixtures", "native_originals", filename)
+        result = generate_plant(path; stage=2, seed=1, outputs=:none)
+        @test AMAPSim._drawing_profile(result.parameters) === profile
+        refs = AMAPSim._drawing_references(profile)
+        @test sort!(collect(keys(refs))) == collect(ids)
+        @test [refs[id].name for id in ids] == names
+
+        build_geometry!(result)
+        rows = geometry_table(result)
+        nodes = Dict(node_id(n) => n for n in traverse(result.topology.plant, identity))
+        organs = [nodes[row.organ_id] for row in rows]
+        prototypes = [n[:GeometryPrototype] for n in organs]
+        @test length(rows) == sum(values(expected))
+        @test all(r -> r.organ_symbol === :Internode && r.organ_kind === :wood, rows)
+        @test all(r -> isapprox(r.geometric_length, r.model_length; atol=1e-8), rows)
+        for (name, number) in pairs(expected)
+            group = organs[prototypes .== name]
+            @test length(group) == number
+            if name === :Internode
+                @test all(n -> n[:geometry] isa PlantGeom.ExtrudedTubeGeometry, group)
+                continue
+            end
+            ref = first(group)[:geometry].ref_mesh
+            @test ref.name == String(name)
+            @test all(n -> n[:geometry].ref_mesh === ref, group)
+            # LineTree stores the normal before the secondary axis. Swapping
+            # them also reverses the winding of every authored triangle.
+            raw = PlantGeom.reference_mesh(name).mesh
+            @test gb.coordinates(ref.mesh) == [gb.Point3d(x,z,y) for (x,y,z) in gb.coordinates(raw)]
+            @test Tuple.(gb.faces(ref.mesh)) == [(f[1],f[3],f[2]) for f in gb.faces(raw)]
+        end
+
+        # A topology has only its growth-unit drawing names for replay.
+        build_geometry!(result.topology)
+        @test [n[:GeometryPrototype] for n in organs] == prototypes
+        if profile === :rauh
+            mktempdir() do directory
+                opf = joinpath(directory, "rauh.opf")
+                write_plant(opf, result)
+                restored = read_plant(opf)
+                @test count(PlantGeom.has_geometry, traverse(restored, identity)) == length(rows)
+                # The MTG carries no mesh buffers. The saved growth-unit keys
+                # must suffice to pick the same drawings after reloading.
+                mtg = joinpath(directory, "rauh.mtg")
+                write_plant(mtg, result)
+                replay = read_plant(mtg)
+                build_geometry!(replay)
+                keys = [n[:GeometryPrototype] for n in traverse(replay, identity)
+                        if PlantGeom.has_geometry(n)]
+                @test count(==(:feulit2), keys) == expected.feulit2
+                @test count(==(:fleu101), keys) == expected.fleu101
+            end
+            blade = PlantGeom.organ_prototype(:cereal)
+            build_geometry!(result; organ_prototypes=Dict(:Leaf => blade))
+            @test all(n -> n[:geometry].ref_mesh === blade.ref_mesh, organs[prototypes .== :feulit2])
+            @test all(n -> n[:geometry].ref_mesh.name == "fleu101", organs[prototypes .== :fleu101])
+        end
+    end
+end
+
+@testitem "Archive drawing tables resolve in the pinned PlantGeom catalogue" begin
+    import PlantGeom
+    @test AMAPSim._drawing_references(:pine)[11].name == "aigu101"
+    @test AMAPSim._drawing_references(:fagus)[2].name == "feuipopulus"
+    palm = AMAPSim._drawing_references(:coco)
+    @test [palm[id].name for id in 2:11] == [
+        "rachcoco", "debfcocog", "milfcocog", "finfcocog",
+        "debfcocod", "milfcocod", "finfcocod", "coconut", "coconut", "mifg003",
+    ]
+    @test isempty(AMAPSim._drawing_references(nothing))
+    for profile in unique(values(AMAPSim._DRAWING_PROFILES))
+        for (_, drawing) in AMAPSim._drawing_symbols(profile)
+            @test AMAPSim._DRAWING_NAMES[Symbol(drawing.name)] == drawing
+            @test !isempty(PlantGeom.GeometryBasics.faces(PlantGeom.reference_mesh(drawing.name).mesh))
+        end
+    end
+end
+
 @testitem "PlantGeom SMB reader preserves point order and triangle winding" begin
     using TOML
     import PlantGeom

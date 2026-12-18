@@ -274,10 +274,7 @@ function _validate_opf_geometry(root::Node)
     geometric_inactive_organs = Int[]
     for node in traverse(root, identity)
         node_symbol = symbol(node)
-        node_symbol in (
-            AMAPSIM_MTG_SYMBOLS.internode,
-            AMAPSIM_MTG_SYMBOLS.leaf,
-        ) || continue
+        node_symbol in _DRAWABLE_PRODUCTS || continue
         if node_symbol == AMAPSIM_MTG_SYMBOLS.internode &&
            _is_runtime_scaffold(node)
             PlantGeom.has_geometry(node) && push!(geometric_scaffolds, node_id(node))

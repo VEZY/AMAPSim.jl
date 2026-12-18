@@ -7,6 +7,7 @@ architecture and construction follow that interval's signed carbon exchange.
 """
 module NativeAMAPPhysiology
 
+import AMAPSim
 import ..NativeAMAP as Native
 import ..NativeAMAPPSE as Adapter
 import PlantSimEngine as PSE
@@ -40,29 +41,29 @@ end
 
 """
     NativeSurfaceGeometry(; metres_per_native_unit,
-        leaf_width_per_native_diameter, domain, plant_positions_m, internode_sides=6)
+        leaf_width_per_native_diameter=nothing, domain, plant_positions_m, internode_sides=6)
 
-Explicit radiative hypothesis: a native Leaf is represented by one flat diamond
-with length equal to its realized native length and maximum width equal to its
-realized bottom diameter times `leaf_width_per_native_diameter`. Its one-mesh
-surface area is the reference surface for light and FvCB. This is an authored
-lamina conversion, not inferred from the FPA or a leaf biomass calibration.
-Non-leaf organs are capped polygonal frusta. All geometry is converted once to
+Use the PlantGeom drawings associated with a reviewed FPA. Other leaf,
+flower and fruit products use the corresponding generic PlantGeom shapes.
+Set `leaf_width_per_native_diameter` to rescale the profile's main leaf
+width while retaining the proportions between its different leaf drawings.
+The actual triangulated surface is the area basis for light and FvCB.
+Stems are capped polygonal frusta. All geometry is converted once to
 metres and translated by each typed plant identity's supplied position.
 Zero-dimensional organs have no radiative surface and no carbon exchange.
 """
 struct NativeSurfaceGeometry
     metres_per_native_unit::Float64
-    leaf_width_per_native_diameter::Float64
+    leaf_width_per_native_diameter::Union{Nothing,Float64}
     domain::NTuple{4,Float64}
     plant_positions_m::Dict{PSE.ObjectId,NTuple{3,Float64}}
     internode_sides::Int
 end
 function NativeSurfaceGeometry(; metres_per_native_unit,
-    leaf_width_per_native_diameter, domain, plant_positions_m,
+    leaf_width_per_native_diameter=nothing, domain, plant_positions_m,
     internode_sides::Integer=6)
     unit = _finite(metres_per_native_unit, "metres_per_native_unit"; positive=true)
-    width = _finite(leaf_width_per_native_diameter,
+    width = isnothing(leaf_width_per_native_diameter) ? nothing : _finite(leaf_width_per_native_diameter,
         "leaf_width_per_native_diameter"; positive=true)
     length(domain) == 4 || throw(ArgumentError("domain requires four metre bounds"))
     bounds = Tuple(_finite(x, "domain bound") for x in domain)
@@ -83,36 +84,54 @@ end
 
 _add(a, b) = ntuple(i -> a[i] + b[i], 3)
 _scale(a, x) = ntuple(i -> Float64(a[i]) * x, 3)
-_dot(a, b) = sum(a[i] * b[i] for i in 1:3)
-function _unit(a)
-    norm = sqrt(_dot(a, a))
-    norm > 0 && isfinite(norm) || throw(ArgumentError("invalid native frame"))
-    return _scale(a, inv(norm))
-end
 
-function _lamina_mesh(organ, surface, origin)
-    along = _unit(organ.frame[1])
-    transverse = _unit(ntuple(i -> organ.frame[2][i] -
-        _dot(organ.frame[2], along) * along[i], 3))
-    base = _add(origin, _scale(organ.base, surface.metres_per_native_unit))
-    length = Float64(organ.length) * surface.metres_per_native_unit
-    width = Float64(organ.diameter_bottom) * surface.metres_per_native_unit *
-        surface.leaf_width_per_native_diameter
-    midpoint = _add(base, _scale(along, length / 2))
-    points = GB.Point3d[GB.Point3d(base...),
-        GB.Point3d(_add(midpoint, _scale(transverse, width / 2))...),
-        GB.Point3d(_add(base, _scale(along, length))...),
-        GB.Point3d(_add(midpoint, _scale(transverse, -width / 2))...)]
-    return GB.Mesh(points, GB.TriangleFace{Int}[(1, 2, 3), (1, 3, 4)])
-end
-
-function _organ_geometry(organ, leaf, surface, origin)
-    if leaf
-        return PG.Geometry(ref_mesh=PG.RefMesh("native_lamina", _lamina_mesh(organ,
-            surface, origin)))
+# One shared reference per drawing and simulation. The point map closes over
+# the committed pose and dimensions only, never a mutable native organ.
+function _organ_drawing(model, plant, organ, product, profile)
+    age = plant.growth_units[plant.sites[organ.site].gu].reference_age
+    drawing = AMAPSim._drawing_at_age(plant.parameters, age, profile)
+    if drawing !== nothing && (product === :Internode || product === AMAPSim._SHAPE_KEYS[drawing.kind])
+        return get!(model.drawings, drawing.name) do
+            ref = AMAPSim._linetree_reference(PG.reference_mesh(drawing.name))
+            width = model.surface.leaf_width_per_native_diameter
+            factor = drawing.kind === :leaf && !isnothing(width) ?
+                width / AMAPSim._drawing_width(profile) : 1.0
+            (ref, factor)
+        end
     end
-    base = _add(origin, _scale(organ.base, surface.metres_per_native_unit))
-    tip = _add(origin, _scale(organ.tip, surface.metres_per_native_unit))
+    product in (:Leaf, :Flower, :Fruit) || return nothing
+    shape = product === :Leaf ? :broadleaf : product === :Flower ? :blossom : :berry
+    return get!(model.drawings, String(shape)) do
+        if product === :Leaf
+            width = something(model.surface.leaf_width_per_native_diameter, 1.0)
+            return (PG.reference_mesh(:broadleaf; length=1.0, width), 1.0)
+        end
+        ref = PG.reference_mesh(shape)
+        vertices = GB.coordinates(ref.mesh)
+        xlo, xhi = extrema(p -> Float64(p[1]), vertices)
+        ylo, yhi = extrema(p -> Float64(p[2]), vertices)
+        points = [GB.Point3d(x/(xhi-xlo), y/(yhi-ylo), z/(xhi-xlo)) for (x,y,z) in vertices]
+        (PG.RefMesh(ref.name, GB.Mesh(points, GB.faces(ref.mesh)), ref.material), 1.0)
+    end
+end
+
+function _organ_geometry(organ, drawing, surface, origin)
+    unit = surface.metres_per_native_unit
+    base = _add(origin, _scale(organ.base, unit))
+    tip = _add(origin, _scale(organ.tip, unit))
+    if drawing !== nothing
+        ref, factor = drawing
+        secondary, normal = organ.frame[2], organ.frame[3]
+        bottom = Float64(organ.diameter_bottom) * unit * factor
+        top = Float64(organ.diameter_top) * unit * factor
+        function place(point)
+            x, y, z = point
+            diameter = bottom + x * (top - bottom)
+            return GB.Point3d(ntuple(i -> base[i] + x * (tip[i] - base[i]) +
+                diameter * (y * secondary[i] + z * normal[i]), 3))
+        end
+        return PG.PointMappedGeometry(ref, place)
+    end
     return PG.ExtrudedTubeGeometry([base, tip]; n_sides=surface.internode_sides,
         radius=1.0,
         radii=[Float64(organ.diameter_bottom), Float64(organ.diameter_top)] .*
@@ -126,12 +145,14 @@ mutable struct NativeRadiation{S,O,M} <: AbstractNative_RadiationModel
     options::O
     optical_models::M
     par_energy_to_photon::Float64
+    drawings::Dict{String,Tuple{PG.RefMesh,Float64}}
     last_scene::Any
     simulation::Any
 end
 function NativeRadiation(surface, options, optical_models; par_energy_to_photon)
     conversion = _finite(par_energy_to_photon, "par_energy_to_photon"; positive=true)
-    return NativeRadiation(surface, options, optical_models, conversion, nothing, nothing)
+    return NativeRadiation(surface, options, optical_models, conversion,
+        Dict{String,Tuple{PG.RefMesh,Float64}}(), nothing, nothing)
 end
 PSE.inputs_(::NativeRadiation) = (native_states=PSE.Required(AbstractVector),)
 PSE.environment_inputs_(::NativeRadiation) = (duration_seconds=0.0,
@@ -195,7 +216,9 @@ function _prepare_scene(model::NativeRadiation, states)
         origin === nothing && throw(ArgumentError("missing plant position $(state.plant_id)"))
         root = MTG.Node(1, MTG.NodeMTG(:/, :Plant, 1, 1), Dict{Symbol,Any}())
         instances[instance] = state.plant_id
-        for (id, organ) in enumerate(state.native.plant.organs)
+        plant = state.native.plant
+        profile = AMAPSim._drawing_profile(plant.parameters)
+        for (id, organ) in enumerate(plant.organs)
             organ.active || continue
             organ.length > 0 && max(organ.diameter_bottom, organ.diameter_top) > 0 || continue
             symbol = Adapter._product_symbol(state, organ)
@@ -203,7 +226,8 @@ function _prepare_scene(model::NativeRadiation, states)
             leaf && organ.diameter_bottom <= 0 && continue
             child = MTG.Node(id + 1, root, MTG.NodeMTG(:+, leaf ? :Leaf : :Internode,
                 id, 2), Dict{Symbol,Any}(:native_organ_id => id))
-            child[:geometry] = _organ_geometry(organ, leaf, model.surface, origin)
+            drawing = _organ_drawing(model, plant, organ, symbol, profile)
+            child[:geometry] = _organ_geometry(organ, drawing, model.surface, origin)
             child[:type] = leaf ? "Leaf" : "Internode"
             if leaf
                 push!(records, (plant_id=state.plant_id, organ_id=id,

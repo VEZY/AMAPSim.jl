@@ -9,8 +9,9 @@ where a leaf bends, then try **Wind** while you adjust the angles.
 ```
 
 **Copy Julia** gives you the expression to run after `using PlantGeom`.
-**Save OBJ** exports the same static pose in local coordinates. Wind
-animates the preview only.
+**Save OBJ** exports the same static pose in local coordinates. Use
+**Save GLB** to take the pose and its skeleton, when available, into a 3D
+editor. Wind animates the preview only.
 
 The AMAPSim symbol library, AMAP (CIRAD), is distributed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The gallery
@@ -53,6 +54,16 @@ that produced it is unknown. Some drawings omit the rachis or leave gaps
 at the attachments. Thin lines bridge those gaps in the parametric
 preview only. The Julia mesh and OBJ keep the original triangles.
 
+To correct a guide, choose **Edit skeleton**, move the stations and try
+**Test bend**. **Apply skeleton** saves a local copy in your browser.
+Use **Save JSON** to reuse your changes in an AMAPSim simulation. With the
+file saved beside your script, you can replace only the leaves on a tree.
+
+```julia
+blade = organ_prototype("feujaca"; skeleton="feujaca.skeleton.json", bend=15)
+build_geometry!(tree; organ_prototypes=Dict(:Leaf => blade))
+```
+
 ## Give a shoot a shape
 
 AMAPSim determines which organs grow, where they attach and how large they
@@ -70,6 +81,13 @@ stem = shoot.internode[:geometry]
 This uses `organ_prototype(:internode; n_sides=8, cap_ends=true)`. The shape
 of the cross section becomes smoother as you increase `internode_sides`.
 The botanical dimensions stay the same.
+
+When your model creates a `:Leaf`, `:Flower` or `:Fruit`, `build_geometry!`
+uses PlantGeom's `:broadleaf`, `:blossom` or `:berry` by default. The bundled
+Rauh and wild cherry models supply more specific drawings. The historical
+[collection](collection.md) also has mappings for the coconut palm, beech,
+two pines and a second cherry profile. An explicit
+`organ_prototypes` entry takes priority for that role.
 
 ## Try a different leaf
 
@@ -152,10 +170,35 @@ mesh_catalogue(; species="Wild cherry")
 flower = reference_mesh("fleu101")
 ```
 
-`build_geometry!` accepts `:Leaf` and `:Internode` prototypes. Inspecting a
-flower drawing does not create a flowering rule. For a raw FPA file,
-identify the leaf-producing rules first as in the
-[coffee model](53-coffee-growth-and-geometry.md). See
-[Give organs shape](shape.md) for measurements. The **Reference mesh library**
-section of `docs/README.md` in your AMAPSim checkout explains how to compare the drawings
-with the original C++ reader.
+AMAPSim recognizes the reviewed FPA files by their SHA-256 digest. Renaming
+a file preserves its match. A new file with the same name can use entirely
+different drawing numbers. For a recognized file, each growth unit's
+physiological age selects a drawing number from the FPA curve.
+
+The original LineTree convention gives each vertex a position along the
+organ (`x` times its length), along the normal (`y` times the local
+diameter) and along the secondary axis (`z` times that diameter). The
+diameter varies linearly from base to tip. For instance, `feulit2` spans
+0.30 across the drawing, giving a 9 cm blade at a constant 30 cm diameter.
+If you explicitly supply `organ_prototype("feulit2")`, PlantGeom instead
+fits the blade's full span to the node's `Width`.
+
+Try replacing just the flowers on the same simulated tree. The first OPF
+uses `fleu101` and the second uses PlantGeom's generic blossom. The leaves
+keep their `feulit2` drawing.
+
+```julia
+using AMAPSim, PlantGeom
+path = joinpath(pkgdir(AMAPSim), "test", "fixtures", "native_originals", "mod_Rauh.fpa")
+tree = generate_plant(path; stage=2, seed=1, outputs=:none)
+build_geometry!(tree)
+write_plant("rauh.opf", tree)
+build_geometry!(tree; organ_prototypes=Dict(:Flower => organ_prototype(:blossom)))
+write_plant("rauh-blossom.opf", tree)
+```
+
+The historical product still appears as an `:Internode` in the graph.
+Changing its drawing leaves the branching rules and physiological role
+intact. For a new species, [identify the leaf-producing rules](53-coffee-growth-and-geometry.md)
+and [measure the organs](shape.md). The **Reference mesh library** section
+of `docs/README.md` explains how to compare drawings with the C++ reader.

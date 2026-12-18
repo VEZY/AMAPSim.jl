@@ -22,46 +22,61 @@ struct WorkshopDrawing
     name::String
     meshes::Dict{Int,PlantGeom.GeometryBasics.Mesh}
     symbol_names::Dict{Int,String}
-    leaf_ids::Set{Int}
+    kinds::Dict{Int,Symbol}
     appearances::Dict{Int,OrganAppearance}
+end
+
+# These two original headers label some drawings as internodes, including
+# the Rauh flower and leaf and the cherry apex. Their IDs are local to the
+# header. A user-supplied library may assign the same IDs to other drawings.
+const _WORKSHOP_HEADERS = Dict(
+    "21681dc5f83e91615092089498dc74d2dd276fbd628e36e8f17b3ed50a4c3aa1" => :rauh,
+    "0bda095d9770e763b11172dbde44cd386fd4be2ef4cfd983cc769ea804a3b1b9" => :merisier,
+)
+
+function _header_kind(name)
+    key = lowercase(strip(name))
+    key in ("internode", "entrenoeud", "entrenœud") && return :internode
+    key in ("leaf", "leaves", "blade", "feuille", "feuilles") && return :leaf
+    key in ("flower", "flowers", "fleur", "fleurs") && return :flower
+    key in ("fruit", "fruits") && return :fruit
+    key in ("bud", "buds", "bourgeon", "bourgeons") && return :bud
+    return nothing
 end
 
 function WorkshopDrawing(profile; header=nothing, name="")
     meshes = Dict{Int,PlantGeom.GeometryBasics.Mesh}()
     names = Dict{Int,String}()
-    leaves = Set{Int}()
-    if !isnothing(header)
+    kinds = Dict{Int,Symbol}()
+    if isnothing(header)
+        catalogue = profile
+        for (id, ref) in AMAPSim._drawing_references(profile)
+            meshes[id] = ref.mesh
+        end
+    else
+        catalogue = get(_WORKSHOP_HEADERS, bytes2hex(AMAPSim.sha256(header)), nothing)
         for (id, ref) in read_fpa_shapes(header)
             meshes[id] = ref.mesh
             names[id] = ref.name
-            if lowercase(strip(ref.name)) in ("leaf", "leaves", "blade", "feuille", "feuilles")
-                push!(leaves, id)
-            end
-        end
-        # Rauh labels every shape as an internode, but shape 6 references its
-        # feulit2 blade mesh. Bind this correction only to that reviewed catalog.
-        if bytes2hex(AMAPSim.sha256(header)) == "21681dc5f83e91615092089498dc74d2dd276fbd628e36e8f17b3ed50a4c3aa1"
-            push!(leaves, 6)
-        end
-    else
-        for (id, width) in demo_leaf_widths(profile)
-            meshes[id] = PlantGeom.lamina_refmesh("schematic blade"; length=1.0,
-                max_width=width, n_long=8, n_half=2).mesh
-            push!(leaves, id)
-            names[id] = "Schematic leaf blade"
+            kind = _header_kind(ref.name)
+            isnothing(kind) || (kinds[id] = kind)
         end
     end
-    return WorkshopDrawing(profile, header, name, meshes, names, leaves, Dict{Int,OrganAppearance}())
+    for (id, drawing) in AMAPSim._drawing_symbols(catalogue)
+        kinds[id] = drawing.kind
+        names[id] = "$(uppercasefirst(String(drawing.kind))) · $(drawing.name)"
+    end
+    return WorkshopDrawing(profile, header, name, meshes, names, kinds, Dict{Int,OrganAppearance}())
 end
 
 function _workshop_shape_library(draft)
     drawing = draft.drawing
     complete = !isnothing(drawing.header)
     label = complete ? drawing.name : isempty(drawing.meshes) ?
-        "Generic organ geometry" : "Schematic leaf blades from the FPA drawing profile"
+        "PlantGeom organ geometry" : "PlantGeom · AMAPSim symbol library, AMAP (CIRAD) · CC BY 4.0"
     # Rauh reuses the same stem mesh for its first four graphical symbols.
     stem_ids = !complete && drawing.profile === :rauh ? (1, 2, 3, 4) : (1,)
-    return (; drawing.meshes, drawing.leaf_ids, drawing.appearances, stem_ids, label, complete)
+    return (; drawing.meshes, drawing.kinds, drawing.appearances, stem_ids, label, complete)
 end
 
 _with_drawing(d, drawing) = AxisDraft(d.bytes, d.filename, d.parameters, d.labels,
@@ -88,5 +103,5 @@ function _set_organ_appearance(draft, id, appearance)
         overrides[id] = appearance
     end
     return _with_drawing(draft, WorkshopDrawing(drawing.profile, drawing.header, drawing.name,
-        drawing.meshes, drawing.symbol_names, drawing.leaf_ids, overrides))
+        drawing.meshes, drawing.symbol_names, drawing.kinds, overrides))
 end

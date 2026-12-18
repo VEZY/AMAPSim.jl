@@ -7,8 +7,12 @@
 Follow the lower branches first. Move between stages 2 and 3 to find the
 new lateral shoots. At stage 6 the seed-1 historical run has 637 axes and
 2,334 organs. Axes also carry lateral products, so this is not a count of
-woody branches. The animation uses schematic curved blades scaled from
-the drawing symbols.
+woody branches.
+
+At stage 2, all 25 leaves use `feumeri2`, drawing number 4 in this model.
+Search for `merisier` in the [PlantGeom library](meshes.md) to compare it
+with `feumeri` and `feumeri1`. The drawing number at each growth unit's
+physiological age determines which blade appears.
 
 ## Repeat a branching experiment
 

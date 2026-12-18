@@ -20,15 +20,15 @@
     @test all(==(1), shape.owners)
     # Independent reference radii in the transverse plane, at both ends.
     for (x, radius) in [(2, 2), (12, 1)]
-        ring = filter(v -> v[1] == x, gb.coordinates(shape.mesh))
-        @test length(ring) == 10
-        @test all(v -> hypot(v[2]-3, v[3]-5) ≈ radius, ring)
+        radii = [hypot(v[2]-3, v[3]-5) for v in gb.coordinates(shape.mesh) if v[1] == x]
+        @test count(r -> isapprox(r, radius; rtol=1e-5), radii) == 10
+        @test count(r -> r < 1e-6, radii) == 1 # cap centre
     end
     # A named drawing shape uses its original LineTree basis. An off-plane
     # reference point exercises both transverse directions and the taper.
     symbol = gb.Mesh(makie.Point3f[(0, 0, 0), (1, 0, 0), (.5, .25, .125)],
         gb.GLTriangleFace[(1, 2, 3)])
-    custom = (; meshes=Dict(1=>symbol), leaf_ids=Set([1]), complete=true)
+    custom = (; meshes=Dict(1=>symbol), kinds=Dict(1=>:leaf), complete=true)
     custom_surface = ext._organ_surfaces(frame, custom, draft.product_symbols)
     @test gb.coordinates(custom_surface.mesh)[3] ≈ makie.Point3f(7, 3.375, 5.75)
     @test Tuple(Base.to_index.(first(gb.faces(custom_surface.mesh)))) == (1, 3, 2)
@@ -37,10 +37,23 @@
     hinted = ext._organ_surfaces(frame, library, leaf_draft.product_symbols)
     @test hinted.leaves == [false, true, false]
     @test hinted.schematic == 1
-    @test count(==(2), hinted.owners) == 4
+    generic = ext.PlantGeom.reference_mesh(:broadleaf; length=1.0, width=1.0).mesh
+    @test count(==(2), hinted.owners) == length(gb.coordinates(generic))
+    expected = [makie.Point3f(2+10x, 3+8y, 5+8z) for (x,y,z) in gb.coordinates(generic)]
+    @test gb.coordinates(hinted.mesh)[hinted.owners .== 2] ≈ expected
+    @test ext._organ_surfaces(frame, custom, leaf_draft.product_symbols).missing_ids == Set([77])
+    for (role, name) in ((:Flower, :blossom), (:Fruit, :berry))
+        declared = ext._axis_set_role(draft, 1, role)
+        surface = ext._organ_surfaces(frame, library, declared.product_symbols; show_leaves=false)
+        @test !any(surface.leaves)
+        @test isempty(surface.missing_ids)
+        ref = ext.PlantGeom.reference_mesh(name)
+        @test count(==(2), surface.owners) == length(gb.coordinates(ref.mesh))
+    end
     lower, upper = ext._organ_view_bounds((([frame], leaf_draft),))
     @test all(v -> all(lower .<= v .<= upper), gb.coordinates(hinted.mesh))
-    @test lower[3] <= 1 && upper[3] >= 9
+    # The 8 cm blade spans the secondary axis (Y), centred on Y = 3.
+    @test lower[2] <= -1 && upper[2] >= 7
     groups = ext._segment_groups(frame, 1, [])
     for face in gb.faces(hinted.mesh)
         @test allequal(hinted.owners[Base.to_index.(collect(face))])
@@ -64,6 +77,9 @@
     fpa = joinpath(pkgdir(AMAPSim), "test", "fixtures", "native_originals", "merisier.fpa")
     merisier = ext._axis_open_local(fpa)
     library = ext._workshop_shape_library(merisier)
+    cherry_blade = ext.PlantGeom.reference_mesh("feumeri2").mesh
+    @test gb.coordinates(library.meshes[4]) == gb.coordinates(cherry_blade)
+    @test gb.faces(library.meshes[4]) == gb.faces(cherry_blade)
     for replay in (ext._axis_frames, HistoricalWorkshopReplay.historical_axis_frames)
         snapshot = only(replay(merisier.parameters, [2.0], 1))
         surface = ext._organ_surfaces(snapshot, library, merisier.product_symbols)
@@ -74,6 +90,11 @@
         @test Set(hidden.owners) == Set(findall(!, surface.leaves))
         @test !any(hidden.lines)
         i = findfirst(surface.leaves)
+        # A declared botanical role can disagree with the original profile.
+        flowering = ext._axis_set_role(merisier, 2, :Flower)
+        alternative, kind = ext._organ_shape(library, flowering.product_symbols, snapshot, i)
+        @test kind === :flower
+        @test gb.coordinates(alternative) == gb.coordinates(ext.PlantGeom.reference_mesh(:blossom).mesh)
         p = snapshot.placements[i]
         # Stage 2 carries Feumeri's 4th symbol. Its 18 cm transverse scale
         # multiplies the normalized blade. It is not a cylinder diameter.
@@ -91,16 +112,26 @@
         @test lateral_span[2] - lateral_span[1] ≈ 18 * (ref_span[2] - ref_span[1]) rtol=1e-5
     end
     # Rauh's original header binds IDs 1–4 to the same woody symbol and
-    # 6 to feulit2. A detached FPA can still recover their documented shapes.
+    # 5 to fleu101 and 6 to feulit2. A detached FPA recovers both drawings.
     rauh = ext._axis_open_local(joinpath(dirname(fpa), "mod_Rauh.fpa"))
     profile = ext._workshop_shape_library(rauh)
+    flower = ext.PlantGeom.reference_mesh("fleu101").mesh
+    @test gb.coordinates(profile.meshes[5]) == gb.coordinates(flower)
+    @test gb.coordinates(profile.meshes[6]) == gb.coordinates(ext.PlantGeom.reference_mesh("feulit2").mesh)
     for replay in (ext._axis_frames, HistoricalWorkshopReplay.historical_axis_frames)
         snapshot = only(replay(rauh.parameters, [2.0], 1))
         surface = ext._organ_surfaces(snapshot, profile, rauh.product_symbols)
         @test length(snapshot.production) == 195
         @test count(surface.leaves) == 54
-        @test surface.missing_ids == Set([5])
-        @test count(surface.lines) == 5
+        @test isempty(surface.missing_ids)
+        @test !any(surface.lines)
+        flowers = findall(p -> p.symbol_id == 5, snapshot.placements)
+        @test length(flowers) == 5
+        hidden = ext._organ_surfaces(snapshot, profile, rauh.product_symbols; show_leaves=false)
+        for i in flowers
+            @test surface.base_colors[i] == makie.to_color("#f5c6cb")
+            @test count(==(i), hidden.owners) == length(gb.coordinates(flower))
+        end
         blades = [i for i in eachindex(snapshot.production) if surface.leaves[i]]
         @test all(i -> snapshot.placements[i].symbol_id == 6, blades)
         i = first(blades)

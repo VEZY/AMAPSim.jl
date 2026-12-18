@@ -18,7 +18,8 @@ include(joinpath(DOCS_ROOT, "make.jl"))
     @test MESH_COUNT == length(PlantGeom.mesh_catalogue()) == 828
     @test occursin("creativecommons.org/licenses/by/4.0/",
                    read(joinpath(library, "AMAPSim-LICENSE.md"), String))
-    @test all(f -> isfile(joinpath(library, f)), ("compound.js", "blades.js", "wind.js"))
+    @test all(f -> isfile(joinpath(library, f)),
+              ("compound.js", "blades.js", "wind.js", "editor.js", "skeleton.js", "gltf.js"))
     data = read(joinpath(library, "catalogue.js"), String)
     @test occursin("window.plantCatalogue", data)
     @test occursin("pinnate", data) && occursin("palmate", data)
@@ -42,7 +43,13 @@ include(joinpath(DOCS_ROOT, "make.jl"))
             drawing = JSON.parse(payload)[name]
             @test !isempty(drawing["points"])
             if guide == "compound"
-                @test count(axis -> axis["id"] > 0, drawing["bindings"]["axes"]) == 24
+                # Imported compound drawings store paths and a zero-based
+                # path index for each vertex. Procedural leaves use bindings.
+                tree = drawing["tree"]
+                @test length(tree["paths"]) == 25 # rachis and 24 leaflets
+                @test all(path -> length(path) >= 2, tree["paths"])
+                @test length(tree["owners"]) * 3 == length(drawing["points"])
+                @test all(i -> 0 <= i < length(tree["paths"]), tree["owners"])
             else
                 @test length(drawing["guide"]) > 1
             end

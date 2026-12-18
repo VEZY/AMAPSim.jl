@@ -200,6 +200,11 @@ function _geometry_coordinates(node, require_geometry::Bool)
             "geometry path for organ $organ_id cannot be empty",
         ))
         (first(geometry.path), last(geometry.path))
+    elseif geometry isa PlantGeom.PointMappedGeometry
+        # Dimensions live in the point map. The affine pose only places the
+        # frame. Report the simulated axis, independent of blade relief.
+        len = _geometry_measure(attributes, :Length, organ_id)
+        ((0.0, 0.0, 0.0), (something(len, 1.0), 0.0, 0.0))
     elseif hasproperty(geometry, :ref_mesh)
         ((0.0, 0.0, 0.0), (1.0, 0.0, 0.0))
     else
@@ -219,6 +224,17 @@ function _geometry_coordinates(node, require_geometry::Bool)
     )
     delta = collect(tip) - collect(base)
     geometric_length = LinearAlgebra.norm(delta)
+    if geometry isa PlantGeom.Geometry && haskey(attributes, :GeometryPrototype) &&
+       geometric_length > 0
+        # A fixed PlantGeom organ scales +X by Length/reference_length.
+        # Its reference span need not be one (e.g. blossom and berry).
+        len = _geometry_measure(attributes, :Length, organ_id)
+        if !isnothing(len)
+            delta .*= len / geometric_length
+            tip = ntuple(i -> base[i] + delta[i], 3)
+            geometric_length = len
+        end
+    end
     direction = if iszero(geometric_length)
         (missing, missing, missing)
     else
@@ -229,10 +245,9 @@ end
 
 function _geometry_organ_kind(node)
     node_symbol = symbol(node)
-    node_symbol == AMAPSIM_MTG_SYMBOLS.leaf && return :leaf
-    node_symbol == AMAPSIM_MTG_SYMBOLS.internode && return :wood
+    node_symbol in _DRAWABLE_PRODUCTS && return _PRODUCT_KINDS[node_symbol]
     throw(ArgumentError(
-        "geometry organ $(node_id(node)) must be an Internode or Leaf",
+        "unsupported geometry organ $(node_id(node))",
     ))
 end
 
@@ -257,9 +272,9 @@ end
     geometry_table(source; require_geometry=true, include_inactive=false)
 
 Return one deterministic Tables.jl-compatible row per developed geometric
-AMAPSim organ with plant, owning-axis, organ-owner, and bearer provenance;
-stable `:wood` or `:leaf` organ kind; model length and diameters; and the
-reconstructed base, tip, direction, and geometric length. Rows are ordered by
+AMAPSim organ. Each row gives the plant, owning axis, organ owner, bearer,
+botanical kind (`:wood`, `:leaf`, `:flower` or `:fruit`), model length and
+diameters, reconstructed base, tip, direction and geometric length. Rows are ordered by
 stable MTG node ID and never contain the in-memory geometry object itself.
 Parameter-derived runtime scaffolds are internal initialization nodes and are
 omitted. Native leaves own their geometry and dimensions directly.
@@ -271,9 +286,9 @@ after [`build_geometry!`](@ref). Set `include_inactive=true` and
 `missing` coordinate fields. A zero-length geometry has finite coincident
 endpoints and a missing direction because no unit direction is defined.
 
-Reference-mesh geometry follows PlantGeom's normalized prototype convention:
-the reported base and tip are transformed local `(0, 0, 0)` and `(1, 0, 0)`
-points, respectively.
+For a reference mesh the reported endpoints describe the simulated axis.
+The axis starts at the insertion and follows local +X for the model length.
+A blade can curve away from that axis and a petal can extend past its tip.
 """
 function geometry_table(
     source::Union{AMAPSimTopology,Node};
@@ -284,10 +299,7 @@ function geometry_table(
     scope_nodes = collect(traverse(scope, identity))
     nodes = filter(scope_nodes) do node
         node_symbol = symbol(node)
-        node_symbol in (
-            AMAPSIM_MTG_SYMBOLS.internode,
-            AMAPSIM_MTG_SYMBOLS.leaf,
-        ) || return false
+        node_symbol in _DRAWABLE_PRODUCTS || return false
         if node_symbol == AMAPSIM_MTG_SYMBOLS.internode &&
            _is_runtime_scaffold(node)
             return false
@@ -311,8 +323,7 @@ function geometry_table(
         attributes = MultiScaleTreeGraph.node_attributes(node)
         organ_id = node_id(node)
         organ_symbol = symbol(node)
-        is_leaf = organ_symbol == AMAPSIM_MTG_SYMBOLS.leaf
-        axis_internode_index = is_leaf ? nothing : _internode_axis_index_value(node)
+        axis_internode_index = organ_symbol === :Internode ? _internode_axis_index_value(node) : nothing
         bearer_axis_internode_index = _geometry_axis_bearer_internode_index(axis)
         model_length = _geometry_measure(attributes, :Length, organ_id)
         top_width = _geometry_measure(attributes, :Width, organ_id)

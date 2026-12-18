@@ -5,7 +5,7 @@ function _organ_symbol_choices(d)
     names = copy(d.drawing.symbol_names)
     if !lib.complete
         for id in lib.stem_ids
-            names[id] = "Schematic stem"
+            names[id] = "Internode · PlantGeom"
         end
     end
     return sort!(collect(names); by=first)
@@ -103,11 +103,15 @@ function _organ_appearance_editor(session, draft, frames, stage_options, picked_
         active = any(p -> first(p) == id, options) ? id : first(first(options))
         appearance = get(draft[].drawing.appearances, active, DEFAULT_ORGAN_APPEARANCE)
         library = _workshop_shape_library(draft[])
-        leaf = active in library.leaf_ids ||
-            any(f -> any(i -> f.placements[i].symbol_id == active &&
-                last(_organ_shape(library, draft[].product_symbols, f, i)),
-                eachindex(f.placements)), frames[])
-        default_color = leaf ? "#228b22" : "#a0522d"
+        kind = get(library.kinds, active, :internode)
+        if !library.complete || !haskey(library.kinds, active)
+            for frame in frames[], (i, placement) in pairs(frame.placements)
+                placement.symbol_id == active || continue
+                kind = _workshop_kind(library, draft[].product_symbols, frame, i)
+                kind === :internode || break
+            end
+        end
+        default_color = _WORKSHOP_COLORS[kind]
         options_dom = [DOM.option("$i · $name"; value=i, (i == active ? (; selected=true) : (;))...)
             for (i,name) in options]
         menu = DOM.select(options_dom...; ariaLabel="Appearance symbol",

@@ -154,10 +154,10 @@ This separation supports three distinct kinds of question:
 
 The public development workflow can emit a declared product symbol such as
 `:Internode`, `:Leaf`, or `:Flower` through the same event and lifecycle
-transaction. `organ_symbol` declares botanical identity only. It does not
-choose geometry, lifecycle, physiology, arrangement, multiplicity, or a growth
-law, so a symbol is not evidence that those organ-specific processes have been
-implemented or calibrated. Roots, cambial tissues, and cellular meristems also
+transaction. `organ_symbol` declares botanical identity. During reconstruction,
+`build_geometry!` uses that identity to choose a [default shape](meshes.md).
+Lifecycle, physiology, arrangement, multiplicity and growth laws each need
+their own definitions and calibration. Roots, cambial tissues, and cellular meristems also
 remain outside the current aerial architecture. Some legacy plugins addressed
 functional or below-ground processes, but binary compatibility with those
 plugins is outside this package. See [Supported and deferred features](@ref

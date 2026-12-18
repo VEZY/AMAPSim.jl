@@ -2,7 +2,7 @@
 
 julia_version = "1.12.1"
 manifest_format = "2.0"
-project_hash = "59e40ea9cc6a5f9b9d9a2d7ba40cf56e1f5a294d"
+project_hash = "d253830df3a36ebd864de40c4f5fbd8f4958e9ab"
 
 [[deps.AMAPSim]]
 deps = ["DataStructures", "Distributions", "Interpolations", "LinearAlgebra", "MultiScaleTreeGraph", "PlantGeom", "PlantSimEngine", "Random", "SHA", "TOML", "Tables", "ZipArchives"]

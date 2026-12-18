@@ -2,18 +2,26 @@
 
 Choose a shape, drag it to inspect both faces and use **Save OBJ** for a
 copy in local coordinates. **Copy Julia** gives you the same shape after
-`using PlantGeom`. A local collection also lets you search by a model name,
-a species or a historical drawing code.
+`using PlantGeom`. You can search by model name, species or drawing code.
 
-Try **Pinnate leaf** and turn on **Skeleton**. Bend the rachis, then
-choose a single leaflet under **Edit** and change its twist. Compare with
-**Palmate leaf**, where the five leaflets share one attachment, or **Lobed
-leaf**, where the tissue between the lobes forms a single blade. **Wind**
-animates the preview only. Julia and OBJ keep the static geometry.
+Try **Bipinnate leaf** and turn on **Skeleton**. First bend the main rachis.
+Click a blue pinna and bend it to see its seven leaflets follow. Pick one
+yellow leaflet to twist it on its own. You can also choose the axis under
+**Edit**. Turn on **Wind** and adjust its strength while changing the
+angles. Wind animates the preview only. Julia and OBJ keep the static pose.
+
+Compare **Pinnate leaf**, with leaflets directly on the rachis,
+**Palmate leaf**, where five leaflets share one attachment, and **Lobed
+leaf**, where the tissue between the lobes forms a single blade.
 
 ```@raw html
 <iframe id="plantgeom-organ-library" title="PlantGeom organ library" src="organ-library/index.html" width="100%" height="1120" style="border:0" allow="clipboard-write"></iframe>
 ```
+
+The AMAPSim symbol library, AMAP (CIRAD), is distributed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The gallery
+keeps the credit and conversion details in each exported OBJ. The ten
+procedural examples are part of PlantGeom under the MIT licence.
 
 ## Give a shoot a shape
 
@@ -45,6 +53,16 @@ leaves = mesh_catalogue(; historical=false, organ=:leaf)
 [(leaf.name, leaf.modes) for leaf in leaves]
 ```
 
+To reproduce the bipinnate example in Julia, change the third of eight
+pinnae to 55°. The rest of the leaf follows the same settings as before.
+
+```@example mesh-library
+leaf = reference_mesh(:bipinnate; bend=18, twist=8,
+    branch_bend=[20, 20, 55, 20, 20, 20, 20, 20], branch_twist=6,
+    leaflet_bend=14, leaflet_twist=8)
+leaf.name
+```
+
 Try a tree blade on the [coffee example](coffee.md) in a fresh session
 with the root project active. Its model produces actual `:Leaf` nodes.
 The example below keeps the simulated organs and substitutes a simple
@@ -69,7 +87,7 @@ leaf narrower. Its width still comes from the plant.
 Choose the recipe according to what you measured.
 
 - **Fixed** keeps the drawing's existing relief and scales it to fit the
-  organ. With the local archive, try `organ_prototype("feulit2")`. Check the
+  organ. Try `organ_prototype("feulit2")`. Check the
   insertion point and tangent before using a historical shape.
 - **Parametric** prescribes the final shape. Above, the tip turns 15°
   toward local −Z and the blade twists 8° around the midrib.
@@ -89,7 +107,7 @@ before assigning its botanical role. A table entry tells you which model
 declares the shape. Its appearance in a run depends on development.
 
 The gallery groups aliases and leaves out procedural stems and scenery.
-With the optional local archive installed, search for `merisier` to compare
+Search for `merisier` to compare
 the [wild cherry](cherry.md) leaves, flowers and fruits. The following
 query lists the same species in Julia.
 
@@ -104,5 +122,5 @@ flower drawing does not create a flowering rule. For a raw FPA file,
 identify the leaf-producing rules first as in the
 [coffee model](53-coffee-growth-and-geometry.md). See
 [Give organs shape](shape.md) for measurements. The **Reference mesh library**
-section of `docs/README.md` in your AMAPSim checkout explains how to install
-the local archive.
+section of `docs/README.md` in your AMAPSim checkout explains how to compare the drawings
+with the original C++ reader.

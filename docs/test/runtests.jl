@@ -13,12 +13,15 @@ include(joinpath(DOCS_ROOT, "make.jl"))
     @test occursin("organ-library/index.html", page)
     library = joinpath(DOCS_ROOT, "build", "organ-library")
     @test isfile(joinpath(library, "index.html"))
-    @test (LOCAL_DRAWINGS ? MESH_COUNT > 600 : MESH_COUNT == 9)
+    @test MESH_COUNT == length(PlantGeom.mesh_catalogue()) == 828
+    @test occursin("creativecommons.org/licenses/by/4.0/",
+                   read(joinpath(library, "AMAPSim-LICENSE.md"), String))
     @test all(f -> isfile(joinpath(library, f)), ("compound.js", "blades.js", "wind.js"))
     data = read(joinpath(library, "catalogue.js"), String)
     @test occursin("window.plantCatalogue", data)
     @test occursin("pinnate", data) && occursin("palmate", data)
-    @test occursin("fleu101", data) == LOCAL_DRAWINGS
+    @test occursin("bipinnate", data) && occursin("branch_bend", data)
+    @test occursin("fleu101", data) && occursin("feumeri", data)
     editor_path = joinpath(DOCS_ROOT, "build", "66-native-editor.html")
     @test isfile(editor_path)
     @test occursin("amapsim-scene-editor", read(editor_path, String))

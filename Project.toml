@@ -22,7 +22,7 @@ Tables = "bd369af6-aec1-5ad0-b16a-f7cc5008161c"
 
 [sources]
 PlantSimEngine = {url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl.git", rev = "8df0ec97686893a883be5d156ee848938c97518d"}
-PlantGeom = {url = "https://github.com/VEZY/PlantGeom.jl", rev = "3144a82238cf3732d9ba6173774d77b96f9e826a"}
+PlantGeom = {url = "https://github.com/VEZY/PlantGeom.jl", rev = "58f836495c32f53a4b0b6b857f3ba6cba27ec007"}
 
 [weakdeps]
 Bonito = "824d6782-a2ef-11e9-3a09-e5662e0c26f8"

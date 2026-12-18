@@ -112,11 +112,7 @@ makedocs(;
 )
 
 include(joinpath(pkgdir(PlantGeom), "docs", "export_organ_library.jl"))
-const LOCAL_DRAWINGS = get(ENV, "AMAPSIM_DOCS_MESHES", "false") == "true" &&
-                       get(ENV, "CI", "false") != "true"
-const MESH_COUNT = export_organ_library(
-    joinpath(@__DIR__, "build", "organ-library"); historical=LOCAL_DRAWINGS,
-)
+const MESH_COUNT = export_organ_library(joinpath(@__DIR__, "build", "organ-library"))
 include(joinpath(@__DIR__, "check_static_export.jl"))
 check_static_export()
 

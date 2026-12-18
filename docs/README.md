@@ -51,20 +51,36 @@ gallery caption before updating the SHA-256 values in `docs/assets.toml` and
 ## Reference mesh library
 
 The [AMAPSim example](src/meshes.md) embeds the PlantGeom organ gallery.
-The build copies the viewer and its nine built-in shapes from PlantGeom.
-An optional local Julia artifact holds the AMAPsim SMB surfaces and their
-DTA associations. PlantGeom records the artifact's tree hash. Loading
-AMAPSim never downloads it.
-Keep the historical archive and any build that embeds it local unless you
-have permission to redistribute the drawings.
+The default build includes ten procedural examples and 818 historical
+shapes, including in CI. The PlantGeom package contains 908 original SMB
+drawings with aliases grouped for browsing. These drawings are from the
+AMAPSim symbol library, AMAP (CIRAD), under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The gallery needs no extra archive or installation.
 
-From a Kaimon session at the package root, install the matching archive.
+From the docs project in Kaimon, build and test the site.
+
+```julia
+using Documenter, AMAPSim
+include(joinpath(pkgdir(AMAPSim), "docs", "test", "runtests.jl"))
+```
+
+Open `meshes.html?mesh=bipinnate` to try the recursive skeleton and wind.
+Search for `mod_Rauh` and `merisier`, rotate the mesh, and export an OBJ
+to check its surface in an external viewer. The OBJ has the same local
+coordinates as the static Julia mesh. Use `mesh_catalogue(; species="Wild cherry")`
+to find a drawing in Julia.
+
+### Compare with the full legacy archive
+
+For C++ parity checks only, use the complete archive including scenery
+and internodes. From a Kaimon session at the package root, install the
+matching archive.
 
 ```julia
 using PlantGeom
 include(joinpath(pkgdir(PlantGeom), "dev", "install_drawings.jl"))
 install_drawings("/path/to/AMAPSim-symbols.tar.gz")
-filter(row -> row.name == "fleu101", mesh_catalogue())
 ```
 
 If you have the original `AmapSimEnv` tree instead, use the following build
@@ -86,24 +102,6 @@ records their names and the rejection reasons. The original source files
 remain unchanged. The reader preserves the reference coordinates and uses
 a triangle fan for each polygon, dropping zero-area triangles. It does not
 read complete LineTree scenes, textures or material properties.
-
-PlantGeom curates that archive separately. It groups aliases in the gallery,
-omits scenery and replaces ordinary internode drawings with procedural tubes.
-Use `mesh_catalogue(; species="Wild cherry")` for the curated selection.
-
-For a **local** site with the installed artifact, build from the docs project
-in Kaimon. CI always exports the schematic collection alone.
-
-```julia
-using Documenter, AMAPSim
-withenv("AMAPSIM_DOCS_MESHES" => "true") do
-    include(joinpath(pkgdir(AMAPSim), "docs", "test", "runtests.jl"))
-end
-```
-
-Open `meshes.html?mesh=fleu101`. Search for `mod_Rauh` and `merisier`,
-rotate the mesh, and export an OBJ to check its surface in an
-external viewer. The OBJ has the same local coordinates as the Julia mesh.
 
 For a local cross-check, export all 1,024 original surfaces from the installed
 artifact, including aliases and drawings excluded from the gallery. Use a fresh

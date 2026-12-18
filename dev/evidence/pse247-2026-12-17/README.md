@@ -61,10 +61,14 @@ une plante, le fichier ci-dessus, `steps=12`, `increment=0.5`, `seed=1`,
 `outputs=:none`. Chronométrer uniquement les douze `PlantSimEngine.step!`.
 Vérifier ensuite `F.work(simulation, fixture)`.
 
+Le [contrôle à travail équivalent du 18 décembre](../merisier-2026-12-18/README.md)
+isole le coût des objets individuels et remplace cette comparaison pour
+estimer le surcoût de PSE au niveau plante.
+
 La différence inclut la fréquence des reconstructions et la publication
 des objets. Elle ne mesure pas à elle seule le coût du moteur PSE. Aucun
 des deux temps ne mesure l'API publique `generate_plant` ou l'affichage.
-La comparaison du 25 novembre entre JuliaC (14,53 ms) et C++ (14,83 ms)
+La comparaison du 14 décembre entre JuliaC (14,53 ms) et C++ (14,83 ms)
 portait sur la croissance et la géométrie finale en mono-thread. Ces deux
 exécutables n'ont pas été reconstruits ni chronométrés ici.
 

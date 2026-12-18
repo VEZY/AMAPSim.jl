@@ -1,0 +1,562 @@
+{
+  "benchmark_source_sha256": {
+    "compare_equivalent.py": "c3535c33120a0d64fba97b6260be9621f5c33e13b8675e7330ec8bd7a8a868c0",
+    "equivalent_simulation.jl": "ad86e44b677b53b587a5ec7e9fd765521b137c10b728a3160f81ec0e3b439ee0",
+    "time_legacy_equivalent.py": "70508e97b41b33d3f37a78bf2e541905f03d3db9fd80cc3a65a56e5c7e761961"
+  },
+  "cases": [
+    {
+      "axis_count": 1,
+      "comparison_file": "raw/comparison-qualified-16.json",
+      "geometry_statistics": {
+        "base": {
+          "checked_values": 96,
+          "max_absolute_error": 3.1384572030113134e-07,
+          "max_tolerance_fraction": 0.12659478144161726,
+          "mismatches": 0
+        },
+        "diameter_bottom": {
+          "checked_values": 32,
+          "max_absolute_error": 2.2351741811588166e-10,
+          "max_tolerance_fraction": 0.00022130437442113572,
+          "mismatches": 0
+        },
+        "diameter_top": {
+          "checked_values": 32,
+          "max_absolute_error": 2.2351741811588166e-10,
+          "max_tolerance_fraction": 0.00022130437442113572,
+          "mismatches": 0
+        },
+        "length": {
+          "checked_values": 32,
+          "max_absolute_error": 1.4901161138336505e-09,
+          "max_tolerance_fraction": 0.0013546510107409666,
+          "mismatches": 0
+        },
+        "tip": {
+          "checked_values": 96,
+          "max_absolute_error": 3.1384572030113134e-07,
+          "max_tolerance_fraction": 0.12659478144161726,
+          "mismatches": 0
+        }
+      },
+      "internode_count": 32,
+      "julia_over_cpp": {
+        "geometry_cpu_seconds": 17.027272727272727,
+        "geometry_seconds": 16.861864864864867,
+        "growth_cpu_seconds": 87.53846153846153,
+        "growth_geometry_cpu_seconds": 35.27814569536424,
+        "growth_geometry_seconds": 35.47305333333333,
+        "growth_seconds": 87.51389743589743,
+        "total_seconds": 10.3980868852459
+      },
+      "julia_total_allocated_bytes_median": 3776504,
+      "label": "One axis, 32 internodes",
+      "medians": {
+        "cpp": {
+          "geometry_cpu_seconds": 0.00011,
+          "geometry_seconds": 0.000111,
+          "growth_cpu_seconds": 3.9e-05,
+          "growth_geometry_cpu_seconds": 0.000151,
+          "growth_geometry_seconds": 0.00015000000000000001,
+          "growth_seconds": 3.9e-05,
+          "total_seconds": 0.0006100000000000001
+        },
+        "julia": {
+          "geometry_cpu_seconds": 0.001873,
+          "geometry_seconds": 0.001871667,
+          "growth_cpu_seconds": 0.003414,
+          "growth_geometry_cpu_seconds": 0.005327,
+          "growth_geometry_seconds": 0.005320958000000001,
+          "growth_seconds": 0.003413042,
+          "total_seconds": 0.006342833
+        }
+      },
+      "native_samples": 7,
+      "passed": true,
+      "seed": 7,
+      "spread": {
+        "cpp_total_seconds_max": 0.000629,
+        "cpp_total_seconds_min": 0.000586,
+        "julia_total_seconds_max": 0.007418167,
+        "julia_total_seconds_min": 0.006140751
+      },
+      "stage": 16.0,
+      "warm_julia_samples": 7
+    },
+    {
+      "axis_count": 1,
+      "comparison_file": "raw/comparison-qualified-32.json",
+      "geometry_statistics": {
+        "base": {
+          "checked_values": 192,
+          "max_absolute_error": 1.1418251326666962e-06,
+          "max_tolerance_fraction": 0.31734343028145634,
+          "mismatches": 0
+        },
+        "diameter_bottom": {
+          "checked_values": 64,
+          "max_absolute_error": 2.2351741811588166e-10,
+          "max_tolerance_fraction": 0.00022130437442113572,
+          "mismatches": 0
+        },
+        "diameter_top": {
+          "checked_values": 64,
+          "max_absolute_error": 2.2351741811588166e-10,
+          "max_tolerance_fraction": 0.00022130437442113572,
+          "mismatches": 0
+        },
+        "length": {
+          "checked_values": 64,
+          "max_absolute_error": 1.4901161138336505e-09,
+          "max_tolerance_fraction": 0.0013546510107409666,
+          "mismatches": 0
+        },
+        "tip": {
+          "checked_values": 192,
+          "max_absolute_error": 1.1418251326666962e-06,
+          "max_tolerance_fraction": 0.31734343028145634,
+          "mismatches": 0
+        }
+      },
+      "internode_count": 64,
+      "julia_over_cpp": {
+        "geometry_cpu_seconds": 8.206214689265536,
+        "geometry_seconds": 8.205508474576272,
+        "growth_cpu_seconds": 87.68888888888888,
+        "growth_geometry_cpu_seconds": 24.513574660633484,
+        "growth_geometry_seconds": 24.27330201342282,
+        "growth_seconds": 86.72070329670329,
+        "total_seconds": 12.781047722342734
+      },
+      "julia_total_allocated_bytes_median": 7313160,
+      "label": "One axis, 64 internodes",
+      "medians": {
+        "cpp": {
+          "geometry_cpu_seconds": 0.000354,
+          "geometry_seconds": 0.000354,
+          "growth_cpu_seconds": 9e-05,
+          "growth_geometry_cpu_seconds": 0.000442,
+          "growth_geometry_seconds": 0.000447,
+          "growth_seconds": 9.1e-05,
+          "total_seconds": 0.000922
+        },
+        "julia": {
+          "geometry_cpu_seconds": 0.002905,
+          "geometry_seconds": 0.00290475,
+          "growth_cpu_seconds": 0.007892,
+          "growth_geometry_cpu_seconds": 0.010835000000000001,
+          "growth_geometry_seconds": 0.010850166000000001,
+          "growth_seconds": 0.007891584,
+          "total_seconds": 0.011784126
+        }
+      },
+      "native_samples": 7,
+      "passed": true,
+      "seed": 7,
+      "spread": {
+        "cpp_total_seconds_max": 0.0009630000000000001,
+        "cpp_total_seconds_min": 0.0009139999999999999,
+        "julia_total_seconds_max": 0.011838374,
+        "julia_total_seconds_min": 0.01153325
+      },
+      "stage": 32.0,
+      "warm_julia_samples": 7
+    },
+    {
+      "axis_count": 1,
+      "comparison_file": "raw/comparison-qualified-128.json",
+      "geometry_statistics": {
+        "base": {
+          "checked_values": 768,
+          "max_absolute_error": 1.764651768354497e-05,
+          "max_tolerance_fraction": 0.782092201846671,
+          "mismatches": 0
+        },
+        "diameter_bottom": {
+          "checked_values": 256,
+          "max_absolute_error": 2.2351741811588166e-10,
+          "max_tolerance_fraction": 0.00022130437442113572,
+          "mismatches": 0
+        },
+        "diameter_top": {
+          "checked_values": 256,
+          "max_absolute_error": 2.2351741811588166e-10,
+          "max_tolerance_fraction": 0.00022130437442113572,
+          "mismatches": 0
+        },
+        "length": {
+          "checked_values": 256,
+          "max_absolute_error": 1.4901161138336505e-09,
+          "max_tolerance_fraction": 0.0013546510107409666,
+          "mismatches": 0
+        },
+        "tip": {
+          "checked_values": 768,
+          "max_absolute_error": 1.764651768354497e-05,
+          "max_tolerance_fraction": 0.782092201846671,
+          "mismatches": 0
+        }
+      },
+      "internode_count": 256,
+      "julia_over_cpp": {
+        "geometry_cpu_seconds": 1.8148601755460299,
+        "geometry_seconds": 1.8015882472964702,
+        "growth_cpu_seconds": 107.2574679943101,
+        "growth_geometry_cpu_seconds": 15.078186362013568,
+        "growth_geometry_seconds": 14.941329050678089,
+        "growth_seconds": 106.24994025604552,
+        "total_seconds": 13.966864708793928
+      },
+      "julia_total_allocated_bytes_median": 45003256,
+      "label": "One axis, 256 internodes",
+      "medians": {
+        "cpp": {
+          "geometry_cpu_seconds": 0.004899,
+          "geometry_seconds": 0.004901,
+          "growth_cpu_seconds": 0.000703,
+          "growth_geometry_cpu_seconds": 0.005601999999999999,
+          "growth_geometry_seconds": 0.005604,
+          "growth_seconds": 0.000703,
+          "total_seconds": 0.006061
+        },
+        "julia": {
+          "geometry_cpu_seconds": 0.008891,
+          "geometry_seconds": 0.008829584,
+          "growth_cpu_seconds": 0.075402,
+          "growth_geometry_cpu_seconds": 0.084468,
+          "growth_geometry_seconds": 0.083731208,
+          "growth_seconds": 0.074693708,
+          "total_seconds": 0.084653167
+        }
+      },
+      "native_samples": 7,
+      "passed": true,
+      "seed": 7,
+      "spread": {
+        "cpp_total_seconds_max": 0.006763,
+        "cpp_total_seconds_min": 0.0059819999999999995,
+        "julia_total_seconds_max": 0.118071832,
+        "julia_total_seconds_min": 0.084043042
+      },
+      "stage": 128.0,
+      "warm_julia_samples": 7
+    },
+    {
+      "axis_count": 3,
+      "comparison_file": "raw/comparison-qualified-branch.json",
+      "geometry_statistics": {
+        "base": {
+          "checked_values": 102,
+          "max_absolute_error": 2.2356574802540052e-07,
+          "max_tolerance_fraction": 0.1346923007249267,
+          "mismatches": 0
+        },
+        "diameter_bottom": {
+          "checked_values": 34,
+          "max_absolute_error": 2.2351741811588166e-10,
+          "max_tolerance_fraction": 0.00022130437442113572,
+          "mismatches": 0
+        },
+        "diameter_top": {
+          "checked_values": 34,
+          "max_absolute_error": 2.2351741811588166e-10,
+          "max_tolerance_fraction": 0.00022130437442113572,
+          "mismatches": 0
+        },
+        "length": {
+          "checked_values": 34,
+          "max_absolute_error": 1.4901161138336505e-09,
+          "max_tolerance_fraction": 0.0013546510107409666,
+          "mismatches": 0
+        },
+        "tip": {
+          "checked_values": 102,
+          "max_absolute_error": 2.477321074945138e-07,
+          "max_tolerance_fraction": 0.1442695085311182,
+          "mismatches": 0
+        }
+      },
+      "internode_count": 34,
+      "julia_over_cpp": {
+        "geometry_cpu_seconds": 34.5,
+        "geometry_seconds": 33.899016949152546,
+        "growth_cpu_seconds": 83.41176470588235,
+        "growth_geometry_cpu_seconds": 53.14285714285714,
+        "growth_geometry_seconds": 52.55843478260869,
+        "growth_seconds": 83.3774411764706,
+        "total_seconds": 10.314717117117118
+      },
+      "julia_total_allocated_bytes_median": 3620464,
+      "label": "Three axes, 34 internodes",
+      "medians": {
+        "cpp": {
+          "geometry_cpu_seconds": 5.8e-05,
+          "geometry_seconds": 5.9e-05,
+          "growth_cpu_seconds": 3.4e-05,
+          "growth_geometry_cpu_seconds": 9.1e-05,
+          "growth_geometry_seconds": 9.2e-05,
+          "growth_seconds": 3.4e-05,
+          "total_seconds": 0.0005549999999999999
+        },
+        "julia": {
+          "geometry_cpu_seconds": 0.002001,
+          "geometry_seconds": 0.002000042,
+          "growth_cpu_seconds": 0.002836,
+          "growth_geometry_cpu_seconds": 0.004836,
+          "growth_geometry_seconds": 0.004835376,
+          "growth_seconds": 0.002834833,
+          "total_seconds": 0.005724668
+        }
+      },
+      "native_samples": 7,
+      "passed": true,
+      "seed": 61,
+      "spread": {
+        "cpp_total_seconds_max": 0.0008870000000000001,
+        "cpp_total_seconds_min": 0.00053,
+        "julia_total_seconds_max": 0.006477418,
+        "julia_total_seconds_min": 0.005599292
+      },
+      "stage": 0.75,
+      "warm_julia_samples": 7
+    }
+  ],
+  "classification": "bounded same-output deterministic computational workloads; no biological calibration or general Julia/C++ language ranking",
+  "date_local": "2026-10-28",
+  "plantgeom_source": {
+    "actual_installed_tree_sha1": "b0530e2c65a9d04df263417f89a23627fc34259a",
+    "expected_manifest_tree_sha1": "b0530e2c65a9d04df263417f89a23627fc34259a",
+    "path": "/Users/rvezy/.julia/packages/PlantGeom/k5Lv8",
+    "source_matches_manifest": true
+  },
+  "rejected_diagnostics": [
+    {
+      "accepted_for_timing_ratio": false,
+      "axis_differences": [],
+      "errors": [
+        "shared output check failed: geometry_values_within_tolerance"
+      ],
+      "geometry_statistics": {
+        "base": {
+          "checked_values": 768,
+          "max_absolute_error": 6.11621563315623e-05,
+          "max_tolerance_fraction": 2.3080005834862667,
+          "mismatches": 123
+        },
+        "diameter_bottom": {
+          "checked_values": 256,
+          "max_absolute_error": 2.2351741811588166e-10,
+          "max_tolerance_fraction": 0.00022130437442113572,
+          "mismatches": 0
+        },
+        "diameter_top": {
+          "checked_values": 256,
+          "max_absolute_error": 2.2351741811588166e-10,
+          "max_tolerance_fraction": 0.00022130437442113572,
+          "mismatches": 0
+        },
+        "length": {
+          "checked_values": 256,
+          "max_absolute_error": 1.4901161138336505e-09,
+          "max_tolerance_fraction": 0.0013546510107409666,
+          "mismatches": 0
+        },
+        "tip": {
+          "checked_values": 768,
+          "max_absolute_error": 6.154412605852144e-05,
+          "max_tolerance_fraction": 2.313683607514312,
+          "mismatches": 124
+        }
+      },
+      "label": "unbranched128",
+      "note": "Earlier branch diagnostics also used reversed traversal siblings; explicit persisted whorl correspondence was subsequently added. Terminal count mismatch remains real."
+    },
+    {
+      "accepted_for_timing_ratio": false,
+      "axis_differences": [
+        {
+          "axis_path": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "cpp": 15,
+          "field": "realized_count",
+          "julia": 16
+        },
+        {
+          "axis_path": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "cpp": 15,
+          "field": "test_count",
+          "julia": 16
+        },
+        {
+          "axis_path": [
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "cpp": 15,
+          "field": "realized_count",
+          "julia": 16
+        },
+        {
+          "axis_path": [
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "cpp": 15,
+          "field": "test_count",
+          "julia": 16
+        }
+      ],
+      "errors": [
+        "shared output check failed: exact_axis_values_equal",
+        "shared output check failed: organ_coverage_equal",
+        "shared output check failed: geometry_values_within_tolerance"
+      ],
+      "geometry_statistics": {
+        "base": {
+          "checked_values": 138,
+          "max_absolute_error": 0.0001600000584536874,
+          "max_tolerance_fraction": 159.95367188012156,
+          "mismatches": 30
+        },
+        "diameter_bottom": {
+          "checked_values": 46,
+          "max_absolute_error": 2.2351741811588166e-10,
+          "max_tolerance_fraction": 0.00022130437442113572,
+          "mismatches": 0
+        },
+        "diameter_top": {
+          "checked_values": 46,
+          "max_absolute_error": 2.2351741811588166e-10,
+          "max_tolerance_fraction": 0.00022130437442113572,
+          "mismatches": 0
+        },
+        "length": {
+          "checked_values": 46,
+          "max_absolute_error": 1.4901161138336505e-09,
+          "max_tolerance_fraction": 0.0013546510107409666,
+          "mismatches": 0
+        },
+        "tip": {
+          "checked_values": 138,
+          "max_absolute_error": 0.00017000006552702376,
+          "max_tolerance_fraction": 169.94738182824088,
+          "mismatches": 30
+        }
+      },
+      "label": "branched16",
+      "note": "Earlier branch diagnostics also used reversed traversal siblings; explicit persisted whorl correspondence was subsequently added. Terminal count mismatch remains real."
+    },
+    {
+      "accepted_for_timing_ratio": false,
+      "axis_differences": [
+        {
+          "axis_path": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "cpp": 15,
+          "field": "realized_count",
+          "julia": 16
+        },
+        {
+          "axis_path": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "cpp": 15,
+          "field": "test_count",
+          "julia": 16
+        },
+        {
+          "axis_path": [
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "cpp": 15,
+          "field": "realized_count",
+          "julia": 16
+        },
+        {
+          "axis_path": [
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "cpp": 15,
+          "field": "test_count",
+          "julia": 16
+        }
+      ],
+      "errors": [
+        "shared output check failed: exact_axis_values_equal",
+        "shared output check failed: organ_coverage_equal",
+        "shared output check failed: geometry_values_within_tolerance"
+      ],
+      "geometry_statistics": {
+        "base": {
+          "checked_values": 138,
+          "max_absolute_error": 1.2125658844205094,
+          "max_tolerance_fraction": 1154967.5925830172,
+          "mismatches": 56
+        },
+        "diameter_bottom": {
+          "checked_values": 46,
+          "max_absolute_error": 2.2351741811588166e-10,
+          "max_tolerance_fraction": 0.00022130437442113572,
+          "mismatches": 0
+        },
+        "diameter_top": {
+          "checked_values": 46,
+          "max_absolute_error": 2.2351741811588166e-10,
+          "max_tolerance_fraction": 0.00022130437442113572,
+          "mismatches": 0
+        },
+        "length": {
+          "checked_values": 46,
+          "max_absolute_error": 1.4901161138336505e-09,
+          "max_tolerance_fraction": 0.0013546510107409666,
+          "mismatches": 0
+        },
+        "tip": {
+          "checked_values": 138,
+          "max_absolute_error": 1.2991784530466106,
+          "max_tolerance_fraction": 1237477.743562877,
+          "mismatches": 60
+        }
+      },
+      "label": "branched-tilted",
+      "note": "Earlier branch diagnostics also used reversed traversal siblings; explicit persisted whorl correspondence was subsequently added. Terminal count mismatch remains real."
+    }
+  ],
+  "schema_version": 1,
+  "source_note": "Julia module loaded before temporary concurrent source edits; Revise disabled. All initial src hashes match recorded commits, and the final live source hashes again match that measured inventory. The measured original file is also retained in initial-source/AMAPSim/src/models/architecture_development.jl. This comparison did not revert any concurrent source edit."
+}

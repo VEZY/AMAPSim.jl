@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "cpp_report": "/private/tmp/amapsim-equivalent-20261028/cpp-unbranched128-smoke/result.json",
+  "julia_report": "/private/tmp/amapsim-equivalent-20261028/julia-unbranched128-smoke.toml",
+  "cpp_report_sha256": "8657b6a05bfec8a05697def9b8a102419c427c933d14a5656cd38b9a75ccd9a8",
+  "julia_report_sha256": "df1bdb6ef4c7dcc48e652bc2706e0269ccee98e0b3c55e5e661799cc784cebaf",
+  "input_sha256": "075d2137bf45089a63966cfb4723c70a380fb5bf54441ae78b8be571a8b1511a",
+  "stage": 128.0,
+  "seed": 7,
+  "passed": false,
+  "gates": {
+    "same_input_hash": true,
+    "cpp_input_unchanged": true,
+    "julia_input_unchanged": true,
+    "same_stage": true,
+    "same_seed": true,
+    "julia_complete": true,
+    "julia_geometry_enabled": true,
+    "cpp_repeat_equality": true,
+    "cpp_snapshot_hash": true,
+    "cpp_binary_hash": true,
+    "cpp_build_manifest_hash": true,
+    "julia_repeat_equality": true,
+    "julia_warm_counters": true,
+    "native_sample_count": true,
+    "warm_sample_count": true,
+    "axis_coverage_equal": true,
+    "exact_axis_values_equal": true,
+    "organ_coverage_equal": true,
+    "geometry_values_within_tolerance": false
+  },
+  "errors": [
+    "shared output check failed: geometry_values_within_tolerance"
+  ],
+  "native_samples": 1,
+  "warm_julia_samples": 2,
+  "minimum_native_samples": 1,
+  "minimum_warm_samples": 1,
+  "tolerance": {
+    "absolute": 1e-06,
+    "relative": 1e-06,
+    "formula": "abs(julia - cpp) <= absolute + relative * abs(cpp)",
+    "units": "unchanged native model length units; no alignment or rescaling"
+  },
+  "topology_contract": "all shared axis fields exact; rooted graph correspondence preserves bearer rank, LP and sibling order at each attachment; no birth-time or physiological-age exclusion",
+  "semantics": {
+    "axis_coverage_equal": true,
+    "exact_axis_values_equal": true,
+    "cpp_axis_count": 1,
+    "julia_axis_count": 1,
+    "missing_julia_axis_paths": [],
+    "extra_julia_axis_paths": [],
+    "axis_difference_count": 0,
+    "axis_differences": [],
+    "organ_coverage_equal": true,
+    "cpp_organ_count": 256,
+    "julia_organ_count": 256,
+    "missing_julia_organs": [],
+    "extra_julia_organs": [],
+    "geometry_values_within_tolerance": false,
+    "geometry_statistics": {
+      "base": {
+        "checked_values": 768,
+        "mismatches": 123,
+        "max_absolute_error": 6.11621563315623e-05,
+        "max_tolerance_fraction": 2.3080005834862667
+      },
+      "tip": {
+        "checked_values": 768,
+        "mismatches": 124,
+        "max_absolute_error": 6.154412605852144e-05,
+        "max_tolerance_fraction": 2.313683607514312
+      },
+      "length": {
+        "checked_values": 256,
+        "mismatches": 0,
+        "max_absolute_error": 1.4901161138336505e-09,
+        "max_tolerance_fraction": 0.0013546510107409666
+      },
+      "diameter_bottom": {
+        "checked_values": 256,
+        "mismatches": 0,
+        "max_absolute_error": 2.2351741811588166e-10,
+        "max_tolerance_fraction": 0.00022130437442113572
+      },
+      "diameter_top": {
+        "checked_values": 256,
+        "mismatches": 0,
+        "max_absolute_error": 2.2351741811588166e-10,
+        "max_tolerance_fraction": 0.00022130437442113572
+      }
+    },
+    "geometry_differences": [
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 132,
+        "field": "tip",
+        "component": 2,
+        "cpp": 13.30001449584961,
+        "julia": 13.299999933999965,
+        "absolute_error": 1.4561849644323388e-05,
+        "allowed_error": 1.430001449584961e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 133,
+        "field": "base",
+        "component": 2,
+        "cpp": 13.30001449584961,
+        "julia": 13.299999933999965,
+        "absolute_error": 1.4561849644323388e-05,
+        "allowed_error": 1.430001449584961e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 133,
+        "field": "tip",
+        "component": 2,
+        "cpp": 13.400014877319336,
+        "julia": 13.399999933499965,
+        "absolute_error": 1.494381937128253e-05,
+        "allowed_error": 1.4400014877319336e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 134,
+        "field": "base",
+        "component": 2,
+        "cpp": 13.400014877319336,
+        "julia": 13.399999933499965,
+        "absolute_error": 1.494381937128253e-05,
+        "allowed_error": 1.4400014877319336e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 134,
+        "field": "tip",
+        "component": 2,
+        "cpp": 13.500015258789062,
+        "julia": 13.499999932999964,
+        "absolute_error": 1.532578909824167e-05,
+        "allowed_error": 1.4500015258789063e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 135,
+        "field": "base",
+        "component": 2,
+        "cpp": 13.500015258789062,
+        "julia": 13.499999932999964,
+        "absolute_error": 1.532578909824167e-05,
+        "allowed_error": 1.4500015258789063e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 135,
+        "field": "tip",
+        "component": 2,
+        "cpp": 13.600015640258789,
+        "julia": 13.599999932499964,
+        "absolute_error": 1.5707758825200813e-05,
+        "allowed_error": 1.460001564025879e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 136,
+        "field": "base",
+        "component": 2,
+        "cpp": 13.600015640258789,
+        "julia": 13.599999932499964,
+        "absolute_error": 1.5707758825200813e-05,
+        "allowed_error": 1.460001564025879e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 136,
+        "field": "tip",
+        "component": 2,
+        "cpp": 13.700016021728516,
+        "julia": 13.699999931999963,
+        "absolute_error": 1.6089728552159954e-05,
+        "allowed_error": 1.4700016021728516e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 137,
+        "field": "base",
+        "component": 2,
+        "cpp": 13.700016021728516,
+        "julia": 13.699999931999963,
+        "absolute_error": 1.6089728552159954e-05,
+        "allowed_error": 1.4700016021728516e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 137,
+        "field": "tip",
+        "component": 2,
+        "cpp": 13.800016403198242,
+        "julia": 13.799999931499963,
+        "absolute_error": 1.6471698279119096e-05,
+        "allowed_error": 1.4800016403198241e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 138,
+        "field": "base",
+        "component": 2,
+        "cpp": 13.800016403198242,
+        "julia": 13.799999931499963,
+        "absolute_error": 1.6471698279119096e-05,
+        "allowed_error": 1.4800016403198241e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 138,
+        "field": "tip",
+        "component": 2,
+        "cpp": 13.900016784667969,
+        "julia": 13.899999930999963,
+        "absolute_error": 1.6853668006078237e-05,
+        "allowed_error": 1.4900016784667968e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 139,
+        "field": "base",
+        "component": 2,
+        "cpp": 13.900016784667969,
+        "julia": 13.899999930999963,
+        "absolute_error": 1.6853668006078237e-05,
+        "allowed_error": 1.4900016784667968e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 139,
+        "field": "tip",
+        "component": 2,
+        "cpp": 14.000017166137695,
+        "julia": 13.999999930499962,
+        "absolute_error": 1.723563773303738e-05,
+        "allowed_error": 1.5000017166137695e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 140,
+        "field": "base",
+        "component": 2,
+        "cpp": 14.000017166137695,
+        "julia": 13.999999930499962,
+        "absolute_error": 1.723563773303738e-05,
+        "allowed_error": 1.5000017166137695e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 140,
+        "field": "tip",
+        "component": 2,
+        "cpp": 14.100017547607422,
+        "julia": 14.099999929999962,
+        "absolute_error": 1.761760745999652e-05,
+        "allowed_error": 1.5100017547607421e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 141,
+        "field": "base",
+        "component": 2,
+        "cpp": 14.100017547607422,
+        "julia": 14.099999929999962,
+        "absolute_error": 1.761760745999652e-05,
+        "allowed_error": 1.5100017547607421e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 141,
+        "field": "tip",
+        "component": 2,
+        "cpp": 14.200017929077148,
+        "julia": 14.199999929499961,
+        "absolute_error": 1.7999577186955662e-05,
+        "allowed_error": 1.5200017929077148e-05
+      },
+      {
+        "axis_path": [],
+        "organ_index_zero_based": 142,
+        "field": "base",
+        "component": 2,
+        "cpp": 14.200017929077148,
+        "julia": 14.199999929499961,
+        "absolute_error": 1.7999577186955662e-05,
+        "allowed_error": 1.5200017929077148e-05
+      }
+    ]
+  },
+  "timing_contract": "process CPU includes process threads; warm Julia phases and fresh native processes; setup, growth+geometry and cold compilation kept distinct; ratios are implementation comparisons including internal representation costs"
+}

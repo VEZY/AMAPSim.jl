@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "classification": "authored deterministic computational workload; no biological calibration",
+  "cases": {
+    "unbranched": {
+      "source": "test/fixtures/cpp_mechanisms/synthetic_unbranched_stage1/input.fpa",
+      "source_sha256": "ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3",
+      "path": "benchmark/fixtures/equivalent/unbranched.fpa",
+      "sha256": "075d2137bf45089a63966cfb4723c70a380fb5bf54441ae78b8be571a8b1511a",
+      "changes": [
+        {
+          "field": "maximum_age",
+          "line": 3,
+          "before": "10",
+          "after": "1024"
+        },
+        {
+          "field": "maximum_growth_unit_count",
+          "line": 13,
+          "before": "0 1 1 4",
+          "after": "0 1 1 1024"
+        },
+        {
+          "field": "maximum_axis_physiological_age",
+          "line": 14,
+          "before": "0 1 1 10",
+          "after": "0 1 1 1024"
+        },
+        {
+          "field": "reference_axis_progression_probability",
+          "line": 19,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        },
+        {
+          "field": "physiological_age_increment",
+          "line": 21,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        },
+        {
+          "field": "first_cycle_dormancy_probability",
+          "line": 53,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        },
+        {
+          "field": "bearing_axis_deviation_angle",
+          "line": 91,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        }
+      ]
+    },
+    "branched16": {
+      "source": "test/fixtures/cpp_mechanisms/synthetic_immediate_stage1/input.fpa",
+      "source_sha256": "64f93ae38e7d7785dc90b8981ab62eef59c5726233aafee4a6ada697a263445c",
+      "path": "benchmark/fixtures/equivalent/branched16.fpa",
+      "sha256": "70ef13ef48f49b7b052d9b8df24f1af0e437a646c7d56d8f978613f9501eb29f",
+      "changes": [
+        {
+          "field": "maximum_age",
+          "line": 3,
+          "before": "10",
+          "after": "16"
+        },
+        {
+          "field": "maximum_growth_unit_count",
+          "line": 13,
+          "before": "0 1 1 1",
+          "after": "0 1 1 1"
+        },
+        {
+          "field": "maximum_axis_physiological_age",
+          "line": 14,
+          "before": "0 1 1 10",
+          "after": "0 1 1 1024"
+        },
+        {
+          "field": "maximum_test_count",
+          "line": 46,
+          "before": "0 1 1 1",
+          "after": "0 1 1 16"
+        },
+        {
+          "field": "first_cycle_preformed_test_count",
+          "line": 55,
+          "before": "0 1 1 1",
+          "after": "0 1 1 16"
+        },
+        {
+          "field": "reference_axis_progression_probability",
+          "line": 19,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        },
+        {
+          "field": "physiological_age_increment",
+          "line": 21,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        },
+        {
+          "field": "first_cycle_dormancy_probability",
+          "line": 53,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        },
+        {
+          "field": "bearing_axis_deviation_angle",
+          "line": 91,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        }
+      ]
+    },
+    "unbranched-tilted": {
+      "source": "test/fixtures/cpp_mechanisms/synthetic_unbranched_stage1/input.fpa",
+      "source_sha256": "ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3",
+      "path": "benchmark/fixtures/equivalent/unbranched-tilted.fpa",
+      "sha256": "bad9b98c2e8a0731d786d612883568a2c8219ec61bd4fc7fa133a97339720228",
+      "changes": [
+        {
+          "field": "maximum_age",
+          "line": 3,
+          "before": "10",
+          "after": "1024"
+        },
+        {
+          "field": "maximum_growth_unit_count",
+          "line": 13,
+          "before": "0 1 1 4",
+          "after": "0 1 1 1024"
+        },
+        {
+          "field": "maximum_axis_physiological_age",
+          "line": 14,
+          "before": "0 1 1 10",
+          "after": "0 1 1 1024"
+        },
+        {
+          "field": "reference_axis_progression_probability",
+          "line": 19,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        },
+        {
+          "field": "physiological_age_increment",
+          "line": 21,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        },
+        {
+          "field": "first_cycle_dormancy_probability",
+          "line": 53,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        },
+        {
+          "field": "bearing_axis_deviation_angle",
+          "line": 91,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        },
+        {
+          "field": "initial_insertion_angle",
+          "line": 5,
+          "before": "0",
+          "after": "45"
+        },
+        {
+          "field": "initial_organ_insertion_angle",
+          "line": 90,
+          "before": "0 1 1 0",
+          "after": "0 1 1 30"
+        }
+      ]
+    },
+    "branched16-tilted": {
+      "source": "test/fixtures/cpp_mechanisms/synthetic_immediate_stage1/input.fpa",
+      "source_sha256": "64f93ae38e7d7785dc90b8981ab62eef59c5726233aafee4a6ada697a263445c",
+      "path": "benchmark/fixtures/equivalent/branched16-tilted.fpa",
+      "sha256": "7e16053d3c045a86c3fc7ce7bf5fe9441bc5c67f7c0eb5e4879abcbae0d5f9b0",
+      "changes": [
+        {
+          "field": "maximum_age",
+          "line": 3,
+          "before": "10",
+          "after": "16"
+        },
+        {
+          "field": "maximum_growth_unit_count",
+          "line": 13,
+          "before": "0 1 1 1",
+          "after": "0 1 1 1"
+        },
+        {
+          "field": "maximum_axis_physiological_age",
+          "line": 14,
+          "before": "0 1 1 10",
+          "after": "0 1 1 1024"
+        },
+        {
+          "field": "maximum_test_count",
+          "line": 46,
+          "before": "0 1 1 1",
+          "after": "0 1 1 16"
+        },
+        {
+          "field": "first_cycle_preformed_test_count",
+          "line": 55,
+          "before": "0 1 1 1",
+          "after": "0 1 1 16"
+        },
+        {
+          "field": "reference_axis_progression_probability",
+          "line": 19,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        },
+        {
+          "field": "physiological_age_increment",
+          "line": 21,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        },
+        {
+          "field": "first_cycle_dormancy_probability",
+          "line": 53,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        },
+        {
+          "field": "bearing_axis_deviation_angle",
+          "line": 91,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        },
+        {
+          "field": "initial_insertion_angle",
+          "line": 5,
+          "before": "0",
+          "after": "45"
+        },
+        {
+          "field": "initial_organ_insertion_angle",
+          "line": 90,
+          "before": "0 1 1 0",
+          "after": "0 1 1 30"
+        }
+      ]
+    },
+    "branched_oblique": {
+      "source": "test/fixtures/cpp_mechanisms/synthetic_immediate_stage1/input.fpa",
+      "source_sha256": "64f93ae38e7d7785dc90b8981ab62eef59c5726233aafee4a6ada697a263445c",
+      "path": "benchmark/fixtures/equivalent/branched-oblique.fpa",
+      "sha256": "83911cc40a1b3d6ccc7ec2825269b6d88f3aadbdb525f93c30c4348331eef938",
+      "changes": [
+        {
+          "field": "maximum_age",
+          "line": 3,
+          "before": "10",
+          "after": "16"
+        },
+        {
+          "field": "maximum_growth_unit_count",
+          "line": 13,
+          "before": "0 1 1 1",
+          "after": "0 1 1 1"
+        },
+        {
+          "field": "maximum_axis_physiological_age",
+          "line": 14,
+          "before": "0 1 1 10",
+          "after": "0 1 1 1024"
+        },
+        {
+          "field": "maximum_test_count",
+          "line": 46,
+          "before": "0 1 1 1",
+          "after": "0 1 1 16"
+        },
+        {
+          "field": "first_cycle_preformed_test_count",
+          "line": 55,
+          "before": "0 1 1 1",
+          "after": "0 1 1 16"
+        },
+        {
+          "field": "reference_axis_progression_probability",
+          "line": 19,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        },
+        {
+          "field": "physiological_age_increment",
+          "line": 21,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        },
+        {
+          "field": "first_cycle_dormancy_probability",
+          "line": 53,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        },
+        {
+          "field": "bearing_axis_deviation_angle",
+          "line": 91,
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 0"
+        },
+        {
+          "field": "initial_insertion_angle",
+          "line": 5,
+          "before": "0",
+          "after": "45"
+        },
+        {
+          "field": "initial_organ_insertion_angle",
+          "line": 90,
+          "before": "0 1 1 0",
+          "after": "0 1 1 30"
+        },
+        {
+          "field": "axillary_phase_angle",
+          "line": 122,
+          "before": "0 1 1 0",
+          "after": "0 1 1 45"
+        }
+      ]
+    }
+  }
+}

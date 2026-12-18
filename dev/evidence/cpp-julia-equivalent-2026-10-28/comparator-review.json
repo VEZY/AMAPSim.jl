@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "untampered_pass": true,
+    "wrong_observed_julia_horizon_rejected": true,
+    "wrong_observed_cpp_horizon_rejected": true,
+    "negative_native_phase_rejected": true,
+    "nonfinite_julia_phase_rejected": true
+  },
+  "assertions": 5,
+  "source": "AMAPSim.jl/benchmark/compare_equivalent.py",
+  "control_cpp": "/private/tmp/amapsim-equivalent-20261028/cpp-tilted32-smoke/result.json",
+  "control_julia": "/private/tmp/amapsim-equivalent-20261028/julia-tilted32-smoke.toml",
+  "temporary_copies": "/private/tmp/amapsim-equivalent-20261028/comparator-review-_x1cdbt3"
+}

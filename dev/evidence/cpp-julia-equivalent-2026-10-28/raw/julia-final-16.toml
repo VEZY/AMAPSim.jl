@@ -1,0 +1,2806 @@
+geometry = true
+input = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/fixtures/equivalent/unbranched-tilted.fpa"
+input_sha256 = "bad9b98c2e8a0731d786d612883568a2c8219ec61bd4fc7fa133a97339720228"
+label = "unbranched-32"
+schema_version = 1
+seed = 7
+stage = 16.0
+status = "complete"
+
+[metadata]
+amapsim = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+cpu = "apple-m3"
+cpu_clock = "C clock(); process CPU across all threads; 1000000 ticks/second"
+fingerprint_scope = "All scientific attributes except geometry object and scene/runtime caches; exact topology/child order; bud/site/branch states; trace; complete event-queue struct; registry; complete RNG serialization; analytic geometry rows. Private PSE execution caches and materialized mesh vertices are excluded."
+julia = "1.13.1"
+machine = "arm64-apple-darwin27.0.0"
+mtg = "/Users/rvezy/Documents/dev/MultiScaleTreeGraph"
+opt_level = 2
+project = "/private/tmp/amapsim-equivalent-20261028/environment/Project.toml"
+pse = "/Users/rvezy/Documents/dev/PlantSimEngine"
+scope = "Fresh ordinary architecture plus optional analytic geometry instances; native MTG/PSE/site/history overhead retained; no mesh materialization/render/light/physiology/export; observations and full RNG/state fingerprints outside clocks"
+threads = 1
+
+[[samples]]
+equal_to_first = true
+sample = 0
+warm = false
+
+    [samples.fingerprints]
+    complete_rng_sha256 = "d33fb6d04d395172d01c6ab669f0692f22d15b58a8b61a168615170e4168f4af"
+    geometry_rows_sha256 = "19ecaebd42a2c0b23db0487970f2943c8309695192417aac9f826283b92a6185"
+    registry_sha256 = "32fd2b43bdd7b9298a2c780ac3491fa92a3458d975b16a385bfe721e4c82a579"
+    runtime_queue_sha256 = "42bae6e86837ef6ec4721e7b1c4a177a8c52d46c2c0dc8f0ca62d4ec95bdb480"
+    scientific_sha256 = "d7f3a3601b71989311b43ae8ff394d07c557df2a919307369b0c3bc99587bad0"
+
+    [samples.observation]
+    development_time = 16.0
+
+        [[samples.observation.axes]]
+        axis_id = 1
+        bearer_test_index_zero_based = -1
+        birth_time = 0.0
+        growth_unit_count = 16
+        lp_index_zero_based = 0
+        nature = 0
+        parent_axis_id = 0
+        phy_age_initial = 1.0
+        realized_count = 32
+        test_count = 32
+        whorl_slot_zero_based = 0
+
+        [samples.observation.counts]
+        axes = 1
+        geometry_organs = 32
+        julia_nodes = 121
+        processed_events = 32
+        realized = 32
+        recorded_events = 32
+        tests = 32
+
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 0
+        base = [0.0, 0.0, 0.0]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.05000002371636384, 0.0, 0.08660252668579049]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 1
+        base = [-0.05000002371636384, 0.0, 0.08660252668579049]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.10000005448403224, -3.4165811505802507e-16, 0.17320504930050545]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 2
+        base = [-0.10000005448403224, -3.4165811505802507e-16, 0.17320504930050545]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.15000009230300518, -9.723518431465685e-16, 0.2598075678441441]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 3
+        base = [-0.15000009230300518, -9.723518431465685e-16, 0.2598075678441441]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.2000001345923242, -1.8028479214640707e-15, 0.3464100838068245]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 4
+        base = [-0.2000001345923242, -1.8028479214640707e-15, 0.3464100838068245]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.25000018393294743, -2.8309834078786855e-15, 0.43301259569842754]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 5
+        base = [-0.25000018393294743, -2.8309834078786855e-15, 0.43301259569842754]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.3000002403248748, -4.12034719544138e-15, 0.5196151035189525]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 6
+        base = [-0.3000002403248748, -4.12034719544138e-15, 0.5196151035189525]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.35000030118714726, -5.835263865520662e-15, 0.6062176087585185]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 7
+        base = [-0.35000030118714726, -5.835263865520662e-15, 0.6062176087585185]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.4000003691007235, -7.8036177555272e-15, 0.6928201099270054]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 8
+        base = [-0.4000003691007235, -7.8036177555272e-15, 0.6928201099270054]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.4500004414846441, -1.0170060646476443e-14, 0.7794226085145329]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 9
+        base = [-0.4500004414846441, -1.0170060646476443e-14, 0.7794226085145329]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.5000005209198681, -1.288721810275631e-14, 0.8660251030309802]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 10
+        base = [-0.5000005209198681, -1.288721810275631e-14, 0.8660251030309802]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.5500006048254358, -1.6078656673448123e-14, 0.9526275949664679]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 11
+        base = [-0.5500006048254358, -1.6078656673448123e-14, 0.9526275949664679]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.6000006957823065, -1.9432697861999213e-14, 1.0392300828308743]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 12
+        base = [-0.6000006957823065, -1.9432697861999213e-14, 1.0392300828308743]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.6500007937904804, -2.3104766130897114e-14, 1.1258325666241986]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 13
+        base = [-0.6500007937904804, -2.3104766130897114e-14, 1.1258325666241986]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.7000008962689968, -2.705542885413255e-14, 1.2124350478365626]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 14
+        base = [-0.7000008962689968, -2.705542885413255e-14, 1.2124350478365626]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.7500010057988159, -3.121630729339228e-14, 1.2990375249778436]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 15
+        base = [-0.7500010057988159, -3.121630729339228e-14, 1.2990375249778436]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.8000011197989769, -3.5538837444489136e-14, 1.3856399995381639]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 16
+        base = [-0.8000011197989769, -3.5538837444489136e-14, 1.3856399995381639]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.8500012408504403, -4.0179308294618846e-14, 1.4722424700274]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 17
+        base = [-0.8500012408504403, -4.0179308294618846e-14, 1.4722424700274]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.9000013663722448, -4.517692164203317e-14, 1.558844937935675]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 18
+        base = [-0.9000013663722448, -4.517692164203317e-14, 1.558844937935675]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.95000149636439, -5.0338121971073197e-14, 1.6454474032629887]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 19
+        base = [-0.95000149636439, -5.0338121971073197e-14, 1.6454474032629887]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.0000016308268755, -5.57688957886018e-14, 1.732049866009341]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 20
+        base = [-1.0000016308268755, -5.57688957886018e-14, 1.732049866009341]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.0500017723406625, -6.151440886222259e-14, 1.8186523246846078]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 21
+        base = [-1.0500017723406625, -6.151440886222259e-14, 1.8186523246846078]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.100001918324789, -6.751568842974784e-14, 1.9052547807789129]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 22
+        base = [-1.100001918324789, -6.751568842974784e-14, 1.9052547807789129]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.1500020668898774, -7.385196915707465e-14, 1.991857235383093]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 23
+        base = [-1.1500020668898774, -7.385196915707465e-14, 1.991857235383093]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.2000022199253049, -8.041407205868806e-14, 2.078459687406311]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 24
+        base = [-1.2000022199253049, -8.041407205868806e-14, 2.078459687406311]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.2500023800120335, -8.718641477605398e-14, 2.1650621353584416]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 25
+        base = [-1.2500023800120335, -8.718641477605398e-14, 2.1650621353584416]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.3000025445691006, -9.412649081372487e-14, 2.25166458072961]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 26
+        base = [-1.3000025445691006, -9.412649081372487e-14, 2.25166458072961]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.3500027161774684, -1.0119126515731548e-13, 2.3382670220296897]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 27
+        base = [-1.3500027161774684, -1.0119126515731548e-13, 2.3382670220296897]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.400002892256174, -1.0834325521884776e-13, 2.424869460748807]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 28
+        base = [-1.400002892256174, -1.0834325521884776e-13, 2.424869460748807]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.4500030753861801, -1.1566845418166052e-13, 2.5114718953968342]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 29
+        base = [-1.4500030753861801, -1.1566845418166052e-13, 2.5114718953968342]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.5000032629865232, -1.2320014870373816e-13, 2.5980743274638987]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 30
+        base = [-1.5000032629865232, -1.2320014870373816e-13, 2.5980743274638987]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.5500034531678295, -1.3093457451082535e-13, 2.6846767580408355]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 31
+        base = [-1.5500034531678295, -1.3093457451082535e-13, 2.6846767580408355]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.6000036478194726, -1.3878003661548537e-13, 2.7712791860368093]
+
+    [samples.phases.geometry]
+    allocated_bytes = 1068320
+    allocation_count = 21458
+    compile_seconds = 0.0
+    cpu_seconds = 0.003163
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.003163083
+
+    [samples.phases.growth]
+    allocated_bytes = 1729792
+    allocation_count = 36557
+    compile_seconds = 0.0
+    cpu_seconds = 0.007007
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.007006041
+
+    [samples.phases.initialize]
+    allocated_bytes = 35088
+    allocation_count = 575
+    compile_seconds = 0.0
+    cpu_seconds = 0.000437
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000436375
+
+    [samples.phases.model]
+    allocated_bytes = 51320
+    allocation_count = 898
+    compile_seconds = 0.0
+    cpu_seconds = 0.001153
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001151875
+
+    [samples.phases.parse]
+    allocated_bytes = 892448
+    allocation_count = 16368
+    compile_seconds = 0.0
+    cpu_seconds = 0.000951
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000889291
+
+    [samples.total]
+    allocated_bytes = 3776968
+    allocation_count = 75856
+    compile_seconds = 0.0
+    cpu_seconds = 0.012711
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.012646665000000001
+[[samples]]
+equal_to_first = true
+sample = 1
+warm = true
+
+    [samples.fingerprints]
+    complete_rng_sha256 = "d33fb6d04d395172d01c6ab669f0692f22d15b58a8b61a168615170e4168f4af"
+    geometry_rows_sha256 = "19ecaebd42a2c0b23db0487970f2943c8309695192417aac9f826283b92a6185"
+    registry_sha256 = "32fd2b43bdd7b9298a2c780ac3491fa92a3458d975b16a385bfe721e4c82a579"
+    runtime_queue_sha256 = "42bae6e86837ef6ec4721e7b1c4a177a8c52d46c2c0dc8f0ca62d4ec95bdb480"
+    scientific_sha256 = "d7f3a3601b71989311b43ae8ff394d07c557df2a919307369b0c3bc99587bad0"
+
+    [samples.observation]
+    development_time = 16.0
+
+        [[samples.observation.axes]]
+        axis_id = 1
+        bearer_test_index_zero_based = -1
+        birth_time = 0.0
+        growth_unit_count = 16
+        lp_index_zero_based = 0
+        nature = 0
+        parent_axis_id = 0
+        phy_age_initial = 1.0
+        realized_count = 32
+        test_count = 32
+        whorl_slot_zero_based = 0
+
+        [samples.observation.counts]
+        axes = 1
+        geometry_organs = 32
+        julia_nodes = 121
+        processed_events = 32
+        realized = 32
+        recorded_events = 32
+        tests = 32
+
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 0
+        base = [0.0, 0.0, 0.0]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.05000002371636384, 0.0, 0.08660252668579049]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 1
+        base = [-0.05000002371636384, 0.0, 0.08660252668579049]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.10000005448403224, -3.4165811505802507e-16, 0.17320504930050545]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 2
+        base = [-0.10000005448403224, -3.4165811505802507e-16, 0.17320504930050545]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.15000009230300518, -9.723518431465685e-16, 0.2598075678441441]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 3
+        base = [-0.15000009230300518, -9.723518431465685e-16, 0.2598075678441441]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.2000001345923242, -1.8028479214640707e-15, 0.3464100838068245]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 4
+        base = [-0.2000001345923242, -1.8028479214640707e-15, 0.3464100838068245]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.25000018393294743, -2.8309834078786855e-15, 0.43301259569842754]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 5
+        base = [-0.25000018393294743, -2.8309834078786855e-15, 0.43301259569842754]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.3000002403248748, -4.12034719544138e-15, 0.5196151035189525]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 6
+        base = [-0.3000002403248748, -4.12034719544138e-15, 0.5196151035189525]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.35000030118714726, -5.835263865520662e-15, 0.6062176087585185]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 7
+        base = [-0.35000030118714726, -5.835263865520662e-15, 0.6062176087585185]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.4000003691007235, -7.8036177555272e-15, 0.6928201099270054]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 8
+        base = [-0.4000003691007235, -7.8036177555272e-15, 0.6928201099270054]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.4500004414846441, -1.0170060646476443e-14, 0.7794226085145329]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 9
+        base = [-0.4500004414846441, -1.0170060646476443e-14, 0.7794226085145329]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.5000005209198681, -1.288721810275631e-14, 0.8660251030309802]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 10
+        base = [-0.5000005209198681, -1.288721810275631e-14, 0.8660251030309802]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.5500006048254358, -1.6078656673448123e-14, 0.9526275949664679]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 11
+        base = [-0.5500006048254358, -1.6078656673448123e-14, 0.9526275949664679]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.6000006957823065, -1.9432697861999213e-14, 1.0392300828308743]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 12
+        base = [-0.6000006957823065, -1.9432697861999213e-14, 1.0392300828308743]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.6500007937904804, -2.3104766130897114e-14, 1.1258325666241986]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 13
+        base = [-0.6500007937904804, -2.3104766130897114e-14, 1.1258325666241986]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.7000008962689968, -2.705542885413255e-14, 1.2124350478365626]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 14
+        base = [-0.7000008962689968, -2.705542885413255e-14, 1.2124350478365626]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.7500010057988159, -3.121630729339228e-14, 1.2990375249778436]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 15
+        base = [-0.7500010057988159, -3.121630729339228e-14, 1.2990375249778436]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.8000011197989769, -3.5538837444489136e-14, 1.3856399995381639]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 16
+        base = [-0.8000011197989769, -3.5538837444489136e-14, 1.3856399995381639]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.8500012408504403, -4.0179308294618846e-14, 1.4722424700274]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 17
+        base = [-0.8500012408504403, -4.0179308294618846e-14, 1.4722424700274]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.9000013663722448, -4.517692164203317e-14, 1.558844937935675]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 18
+        base = [-0.9000013663722448, -4.517692164203317e-14, 1.558844937935675]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.95000149636439, -5.0338121971073197e-14, 1.6454474032629887]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 19
+        base = [-0.95000149636439, -5.0338121971073197e-14, 1.6454474032629887]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.0000016308268755, -5.57688957886018e-14, 1.732049866009341]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 20
+        base = [-1.0000016308268755, -5.57688957886018e-14, 1.732049866009341]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.0500017723406625, -6.151440886222259e-14, 1.8186523246846078]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 21
+        base = [-1.0500017723406625, -6.151440886222259e-14, 1.8186523246846078]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.100001918324789, -6.751568842974784e-14, 1.9052547807789129]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 22
+        base = [-1.100001918324789, -6.751568842974784e-14, 1.9052547807789129]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.1500020668898774, -7.385196915707465e-14, 1.991857235383093]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 23
+        base = [-1.1500020668898774, -7.385196915707465e-14, 1.991857235383093]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.2000022199253049, -8.041407205868806e-14, 2.078459687406311]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 24
+        base = [-1.2000022199253049, -8.041407205868806e-14, 2.078459687406311]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.2500023800120335, -8.718641477605398e-14, 2.1650621353584416]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 25
+        base = [-1.2500023800120335, -8.718641477605398e-14, 2.1650621353584416]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.3000025445691006, -9.412649081372487e-14, 2.25166458072961]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 26
+        base = [-1.3000025445691006, -9.412649081372487e-14, 2.25166458072961]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.3500027161774684, -1.0119126515731548e-13, 2.3382670220296897]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 27
+        base = [-1.3500027161774684, -1.0119126515731548e-13, 2.3382670220296897]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.400002892256174, -1.0834325521884776e-13, 2.424869460748807]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 28
+        base = [-1.400002892256174, -1.0834325521884776e-13, 2.424869460748807]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.4500030753861801, -1.1566845418166052e-13, 2.5114718953968342]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 29
+        base = [-1.4500030753861801, -1.1566845418166052e-13, 2.5114718953968342]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.5000032629865232, -1.2320014870373816e-13, 2.5980743274638987]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 30
+        base = [-1.5000032629865232, -1.2320014870373816e-13, 2.5980743274638987]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.5500034531678295, -1.3093457451082535e-13, 2.6846767580408355]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 31
+        base = [-1.5500034531678295, -1.3093457451082535e-13, 2.6846767580408355]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.6000036478194726, -1.3878003661548537e-13, 2.7712791860368093]
+
+    [samples.phases.geometry]
+    allocated_bytes = 1067952
+    allocation_count = 21457
+    compile_seconds = 0.0
+    cpu_seconds = 0.002442
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002441209
+
+    [samples.phases.growth]
+    allocated_bytes = 1729792
+    allocation_count = 36557
+    compile_seconds = 0.0
+    cpu_seconds = 0.00386
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0038605
+
+    [samples.phases.initialize]
+    allocated_bytes = 35088
+    allocation_count = 575
+    compile_seconds = 0.0
+    cpu_seconds = 0.000105
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000104292
+
+    [samples.phases.model]
+    allocated_bytes = 51320
+    allocation_count = 898
+    compile_seconds = 0.0
+    cpu_seconds = 0.000334
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000332541
+
+    [samples.phases.parse]
+    allocated_bytes = 892272
+    allocation_count = 16363
+    compile_seconds = 0.0
+    cpu_seconds = 0.000755
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000679625
+
+    [samples.total]
+    allocated_bytes = 3776424
+    allocation_count = 75850
+    compile_seconds = 0.0
+    cpu_seconds = 0.007496000000000001
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.007418167
+[[samples]]
+equal_to_first = true
+sample = 2
+warm = true
+
+    [samples.fingerprints]
+    complete_rng_sha256 = "d33fb6d04d395172d01c6ab669f0692f22d15b58a8b61a168615170e4168f4af"
+    geometry_rows_sha256 = "19ecaebd42a2c0b23db0487970f2943c8309695192417aac9f826283b92a6185"
+    registry_sha256 = "32fd2b43bdd7b9298a2c780ac3491fa92a3458d975b16a385bfe721e4c82a579"
+    runtime_queue_sha256 = "42bae6e86837ef6ec4721e7b1c4a177a8c52d46c2c0dc8f0ca62d4ec95bdb480"
+    scientific_sha256 = "d7f3a3601b71989311b43ae8ff394d07c557df2a919307369b0c3bc99587bad0"
+
+    [samples.observation]
+    development_time = 16.0
+
+        [[samples.observation.axes]]
+        axis_id = 1
+        bearer_test_index_zero_based = -1
+        birth_time = 0.0
+        growth_unit_count = 16
+        lp_index_zero_based = 0
+        nature = 0
+        parent_axis_id = 0
+        phy_age_initial = 1.0
+        realized_count = 32
+        test_count = 32
+        whorl_slot_zero_based = 0
+
+        [samples.observation.counts]
+        axes = 1
+        geometry_organs = 32
+        julia_nodes = 121
+        processed_events = 32
+        realized = 32
+        recorded_events = 32
+        tests = 32
+
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 0
+        base = [0.0, 0.0, 0.0]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.05000002371636384, 0.0, 0.08660252668579049]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 1
+        base = [-0.05000002371636384, 0.0, 0.08660252668579049]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.10000005448403224, -3.4165811505802507e-16, 0.17320504930050545]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 2
+        base = [-0.10000005448403224, -3.4165811505802507e-16, 0.17320504930050545]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.15000009230300518, -9.723518431465685e-16, 0.2598075678441441]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 3
+        base = [-0.15000009230300518, -9.723518431465685e-16, 0.2598075678441441]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.2000001345923242, -1.8028479214640707e-15, 0.3464100838068245]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 4
+        base = [-0.2000001345923242, -1.8028479214640707e-15, 0.3464100838068245]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.25000018393294743, -2.8309834078786855e-15, 0.43301259569842754]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 5
+        base = [-0.25000018393294743, -2.8309834078786855e-15, 0.43301259569842754]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.3000002403248748, -4.12034719544138e-15, 0.5196151035189525]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 6
+        base = [-0.3000002403248748, -4.12034719544138e-15, 0.5196151035189525]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.35000030118714726, -5.835263865520662e-15, 0.6062176087585185]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 7
+        base = [-0.35000030118714726, -5.835263865520662e-15, 0.6062176087585185]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.4000003691007235, -7.8036177555272e-15, 0.6928201099270054]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 8
+        base = [-0.4000003691007235, -7.8036177555272e-15, 0.6928201099270054]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.4500004414846441, -1.0170060646476443e-14, 0.7794226085145329]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 9
+        base = [-0.4500004414846441, -1.0170060646476443e-14, 0.7794226085145329]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.5000005209198681, -1.288721810275631e-14, 0.8660251030309802]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 10
+        base = [-0.5000005209198681, -1.288721810275631e-14, 0.8660251030309802]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.5500006048254358, -1.6078656673448123e-14, 0.9526275949664679]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 11
+        base = [-0.5500006048254358, -1.6078656673448123e-14, 0.9526275949664679]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.6000006957823065, -1.9432697861999213e-14, 1.0392300828308743]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 12
+        base = [-0.6000006957823065, -1.9432697861999213e-14, 1.0392300828308743]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.6500007937904804, -2.3104766130897114e-14, 1.1258325666241986]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 13
+        base = [-0.6500007937904804, -2.3104766130897114e-14, 1.1258325666241986]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.7000008962689968, -2.705542885413255e-14, 1.2124350478365626]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 14
+        base = [-0.7000008962689968, -2.705542885413255e-14, 1.2124350478365626]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.7500010057988159, -3.121630729339228e-14, 1.2990375249778436]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 15
+        base = [-0.7500010057988159, -3.121630729339228e-14, 1.2990375249778436]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.8000011197989769, -3.5538837444489136e-14, 1.3856399995381639]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 16
+        base = [-0.8000011197989769, -3.5538837444489136e-14, 1.3856399995381639]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.8500012408504403, -4.0179308294618846e-14, 1.4722424700274]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 17
+        base = [-0.8500012408504403, -4.0179308294618846e-14, 1.4722424700274]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.9000013663722448, -4.517692164203317e-14, 1.558844937935675]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 18
+        base = [-0.9000013663722448, -4.517692164203317e-14, 1.558844937935675]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.95000149636439, -5.0338121971073197e-14, 1.6454474032629887]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 19
+        base = [-0.95000149636439, -5.0338121971073197e-14, 1.6454474032629887]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.0000016308268755, -5.57688957886018e-14, 1.732049866009341]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 20
+        base = [-1.0000016308268755, -5.57688957886018e-14, 1.732049866009341]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.0500017723406625, -6.151440886222259e-14, 1.8186523246846078]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 21
+        base = [-1.0500017723406625, -6.151440886222259e-14, 1.8186523246846078]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.100001918324789, -6.751568842974784e-14, 1.9052547807789129]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 22
+        base = [-1.100001918324789, -6.751568842974784e-14, 1.9052547807789129]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.1500020668898774, -7.385196915707465e-14, 1.991857235383093]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 23
+        base = [-1.1500020668898774, -7.385196915707465e-14, 1.991857235383093]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.2000022199253049, -8.041407205868806e-14, 2.078459687406311]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 24
+        base = [-1.2000022199253049, -8.041407205868806e-14, 2.078459687406311]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.2500023800120335, -8.718641477605398e-14, 2.1650621353584416]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 25
+        base = [-1.2500023800120335, -8.718641477605398e-14, 2.1650621353584416]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.3000025445691006, -9.412649081372487e-14, 2.25166458072961]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 26
+        base = [-1.3000025445691006, -9.412649081372487e-14, 2.25166458072961]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.3500027161774684, -1.0119126515731548e-13, 2.3382670220296897]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 27
+        base = [-1.3500027161774684, -1.0119126515731548e-13, 2.3382670220296897]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.400002892256174, -1.0834325521884776e-13, 2.424869460748807]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 28
+        base = [-1.400002892256174, -1.0834325521884776e-13, 2.424869460748807]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.4500030753861801, -1.1566845418166052e-13, 2.5114718953968342]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 29
+        base = [-1.4500030753861801, -1.1566845418166052e-13, 2.5114718953968342]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.5000032629865232, -1.2320014870373816e-13, 2.5980743274638987]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 30
+        base = [-1.5000032629865232, -1.2320014870373816e-13, 2.5980743274638987]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.5500034531678295, -1.3093457451082535e-13, 2.6846767580408355]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 31
+        base = [-1.5500034531678295, -1.3093457451082535e-13, 2.6846767580408355]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.6000036478194726, -1.3878003661548537e-13, 2.7712791860368093]
+
+    [samples.phases.geometry]
+    allocated_bytes = 1067952
+    allocation_count = 21457
+    compile_seconds = 0.0
+    cpu_seconds = 0.00204
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002038083
+
+    [samples.phases.growth]
+    allocated_bytes = 1729792
+    allocation_count = 36557
+    compile_seconds = 0.0
+    cpu_seconds = 0.003497
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.003496
+
+    [samples.phases.initialize]
+    allocated_bytes = 35088
+    allocation_count = 575
+    compile_seconds = 0.0
+    cpu_seconds = 5.1e-5
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 5.0708e-5
+
+    [samples.phases.model]
+    allocated_bytes = 51320
+    allocation_count = 898
+    compile_seconds = 0.0
+    cpu_seconds = 0.000228
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000226416
+
+    [samples.phases.parse]
+    allocated_bytes = 894528
+    allocation_count = 16392
+    compile_seconds = 0.0
+    cpu_seconds = 0.000804
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000625416
+
+    [samples.total]
+    allocated_bytes = 3778680
+    allocation_count = 75879
+    compile_seconds = 0.0
+    cpu_seconds = 0.006620000000000001
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.006436623
+[[samples]]
+equal_to_first = true
+sample = 3
+warm = true
+
+    [samples.fingerprints]
+    complete_rng_sha256 = "d33fb6d04d395172d01c6ab669f0692f22d15b58a8b61a168615170e4168f4af"
+    geometry_rows_sha256 = "19ecaebd42a2c0b23db0487970f2943c8309695192417aac9f826283b92a6185"
+    registry_sha256 = "32fd2b43bdd7b9298a2c780ac3491fa92a3458d975b16a385bfe721e4c82a579"
+    runtime_queue_sha256 = "42bae6e86837ef6ec4721e7b1c4a177a8c52d46c2c0dc8f0ca62d4ec95bdb480"
+    scientific_sha256 = "d7f3a3601b71989311b43ae8ff394d07c557df2a919307369b0c3bc99587bad0"
+
+    [samples.observation]
+    development_time = 16.0
+
+        [[samples.observation.axes]]
+        axis_id = 1
+        bearer_test_index_zero_based = -1
+        birth_time = 0.0
+        growth_unit_count = 16
+        lp_index_zero_based = 0
+        nature = 0
+        parent_axis_id = 0
+        phy_age_initial = 1.0
+        realized_count = 32
+        test_count = 32
+        whorl_slot_zero_based = 0
+
+        [samples.observation.counts]
+        axes = 1
+        geometry_organs = 32
+        julia_nodes = 121
+        processed_events = 32
+        realized = 32
+        recorded_events = 32
+        tests = 32
+
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 0
+        base = [0.0, 0.0, 0.0]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.05000002371636384, 0.0, 0.08660252668579049]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 1
+        base = [-0.05000002371636384, 0.0, 0.08660252668579049]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.10000005448403224, -3.4165811505802507e-16, 0.17320504930050545]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 2
+        base = [-0.10000005448403224, -3.4165811505802507e-16, 0.17320504930050545]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.15000009230300518, -9.723518431465685e-16, 0.2598075678441441]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 3
+        base = [-0.15000009230300518, -9.723518431465685e-16, 0.2598075678441441]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.2000001345923242, -1.8028479214640707e-15, 0.3464100838068245]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 4
+        base = [-0.2000001345923242, -1.8028479214640707e-15, 0.3464100838068245]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.25000018393294743, -2.8309834078786855e-15, 0.43301259569842754]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 5
+        base = [-0.25000018393294743, -2.8309834078786855e-15, 0.43301259569842754]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.3000002403248748, -4.12034719544138e-15, 0.5196151035189525]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 6
+        base = [-0.3000002403248748, -4.12034719544138e-15, 0.5196151035189525]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.35000030118714726, -5.835263865520662e-15, 0.6062176087585185]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 7
+        base = [-0.35000030118714726, -5.835263865520662e-15, 0.6062176087585185]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.4000003691007235, -7.8036177555272e-15, 0.6928201099270054]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 8
+        base = [-0.4000003691007235, -7.8036177555272e-15, 0.6928201099270054]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.4500004414846441, -1.0170060646476443e-14, 0.7794226085145329]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 9
+        base = [-0.4500004414846441, -1.0170060646476443e-14, 0.7794226085145329]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.5000005209198681, -1.288721810275631e-14, 0.8660251030309802]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 10
+        base = [-0.5000005209198681, -1.288721810275631e-14, 0.8660251030309802]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.5500006048254358, -1.6078656673448123e-14, 0.9526275949664679]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 11
+        base = [-0.5500006048254358, -1.6078656673448123e-14, 0.9526275949664679]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.6000006957823065, -1.9432697861999213e-14, 1.0392300828308743]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 12
+        base = [-0.6000006957823065, -1.9432697861999213e-14, 1.0392300828308743]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.6500007937904804, -2.3104766130897114e-14, 1.1258325666241986]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 13
+        base = [-0.6500007937904804, -2.3104766130897114e-14, 1.1258325666241986]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.7000008962689968, -2.705542885413255e-14, 1.2124350478365626]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 14
+        base = [-0.7000008962689968, -2.705542885413255e-14, 1.2124350478365626]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.7500010057988159, -3.121630729339228e-14, 1.2990375249778436]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 15
+        base = [-0.7500010057988159, -3.121630729339228e-14, 1.2990375249778436]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.8000011197989769, -3.5538837444489136e-14, 1.3856399995381639]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 16
+        base = [-0.8000011197989769, -3.5538837444489136e-14, 1.3856399995381639]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.8500012408504403, -4.0179308294618846e-14, 1.4722424700274]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 17
+        base = [-0.8500012408504403, -4.0179308294618846e-14, 1.4722424700274]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.9000013663722448, -4.517692164203317e-14, 1.558844937935675]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 18
+        base = [-0.9000013663722448, -4.517692164203317e-14, 1.558844937935675]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.95000149636439, -5.0338121971073197e-14, 1.6454474032629887]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 19
+        base = [-0.95000149636439, -5.0338121971073197e-14, 1.6454474032629887]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.0000016308268755, -5.57688957886018e-14, 1.732049866009341]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 20
+        base = [-1.0000016308268755, -5.57688957886018e-14, 1.732049866009341]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.0500017723406625, -6.151440886222259e-14, 1.8186523246846078]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 21
+        base = [-1.0500017723406625, -6.151440886222259e-14, 1.8186523246846078]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.100001918324789, -6.751568842974784e-14, 1.9052547807789129]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 22
+        base = [-1.100001918324789, -6.751568842974784e-14, 1.9052547807789129]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.1500020668898774, -7.385196915707465e-14, 1.991857235383093]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 23
+        base = [-1.1500020668898774, -7.385196915707465e-14, 1.991857235383093]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.2000022199253049, -8.041407205868806e-14, 2.078459687406311]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 24
+        base = [-1.2000022199253049, -8.041407205868806e-14, 2.078459687406311]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.2500023800120335, -8.718641477605398e-14, 2.1650621353584416]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 25
+        base = [-1.2500023800120335, -8.718641477605398e-14, 2.1650621353584416]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.3000025445691006, -9.412649081372487e-14, 2.25166458072961]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 26
+        base = [-1.3000025445691006, -9.412649081372487e-14, 2.25166458072961]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.3500027161774684, -1.0119126515731548e-13, 2.3382670220296897]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 27
+        base = [-1.3500027161774684, -1.0119126515731548e-13, 2.3382670220296897]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.400002892256174, -1.0834325521884776e-13, 2.424869460748807]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 28
+        base = [-1.400002892256174, -1.0834325521884776e-13, 2.424869460748807]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.4500030753861801, -1.1566845418166052e-13, 2.5114718953968342]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 29
+        base = [-1.4500030753861801, -1.1566845418166052e-13, 2.5114718953968342]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.5000032629865232, -1.2320014870373816e-13, 2.5980743274638987]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 30
+        base = [-1.5000032629865232, -1.2320014870373816e-13, 2.5980743274638987]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.5500034531678295, -1.3093457451082535e-13, 2.6846767580408355]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 31
+        base = [-1.5500034531678295, -1.3093457451082535e-13, 2.6846767580408355]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.6000036478194726, -1.3878003661548537e-13, 2.7712791860368093]
+
+    [samples.phases.geometry]
+    allocated_bytes = 1066864
+    allocation_count = 21456
+    compile_seconds = 0.0
+    cpu_seconds = 0.001873
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0018715
+
+    [samples.phases.growth]
+    allocated_bytes = 1729792
+    allocation_count = 36557
+    compile_seconds = 0.0
+    cpu_seconds = 0.003402
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.003400958
+
+    [samples.phases.initialize]
+    allocated_bytes = 35088
+    allocation_count = 575
+    compile_seconds = 0.0
+    cpu_seconds = 5.7e-5
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 5.6333e-5
+
+    [samples.phases.model]
+    allocated_bytes = 51320
+    allocation_count = 898
+    compile_seconds = 0.0
+    cpu_seconds = 0.000217
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0002155
+
+    [samples.phases.parse]
+    allocated_bytes = 892272
+    allocation_count = 16363
+    compile_seconds = 0.0
+    cpu_seconds = 0.000777
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000671208
+
+    [samples.total]
+    allocated_bytes = 3775336
+    allocation_count = 75849
+    compile_seconds = 0.0
+    cpu_seconds = 0.006326
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.006215498999999999
+[[samples]]
+equal_to_first = true
+sample = 4
+warm = true
+
+    [samples.fingerprints]
+    complete_rng_sha256 = "d33fb6d04d395172d01c6ab669f0692f22d15b58a8b61a168615170e4168f4af"
+    geometry_rows_sha256 = "19ecaebd42a2c0b23db0487970f2943c8309695192417aac9f826283b92a6185"
+    registry_sha256 = "32fd2b43bdd7b9298a2c780ac3491fa92a3458d975b16a385bfe721e4c82a579"
+    runtime_queue_sha256 = "42bae6e86837ef6ec4721e7b1c4a177a8c52d46c2c0dc8f0ca62d4ec95bdb480"
+    scientific_sha256 = "d7f3a3601b71989311b43ae8ff394d07c557df2a919307369b0c3bc99587bad0"
+
+    [samples.observation]
+    development_time = 16.0
+
+        [[samples.observation.axes]]
+        axis_id = 1
+        bearer_test_index_zero_based = -1
+        birth_time = 0.0
+        growth_unit_count = 16
+        lp_index_zero_based = 0
+        nature = 0
+        parent_axis_id = 0
+        phy_age_initial = 1.0
+        realized_count = 32
+        test_count = 32
+        whorl_slot_zero_based = 0
+
+        [samples.observation.counts]
+        axes = 1
+        geometry_organs = 32
+        julia_nodes = 121
+        processed_events = 32
+        realized = 32
+        recorded_events = 32
+        tests = 32
+
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 0
+        base = [0.0, 0.0, 0.0]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.05000002371636384, 0.0, 0.08660252668579049]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 1
+        base = [-0.05000002371636384, 0.0, 0.08660252668579049]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.10000005448403224, -3.4165811505802507e-16, 0.17320504930050545]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 2
+        base = [-0.10000005448403224, -3.4165811505802507e-16, 0.17320504930050545]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.15000009230300518, -9.723518431465685e-16, 0.2598075678441441]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 3
+        base = [-0.15000009230300518, -9.723518431465685e-16, 0.2598075678441441]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.2000001345923242, -1.8028479214640707e-15, 0.3464100838068245]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 4
+        base = [-0.2000001345923242, -1.8028479214640707e-15, 0.3464100838068245]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.25000018393294743, -2.8309834078786855e-15, 0.43301259569842754]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 5
+        base = [-0.25000018393294743, -2.8309834078786855e-15, 0.43301259569842754]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.3000002403248748, -4.12034719544138e-15, 0.5196151035189525]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 6
+        base = [-0.3000002403248748, -4.12034719544138e-15, 0.5196151035189525]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.35000030118714726, -5.835263865520662e-15, 0.6062176087585185]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 7
+        base = [-0.35000030118714726, -5.835263865520662e-15, 0.6062176087585185]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.4000003691007235, -7.8036177555272e-15, 0.6928201099270054]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 8
+        base = [-0.4000003691007235, -7.8036177555272e-15, 0.6928201099270054]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.4500004414846441, -1.0170060646476443e-14, 0.7794226085145329]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 9
+        base = [-0.4500004414846441, -1.0170060646476443e-14, 0.7794226085145329]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.5000005209198681, -1.288721810275631e-14, 0.8660251030309802]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 10
+        base = [-0.5000005209198681, -1.288721810275631e-14, 0.8660251030309802]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.5500006048254358, -1.6078656673448123e-14, 0.9526275949664679]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 11
+        base = [-0.5500006048254358, -1.6078656673448123e-14, 0.9526275949664679]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.6000006957823065, -1.9432697861999213e-14, 1.0392300828308743]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 12
+        base = [-0.6000006957823065, -1.9432697861999213e-14, 1.0392300828308743]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.6500007937904804, -2.3104766130897114e-14, 1.1258325666241986]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 13
+        base = [-0.6500007937904804, -2.3104766130897114e-14, 1.1258325666241986]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.7000008962689968, -2.705542885413255e-14, 1.2124350478365626]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 14
+        base = [-0.7000008962689968, -2.705542885413255e-14, 1.2124350478365626]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.7500010057988159, -3.121630729339228e-14, 1.2990375249778436]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 15
+        base = [-0.7500010057988159, -3.121630729339228e-14, 1.2990375249778436]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.8000011197989769, -3.5538837444489136e-14, 1.3856399995381639]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 16
+        base = [-0.8000011197989769, -3.5538837444489136e-14, 1.3856399995381639]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.8500012408504403, -4.0179308294618846e-14, 1.4722424700274]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 17
+        base = [-0.8500012408504403, -4.0179308294618846e-14, 1.4722424700274]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.9000013663722448, -4.517692164203317e-14, 1.558844937935675]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 18
+        base = [-0.9000013663722448, -4.517692164203317e-14, 1.558844937935675]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.95000149636439, -5.0338121971073197e-14, 1.6454474032629887]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 19
+        base = [-0.95000149636439, -5.0338121971073197e-14, 1.6454474032629887]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.0000016308268755, -5.57688957886018e-14, 1.732049866009341]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 20
+        base = [-1.0000016308268755, -5.57688957886018e-14, 1.732049866009341]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.0500017723406625, -6.151440886222259e-14, 1.8186523246846078]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 21
+        base = [-1.0500017723406625, -6.151440886222259e-14, 1.8186523246846078]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.100001918324789, -6.751568842974784e-14, 1.9052547807789129]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 22
+        base = [-1.100001918324789, -6.751568842974784e-14, 1.9052547807789129]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.1500020668898774, -7.385196915707465e-14, 1.991857235383093]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 23
+        base = [-1.1500020668898774, -7.385196915707465e-14, 1.991857235383093]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.2000022199253049, -8.041407205868806e-14, 2.078459687406311]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 24
+        base = [-1.2000022199253049, -8.041407205868806e-14, 2.078459687406311]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.2500023800120335, -8.718641477605398e-14, 2.1650621353584416]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 25
+        base = [-1.2500023800120335, -8.718641477605398e-14, 2.1650621353584416]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.3000025445691006, -9.412649081372487e-14, 2.25166458072961]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 26
+        base = [-1.3000025445691006, -9.412649081372487e-14, 2.25166458072961]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.3500027161774684, -1.0119126515731548e-13, 2.3382670220296897]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 27
+        base = [-1.3500027161774684, -1.0119126515731548e-13, 2.3382670220296897]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.400002892256174, -1.0834325521884776e-13, 2.424869460748807]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 28
+        base = [-1.400002892256174, -1.0834325521884776e-13, 2.424869460748807]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.4500030753861801, -1.1566845418166052e-13, 2.5114718953968342]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 29
+        base = [-1.4500030753861801, -1.1566845418166052e-13, 2.5114718953968342]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.5000032629865232, -1.2320014870373816e-13, 2.5980743274638987]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 30
+        base = [-1.5000032629865232, -1.2320014870373816e-13, 2.5980743274638987]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.5500034531678295, -1.3093457451082535e-13, 2.6846767580408355]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 31
+        base = [-1.5500034531678295, -1.3093457451082535e-13, 2.6846767580408355]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.6000036478194726, -1.3878003661548537e-13, 2.7712791860368093]
+
+    [samples.phases.geometry]
+    allocated_bytes = 1066864
+    allocation_count = 21456
+    compile_seconds = 0.0
+    cpu_seconds = 0.001836
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001835833
+
+    [samples.phases.growth]
+    allocated_bytes = 1729792
+    allocation_count = 36557
+    compile_seconds = 0.0
+    cpu_seconds = 0.003359
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00335875
+
+    [samples.phases.initialize]
+    allocated_bytes = 35088
+    allocation_count = 575
+    compile_seconds = 0.0
+    cpu_seconds = 5.9e-5
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 5.8084e-5
+
+    [samples.phases.model]
+    allocated_bytes = 51320
+    allocation_count = 898
+    compile_seconds = 0.0
+    cpu_seconds = 0.000222
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00022175
+
+    [samples.phases.parse]
+    allocated_bytes = 894528
+    allocation_count = 16392
+    compile_seconds = 0.0
+    cpu_seconds = 0.000957
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001248583
+
+    [samples.total]
+    allocated_bytes = 3777592
+    allocation_count = 75878
+    compile_seconds = 0.0
+    cpu_seconds = 0.0064329999999999995
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.006723
+[[samples]]
+equal_to_first = true
+sample = 5
+warm = true
+
+    [samples.fingerprints]
+    complete_rng_sha256 = "d33fb6d04d395172d01c6ab669f0692f22d15b58a8b61a168615170e4168f4af"
+    geometry_rows_sha256 = "19ecaebd42a2c0b23db0487970f2943c8309695192417aac9f826283b92a6185"
+    registry_sha256 = "32fd2b43bdd7b9298a2c780ac3491fa92a3458d975b16a385bfe721e4c82a579"
+    runtime_queue_sha256 = "42bae6e86837ef6ec4721e7b1c4a177a8c52d46c2c0dc8f0ca62d4ec95bdb480"
+    scientific_sha256 = "d7f3a3601b71989311b43ae8ff394d07c557df2a919307369b0c3bc99587bad0"
+
+    [samples.observation]
+    development_time = 16.0
+
+        [[samples.observation.axes]]
+        axis_id = 1
+        bearer_test_index_zero_based = -1
+        birth_time = 0.0
+        growth_unit_count = 16
+        lp_index_zero_based = 0
+        nature = 0
+        parent_axis_id = 0
+        phy_age_initial = 1.0
+        realized_count = 32
+        test_count = 32
+        whorl_slot_zero_based = 0
+
+        [samples.observation.counts]
+        axes = 1
+        geometry_organs = 32
+        julia_nodes = 121
+        processed_events = 32
+        realized = 32
+        recorded_events = 32
+        tests = 32
+
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 0
+        base = [0.0, 0.0, 0.0]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.05000002371636384, 0.0, 0.08660252668579049]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 1
+        base = [-0.05000002371636384, 0.0, 0.08660252668579049]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.10000005448403224, -3.4165811505802507e-16, 0.17320504930050545]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 2
+        base = [-0.10000005448403224, -3.4165811505802507e-16, 0.17320504930050545]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.15000009230300518, -9.723518431465685e-16, 0.2598075678441441]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 3
+        base = [-0.15000009230300518, -9.723518431465685e-16, 0.2598075678441441]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.2000001345923242, -1.8028479214640707e-15, 0.3464100838068245]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 4
+        base = [-0.2000001345923242, -1.8028479214640707e-15, 0.3464100838068245]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.25000018393294743, -2.8309834078786855e-15, 0.43301259569842754]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 5
+        base = [-0.25000018393294743, -2.8309834078786855e-15, 0.43301259569842754]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.3000002403248748, -4.12034719544138e-15, 0.5196151035189525]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 6
+        base = [-0.3000002403248748, -4.12034719544138e-15, 0.5196151035189525]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.35000030118714726, -5.835263865520662e-15, 0.6062176087585185]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 7
+        base = [-0.35000030118714726, -5.835263865520662e-15, 0.6062176087585185]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.4000003691007235, -7.8036177555272e-15, 0.6928201099270054]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 8
+        base = [-0.4000003691007235, -7.8036177555272e-15, 0.6928201099270054]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.4500004414846441, -1.0170060646476443e-14, 0.7794226085145329]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 9
+        base = [-0.4500004414846441, -1.0170060646476443e-14, 0.7794226085145329]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.5000005209198681, -1.288721810275631e-14, 0.8660251030309802]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 10
+        base = [-0.5000005209198681, -1.288721810275631e-14, 0.8660251030309802]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.5500006048254358, -1.6078656673448123e-14, 0.9526275949664679]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 11
+        base = [-0.5500006048254358, -1.6078656673448123e-14, 0.9526275949664679]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.6000006957823065, -1.9432697861999213e-14, 1.0392300828308743]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 12
+        base = [-0.6000006957823065, -1.9432697861999213e-14, 1.0392300828308743]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.6500007937904804, -2.3104766130897114e-14, 1.1258325666241986]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 13
+        base = [-0.6500007937904804, -2.3104766130897114e-14, 1.1258325666241986]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.7000008962689968, -2.705542885413255e-14, 1.2124350478365626]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 14
+        base = [-0.7000008962689968, -2.705542885413255e-14, 1.2124350478365626]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.7500010057988159, -3.121630729339228e-14, 1.2990375249778436]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 15
+        base = [-0.7500010057988159, -3.121630729339228e-14, 1.2990375249778436]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.8000011197989769, -3.5538837444489136e-14, 1.3856399995381639]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 16
+        base = [-0.8000011197989769, -3.5538837444489136e-14, 1.3856399995381639]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.8500012408504403, -4.0179308294618846e-14, 1.4722424700274]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 17
+        base = [-0.8500012408504403, -4.0179308294618846e-14, 1.4722424700274]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.9000013663722448, -4.517692164203317e-14, 1.558844937935675]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 18
+        base = [-0.9000013663722448, -4.517692164203317e-14, 1.558844937935675]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.95000149636439, -5.0338121971073197e-14, 1.6454474032629887]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 19
+        base = [-0.95000149636439, -5.0338121971073197e-14, 1.6454474032629887]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.0000016308268755, -5.57688957886018e-14, 1.732049866009341]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 20
+        base = [-1.0000016308268755, -5.57688957886018e-14, 1.732049866009341]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.0500017723406625, -6.151440886222259e-14, 1.8186523246846078]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 21
+        base = [-1.0500017723406625, -6.151440886222259e-14, 1.8186523246846078]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.100001918324789, -6.751568842974784e-14, 1.9052547807789129]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 22
+        base = [-1.100001918324789, -6.751568842974784e-14, 1.9052547807789129]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.1500020668898774, -7.385196915707465e-14, 1.991857235383093]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 23
+        base = [-1.1500020668898774, -7.385196915707465e-14, 1.991857235383093]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.2000022199253049, -8.041407205868806e-14, 2.078459687406311]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 24
+        base = [-1.2000022199253049, -8.041407205868806e-14, 2.078459687406311]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.2500023800120335, -8.718641477605398e-14, 2.1650621353584416]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 25
+        base = [-1.2500023800120335, -8.718641477605398e-14, 2.1650621353584416]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.3000025445691006, -9.412649081372487e-14, 2.25166458072961]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 26
+        base = [-1.3000025445691006, -9.412649081372487e-14, 2.25166458072961]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.3500027161774684, -1.0119126515731548e-13, 2.3382670220296897]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 27
+        base = [-1.3500027161774684, -1.0119126515731548e-13, 2.3382670220296897]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.400002892256174, -1.0834325521884776e-13, 2.424869460748807]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 28
+        base = [-1.400002892256174, -1.0834325521884776e-13, 2.424869460748807]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.4500030753861801, -1.1566845418166052e-13, 2.5114718953968342]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 29
+        base = [-1.4500030753861801, -1.1566845418166052e-13, 2.5114718953968342]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.5000032629865232, -1.2320014870373816e-13, 2.5980743274638987]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 30
+        base = [-1.5000032629865232, -1.2320014870373816e-13, 2.5980743274638987]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.5500034531678295, -1.3093457451082535e-13, 2.6846767580408355]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 31
+        base = [-1.5500034531678295, -1.3093457451082535e-13, 2.6846767580408355]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.6000036478194726, -1.3878003661548537e-13, 2.7712791860368093]
+
+    [samples.phases.geometry]
+    allocated_bytes = 1067952
+    allocation_count = 21457
+    compile_seconds = 0.0
+    cpu_seconds = 0.001986
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001997792
+
+    [samples.phases.growth]
+    allocated_bytes = 1729792
+    allocation_count = 36557
+    compile_seconds = 0.0
+    cpu_seconds = 0.003414
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.003413042
+
+    [samples.phases.initialize]
+    allocated_bytes = 35088
+    allocation_count = 575
+    compile_seconds = 0.0
+    cpu_seconds = 5.9e-5
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 5.9166e-5
+
+    [samples.phases.model]
+    allocated_bytes = 51320
+    allocation_count = 898
+    compile_seconds = 0.0
+    cpu_seconds = 0.000231
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000229875
+
+    [samples.phases.parse]
+    allocated_bytes = 892352
+    allocation_count = 16364
+    compile_seconds = 0.0
+    cpu_seconds = 0.000775
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000642958
+
+    [samples.total]
+    allocated_bytes = 3776504
+    allocation_count = 75851
+    compile_seconds = 0.0
+    cpu_seconds = 0.006465
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.006342833
+[[samples]]
+equal_to_first = true
+sample = 6
+warm = true
+
+    [samples.fingerprints]
+    complete_rng_sha256 = "d33fb6d04d395172d01c6ab669f0692f22d15b58a8b61a168615170e4168f4af"
+    geometry_rows_sha256 = "19ecaebd42a2c0b23db0487970f2943c8309695192417aac9f826283b92a6185"
+    registry_sha256 = "32fd2b43bdd7b9298a2c780ac3491fa92a3458d975b16a385bfe721e4c82a579"
+    runtime_queue_sha256 = "42bae6e86837ef6ec4721e7b1c4a177a8c52d46c2c0dc8f0ca62d4ec95bdb480"
+    scientific_sha256 = "d7f3a3601b71989311b43ae8ff394d07c557df2a919307369b0c3bc99587bad0"
+
+    [samples.observation]
+    development_time = 16.0
+
+        [[samples.observation.axes]]
+        axis_id = 1
+        bearer_test_index_zero_based = -1
+        birth_time = 0.0
+        growth_unit_count = 16
+        lp_index_zero_based = 0
+        nature = 0
+        parent_axis_id = 0
+        phy_age_initial = 1.0
+        realized_count = 32
+        test_count = 32
+        whorl_slot_zero_based = 0
+
+        [samples.observation.counts]
+        axes = 1
+        geometry_organs = 32
+        julia_nodes = 121
+        processed_events = 32
+        realized = 32
+        recorded_events = 32
+        tests = 32
+
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 0
+        base = [0.0, 0.0, 0.0]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.05000002371636384, 0.0, 0.08660252668579049]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 1
+        base = [-0.05000002371636384, 0.0, 0.08660252668579049]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.10000005448403224, -3.4165811505802507e-16, 0.17320504930050545]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 2
+        base = [-0.10000005448403224, -3.4165811505802507e-16, 0.17320504930050545]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.15000009230300518, -9.723518431465685e-16, 0.2598075678441441]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 3
+        base = [-0.15000009230300518, -9.723518431465685e-16, 0.2598075678441441]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.2000001345923242, -1.8028479214640707e-15, 0.3464100838068245]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 4
+        base = [-0.2000001345923242, -1.8028479214640707e-15, 0.3464100838068245]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.25000018393294743, -2.8309834078786855e-15, 0.43301259569842754]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 5
+        base = [-0.25000018393294743, -2.8309834078786855e-15, 0.43301259569842754]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.3000002403248748, -4.12034719544138e-15, 0.5196151035189525]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 6
+        base = [-0.3000002403248748, -4.12034719544138e-15, 0.5196151035189525]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.35000030118714726, -5.835263865520662e-15, 0.6062176087585185]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 7
+        base = [-0.35000030118714726, -5.835263865520662e-15, 0.6062176087585185]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.4000003691007235, -7.8036177555272e-15, 0.6928201099270054]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 8
+        base = [-0.4000003691007235, -7.8036177555272e-15, 0.6928201099270054]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.4500004414846441, -1.0170060646476443e-14, 0.7794226085145329]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 9
+        base = [-0.4500004414846441, -1.0170060646476443e-14, 0.7794226085145329]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.5000005209198681, -1.288721810275631e-14, 0.8660251030309802]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 10
+        base = [-0.5000005209198681, -1.288721810275631e-14, 0.8660251030309802]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.5500006048254358, -1.6078656673448123e-14, 0.9526275949664679]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 11
+        base = [-0.5500006048254358, -1.6078656673448123e-14, 0.9526275949664679]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.6000006957823065, -1.9432697861999213e-14, 1.0392300828308743]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 12
+        base = [-0.6000006957823065, -1.9432697861999213e-14, 1.0392300828308743]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.6500007937904804, -2.3104766130897114e-14, 1.1258325666241986]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 13
+        base = [-0.6500007937904804, -2.3104766130897114e-14, 1.1258325666241986]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.7000008962689968, -2.705542885413255e-14, 1.2124350478365626]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 14
+        base = [-0.7000008962689968, -2.705542885413255e-14, 1.2124350478365626]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.7500010057988159, -3.121630729339228e-14, 1.2990375249778436]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 15
+        base = [-0.7500010057988159, -3.121630729339228e-14, 1.2990375249778436]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.8000011197989769, -3.5538837444489136e-14, 1.3856399995381639]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 16
+        base = [-0.8000011197989769, -3.5538837444489136e-14, 1.3856399995381639]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.8500012408504403, -4.0179308294618846e-14, 1.4722424700274]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 17
+        base = [-0.8500012408504403, -4.0179308294618846e-14, 1.4722424700274]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.9000013663722448, -4.517692164203317e-14, 1.558844937935675]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 18
+        base = [-0.9000013663722448, -4.517692164203317e-14, 1.558844937935675]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.95000149636439, -5.0338121971073197e-14, 1.6454474032629887]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 19
+        base = [-0.95000149636439, -5.0338121971073197e-14, 1.6454474032629887]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.0000016308268755, -5.57688957886018e-14, 1.732049866009341]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 20
+        base = [-1.0000016308268755, -5.57688957886018e-14, 1.732049866009341]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.0500017723406625, -6.151440886222259e-14, 1.8186523246846078]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 21
+        base = [-1.0500017723406625, -6.151440886222259e-14, 1.8186523246846078]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.100001918324789, -6.751568842974784e-14, 1.9052547807789129]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 22
+        base = [-1.100001918324789, -6.751568842974784e-14, 1.9052547807789129]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.1500020668898774, -7.385196915707465e-14, 1.991857235383093]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 23
+        base = [-1.1500020668898774, -7.385196915707465e-14, 1.991857235383093]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.2000022199253049, -8.041407205868806e-14, 2.078459687406311]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 24
+        base = [-1.2000022199253049, -8.041407205868806e-14, 2.078459687406311]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.2500023800120335, -8.718641477605398e-14, 2.1650621353584416]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 25
+        base = [-1.2500023800120335, -8.718641477605398e-14, 2.1650621353584416]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.3000025445691006, -9.412649081372487e-14, 2.25166458072961]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 26
+        base = [-1.3000025445691006, -9.412649081372487e-14, 2.25166458072961]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.3500027161774684, -1.0119126515731548e-13, 2.3382670220296897]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 27
+        base = [-1.3500027161774684, -1.0119126515731548e-13, 2.3382670220296897]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.400002892256174, -1.0834325521884776e-13, 2.424869460748807]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 28
+        base = [-1.400002892256174, -1.0834325521884776e-13, 2.424869460748807]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.4500030753861801, -1.1566845418166052e-13, 2.5114718953968342]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 29
+        base = [-1.4500030753861801, -1.1566845418166052e-13, 2.5114718953968342]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.5000032629865232, -1.2320014870373816e-13, 2.5980743274638987]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 30
+        base = [-1.5000032629865232, -1.2320014870373816e-13, 2.5980743274638987]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.5500034531678295, -1.3093457451082535e-13, 2.6846767580408355]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 31
+        base = [-1.5500034531678295, -1.3093457451082535e-13, 2.6846767580408355]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.6000036478194726, -1.3878003661548537e-13, 2.7712791860368093]
+
+    [samples.phases.geometry]
+    allocated_bytes = 1066864
+    allocation_count = 21456
+    compile_seconds = 0.0
+    cpu_seconds = 0.001854
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001848292
+
+    [samples.phases.growth]
+    allocated_bytes = 1729792
+    allocation_count = 36557
+    compile_seconds = 0.0
+    cpu_seconds = 0.003473
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.003472666
+
+    [samples.phases.initialize]
+    allocated_bytes = 35088
+    allocation_count = 575
+    compile_seconds = 0.0
+    cpu_seconds = 6.1e-5
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 6.0875e-5
+
+    [samples.phases.model]
+    allocated_bytes = 51320
+    allocation_count = 898
+    compile_seconds = 0.0
+    cpu_seconds = 0.000228
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00022725
+
+    [samples.phases.parse]
+    allocated_bytes = 894608
+    allocation_count = 16393
+    compile_seconds = 0.0
+    cpu_seconds = 0.000874
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000707542
+
+    [samples.total]
+    allocated_bytes = 3777672
+    allocation_count = 75879
+    compile_seconds = 0.0
+    cpu_seconds = 0.006489999999999999
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.006316625
+[[samples]]
+equal_to_first = true
+sample = 7
+warm = true
+
+    [samples.fingerprints]
+    complete_rng_sha256 = "d33fb6d04d395172d01c6ab669f0692f22d15b58a8b61a168615170e4168f4af"
+    geometry_rows_sha256 = "19ecaebd42a2c0b23db0487970f2943c8309695192417aac9f826283b92a6185"
+    registry_sha256 = "32fd2b43bdd7b9298a2c780ac3491fa92a3458d975b16a385bfe721e4c82a579"
+    runtime_queue_sha256 = "42bae6e86837ef6ec4721e7b1c4a177a8c52d46c2c0dc8f0ca62d4ec95bdb480"
+    scientific_sha256 = "d7f3a3601b71989311b43ae8ff394d07c557df2a919307369b0c3bc99587bad0"
+
+    [samples.observation]
+    development_time = 16.0
+
+        [[samples.observation.axes]]
+        axis_id = 1
+        bearer_test_index_zero_based = -1
+        birth_time = 0.0
+        growth_unit_count = 16
+        lp_index_zero_based = 0
+        nature = 0
+        parent_axis_id = 0
+        phy_age_initial = 1.0
+        realized_count = 32
+        test_count = 32
+        whorl_slot_zero_based = 0
+
+        [samples.observation.counts]
+        axes = 1
+        geometry_organs = 32
+        julia_nodes = 121
+        processed_events = 32
+        realized = 32
+        recorded_events = 32
+        tests = 32
+
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 0
+        base = [0.0, 0.0, 0.0]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.05000002371636384, 0.0, 0.08660252668579049]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 1
+        base = [-0.05000002371636384, 0.0, 0.08660252668579049]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.10000005448403224, -3.4165811505802507e-16, 0.17320504930050545]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 2
+        base = [-0.10000005448403224, -3.4165811505802507e-16, 0.17320504930050545]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.15000009230300518, -9.723518431465685e-16, 0.2598075678441441]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 3
+        base = [-0.15000009230300518, -9.723518431465685e-16, 0.2598075678441441]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.2000001345923242, -1.8028479214640707e-15, 0.3464100838068245]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 4
+        base = [-0.2000001345923242, -1.8028479214640707e-15, 0.3464100838068245]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.25000018393294743, -2.8309834078786855e-15, 0.43301259569842754]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 5
+        base = [-0.25000018393294743, -2.8309834078786855e-15, 0.43301259569842754]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.3000002403248748, -4.12034719544138e-15, 0.5196151035189525]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 6
+        base = [-0.3000002403248748, -4.12034719544138e-15, 0.5196151035189525]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.35000030118714726, -5.835263865520662e-15, 0.6062176087585185]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 7
+        base = [-0.35000030118714726, -5.835263865520662e-15, 0.6062176087585185]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.4000003691007235, -7.8036177555272e-15, 0.6928201099270054]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 8
+        base = [-0.4000003691007235, -7.8036177555272e-15, 0.6928201099270054]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.4500004414846441, -1.0170060646476443e-14, 0.7794226085145329]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 9
+        base = [-0.4500004414846441, -1.0170060646476443e-14, 0.7794226085145329]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.5000005209198681, -1.288721810275631e-14, 0.8660251030309802]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 10
+        base = [-0.5000005209198681, -1.288721810275631e-14, 0.8660251030309802]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.5500006048254358, -1.6078656673448123e-14, 0.9526275949664679]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 11
+        base = [-0.5500006048254358, -1.6078656673448123e-14, 0.9526275949664679]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.6000006957823065, -1.9432697861999213e-14, 1.0392300828308743]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 12
+        base = [-0.6000006957823065, -1.9432697861999213e-14, 1.0392300828308743]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.6500007937904804, -2.3104766130897114e-14, 1.1258325666241986]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 13
+        base = [-0.6500007937904804, -2.3104766130897114e-14, 1.1258325666241986]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.7000008962689968, -2.705542885413255e-14, 1.2124350478365626]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 14
+        base = [-0.7000008962689968, -2.705542885413255e-14, 1.2124350478365626]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.7500010057988159, -3.121630729339228e-14, 1.2990375249778436]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 15
+        base = [-0.7500010057988159, -3.121630729339228e-14, 1.2990375249778436]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.8000011197989769, -3.5538837444489136e-14, 1.3856399995381639]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 16
+        base = [-0.8000011197989769, -3.5538837444489136e-14, 1.3856399995381639]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.8500012408504403, -4.0179308294618846e-14, 1.4722424700274]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 17
+        base = [-0.8500012408504403, -4.0179308294618846e-14, 1.4722424700274]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.9000013663722448, -4.517692164203317e-14, 1.558844937935675]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 18
+        base = [-0.9000013663722448, -4.517692164203317e-14, 1.558844937935675]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-0.95000149636439, -5.0338121971073197e-14, 1.6454474032629887]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 19
+        base = [-0.95000149636439, -5.0338121971073197e-14, 1.6454474032629887]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.0000016308268755, -5.57688957886018e-14, 1.732049866009341]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 20
+        base = [-1.0000016308268755, -5.57688957886018e-14, 1.732049866009341]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.0500017723406625, -6.151440886222259e-14, 1.8186523246846078]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 21
+        base = [-1.0500017723406625, -6.151440886222259e-14, 1.8186523246846078]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.100001918324789, -6.751568842974784e-14, 1.9052547807789129]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 22
+        base = [-1.100001918324789, -6.751568842974784e-14, 1.9052547807789129]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.1500020668898774, -7.385196915707465e-14, 1.991857235383093]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 23
+        base = [-1.1500020668898774, -7.385196915707465e-14, 1.991857235383093]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.2000022199253049, -8.041407205868806e-14, 2.078459687406311]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 24
+        base = [-1.2000022199253049, -8.041407205868806e-14, 2.078459687406311]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.2500023800120335, -8.718641477605398e-14, 2.1650621353584416]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 25
+        base = [-1.2500023800120335, -8.718641477605398e-14, 2.1650621353584416]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.3000025445691006, -9.412649081372487e-14, 2.25166458072961]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 26
+        base = [-1.3000025445691006, -9.412649081372487e-14, 2.25166458072961]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.3500027161774684, -1.0119126515731548e-13, 2.3382670220296897]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 27
+        base = [-1.3500027161774684, -1.0119126515731548e-13, 2.3382670220296897]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.400002892256174, -1.0834325521884776e-13, 2.424869460748807]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 28
+        base = [-1.400002892256174, -1.0834325521884776e-13, 2.424869460748807]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.4500030753861801, -1.1566845418166052e-13, 2.5114718953968342]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 29
+        base = [-1.4500030753861801, -1.1566845418166052e-13, 2.5114718953968342]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.5000032629865232, -1.2320014870373816e-13, 2.5980743274638987]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 30
+        base = [-1.5000032629865232, -1.2320014870373816e-13, 2.5980743274638987]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.5500034531678295, -1.3093457451082535e-13, 2.6846767580408355]
+        [[samples.observation.organs]]
+        axis_id = 1
+        axis_internode_index_zero_based = 31
+        base = [-1.5500034531678295, -1.3093457451082535e-13, 2.6846767580408355]
+        diameter_bottom = 0.01
+        diameter_top = 0.01
+        length = 0.1
+        tip = [-1.6000036478194726, -1.3878003661548537e-13, 2.7712791860368093]
+
+    [samples.phases.geometry]
+    allocated_bytes = 1067952
+    allocation_count = 21457
+    compile_seconds = 0.0
+    cpu_seconds = 0.001872
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001871667
+
+    [samples.phases.growth]
+    allocated_bytes = 1729792
+    allocation_count = 36557
+    compile_seconds = 0.0
+    cpu_seconds = 0.003343
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.003340917
+
+    [samples.phases.initialize]
+    allocated_bytes = 35088
+    allocation_count = 575
+    compile_seconds = 0.0
+    cpu_seconds = 5.5e-5
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 5.5292e-5
+
+    [samples.phases.model]
+    allocated_bytes = 51320
+    allocation_count = 898
+    compile_seconds = 0.0
+    cpu_seconds = 0.000223
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0002215
+
+    [samples.phases.parse]
+    allocated_bytes = 892352
+    allocation_count = 16364
+    compile_seconds = 0.0
+    cpu_seconds = 0.000748
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000651375
+
+    [samples.total]
+    allocated_bytes = 3776504
+    allocation_count = 75851
+    compile_seconds = 0.0
+    cpu_seconds = 0.006241
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.006140751
+
+[warm_summary]
+growth_cpu_seconds_median = 0.003414
+growth_seconds_median = 0.003413042
+sample_count = 7
+total_cpu_seconds_median = 0.006465
+total_seconds_median = 0.006342833

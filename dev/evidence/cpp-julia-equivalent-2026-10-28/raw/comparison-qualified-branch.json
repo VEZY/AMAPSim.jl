@@ -1,0 +1,127 @@
+{
+  "cpp_report": "/private/tmp/amapsim-equivalent-20261028/cpp-qualified-branch/result.json",
+  "cpp_report_sha256": "40a3a811639b00c4e9e939c6b437fd408440395ec6769bfdba896b4485e0a874",
+  "errors": [],
+  "gates": {
+    "axis_coverage_equal": true,
+    "cpp_binary_hash": true,
+    "cpp_build_manifest_hash": true,
+    "cpp_input_unchanged": true,
+    "cpp_observed_horizons": true,
+    "cpp_repeat_equality": true,
+    "cpp_snapshot_hash": true,
+    "cpp_valid_phase_timings": true,
+    "exact_axis_values_equal": true,
+    "geometry_values_within_tolerance": true,
+    "julia_complete": true,
+    "julia_geometry_enabled": true,
+    "julia_input_unchanged": true,
+    "julia_observed_horizons": true,
+    "julia_repeat_equality": true,
+    "julia_valid_phase_metrics": true,
+    "julia_warm_counters": true,
+    "native_sample_count": true,
+    "organ_coverage_equal": true,
+    "same_input_hash": true,
+    "same_seed": true,
+    "same_stage": true,
+    "warm_sample_count": true
+  },
+  "input_sha256": "83911cc40a1b3d6ccc7ec2825269b6d88f3aadbdb525f93c30c4348331eef938",
+  "julia_over_cpp": {
+    "geometry_cpu_seconds": 34.5,
+    "geometry_seconds": 33.899016949152546,
+    "growth_cpu_seconds": 83.41176470588235,
+    "growth_geometry_cpu_seconds": 53.14285714285714,
+    "growth_geometry_seconds": 52.55843478260869,
+    "growth_seconds": 83.3774411764706,
+    "total_seconds": 10.314717117117118
+  },
+  "julia_report": "/private/tmp/amapsim-equivalent-20261028/julia-final-branch.toml",
+  "julia_report_sha256": "31209d95ada27c4d37f0fee7a5d651b43ef2773b120892ebf96613731ef55ecf",
+  "medians": {
+    "cpp": {
+      "geometry_cpu_seconds": 5.8e-05,
+      "geometry_seconds": 5.9e-05,
+      "growth_cpu_seconds": 3.4e-05,
+      "growth_geometry_cpu_seconds": 9.1e-05,
+      "growth_geometry_seconds": 9.2e-05,
+      "growth_seconds": 3.4e-05,
+      "total_seconds": 0.0005549999999999999
+    },
+    "julia": {
+      "geometry_cpu_seconds": 0.002001,
+      "geometry_seconds": 0.002000042,
+      "growth_cpu_seconds": 0.002836,
+      "growth_geometry_cpu_seconds": 0.004836,
+      "growth_geometry_seconds": 0.004835376,
+      "growth_seconds": 0.002834833,
+      "total_seconds": 0.005724668
+    }
+  },
+  "minimum_native_samples": 7,
+  "minimum_warm_samples": 7,
+  "native_samples": 7,
+  "passed": true,
+  "schema_version": 1,
+  "seed": 61,
+  "semantics": {
+    "axis_coverage_equal": true,
+    "axis_difference_count": 0,
+    "axis_differences": [],
+    "cpp_axis_count": 3,
+    "cpp_organ_count": 34,
+    "exact_axis_values_equal": true,
+    "extra_julia_axis_paths": [],
+    "extra_julia_organs": [],
+    "geometry_differences": [],
+    "geometry_statistics": {
+      "base": {
+        "checked_values": 102,
+        "max_absolute_error": 2.2356574802540052e-07,
+        "max_tolerance_fraction": 0.1346923007249267,
+        "mismatches": 0
+      },
+      "diameter_bottom": {
+        "checked_values": 34,
+        "max_absolute_error": 2.2351741811588166e-10,
+        "max_tolerance_fraction": 0.00022130437442113572,
+        "mismatches": 0
+      },
+      "diameter_top": {
+        "checked_values": 34,
+        "max_absolute_error": 2.2351741811588166e-10,
+        "max_tolerance_fraction": 0.00022130437442113572,
+        "mismatches": 0
+      },
+      "length": {
+        "checked_values": 34,
+        "max_absolute_error": 1.4901161138336505e-09,
+        "max_tolerance_fraction": 0.0013546510107409666,
+        "mismatches": 0
+      },
+      "tip": {
+        "checked_values": 102,
+        "max_absolute_error": 2.477321074945138e-07,
+        "max_tolerance_fraction": 0.1442695085311182,
+        "mismatches": 0
+      }
+    },
+    "geometry_values_within_tolerance": true,
+    "julia_axis_count": 3,
+    "julia_organ_count": 34,
+    "missing_julia_axis_paths": [],
+    "missing_julia_organs": [],
+    "organ_coverage_equal": true
+  },
+  "stage": 0.75,
+  "timing_contract": "process CPU includes process threads; warm Julia phases and fresh native processes; setup, growth+geometry and cold compilation kept distinct; ratios are implementation comparisons including internal representation costs",
+  "tolerance": {
+    "absolute": 1e-06,
+    "formula": "abs(julia - cpp) <= absolute + relative * abs(cpp)",
+    "relative": 1e-06,
+    "units": "unchanged native model length units; no alignment or rescaling"
+  },
+  "topology_contract": "all shared axis fields exact; rooted graph correspondence preserves bearer rank, LP and persisted whorl slot at each attachment; branch slots are mandatory and raw traversal order is not used; no birth-time or physiological-age exclusion",
+  "warm_julia_samples": 7
+}

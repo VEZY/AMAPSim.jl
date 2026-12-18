@@ -1,6 +1,6 @@
 # Feuille de route AMAPSim.jl
 
-Mise à jour : **29 octobre 2026**. Ce document est l'unique feuille de route
+Mise à jour du **1er décembre 2026**. Ce document est l'unique feuille de route
 active du projet. Les acquis, décisions et travaux restants des neuf anciens
 plans et journaux temporaires ont été consolidés ici. Ces documents ont été
 retirés du repository ; leurs anciennes cases à cocher, propositions d'API
@@ -25,9 +25,86 @@ pour leurs hypothèses scientifiques. L'interface utilise ces mêmes objets.
 Le mode fidèle aux règles AMAPsim reste reproductible. Les améliorations sont
 des modèles ou options explicites, avec leurs propres validations.
 
+## Prochains jalons au 1er décembre 2026
+
+La base de travail vérifiée associe PlantSimEngine `9c373255b` (PR #247) aux
+adaptations AMAPSim `8c408eb` (PR #14). Cette dernière documente 77 points de
+contrôle identiques entre Julia ordinaire et JuliaC pour cinq scénarios Branch46
+et Merisier, sur **l'ancien commit PSE `9f1dd76`**. La PR AMAPSim #13 traite
+séparément la planification apicale commune aux deux moteurs.
+[PlantSimEngine #247](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/247) ·
+[Qualification AMAPSim #14](https://github.com/VEZY/AMAPSim.jl/pull/14) ·
+[Planification apicale #13](https://github.com/VEZY/AMAPSim.jl/pull/13)
+
+Un Merisier couplé exécuté sur `main` d'AMAPSim (`86a3215`) avec cette même
+PR de PlantSimEngine échoue lors d'une naissance. `_add_hierarchy_node!`
+appelle `add_organ!` avec l'ancien mot-clé `use_status_adapter`. La PR #14
+transmet `initial_status=attributes` et déclare les champs des nouveaux
+organes. La branche locale `codex/amapsim-pse247`, issue de #14, fixe les
+révisions vérifiées dans les projets racine et écophysiologie.
+[Adaptation des naissances dans la PR #14](https://github.com/VEZY/AMAPSim.jl/blob/8c408ebc03ffac51b736420fb710dbc245a664d8/src/models/architecture_development.jl#L1898)
+
+1. **Rejeu vérifié sur les deux révisions.** Le 1er décembre, Kaimon sous
+   Julia 1.13.1 (macOS arm64) a retrouvé en Julia ordinaire les **77/77** lignes
+   des références gelées de la PR #14, tailles et deux empreintes SHA-256
+   incluses. Branch46 couvre une et quatre plantes, avec et sans rétention
+   (4 × 17 points). Le Merisier couvre neuf points, 733 nouveaux entre-nœuds
+   au dernier contrôle et 1 554 tirages aléatoires cumulés. Dans les cinq cas,
+   les fichiers de forçage et les sources sont restés identiques. Dans la même
+   session, `generate_plant(path; stage=2, seed=1)` puis `build_geometry!`
+   aboutissent sur les originaux `mod_Rauh.fpa` (1 079 objets PSE) et
+   `merisier.fpa` (331). La preuve JuliaC citée ici date du 21 novembre.
+   Les quatre comparaisons historiques avec le C++
+   fournissent d'autres témoins pour les grands arbres Rauh et Merisier.
+   [Références Branch46 et Merisier](https://github.com/VEZY/AMAPSim.jl/tree/8c408ebc03ffac51b736420fb710dbc245a664d8/benchmark/juliac/app/src/reference_cases) ·
+   [Périmètre des comparaisons C++](dev/evidence/native-originals-2026-10-28/README.md)
+2. **Livrer un exemple public de couplage reproductible (COUP-3/5).** Sur
+   AMAPSim #14 et PSE #247, les 1 265 assertions de
+   `examples/ecophysiology/test/fpa_runtests.jl` passent en Julia ordinaire.
+   Le test utilise ArchimedLight 0.2.0, PlantBiophysics 0.18.1 et PlantGeom
+   au commit `1e0051143` de la recette #14. Il exerce deux réserves initiales
+   par profil, avec trois intervalles sur Rauh et quatre sur Merisier. Les
+   paramètres de coût et l'horloge de développement restent illustratifs.
+   [Test de couplage](examples/ecophysiology/test/fpa_runtests.jl) ·
+   [Environnement de référence de la PR #14](https://github.com/VEZY/AMAPSim.jl/blob/8c408ebc03ffac51b736420fb710dbc245a664d8/benchmark/juliac/Project.toml)
+
+   Pour l'exemple public, partir d'un petit Merisier, désigner sa production foliaire, puis
+   choisir les modèles de lumière, de photosynthèse et d'allocation dans un même
+   `CompositeModel`. Déclarer l'allocation avec `Apply`, la remplacer avec
+   `replace_model`, puis rouvrir le scénario TOML avec ses liaisons et
+   sorties distribuées. Vérifier le propriétaire de chaque feuille, son premier
+   intervalle d'assimilation, le bilan carbone et l'effet sur la croissance.
+   [Boucle dynamique et conventions de surface](docs/src/59-leaf-photosynthesis-and-allocation.md)
+3. **Construire le parcours Paramétrage (UI-2/3).** Ouvrir un FPA, dupliquer
+   un modèle ou partir d'une définition vide. Guider la saisie de la plante aux
+   axes, unités de croissance, organes et productions latérales. Isoler un axe
+   d'âge physiologique choisi pour essayer une loi. Modifier ses points,
+   visualiser l'interpolation en escalier ou linéaire et parcourir une nappe
+   par coupes à âge ou position fixés. Rendre visibles unités, bornes et source.
+   Comme premier cas, modifier une courbe et une coupe, comparer les candidats
+   à graine et horizon identiques, puis sauvegarder et reproduire le résultat.
+   Dans le dépôt C++ voisin, ces gestes figurent dans
+   `AmapSimEdit/parameter.ui`, `AmapSimEdit/listAxe.ui.h` et
+   `AmapSimEdit/simulation.ui.h`. [Petit éditeur FPA existant](examples/interactive_growth/README.md#small-fpa-parameter-editor)
+4. **Relier le mode Simulation au paramétrage (UI-1/4, PERF-3).** Simuler la
+   définition acceptée, comparer au même stade deux plantes ou deux scénarios,
+   parcourir les captures et revenir du clic sur un organe à sa loi. Un retour
+   dans l'historique doit préserver le simulateur et son générateur aléatoire.
+   Essayer Bonito avec BonitoWidgets pour les panneaux et WGLMakie pour les
+   courbes et la 3D dans un navigateur local. Comparer les mêmes captures au
+   GLMakie existant sur Windows, Linux et macOS, en mesurant le premier
+   affichage à froid, le recalcul d'un candidat à chaud, le passage entre
+   stades déjà calculés et la mémoire après plusieurs simulations. Prendre un
+   petit arbre et le Merisier au stade 20 (56 951 organes dans le témoin
+   architectural) pour distinguer coût de simulation, transfert et rendu.
+   BonitoBook pourra servir de carnet pour les mesures, ajustements et jeux de
+   validation indépendants (EXT-2). [BonitoWidgets](https://bonito.sh/dev/v5-release.html#bonitowidgets) ·
+   [Présentation Makie à JuliaCon 2026](https://pretalx.com/juliacon-2026/talk/3NCWH3/) ·
+   [BonitoBook](https://bonitobook.org/)
+
 ## État de référence et sens des statuts
 
-La branche de travail est désormais **`main`**, consolidée et poussée le
+La branche **`main`** a été consolidée et poussée le
 24 octobre 2026 avec les 153 commits de `canonical-botanical-mtg`. La migration
 des dépendances enregistrées (`c4de32d`, [PR #10 fusionnée](https://github.com/VEZY/AMAPSim.jl/pull/10))
 et les mises à jour utiles de CI/compatibilité sont intégrées. Les anciennes
@@ -83,13 +160,13 @@ validation de performance, fusion, publication ou parité historique complète.
 | Lecture FPA | Fait | Parseur version 2, validation, indices historiques, courbes/surfaces et provenance. Lecture vérifiée des 298 FPA version 2 et des 303 cas déclarés (PAR-1) ; parité des simulations encore ouverte. |
 | Développement architectural | Fait | Files d'événements, dormance, croissance préformée/néoformée, mortalité, ramifications et réitération, élagage et coordination multi-plantes. La parité authentique complète reste ouverte. |
 | Topologie et organes | Fait | Schéma natif v0.3, phytomères réalisés, registre privé des tentatives, Leaves natives créées par le développement ; ajout, suppression et réorganisation via PlantSimEngine. |
-| API native | Fait | Catégories d'axes, sélecteurs botaniques, applications nommées, templates, scènes hétérogènes, overrides par instance et par objet, remplacement et switching. Les contrats scientifiques des wrappers restent à vérifier (COUP-6). |
+| API native | Fait | Catégories d'axes, sélecteurs botaniques, applications nommées, templates, scènes hétérogènes, overrides par instance et par objet, remplacement et switching. COUP-6 vérifie les contrats scientifiques de `SwitchingModel`. |
 | Échange natif | Partiel | TOML versionné avec registre de modèles, MTG natif et OPF autonome. Overrides par objet et certains bindings restent script-only ; destinations distribuées et format complet de paramètres restent ouverts. |
 | Géométrie et feuilles | Partiel | Dimensions, phyllotaxie, insertion, flexion, maillages foliaires partagés et reconstruction PlantGeom. Géométrie historique globale et feuilles composées restent à traiter. |
 | Exemple coffee | Fait | Leaves natives, géométrie, cycle de vie, croissance radiale, provenance et ensemble de seeds. Démonstrateur documenté, sans calibration générale de l'espèce ni calendrier validé. |
-| Lumière dynamique | Partiel | Exemple de croissance avec actualisation géométrique et lumineuse ; correspondance propriétaire botanique/rendu. Couplage à sens unique avec calendrier exploratoire. |
-| Photosynthèse et allocation | Partiel | ArchimedLight → conversion explicite d'aire → FvCB/Medlyn → gain de carbone → allocation par fractions. Une heure sur une architecture figée ; aucune rétroaction sur sa croissance. |
-| Interface | Partiel | Éditeur Bonito de scène, visualiseur de croissance GLMakie et petite boucle FPA → édition longueur/diamètre → comparaison → patch reproductible. Édition générale et comparaison WGLMakie restent ouvertes. |
+| Lumière dynamique | Partiel | ArchimedLight calcule le rayonnement sur la géométrie présente en début d'intervalle et distribue ses sorties aux organes par propriétaire. Les nouvelles feuilles participent à l'intervalle suivant. Les correspondances temps physique/stade restent exploratoires. |
+| Photosynthèse et allocation | Partiel | Sur de petits cas, le scénario MTG couple Monteith, FvCB et Medlyn à un bilan carbone et finance ou reporte la création d'organes. Le visualiseur natif utilise FvCB/Medlyn à température imposée et limite masse et dimensions réalisées. Les paramètres physiologiques sont illustratifs. La composition complète depuis l'API native et son échange TOML restent ouverts (COUP-5). |
+| Interface | Partiel | L'éditeur Bonito gère scènes, templates et applications. GLMakie offre le rejeu par stades, la comparaison de deux réserves de carbone et l'édition de deux multiplicateurs FPA (longueur, diamètre) avec patch reproductible. WGLMakie affiche une petite scène dans la documentation. Le parcours botanique complet et sa qualification multiplateforme restent à réaliser. |
 | Validation et performance | Partiel | Douze fixtures synthétiques préservées et 26 cas mécanistes C++ indépendants, hachés et rejouables hors ligne ; tests, CI, documentation et benchmarks avec provenance. Parité globale et budgets temps réel restent ouverts. |
 | Dette de conception | Fait | Chantier local clôturé dans l'historique du projet : identité/statut, mutations MTG, contrats et migrations ont été traités. Ne pas rouvrir les anciens problèmes sans régression démontrée. |
 | Dépendances enregistrées | Fait | Migration intégrée localement (`415922a`), environnements résolus sans siblings et validations Kaimon conservées dans les preuves BASE-1. |
@@ -1349,6 +1426,33 @@ l'éditeur complet des paramètres AMAPsim.
 
 ### Couplages et rétroaction fonctionnelle
 
+**Architecture de couplage retenue : PlantSimEngine.** Composer les processus
+dans un `CompositeModel` sur les objets de la scène, avec `Object`, `ModelSpec`,
+sélecteurs et contrats de variables explicites. Les modèles conservent leurs noyaux
+scientifiques propres ; PlantSimEngine porte les dépendances, l'ordonnancement,
+les appels couplés, le partage des statuts et le cycle de vie des organes.
+
+| Échelle | Applications du scénario cible |
+| --- | --- |
+| Scène | `ArchimedLightModel` calcule l'interception PAR/NIR dans la scène PlantGeom et distribue les sorties aux organes par `OutputTo`, avec identités propriétaires complètes et couverture exacte. Les autres objets restent présents pour l'ombrage même sans modèle physiologique. |
+| Plante | Développement AMAPSim, intentions de croissance, demande, réserves et allocation de carbone ; ces applications échangent avec les organes dans le même scénario PlantSimEngine. |
+| Feuille | PlantBiophysics `Monteith` (bilan d'énergie), `Fvcb` (photosynthèse FvCB) et `Medlyn` (conductance stomatique), couplés par leurs ports et appels PlantSimEngine, notamment pour l'itération température–photosynthèse–conductance. |
+
+L'assemblage visé est donc **AMAPSim + ArchimedLight + Monteith + Fvcb + Medlyn**,
+complété par les modèles de demande/allocation et les adaptateurs nécessaires.
+La composition doit utiliser les interfaces publiques PlantSimEngine ; une
+succession d'appels manuels suivie de jointures de tableaux ne constitue pas
+le couplage cible. Déclarer les unités et bases d'aire des flux lumineux,
+`aPPFD`, `Ra_SW_f` et du carbone. Relier directement des contrats compatibles ;
+si les aires radiative et botanique diffèrent, utiliser un adaptateur nommé qui
+conserve l'énergie ou le flux de photons, sans appliquer deux fois la conversion.
+La fraction de ciel et les forçages météorologiques doivent aussi avoir une
+source et un contrat explicites pour Monteith.
+
+Le [couplage lumineux existant](docs/src/58-yearly-light-coupling.md) et le
+[scénario FvCB/Medlyn sur architecture figée](docs/src/59-leaf-photosynthesis-and-allocation.md)
+servent de base ; cette cible dynamique avec bilan d'énergie reste à valider.
+
 - [x] **COUP-1 — premier contrat temps, demande et croissance potentielle (P1 ;
   après BASE-1).** Prototype validé le 24 octobre sur une microplante puis sur
   de petits cas ramifiés avec de vrais entre-nœuds et feuilles. Un modèle
@@ -1573,11 +1677,17 @@ l'éditeur complet des paramètres AMAPsim.
   changements de géométrie requièrent une invalidation explicite.
   **Généralisation encore ouverte au-delà des cas synthétiques ci-dessus :**
   Généraliser les cycles création, expansion et abscission, reconstruire
-  la géométrie et actualiser scène lumineuse/propriétaires ; faire fonctionner
-  photosynthèse et allocation sur plusieurs pas et plusieurs plantes.
+  la géométrie et actualiser scène lumineuse/propriétaires avec PlantGeom et
+  le `scene_provider` d'`ArchimedLightModel`. Faire fonctionner l'interception
+  ArchimedLight, le couplage PlantBiophysics `Monteith` + `Fvcb` + `Medlyn` et
+  l'allocation comme applications du même `CompositeModel`, sur plusieurs pas
+  et plusieurs plantes. Respecter les dépendances et appels couplés déclarés
+  des modèles, plutôt que fixer un ordre arbitraire d'exécution.
   **Acceptation :** identités et couverture exactes, conversions explicites
   (cm/m, aire radiative/botanique, flux/intégrales), nouveaux organes initialisés,
-  organes supprimés nettoyés, historique conservé et bilan conservé. Tester des
+  organes supprimés nettoyés, historique conservé et bilans carbone/énergie
+  vérifiés. Tester lumière nulle, feuilles éclairées/ombragées et changement
+  de géométrie sans réutilisation d'une scène lumineuse périmée. Tester des
   plantes sources ayant les mêmes IDs MTG bruts et un rejeu déterministe.
   Préciser les coûts/réserves
   inclus ou exclus ; la calibration physiologique reste une validation distincte.

@@ -2,7 +2,7 @@
 
 julia_version = "1.13.1"
 manifest_format = "2.1"
-project_hash = "4560d053f2bad46d052253e85f53975d99c2a2f7"
+project_hash = "3ecf70dd9c3a9e5e95e09ed7a61515af193e7619"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
@@ -22,7 +22,7 @@ version = "1.24.0"
     EnzymeCore = "f151be2c-9106-41f4-ab19-57ee4f262869"
 
 [[deps.AMAPSim]]
-deps = ["DataStructures", "Distributions", "Interpolations", "LinearAlgebra", "MultiScaleTreeGraph", "PlantGeom", "PlantSimEngine", "Random", "SHA", "TOML", "Tables"]
+deps = ["DataStructures", "Distributions", "Interpolations", "LinearAlgebra", "MultiScaleTreeGraph", "PlantGeom", "PlantSimEngine", "Random", "SHA", "TOML", "Tables", "ZipArchives"]
 path = "../.."
 uuid = "976a412c-0a3f-5fcc-b76f-370f5516f661"
 version = "0.1.0"
@@ -127,11 +127,12 @@ uuid = "27a7e980-b3e6-11e9-2bcd-0b925532e340"
 version = "0.4.2"
 
 [[deps.ArchimedLight]]
-deps = ["Adapt", "CSV", "Dates", "GeometryBasics", "KernelAbstractions", "LinearAlgebra", "MultiScaleTreeGraph", "OrderedCollections", "PlantGeom", "PlantMeteo", "Serialization", "StaticArrays", "Tables", "YAML"]
-git-tree-sha1 = "0042a7943e50fa38896237aea7f2e9f703f212e2"
-registries = "General"
+deps = ["Adapt", "CSV", "CodecZlib", "Dates", "GeometryBasics", "JSON", "KernelAbstractions", "LazyArtifacts", "LinearAlgebra", "MultiScaleTreeGraph", "OrderedCollections", "PlantGeom", "PlantMeteo", "PlyIO", "Serialization", "StaticArrays", "Tables", "YAML"]
+git-tree-sha1 = "86d41f895fb4c33e526ec3ec5bde54fe1f7f583f"
+repo-rev = "4fd53ca90f1456681e259ee21fd5e444ee1df256"
+repo-url = "https://github.com/VEZY/ArchimedLight.jl.git"
 uuid = "ca362a0f-208d-4994-8e0e-d922fd0d438a"
-version = "0.2.0"
+version = "0.3.0"
 weakdeps = ["Makie", "PlantSimEngine"]
 
     [deps.ArchimedLight.extensions]
@@ -1363,6 +1364,11 @@ registries = "General"
 uuid = "b964fa9f-0449-5b57-a5c2-d3ea65f4040f"
 version = "1.4.1"
 
+[[deps.LazyArtifacts]]
+deps = ["Artifacts", "Pkg"]
+uuid = "4af54fe1-eca0-43a8-85a7-787d91b784e3"
+version = "1.11.0"
+
 [[deps.LazyModules]]
 git-tree-sha1 = "a560dd966b386ac9ae60bdd3a3d3a326062d3c3e"
 registries = "General"
@@ -1798,12 +1804,11 @@ version = "0.18.1"
     MonteCarloMeasurements = "0987c9cc-fe09-11e8-30f0-b96dd679fdca"
 
 [[deps.PlantGeom]]
-deps = ["ColorSchemes", "Colors", "CoordinateTransformations", "EzXML", "FixedPointNumbers", "GeometryBasics", "LinearAlgebra", "MultiScaleTreeGraph", "OrderedCollections", "Printf", "RecipesBase", "Rotations", "StaticArrays", "Tables", "Tar", "UUIDs", "Unitful"]
-git-tree-sha1 = "038155ad748bb1c12137fab8c576aa6b3f90e385"
-repo-rev = "098f623d6d3cce341eea724cbb8af5310eea01d3"
-repo-url = "https://github.com/VEZY/PlantGeom.jl"
+deps = ["ColorSchemes", "Colors", "CoordinateTransformations", "EzXML", "FixedPointNumbers", "GeometryBasics", "JSON", "LinearAlgebra", "MultiScaleTreeGraph", "OrderedCollections", "Printf", "RecipesBase", "Rotations", "StaticArrays", "Tables", "Tar", "UUIDs", "Unitful"]
+git-tree-sha1 = "d42e8b0cdafbcfbe9e7f5170214b7e957f79e948"
+registries = "General"
 uuid = "5edaa67e-25db-4eb9-bf81-05d793b2238d"
-version = "0.20.0"
+version = "0.21.0"
 
     [deps.PlantGeom.extensions]
     PlantGeomMakie = "Makie"
@@ -1846,6 +1851,12 @@ git-tree-sha1 = "ddcc36fd83fb4cd459a53c891981697bde0d3de6"
 registries = "General"
 uuid = "995b91a9-d308-5afd-9ec6-746e21dbc043"
 version = "1.5.1"
+
+[[deps.PlyIO]]
+git-tree-sha1 = "40cae522a94143cbad947cbe6071eb51037df624"
+registries = "General"
+uuid = "42171d58-473b-503a-8d5f-782019eb09ec"
+version = "1.2.0"
 
 [[deps.PolygonOps]]
 git-tree-sha1 = "77b3d3605fc1cd0b42d95eba87dfcd2bf67d5ff6"

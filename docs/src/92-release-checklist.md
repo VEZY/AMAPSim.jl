@@ -15,8 +15,8 @@ Status terms on this page have narrow meanings:
 
 !!! warning "The first release is not ready yet"
     The dependency migration requires fresh acceptance against registered
-    PlantSimEngine 0.15 and PlantGeom 0.20; a compatibility entry alone does not
-    establish that validation. The current scientific evidence also lacks approved Merisier
+    PlantSimEngine 0.15 and PlantGeom 0.21. Record the resolved versions
+    and test results. The current scientific evidence also lacks approved Merisier
     ensemble criteria, completed calibration and holdout runs, and promoted
     authentic Rauh and Merisier fixtures. Do not tag or register AMAPSim while
     either boundary remains open.
@@ -57,7 +57,7 @@ it does not establish release acceptance for these environments.
 | Package | AMAPSim contract | Candidate acceptance |
 | --- | --- | --- |
 | PlantSimEngine | Direct, `0.15` | Version 0.15.0 is registered; record fresh AMAPSim test and documentation results |
-| PlantGeom | Direct, `0.20` | Complete registration and fresh AMAPSim acceptance for the compatible release |
+| PlantGeom | Direct, `0.21` | Record fresh test and documentation results with the registered version |
 | MultiScaleTreeGraph | Direct, `0.16` | Version 0.16.0 is registered; record the resolved tree hash |
 | PlantMeteo | Integration and docs, `0.9`; transitive in the core graph | Version 0.9.0 is registered; record the resolved tree hash |
 
@@ -286,7 +286,28 @@ The gallery serves one 3D plant at a time. Historical organ drawings are credite
 | `docs/src/assets/amapsim-archimedlight-year.mp4` | `5dbbdcd140fcb419351f79c3a7dd1cd31ef747ad8b8f92dfef724fb6b3d648f5` | Original 365-frame animation rendered from the validated yearly coupling run; included under the repository MIT license |
 | `docs/src/assets/amapsim-archimedlight-year-run.toml` | `b1c1864d8464e779ac3a4ea0893fbc762faf7e7fcc3176f00a90957d99cd1092` | Original run record containing options, bounds, versions, and output hashes; included under the repository MIT license |
 
-On 2026-10-24, the complete current coffee scenario was regenerated through
+### Coffee environment update for PlantGeom 0.21
+
+The [18 December 2026 run](https://github.com/VEZY/AMAPSim.jl/actions/runs/50362520700)
+used commit `b03645248fcace6f9e8242ed9de716e1718f2961`, Julia 1.12.1 and
+registered PlantGeom 0.21.0. All 20 seeds (2026–2045) passed the scenario
+checks. Each of the 13 generated SVGs matched the October file byte for
+byte. The figures and previews are unchanged.
+
+The strict comparison with October failed on one recorded value at horizon 5.
+The median primary insertion angle was 51.443739675807585° in October and
+51.44373967580759° in this run. The two values are adjacent Float64 numbers.
+All other fields tested by the comparator matched. Several raw file hashes
+also changed, including the final MTG and OPF. The comparison does not establish
+byte identity for those files or isolate the cause of the numerical difference.
+
+The table below uses the new, unedited generation record.
+[The original record and strict comparison report](https://github.com/VEZY/AMAPSim.jl/tree/edb99263499a51b5bf2c9891756753142a997b85/dev/evidence/coffee-plantgeom-021)
+preserve the October baseline and the observed difference.
+
+**October 2026 generation history**
+
+On 2026-10-24, the complete coffee scenario was regenerated through
 Kaimon from clean source checkpoint
 `ca8fc4637f744696f0caccf57bfb211744a8635d` with Julia 1.12.1 and the unchanged
 coffee Project and Manifest. All twenty seeds and horizons 1/2/3/5/8 passed
@@ -368,7 +389,7 @@ The full twenty-seed ensemble and horizons 1, 2, 3, 5 and 8 were retained. The
 unchanged strict report, complete changed-cell report, and repeatable
 supplemental comparator are retained in `dev/evidence/coffee-pse015/`.
 
-**Current retained assets and fingerprints (24 October 2026):**
+**Retained coffee assets and fingerprints (18 December 2026)**
 
 The 13 generated SVGs are byte-pinned by the schema-3 record. The two
 explanatory diagrams remain authored artwork. Their ledger status is
@@ -391,7 +412,7 @@ explanatory diagrams remain authored artwork. Their ledger status is
 | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.svg` | `b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969` | Generated PlantGeom reference vector |
 | `docs/src/coffee-assets/coffee-observation-to-geometry.svg` | `36c97c93992cee06ba45c21fceb075280a1247eebc0a44adb136dffa4f2912e2` | Authored vector |
 | `docs/src/coffee-assets/coffee-parameter-curves.svg` | `2b23c5b8539d720802134a4b4e0b6e6270385979251df761bc6945420e36599f` | Authored vector |
-| `docs/src/coffee-assets/coffee-example-record.toml` | `895cadd23e37c7a240e1c574b15946ec6579af5b8dab12e35c7324898e3ea7e1` | Schema-3 generation record |
+| `docs/src/coffee-assets/coffee-example-record.toml` | `65f0ba086ec9d26c5deb86a25f03c31e1966cf99c757b78a6c4c4ec30fd71418` | Schema-3 generation record |
 
 The generation-record gate verifies the exact 13-SVG artifact set, 820 × 900
 dimensions, renderer, seed, horizon, and named camera coordinates. It also
@@ -408,8 +429,8 @@ against its recorded content hash. Its live source evidence is:
 | `examples/coffee/coffee_traits_geometry.jl` | `99831afe800702c56d7e5dacd06de40490ac442a7afc15f82e32c4d82d132242` |
 | `examples/coffee/coffee_validation.jl` | `a1fadcc4e53013556372c90ce9bba66b17516760f75497ed0774b4fefc722aee` |
 | `examples/coffee/coffee_report.jl` | `4bae982589b963f8c13841a10958e9c330a4ed81e96e1f4b14fad253d040b9c9` |
-| `examples/coffee/Project.toml` | `bee94d2ad91d54eba5274d2e04addae9d0904f7f3c4300874976bb8aa8bfb0c6` |
-| `examples/coffee/Manifest.toml` | `6c4fa72fef0af16ae2c02cc9d503fe8b003ed7a8cdd13eda632b9afb64df4039` |
+| `examples/coffee/Project.toml` | `d5b92c5ca4532d9bd15614dcd4a9649c224e3fa34716a557dbd0f29d4e612f72` |
+| `examples/coffee/Manifest.toml` | `7c35577a81662c18903114b56350ec3bb5f26293b5968f3465f359b76001201b` |
 | `examples/coffee/geometry/coffee_leaf_reference.jl` | `bfecbb6dff9d544e4fd78bdc71722dff24dd15e4ee0c44c9ad3d02ba7d858b80` |
 | PlantGeom `test/files/coffee.opf` | `fed3516a8292a605f6b3f7cf801ea1cd2df1d8422ad7cf42ab100ea483547694` |
 

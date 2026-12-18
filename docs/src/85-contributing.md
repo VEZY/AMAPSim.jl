@@ -51,8 +51,8 @@ julia --project=docs docs/make.jl
 julia --project=docs docs/check_static_export.jl
 ```
 
-Only AMAPSim itself is developed by these commands. PlantSimEngine 0.15,
-PlantGeom 0.20, MultiScaleTreeGraph 0.16, and PlantMeteo 0.9 resolve from General.
+The docs project pins the PlantSimEngine development revision.
+PlantGeom 0.21, MultiScaleTreeGraph 0.16, and PlantMeteo 0.9 resolve from General.
 Use fresh manifests when checking registered resolution after a sibling
 experiment.
 

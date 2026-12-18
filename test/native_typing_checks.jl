@@ -14,11 +14,13 @@ function run_checks()
         rng = deepcopy(model.plant.rng)
         args = (state, model.plant.parameters, rng, state.next_time)
         result_type = Core.Compiler.return_type(Science.apical_plan!, Base.typesof(args...))
+        @test result_type !== Union{}
         @test result_type <: Checks.AMAPSim.ApicalPlan
         closed_family = Checks.AMAPSim.ApicalPlan{Float64,Float64,D,N,
             Vector{NamedTuple},Vector{Int}} where {D<:Union{Nothing,Float64},N<:Union{Nothing,Float64}}
         @test result_type <: closed_family
         plan = Science.apical_plan!(args...)
+        @test plan isa result_type
         @test plan isa Checks.AMAPSim.ApicalPlan
         @test isconcretetype(typeof(plan))
         updated = merge(plan, (growth_unit_ended=true, next_time=nothing))

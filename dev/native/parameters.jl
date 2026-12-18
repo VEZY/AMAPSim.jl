@@ -301,6 +301,12 @@ function initialize_apical(parameters,rng::AbstractRNG,age::Real=1.0;rhythm=1.0,
         nothing,0.0,Float64(birth+timing.time_per_test))
 end
 
+# The arena uses Float64 clocks. Julia 1.10 can widen both optional times to
+# Real across the shared planner's branches. Check the native contract here
+# without converting the plan or constraining the generic scheduler.
+const NativeApicalPlan = AMAPSim.ApicalPlan{Float64,Float64,D,N,Vector{NamedTuple},Vector{Int}} where
+    {D<:Union{Nothing,Float64},N<:Union{Nothing,Float64}}
+
 """
 One complete pure apical test, including failed tests, cycle tails, mortality,
 vigor and timing. The returned plan is ready for native arena births/branching;
@@ -309,8 +315,9 @@ this function intentionally does not create or register botanical objects.
 function apical_plan!(state::NativeApicalState,parameters,rng::AbstractRNG,time::Real)
     state.ended && throw(ArgumentError("apical program already ended"))
     iszero(state.growth_unit_node_id) && (state.first_dispatch_time=Float64(time))
-    return AMAPSim._plan_apical_test!(state,rng,parameters,Float64(time),0,0,0.0,
+    plan = AMAPSim._plan_apical_test!(state,rng,parameters,Float64(time),0,0,0.0,
         false,nothing,nothing,nothing,state.first_dispatch_time)
+    return plan::NativeApicalPlan
 end
 
 """End a first immediate GU at its bearer clock without changing nominal cycle laws.

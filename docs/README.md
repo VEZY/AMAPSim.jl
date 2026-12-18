@@ -51,7 +51,7 @@ gallery caption before updating the SHA-256 values in `docs/assets.toml` and
 ## Reference mesh library
 
 The [AMAPSim example](src/meshes.md) embeds the PlantGeom organ gallery.
-The build copies the viewer and its six built-in shapes from PlantGeom.
+The build copies the viewer and its nine built-in shapes from PlantGeom.
 An optional local Julia artifact holds the AMAPsim SMB surfaces and their
 DTA associations. PlantGeom records the artifact's tree hash. Loading
 AMAPSim never downloads it.

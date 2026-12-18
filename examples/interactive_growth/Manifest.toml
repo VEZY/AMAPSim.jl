@@ -1799,8 +1799,8 @@ version = "0.18.1"
 
 [[deps.PlantGeom]]
 deps = ["Artifacts", "ColorSchemes", "Colors", "CoordinateTransformations", "EzXML", "FixedPointNumbers", "GeometryBasics", "LinearAlgebra", "MultiScaleTreeGraph", "OrderedCollections", "Printf", "RecipesBase", "Rotations", "StaticArrays", "Tables", "UUIDs", "Unitful"]
-git-tree-sha1 = "95c3b5e9516f6fb8253df6527ea3eccc8820b6a9"
-repo-rev = "74b5f9dbeac85a6ab304a1d0fc5a3bbcf4d19f7c"
+git-tree-sha1 = "a0038209767d66ee1f2d2f406b48735e15e9cef0"
+repo-rev = "3144a82238cf3732d9ba6173774d77b96f9e826a"
 repo-url = "https://github.com/VEZY/PlantGeom.jl"
 uuid = "5edaa67e-25db-4eb9-bf81-05d793b2238d"
 version = "0.20.0"

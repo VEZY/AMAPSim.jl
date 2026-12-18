@@ -5,6 +5,12 @@ copy in local coordinates. **Copy Julia** gives you the same shape after
 `using PlantGeom`. A local collection also lets you search by a model name,
 a species or a historical drawing code.
 
+Try **Pinnate leaf** and turn on **Skeleton**. Bend the rachis, then
+choose a single leaflet under **Edit** and change its twist. Compare with
+**Palmate leaf**, where the five leaflets share one attachment, or **Lobed
+leaf**, where the tissue between the lobes forms a single blade. **Wind**
+animates the preview only. Julia and OBJ keep the static geometry.
+
 ```@raw html
 <iframe id="plantgeom-organ-library" title="PlantGeom organ library" src="organ-library/index.html" width="100%" height="1120" style="border:0" allow="clipboard-write"></iframe>
 ```

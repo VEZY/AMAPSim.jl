@@ -1,0 +1,1 @@
+{"reason": "Split largest Merisier pair into one-arm bounded windows based on observed validation wall cost", "stopped_only_python_runner": 1328, "after_complete_case": "amap-primary-merisier-1-f64-all-01", "owned_julia_test_resumed": true, "discarded_accepted_samples": 0}

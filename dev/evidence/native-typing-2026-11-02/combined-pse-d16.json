@@ -1,0 +1,111 @@
+{
+  "all_30_boundary_hashes_equal_fixed_pse484": true,
+  "baseline_native_sha256": "dc5489bf926afe5b8086238e638376fe57f7f2e6226f1caeaddeb73f8f16d488",
+  "candidate_native_sha256": "7871db8e5721f5dc078ada69d923c150634948312a4de370312c2436680a263b",
+  "cases": [
+    {
+      "copies": 1,
+      "internodes": 46,
+      "objects": 48,
+      "output_streams": 93,
+      "outputs": "all",
+      "per_step_fingerprint_sha256": [
+        "5f5f92da94bc604a6013ba08336581601e792ba144874673c844245996467a99",
+        "6a4a1115524701792402bbd50c25f31545ed61f5627c436b52ce6880ba4874f1",
+        "ffdc57fd216745f85e1777516e8522f4d3a804fac7267a476d18bc981607c592"
+      ],
+      "profile": "branch46",
+      "retained_samples": 138,
+      "rng_draws": 0,
+      "steps": 2
+    },
+    {
+      "copies": 4,
+      "internodes": 184,
+      "objects": 189,
+      "output_streams": 0,
+      "outputs": "none",
+      "per_step_fingerprint_sha256": [
+        "45e4d75164b3b2fb0c91646a75c00de072b397d0c0267dba4a4d8fda9c95d194",
+        "ccfab1721f669e6e2fec097c76f4c409def9f43136fd14a345f55d524e5019f4",
+        "fcd06d109e8402819cfd889d2a3ed40d1595563fdf880a22ecdfc9f470bbcf6b",
+        "52d905c8046227685bcb8560f19b2e3eb23ab671d80aec999717e95fd8d61a40",
+        "dbb186cd6614020c5acfcfa48c8e6bfa2dcfa83a46404beffe173526209dd86a",
+        "28df3faafa50240de9da27367a2129f377b336a2d2811842553a41cf22531340",
+        "959cf9db5e8ebe32763c3d8fc0a142adef2c29b595b670dfc37c291c67856f4f",
+        "0d70682dc407406cfe4853a43ec9f61260000fa5e6481620ad7c4b2557dcd72f",
+        "7fb360bcbb7594a8a3eda3ca31fcff6a00d90838ff9624dc3fae968932e09014"
+      ],
+      "profile": "branch46",
+      "retained_samples": 0,
+      "rng_draws": 0,
+      "steps": 8
+    },
+    {
+      "copies": 1,
+      "internodes": 282,
+      "objects": 284,
+      "output_streams": 725,
+      "outputs": "all",
+      "per_step_fingerprint_sha256": [
+        "a1afed991dc3d24c5ecb9c9cf1c7fe09b976b11d835d6e2a9ca319d22126c39e",
+        "33499ceedbc6c2c871ba1962e6e07108b85e676f8ac0a2899ea200cfb0b5106d",
+        "60f2f55838e0e5980c8d8e8b2f07b7a0bd2e2f9265a0b9ce6d0db78da173acf2",
+        "add68e7cea829b883ae9055dc66e35820fa983011b6f7dc319e8c8802abfbe73",
+        "0dc24162e75e968b263cd120d1fcbda2795bb6b2f9dd52434233b7205b403d75",
+        "791f617449e5ec90ff6084c94d269407a71a33b94f640c60448047c62664d7a2",
+        "58748bc7900fa434ac8a497546494a6dd09f1d57495e5889858458913a248048",
+        "1a564f3ed87163e45f9e1550d74f8f5b24d86428c4b6ac07ab6635592e9ed6a0",
+        "57934a35fc137af478751263ef1cc1d2714b7d868c801b51bfe30b23561b3bc5"
+      ],
+      "profile": "merisier",
+      "retained_samples": 2140,
+      "rng_draws": 650,
+      "steps": 8
+    },
+    {
+      "copies": 4,
+      "internodes": 2599,
+      "objects": 2604,
+      "output_streams": 0,
+      "outputs": "none",
+      "per_step_fingerprint_sha256": [
+        "e88a4cea9c510e962ad909d57e2088c6e6191de1941a383747cb335475159b85",
+        "460d3ce5a31267742f32448a0c576e09f48f965f2f877344cfddc49dca960c6b",
+        "0894d7a96cb54ed1dd6d42a6ed6a31ea0ab355a99d42a29df6106715d51414b6",
+        "59605225fe84b22e967de66b54a965c0ec0f8c7b70b23e7df8aef773d23c711f",
+        "6e8d2625318583328d66edc4cd5e6015181202a0b8158ddca38125f2cd022ec4",
+        "5624144de5967a8eea540180b7b1b9a30fbdb14bb6d04c9a590911983e7e7821",
+        "fa439f99b9609a6cc540e500d3632c3fc672245b9467a1f2e6bbdf2b869d23b3",
+        "d01482456e96647b222aa7790edb86b71b8c4721693875f13dac9470e931e447",
+        "a59b2d5b5c776b3e87b98aab7303ebc97a2290c0b0030985d9b8dc2400ceb9d5"
+      ],
+      "profile": "merisier",
+      "retained_samples": 0,
+      "rng_draws": 5683,
+      "steps": 8
+    }
+  ],
+  "environment": {
+    "amap_path": "/private/tmp/amapsim-ordinary-typing-20261102",
+    "amap_version": "0.1.0",
+    "julia_version": "1.13.1",
+    "project": "/Users/rvezy/.codex/worktrees/pse-juliac-program/PlantSimEngine/benchmark/juliac_program/buildenv/Project.toml",
+    "pse_path": "/private/tmp/pse-amap-combined-d16e8c5d3-20261102",
+    "pse_version": "0.15.1",
+    "threads": 2
+  },
+  "errors": 0,
+  "execution": "ordinary PSE with separately frozen candidate core; no JuliaC or alternative executor",
+  "failures": 0,
+  "fingerprint_epoch": 2,
+  "fixed_pse_reference": "qualification.json",
+  "performance_measured": false,
+  "pse_revision": "d16e8c5d383485409391075ba8615f93108d01ab",
+  "pse_source_file_count": 70,
+  "pse_source_inventory_sha256": "d009bb2108efbcd1d0dc40645d2564ad3845e282a3651bfba69c233ecbf3dd4f",
+  "qualification_driver_sha256": "a60b6c569aa9dfe58dab3ca7425b0bef4e59da3105e3ebda72cec9e0e7493df2",
+  "scientific_src_sha256": "440bc7f72f5f5ab614dadb0197fec8b38d3baf4ee9ac2dedb68f392d6af70f80",
+  "source_parity_assertions": 63,
+  "status": "pass"
+}

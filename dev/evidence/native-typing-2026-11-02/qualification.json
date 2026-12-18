@@ -1,0 +1,181 @@
+{
+  "baseline_amap_revision": "86a3215e4a8ec24cb568e238007612e43e9600b5",
+  "combined_pse_candidate_gate": {
+    "all_30_boundary_hashes_match": true,
+    "assertions": 63,
+    "evidence": "combined-pse-d16.json",
+    "status": "pass"
+  },
+  "comparison": {
+    "baseline": "/private/tmp/pse-juliac-large-20261102/sources/AMAPSim",
+    "baseline_native_sha256": "dc5489bf926afe5b8086238e638376fe57f7f2e6226f1caeaddeb73f8f16d488",
+    "candidate_native_sha256": "7871db8e5721f5dc078ada69d923c150634948312a4de370312c2436680a263b",
+    "cases": [
+      {
+        "copies": 1,
+        "internodes": 46,
+        "objects": 48,
+        "output_streams": 93,
+        "outputs": "all",
+        "per_step_fingerprint_sha256": [
+          "5f5f92da94bc604a6013ba08336581601e792ba144874673c844245996467a99",
+          "6a4a1115524701792402bbd50c25f31545ed61f5627c436b52ce6880ba4874f1",
+          "ffdc57fd216745f85e1777516e8522f4d3a804fac7267a476d18bc981607c592"
+        ],
+        "profile": "branch46",
+        "retained_samples": 138,
+        "rng_draws": 0,
+        "steps": 2
+      },
+      {
+        "copies": 4,
+        "internodes": 184,
+        "objects": 189,
+        "output_streams": 0,
+        "outputs": "none",
+        "per_step_fingerprint_sha256": [
+          "45e4d75164b3b2fb0c91646a75c00de072b397d0c0267dba4a4d8fda9c95d194",
+          "ccfab1721f669e6e2fec097c76f4c409def9f43136fd14a345f55d524e5019f4",
+          "fcd06d109e8402819cfd889d2a3ed40d1595563fdf880a22ecdfc9f470bbcf6b",
+          "52d905c8046227685bcb8560f19b2e3eb23ab671d80aec999717e95fd8d61a40",
+          "dbb186cd6614020c5acfcfa48c8e6bfa2dcfa83a46404beffe173526209dd86a",
+          "28df3faafa50240de9da27367a2129f377b336a2d2811842553a41cf22531340",
+          "959cf9db5e8ebe32763c3d8fc0a142adef2c29b595b670dfc37c291c67856f4f",
+          "0d70682dc407406cfe4853a43ec9f61260000fa5e6481620ad7c4b2557dcd72f",
+          "7fb360bcbb7594a8a3eda3ca31fcff6a00d90838ff9624dc3fae968932e09014"
+        ],
+        "profile": "branch46",
+        "retained_samples": 0,
+        "rng_draws": 0,
+        "steps": 8
+      },
+      {
+        "copies": 1,
+        "internodes": 282,
+        "objects": 284,
+        "output_streams": 725,
+        "outputs": "all",
+        "per_step_fingerprint_sha256": [
+          "a1afed991dc3d24c5ecb9c9cf1c7fe09b976b11d835d6e2a9ca319d22126c39e",
+          "33499ceedbc6c2c871ba1962e6e07108b85e676f8ac0a2899ea200cfb0b5106d",
+          "60f2f55838e0e5980c8d8e8b2f07b7a0bd2e2f9265a0b9ce6d0db78da173acf2",
+          "add68e7cea829b883ae9055dc66e35820fa983011b6f7dc319e8c8802abfbe73",
+          "0dc24162e75e968b263cd120d1fcbda2795bb6b2f9dd52434233b7205b403d75",
+          "791f617449e5ec90ff6084c94d269407a71a33b94f640c60448047c62664d7a2",
+          "58748bc7900fa434ac8a497546494a6dd09f1d57495e5889858458913a248048",
+          "1a564f3ed87163e45f9e1550d74f8f5b24d86428c4b6ac07ab6635592e9ed6a0",
+          "57934a35fc137af478751263ef1cc1d2714b7d868c801b51bfe30b23561b3bc5"
+        ],
+        "profile": "merisier",
+        "retained_samples": 2140,
+        "rng_draws": 650,
+        "steps": 8
+      },
+      {
+        "copies": 4,
+        "internodes": 2599,
+        "objects": 2604,
+        "output_streams": 0,
+        "outputs": "none",
+        "per_step_fingerprint_sha256": [
+          "e88a4cea9c510e962ad909d57e2088c6e6191de1941a383747cb335475159b85",
+          "460d3ce5a31267742f32448a0c576e09f48f965f2f877344cfddc49dca960c6b",
+          "0894d7a96cb54ed1dd6d42a6ed6a31ea0ab355a99d42a29df6106715d51414b6",
+          "59605225fe84b22e967de66b54a965c0ec0f8c7b70b23e7df8aef773d23c711f",
+          "6e8d2625318583328d66edc4cd5e6015181202a0b8158ddca38125f2cd022ec4",
+          "5624144de5967a8eea540180b7b1b9a30fbdb14bb6d04c9a590911983e7e7821",
+          "fa439f99b9609a6cc540e500d3632c3fc672245b9467a1f2e6bbdf2b869d23b3",
+          "d01482456e96647b222aa7790edb86b71b8c4721693875f13dac9470e931e447",
+          "a59b2d5b5c776b3e87b98aab7303ebc97a2290c0b0030985d9b8dc2400ceb9d5"
+        ],
+        "profile": "merisier",
+        "retained_samples": 0,
+        "rng_draws": 5683,
+        "steps": 8
+      }
+    ],
+    "fingerprint_epoch": 2,
+    "port": "/private/tmp/amapsim-ordinary-typing-20261102",
+    "scientific_src_sha256": "440bc7f72f5f5ab614dadb0197fec8b38d3baf4ee9ac2dedb68f392d6af70f80"
+  },
+  "comparison_policy": {
+    "all_botanical_parameters_and_state": true,
+    "all_registered_topology_geometry_status": true,
+    "all_retained_streams": true,
+    "all_rng_fields": true,
+    "every_boundary": true,
+    "excluded_status_field": "_native_pse_state registry backreference; botanical state and registered IDs checked separately",
+    "increment": 0.5,
+    "initial_boundary_included": true,
+    "same_pse_for_both_sources": true,
+    "seeds": "17 + one-based plant index"
+  },
+  "environment": {
+    "amap_path": "/private/tmp/amapsim-ordinary-typing-20261102",
+    "amap_version": "0.1.0",
+    "julia_version": "1.13.1",
+    "project": "/Users/rvezy/.codex/worktrees/pse-juliac-program/PlantSimEngine/benchmark/juliac_program/buildenv/Project.toml",
+    "pse_path": "/private/tmp/pse-regular-port-20261102/baseline/PSE",
+    "pse_version": "0.15.1",
+    "threads": 2
+  },
+  "execution": "ordinary PlantSimEngine; no JuliaC or alternative executor",
+  "fingerprint_epoch": 2,
+  "fingerprint_policy": {
+    "canonical_hash_equality_checked_for_both_sources_at_every_boundary": true,
+    "registration": "sorted actual keys and typed ObjectId.value; intentionally changed private Pair-vector declared eltype excluded",
+    "scalar_float_bits": "explicit bitstrings in addition to actual numeric type/value",
+    "scientific_arrays": "shape and element-type label retained; only four synthetic qualification namespaces removed"
+  },
+  "fixed_pse_revision": "48492cb1df603864ac88c34f75011b0cf011d907",
+  "fixed_pse_source_file_count": 42,
+  "fixed_pse_source_inventory_sha256": "d87fd0ac2822d0ee75f67dec5c54c50496c9c1f717f98f5df0586c2d296cf69c",
+  "frozen_baseline_file_count": 96,
+  "frozen_baseline_inventory_sha256": "75393179f76520b1eee5625ff41d49dc10d178701ee606f503236cd07c3fb63d",
+  "frozen_baseline_unchanged": true,
+  "gates": {
+    "errors": 0,
+    "every_boundary_source_parity": 63,
+    "existing_native_pse": 1653,
+    "failures": 0,
+    "focused": 34,
+    "independent_original_species": 6144,
+    "total": 7894
+  },
+  "input_sha256": {
+    "branch46": "7e16053d3c045a86c3fc7ce7bf5fe9441bc5c67f7c0eb5e4879abcbae0d5f9b0",
+    "merisier": "052ed21866f4ee31e3126cf26c2db99d8d0d87fd75e9a190d14c9f05bf3591ce"
+  },
+  "performance_measured": false,
+  "qualification_driver_sha256": "a60b6c569aa9dfe58dab3ca7425b0bef4e59da3105e3ebda72cec9e0e7493df2",
+  "scope": "native architecture/geometry with selectively exposed IN records and an identical length observer; default package runtime unchanged",
+  "source_changes": [
+    {
+      "candidate_sha256": "c8c757c9a444fbb62bda045020990f1a3a3fbb0d3a8556db103bd84508fbb828",
+      "original_sha256": "f110f4e00da327469cf900f854046e5b7835ef3032060aecb144d61b155c8049",
+      "path": "dev/native/engine.jl"
+    },
+    {
+      "candidate_sha256": "ee6b6dfdf680173f4dc7f8f021362b7e7a6ce5e2341c1decb841eb40f473a90d",
+      "original_sha256": "262e3f091c69f7a03d9272705052cfc69eafefe2c17da7e2ca6b6a58ca042d75",
+      "path": "dev/native/geometry.jl"
+    },
+    {
+      "candidate_sha256": "1b4a7eb86e9566a80b8f625dc676fd64ae87bfcedb56f7159cf1636028571304",
+      "original_sha256": "fe0328f4726cc7105010b076cae92c2b4f74e5777efe9ad9547a636705cf5d35",
+      "path": "dev/native/parameters.jl"
+    },
+    {
+      "candidate_sha256": "e04c2900147648a3e208f7a18b48b84a450048c55d26448e8bfa00728bf30e64",
+      "original_sha256": "a0b97ef22b370ed3ba0b85b574ede8fcf94334a150256d687088f8a3f14ce0d3",
+      "path": "dev/native/pse.jl"
+    },
+    {
+      "candidate_sha256": "96c8acefb9a3d4a20a4fb5261683a7dca8fc889cb09ddedc249cb8af0b34db7b",
+      "original_sha256": "619e459d71b339043bf6f6b0dac57ae4e90a14d0ef5a64c2ec063f690e47df26",
+      "path": "dev/native/pse_projection.jl"
+    }
+  ],
+  "status": "pass",
+  "typing_milestone_commit": "14117950a4d066ef82ab0542da6d001a4e2064e5"
+}

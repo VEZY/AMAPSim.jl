@@ -1866,12 +1866,12 @@ function _plan_apical_test!(
             throw(ArgumentError("next apical event time must increase"))
         candidate
     end
-    return (;
+    return ApicalPlan(
         reference_age,
         starts_growth_unit,
         starts_cycle,
-        growth_unit_sympody=cycle_start.growth_unit_sympody,
-        cycle_sympody=cycle_start.cycle_sympody,
+        cycle_start.growth_unit_sympody,
+        cycle_start.cycle_sympody,
         starts_neoformed_zone,
         creates_site,
         zone_kind,
@@ -1880,7 +1880,7 @@ function _plan_apical_test!(
         cycle_ended,
         growth_unit_ended,
         axis_ended,
-        mortality_position=position,
+        position,
         mortality_death_position,
         survived,
         bud_died,
@@ -1890,10 +1890,10 @@ function _plan_apical_test!(
         theoretical_growth_unit_end_time,
         theoretical_growth_unit_duration,
         branch_position,
-        branching_zone_index=zone_kind == :neoformed ? 2 : 1,
-        bearer_axis_internode_index=state.internode_count_on_axis,
-        immediate_branches=NamedTuple[],
-        floating_cleanup_lateral_indices=Int[],
+        zone_kind == :neoformed ? 2 : 1,
+        state.internode_count_on_axis,
+        NamedTuple[],
+        Int[],
         next_time,
     )
 end

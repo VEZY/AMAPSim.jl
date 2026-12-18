@@ -695,7 +695,7 @@ function prepare_apical!(plant,event,state=plant.axes[event.axis].state; bearer_
         if !state.ended && event.time>timing.clip
             # A nature-2 first dispatch can be later than its clipped end.
             # Source endGu retains max(nextTime,endInstant) for future events.
-            plan=Science.NativeApicalPlan(merge(plan,(next_time=Float64(event.time)+state.time_per_test,)))
+            plan=merge(plan,(next_time=Float64(event.time)+state.time_per_test,))
         end
     end
     return (;state,timing,interval_before,nominal_tests_before,plan)

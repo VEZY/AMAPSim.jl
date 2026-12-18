@@ -1,0 +1,131 @@
+active_project = "/Users/rvezy/.codex/worktrees/pse-juliac-program/PlantSimEngine/benchmark/juliac_program/app/Project.toml"
+load_path = ["@", "/private/tmp/pse-juliac-large-20261102/sources/MAESPA", "/private/tmp/amapsim-shared-planner-20261102", "/Users/rvezy/.julia/packages/PlantGeom/k5Lv8", "/Users/rvezy/.codex/worktrees/pse-juliac-program/PlantSimEngine", "/Users/rvezy/.julia/environments/apps/Kaimon", "@v#.#", "@stdlib", "/Users/rvezy/.julia/packages/Kaimon/z7qoI/lib/KaimonGate", "/private/tmp/pse-juliac-large-20261102/sources/MAESPA", "/Users/rvezy/.codex/worktrees/pse-juliac-program/PlantSimEngine/benchmark/juliac_program/app"]
+julia = "1.13.1"
+loaded_test_modules = []
+compute_threads = 2
+
+[packages.MultiScaleTreeGraph]
+version = "0.16.0"
+project_sha256 = "2da51f1853d8322713cd863c857bd6a294ce01e7a3b010313205955feb31a511"
+source_sha256 = "9fb8b991aef1fc7c0ff028473b417214a084d3554120f3c916d6f9a4d074a893"
+root = "/Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp"
+
+[packages.Interpolations]
+version = "0.16.3"
+project_sha256 = "7eac2f9a17f9bda2521fecb867389faa18d7f20f7d641d1c86293391a00bc32e"
+source_sha256 = "21daa9014456012c01cc848687ce90a34725f85362aa1df8c57c20e383e69520"
+root = "/Users/rvezy/.julia/packages/Interpolations/rXcvn"
+
+[packages.Dates]
+version = "1.11.0"
+project_sha256 = "6915c06f4595a7e6b84ccba6577e8beaf0b6628ce9ea773d7e930c6af9074c38"
+source_sha256 = "25154c71ea1246bda691e486ff2ded3c31290d3c943bec9c8c1013bb95275365"
+root = "/Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Dates"
+
+[packages.PlantSimEngine]
+version = "0.15.1"
+project_sha256 = "1dfd1efd51ccf8e60fe04d38455537bcfd719a6f9e7c237b45cf8a108cc5c22e"
+source_sha256 = "14ff47e8e7979f78dc0356d34ff0549a4ff4b7843f695ae6f7d645583c496f2e"
+root = "/Users/rvezy/.codex/worktrees/pse-juliac-program/PlantSimEngine"
+
+[packages.MAESPA]
+version = "0.1.0"
+project_sha256 = "254fcac1b6e79f657e87dd3b69d0eeade8a6bfe2713aab44eb4a471b833f16a3"
+source_sha256 = "9f7248060b2609dfbba3fc336af1a2de7a7e063810d1f19c078223de548c1e89"
+root = "/private/tmp/pse-juliac-large-20261102/sources/MAESPA"
+
+[packages.AMAPSim]
+version = "0.1.0"
+project_sha256 = "3b7508bb0eba8b80d09da200ce8670a2e69b28ade116acd2b755cb36a7f5b07e"
+source_sha256 = "a572ba492b1c78d36852d3b58e33f1ed713c6aef3962b02b302d14029487d70e"
+root = "/private/tmp/amapsim-shared-planner-20261102"
+
+[packages.Statistics]
+version = "1.11.5"
+project_sha256 = "91bf085c077722e608e4ca0e57b9178855a2b61a1a47f85472b533dce6a94d22"
+source_sha256 = "6e5ff2a570a8431dc17a79e59399a95b5e650ed7be685d83edbeafd39d699fe8"
+root = "/Users/rvezy/.julia/packages/Statistics/2IU8F"
+
+[packages.PlantGeom]
+version = "0.20.0"
+project_sha256 = "e9fbc3a4a8352d6971c2cd9d24f8214114b28541b5e28b4bc85f09a97c0ecc7b"
+source_sha256 = "b9c3a73135699c10a1caabcd4a5c0dafee5a59383b723b279227080a19035307"
+root = "/Users/rvezy/.julia/packages/PlantGeom/k5Lv8"
+
+[packages.Random]
+version = "1.11.0"
+project_sha256 = "52476c63986d328c02707776522fff128731c9d49a9cfaa8e8a2b432bccfa3a0"
+source_sha256 = "8ff619b683d5fd580caf8badb687ac36924429627583d46b8ea8e3ca5593f687"
+root = "/Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Random"
+
+[packages.CSV]
+version = "1.3.0"
+project_sha256 = "7928369415f5b9dd103a070e606de4dc9ec94ce1c5c0506a2be649e35ee3308d"
+source_sha256 = "26126913a83480f1d0b04b3b0f7a6b9cdb4e2e112c4ec43de3649b71d0fb4750"
+root = "/Users/rvezy/.julia/packages/CSV/sDJIi"
+
+[packages.JSON]
+version = "1.13.4"
+project_sha256 = "080f779687e67dfe213d0b6b0c7872d2c167896a136a4992f8bff12c90a34285"
+source_sha256 = "4f36dcd05b6b0d1a4c9097698264e97ba6e54dc502e0942b5706efc9ea6bb3e6"
+root = "/Users/rvezy/.julia/packages/JSON/45LIG"
+
+[packages.DataStructures]
+version = "0.19.6"
+project_sha256 = "3dad27d024148d9002bba69ce950d643ad0c4f3f52a56d677252ffd8a945d99d"
+source_sha256 = "bd0ff9002a3f16e033cb41f0462732459cd679ec3a7312cfe9947597d3afaca7"
+root = "/Users/rvezy/.julia/packages/DataStructures/IwRP2"
+
+[packages.XPalm]
+version = "0.7.0"
+project_sha256 = "7ecf6a2bc34c9ea8c87ad4be47b3bbfb34515322193f150ddad8b9671eadf220"
+source_sha256 = "99fc380136450fec6bdfb9d244b5e4e03bb678a39501b7162c144f975644b763"
+root = "/Users/rvezy/.julia/packages/XPalm/deFaa"
+
+[packages.SHA]
+version = "1.0.0"
+project_sha256 = "ac4cad2bd13cb3054f01384e88f8a4135f79f414885e30c61ed671e3b38761db"
+source_sha256 = "7ed4759626c0b7edeef17fbb5d5ac043dc52e9391462d6684da182da3f41d7ed"
+root = "/Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/SHA"
+
+[packages.Distributions]
+version = "0.25.132"
+project_sha256 = "789e4178b35269827351bf171ed648f6fea3feca4f49c63fdbb6939dd5993484"
+source_sha256 = "622b7c03d1fd681ad851d212e97a462bc48ed9acdc0aed3f443bfffb05e8e641"
+root = "/Users/rvezy/.julia/packages/Distributions/dBCzv"
+
+[packages.LinearAlgebra]
+version = "1.13.0"
+project_sha256 = "93cc8d490df5a3731ddd0e9ab1483a9a130ecace1e2147e2e4e0605b10ee8a3e"
+source_sha256 = "a7a6c8a1ad7caa089effdb7a31dd1896bf7177c6cc4250c365bd195198ba9fd2"
+root = "/Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/LinearAlgebra"
+
+[packages.Serialization]
+version = "1.11.0"
+project_sha256 = "a78dbe66d8295a9619bf0ddb72a55b3a860e8967b676068e644813b793f6ba6c"
+source_sha256 = "1f12d4bca6343c5297917776cbefe6fdb93ab433d67b3f9455bc9030ad45cdb0"
+root = "/Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Serialization"
+
+[packages.TOML]
+version = "1.0.3"
+project_sha256 = "6258c34eaba87012a3a90c8040b6faf080ba958445cce62da711c49bda9cb12a"
+source_sha256 = "1717ffbeeb6c73c636615c28c7ce9aac405b85a153682f068bb091196d97c8f3"
+root = "/Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/TOML"
+
+[packages.Tables]
+version = "1.14.0"
+project_sha256 = "e152c9adac49344f5fc93a906f507b575f5e14198907c6e85066f566da005e90"
+source_sha256 = "413fa9d8a6179fc1a128128ee67dea0cb8abb37d6dbbcf9f689f5dd680605716"
+root = "/Users/rvezy/.julia/packages/Tables/qGyu7"
+
+[packages.DataFrames]
+version = "1.8.2"
+project_sha256 = "61e612f38544739e2cc199d8ce4ab588d1f786ae7493a4c4ec06b5bed1b446e6"
+source_sha256 = "45e88a3a17c3f976f2796580d8c94f4f79c1868ab87fab2457f9bbb30054b28c"
+root = "/Users/rvezy/.julia/packages/DataFrames/0Y1g5"
+
+[packages.PlantMeteo]
+version = "0.9.1"
+project_sha256 = "795165c89e9e5e7f67e56368edc33c5338b09fd8fc1a1fcbca27c46982a6f3bc"
+source_sha256 = "ef4b807301906e9c1fd9d06061d6af1ff4477e7eacb5e13130e2874e9faf2e54"
+root = "/Users/rvezy/.julia/packages/PlantMeteo/kDr0r"

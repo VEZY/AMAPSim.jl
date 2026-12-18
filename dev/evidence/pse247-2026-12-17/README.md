@@ -14,6 +14,30 @@ d'upload-artifact. Deux autres branches conservent des expériences séparées.
 | `codex/amap-real-native-82ff-20261118` | Garder comme témoin. Sa CI remplace les tests courants par une qualification ciblée d'une ancienne révision de PSE (`eeeb365d`). |
 | `codex/amapsim-ordinary-typing` | Examiner à part le partage du plan apical. La branche modifie le type de résultat et le code natif en conflit avec la base qualifiée. Son audit n'établit pas de gain de temps à chaud. |
 
+### Intégration du 18 décembre
+
+L'historique conserve les sept commits du diagnostic JuliaC jusqu'à
+[`1bc3a48`](https://github.com/VEZY/AMAPSim.jl/commit/1bc3a488adcbdcf6a8c89d6d8b36eeeed15a95c2).
+La [campagne sur PSE eeeb365d](https://github.com/VEZY/AMAPSim.jl/actions/runs/44437529115/job/135270026937)
+a échoué à l'étape de compilation et de contrôle. Pour consulter ensemble
+l'ancien workflow, son moniteur et son vérificateur de dépendances, utiliser
+`git show 1bc3a48:.github/workflows/Test.yml`,
+`git show 1bc3a48:ci/amap_native_monitor.py` et
+`git show 1bc3a48:ci/amap_native_qualification.jl`. La CI courante conserve
+ses tests complets. La qualification JuliaC actuelle est décrite dans
+[`benchmark/juliac`](../../../benchmark/juliac/README.md).
+
+La [PR 13](https://github.com/VEZY/AMAPSim.jl/pull/13) apporte un résultat
+de planification apicale commun aux moteurs MTG et natif, les tests de
+typage, de réutilisation des intentions et les
+[mesures de novembre](../shared-planner-2026-11-03/README.md). Les identités
+PSE, la publication des propriétés et le suivi des émissions issus de la
+campagne de décembre sont conservés. Les mesures de novembre portent sur
+une autre révision de PSE et ne quantifient pas les performances de cette
+fusion.
+
+### Dépendances de la campagne
+
 La révision testée de [PlantSimEngine #247](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/247)
 est `8df0ec97686893a883be5d156ee848938c97518d` (0.15.1, arbre
 `9795b7c7c1440bc0eca24490ddf5fdd49c194f6c`). Le projet racine et les

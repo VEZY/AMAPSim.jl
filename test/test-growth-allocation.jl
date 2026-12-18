@@ -20,6 +20,11 @@
     end
     fields(value) = (; (name => deepcopy(getfield(value, name))
         for name in fieldnames(typeof(value)))...)
+    function plan_payload(plan)
+        names=Tuple(propertynames(plan))
+        return (names=names, types=map(name->typeof(getproperty(plan,name)),names),
+            values=map(name->deepcopy(getproperty(plan,name)),names))
+    end
     function queue_state(queue)
         return (
             events=sort!(collect(values(queue.events)); by=event_priority),
@@ -432,6 +437,7 @@ end
     E = F.GrowthDemandExample
     parameters = BotanicalArchitectureFixtures.with_organ_symbol(
         BotanicalArchitectureFixtures.parameters(
+            survival_probability=0.999,
             lateral_nature=0.0, axillary_count=1.0, axillary_probability=1.0,
             immediate_branched_state_probability=0.0, maximum_branching_order=1.0,
         ), :Leaf,
@@ -442,8 +448,8 @@ end
         Leaf=(potential_dry_mass_g=0.25, construction_cost_gC_per_gDM=0.5),
     )
     setup = E.scenario(; parameters, rate_per_second=1.0, organs,
-        duration_seconds=fill(0.5, 3), initial_reserve_gC=0.375, seed=61,
-        cumulative_carbon_supply_gC=[0.0, 0.0, 1.0])
+        duration_seconds=fill(0.5, 4), initial_reserve_gC=0.375, seed=61,
+        cumulative_carbon_supply_gC=[0.0, 0.0, 0.0, 1.0])
     simulation = PlantSimEngine.run!(setup.model; steps=1, outputs=:none)
     status = F.plant(setup.model).status
     @test length(status.allocation_history) == 1
@@ -474,12 +480,38 @@ end
     @test funded_leaf.intent_key.event_id == cheap.id.value
     @test funded_leaf.allocated_gC == 0.125
     @test all(row -> row.intent_key != refused.intent_key, status.allocation_history)
+    cached = status.pending_growth_plans[expensive.id]
+    held_plan = cached.plan
+    held_payload = F.plan_payload(held_plan)
+    shared_rng_after_other_bud = F.rng_state(status.rng)
+    @test cached.rng_committed
+    @test shared_rng_after_other_bud != F.rng_state(cached.candidate_rng)
+    # Postpone the other real bud's future event through the scheduler API.
+    # The already-refused event keeps its exact original time and payload.
+    for event in collect(values(status.event_queue.events))
+        event.id == expensive.id && continue
+        event.time <= 2.0 || continue
+        @test !haskey(status.pending_growth_plans,event.id)
+        reschedule_event!(status.event_queue,event.id,2.5)
+    end
+    # The next refusal occurs with no intervening other-bud event; it must
+    # preserve the stream already advanced by that bud in the previous step.
+    PlantSimEngine.continue!(simulation; steps=1)
+    retry = status.pending_growth_plans[expensive.id]
+    @test retry.plan === held_plan
+    @test isequal(F.plan_payload(retry.plan), held_payload)
+    @test retry.plan.immediate_branches === held_plan.immediate_branches
+    @test retry.plan.floating_cleanup_lateral_indices === held_plan.floating_cleanup_lateral_indices
+    @test F.rng_state(status.rng) == shared_rng_after_other_bud
     balance = F.carbon_balance(0.375, status)
     @test balance.supplied == balance.accounted
     @test balance.committed == status.spent_carbon_gC
     PlantSimEngine.continue!(simulation; steps=1)
     @test count(row -> row.intent_key == refused.intent_key, status.allocation_history) == 1
     @test !haskey(status.event_queue, expensive.id)
+    @test !haskey(status.pending_growth_plans, expensive.id)
+    @test isequal(F.plan_payload(held_plan), held_payload)
+    @test F.rng_state(status.rng) != F.rng_state(cached.candidate_rng)
     balance = F.carbon_balance(0.375, status)
     @test balance.supplied ≈ balance.accounted
     @test balance.committed == status.spent_carbon_gC
@@ -508,18 +540,33 @@ end
     simulation = PlantSimEngine.run!(setup.model; steps=1, outputs=:none)
     status = F.plant(setup.model).status
     prepared = F.architecture_state(setup.model, setup.topology)
+    cached = only(values(status.pending_growth_plans))
+    original_plan = cached.plan
+    original_payload = F.plan_payload(original_plan)
+    original_candidate_rng = F.rng_state(cached.candidate_rng)
+    @test length(original_payload.names) == 28
+    @test original_plan isa F.AMAPSim.ApicalPlan
+    @test cached.rng_committed
     key = only(status.demand_history).intent_key
     @test prepared.rng != initial_rng
     @test isempty(status.allocation_history)
     @test iszero(status.spent_carbon_gC)
     PlantSimEngine.continue!(simulation; steps=1)
     @test isequal(F.architecture_state(setup.model, setup.topology), prepared)
+    retry = only(values(status.pending_growth_plans))
+    @test retry.plan === original_plan
+    @test isequal(F.plan_payload(retry.plan), original_payload)
+    @test retry.plan.immediate_branches === original_plan.immediate_branches
+    @test retry.plan.floating_cleanup_lateral_indices === original_plan.floating_cleanup_lateral_indices
+    @test F.rng_state(retry.candidate_rng) == original_candidate_rng
     @test only(status.demand_history).intent_key == key
     @test isempty(status.allocation_history)
     @test iszero(status.spent_carbon_gC)
     PlantSimEngine.continue!(simulation; steps=1)
     @test count(row -> row.intent_key == key, status.allocation_history) == 1
     @test !isempty(status.event_trace)
+    @test !haskey(status.pending_growth_plans, F.AMAPSim.EventID(key.event_id))
+    @test isequal(F.plan_payload(original_plan), original_payload)
     balance = F.carbon_balance(0.0, status)
     @test balance.supplied ≈ balance.accounted
     @test balance.committed == status.spent_carbon_gC

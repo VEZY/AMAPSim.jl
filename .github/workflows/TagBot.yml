@@ -11,7 +11,7 @@ on:
         default: 3
 
 permissions:
-  actions: read
+  actions: write
   checks: read
   contents: write
   deployments: read
@@ -28,10 +28,26 @@ jobs:
   TagBot:
     if: github.event_name == 'workflow_dispatch' || github.actor == 'JuliaTagBot'
     runs-on: ubuntu-latest
+    env:
+      USES_SSH: ${{ secrets.DOCUMENTER_KEY != '' }}
     steps:
       - uses: JuliaRegistries/TagBot@v1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          # Edit the following line to reflect the actual name of the GitHub Secret containing your private key
           ssh: ${{ secrets.DOCUMENTER_KEY }}
-          # ssh: ${{ secrets.NAME_OF_MY_SSH_PRIVATE_KEY_SECRET }}
+      # Tags created with GITHUB_TOKEN don't trigger push workflows.
+      # When an SSH key is configured the tag push already starts Docs.
+      - name: Request guides for stable releases published by this run
+        if: env.USES_SSH == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          since=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .run_started_at)
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases" |
+            jq -r --arg since "$since" '.[] | select(.draft == false and .prerelease == false and .published_at >= $since and .author.login == "github-actions[bot]") | .tag_name' |
+            while IFS= read -r tag; do
+              if [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+                gh workflow run Docs.yml --repo "$GITHUB_REPOSITORY" --ref main -f release="$tag"
+              fi
+            done

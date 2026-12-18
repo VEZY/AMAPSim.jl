@@ -104,6 +104,7 @@ makedocs(;
         repo = "github.com/VEZY/AMAPSim.jl",
         devbranch = "main",
         devurl = "dev",
+        version = get(ENV, "AMAPSIM_DOCS_VERSION", ""),
         home = home,
         assets = ["assets/guide.css", "assets/guide.js"],
         description = "A Julia implementation of the AMAPSim plant architecture model.",

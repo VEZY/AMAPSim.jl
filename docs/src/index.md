@@ -9,8 +9,6 @@ at a fixed scale. A stage is a virtual growth coordinate.
 
 ## Follow one branch
 
-![From the initial bud to an architecture and a 3D scene](assets/amapsim-architecture.svg)
-
 A bud can extend its axis, pause or stop. Other buds can start lateral
 axes. The graph records the attachment of each shoot to its parent.
 Geometry gives the shoot a direction and the organs their dimensions.

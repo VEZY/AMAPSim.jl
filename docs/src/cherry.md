@@ -1,7 +1,8 @@
 # Wild cherry · merisier
 
 ```@raw html
-<div data-growth="Merisier" data-end="6" data-rows="5"><img alt="Merisier at stage 6" src="assets/merisier-final.webp"></div>
+<div id="growth-merisier" data-growth="Merisier" data-end="6" data-rows="5"><img alt="Merisier at stage 6" src="assets/merisier-final.webp"></div>
+<p style="text-align:center"><a href="gallery.html?plant=merisier#plant-motion">Explore flexion and wind in 3D ↗</a></p>
 ```
 
 Follow the lower branches first. Move between stages 2 and 3 to find the

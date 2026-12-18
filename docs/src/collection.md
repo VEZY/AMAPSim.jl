@@ -14,7 +14,8 @@ oriented by AMAPSim.
 ## Coconut palm · Coco.fpa
 
 ```@raw html
-<div data-growth="Coconut palm" data-end="2" data-rows="1"><img alt="Coconut palm at stage 2" src="assets/Coco-final.webp"></div>
+<div id="growth-Coco" data-growth="Coconut palm" data-end="2" data-rows="1"><img alt="Coconut palm at stage 2" src="assets/Coco-final.webp"></div>
+<p style="text-align:center"><a href="gallery.html?plant=Coco#plant-motion">Explore flexion and wind in 3D ↗</a></p>
 ```
 
 This early fragment shows the appearance of a long frond with many leaflets.
@@ -25,7 +26,8 @@ and right sides have separate drawings. The rachis uses `rachcoco`.
 ## Eucalyptus · eucapf2.fpa
 
 ```@raw html
-<div data-growth="Eucalyptus PF1" data-end="16" data-rows="1"><img alt="Eucalyptus PF1 at stage 16" src="assets/eucapf2-final.webp"></div>
+<div id="growth-eucapf2" data-growth="Eucalyptus PF1" data-end="16" data-rows="1"><img alt="Eucalyptus PF1 at stage 16" src="assets/eucapf2-final.webp"></div>
+<p style="text-align:center"><a href="gallery.html?plant=eucapf2#plant-motion">Explore flexion and wind in 3D ↗</a></p>
 ```
 
 Watch for the insertion of leaves and the growth of side branches.
@@ -37,7 +39,8 @@ PlantGeom broadleaf with an illustrative aspect ratio.
 ## Beech · fagus.fpa
 
 ```@raw html
-<div data-growth="Fagus" data-end="6" data-rows="1"><img alt="Fagus at stage 6" src="assets/fagus-final.webp"></div>
+<div id="growth-fagus" data-growth="Fagus" data-end="6" data-rows="1"><img alt="Fagus at stage 6" src="assets/fagus-final.webp"></div>
+<p style="text-align:center"><a href="gallery.html?plant=fagus#plant-motion">Explore flexion and wind in 3D ↗</a></p>
 ```
 
 Trace the changing direction of the leader and the distribution of leaves
@@ -47,7 +50,8 @@ table uses `feuipopulus` for symbol 2, despite the drawing's poplar name.
 ## Maritime pine · pinmar.fpa
 
 ```@raw html
-<div data-growth="Maritime pine" data-end="4" data-rows="1"><img alt="Maritime pine at stage 4" src="assets/pinmar-final.webp"></div>
+<div id="growth-pinmar" data-growth="Maritime pine" data-end="4" data-rows="1"><img alt="Maritime pine at stage 4" src="assets/pinmar-final.webp"></div>
+<p style="text-align:center"><a href="gallery.html?plant=pinmar#plant-motion">Explore flexion and wind in 3D ↗</a></p>
 ```
 
 The skeleton shows the spacing of successive tiers. The final frame contains
@@ -57,7 +61,8 @@ run encountered cycle probabilities whose rounded sum exceeded one.
 ## Black pine · pinoir.fpa
 
 ```@raw html
-<div data-growth="Black pine" data-end="3" data-rows="1"><img alt="Black pine at stage 3" src="assets/pinoir-final.webp"></div>
+<div id="growth-pinoir" data-growth="Black pine" data-end="3" data-rows="1"><img alt="Black pine at stage 3" src="assets/pinoir-final.webp"></div>
+<p style="text-align:center"><a href="gallery.html?plant=pinoir#plant-motion">Explore flexion and wind in 3D ↗</a></p>
 ```
 
 Use the skeleton to compare extension and branching with maritime pine.
@@ -68,7 +73,8 @@ that symbol. Stems are shown as centrelines to make branching legible.
 ## Second cherry profile · CheryTree.fpa
 
 ```@raw html
-<div data-growth="Cherry variant" data-end="4" data-rows="1"><img alt="Cherry variant at stage 4" src="assets/CheryTree-final.webp"></div>
+<div id="growth-CheryTree" data-growth="Cherry variant" data-end="4" data-rows="1"><img alt="Cherry variant at stage 4" src="assets/CheryTree-final.webp"></div>
+<p style="text-align:center"><a href="gallery.html?plant=CheryTree#plant-motion">Explore flexion and wind in 3D ↗</a></p>
 ```
 
 This file calls the plant *merisier*. It produces 354 records at stage 4.

@@ -1,7 +1,8 @@
 # Rauh's architectural model
 
 ```@raw html
-<div data-growth="Rauh" data-end="4" data-rows="5"><img alt="Rauh at stage 4" src="assets/rauh-final.webp"></div>
+<div id="growth-rauh" data-growth="Rauh" data-end="4" data-rows="5"><img alt="Rauh at stage 4" src="assets/rauh-final.webp"></div>
+<p style="text-align:center"><a href="gallery.html?plant=rauh#plant-motion">Explore flexion and wind in 3D ↗</a></p>
 ```
 
 Trace the trunk between successive groups of branches. In Rauh's model,

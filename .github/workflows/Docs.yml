@@ -2,6 +2,11 @@ name: Docs
 
 on:
   workflow_dispatch:
+    inputs:
+      release:
+        description: "On main, publish the guide for this existing tag (e.g. v0.1.0). Leave blank to validate only."
+        type: string
+        required: false
   push:
     branches:
       - main
@@ -16,7 +21,7 @@ on:
       - "docs/**"
       - "src/**"
       - "*.toml"
-    tags: ["*"]
+    tags: ["v*.*.*"]
   pull_request:
     branches:
       - main
@@ -36,18 +41,54 @@ on:
 concurrency:
   # Skip intermediate builds: always.
   # Cancel intermediate builds: only if it is a pull request build.
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.release }}
   cancel-in-progress: ${{ startsWith(github.ref, 'refs/pull/') }}
 
 jobs:
+  # The github-pages environment only allows deployments from main.
+  # Request a main run for a full release tag, excluding prerelease builds.
+  release:
+    if: github.ref_type == 'tag' && !github.event.deleted
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Request a versioned guide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            gh workflow run Docs.yml --repo "$GITHUB_REPOSITORY" --ref main -f release="$GITHUB_REF_NAME"
+          fi
+
   docs:
+    if: github.ref_type != 'tag'
     name: Documentation
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     env:
+      AMAPSIM_DOCS_VERSION: ${{ inputs.release || 'dev' }}
       # Reseau 1.3.4's bundled TLS precompile certificate expired in 2026.
       RESEAU_PRECOMPILE_ONLY: eventloops,internal_poll,socket_ops,tcp,host_resolvers
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: ${{ inputs.release && '0' || '1' }}
+          persist-credentials: false
+      - name: Verify the release belongs to main and matches Project.toml
+        if: inputs.release != ''
+        run: |
+          tag="$AMAPSIM_DOCS_VERSION"
+          [[ "$GITHUB_REF" == refs/heads/main && "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git merge-base --is-ancestor "refs/tags/$tag^{commit}" HEAD
+          git switch --detach "refs/tags/$tag"
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("Project.toml", "rb"))["version"])')
+          [[ "$tag" == "v$version" ]]
+      - name: Check version routing and supply the selector during the static export check
+        run: |
+          python3 docs/test/versions_test.py
+          printf 'var DOC_VERSIONS = ["%s"];\n' "$AMAPSIM_DOCS_VERSION" > docs/versions.js
       - uses: julia-actions/setup-julia@v3
         with:
           version: "1.11"
@@ -55,7 +96,8 @@ jobs:
         uses: julia-actions/cache@v3
         with:
           save-always: false
-          delete-old-caches: ${{ github.event_name != 'pull_request' }}
+          # Keep the build read-only. GitHub evicts stale cache entries.
+          delete-old-caches: false
       - name: Instantiate documentation environment
         run: julia --project=docs -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
       - name: Record resolved documentation environment
@@ -73,10 +115,13 @@ jobs:
           JULIA_PKG_SERVER: ""
           GKSwstype: "100" # https://discourse.julialang.org/t/generation-of-documentation-fails-qt-qpa-xcb-could-not-connect-to-display/60988
       - name: Upload the verified site
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.release != '')
+        uses: actions/upload-artifact@v7
         with:
+          name: verified-guide
           path: docs/build
+          if-no-files-found: error
+          retention-days: 1
       - name: Archive documentation environment evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
@@ -88,15 +133,48 @@ jobs:
   deploy:
     name: Publish AMAPSim on GitHub Pages
     needs: docs
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.release != '')
+    concurrency:
+      group: docs-pages
+      queue: max
     runs-on: ubuntu-latest
     permissions:
+      contents: write
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: verified-guide
+          path: ${{ runner.temp }}/verified-guide
+      - name: Preserve published versions and assemble the site
+        env:
+          VERSION: ${{ inputs.release || 'dev' }}
+        run: |
+          cp docs/versions.py "$RUNNER_TEMP/"
+          branch=$(git ls-remote --heads origin refs/heads/docs-pages)
+          if [[ -z "$branch" ]]; then
+            git switch --orphan docs-pages
+          else
+            git fetch --depth=1 origin refs/heads/docs-pages
+            git switch -c docs-pages FETCH_HEAD
+          fi
+          python3 "$RUNNER_TEMP/versions.py" "$RUNNER_TEMP/verified-guide" site "$VERSION"
+          git add -f -A -- "site/$VERSION"
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Archive AMAPSim guide for $VERSION ($GITHUB_SHA)"
+            git push origin HEAD:refs/heads/docs-pages
+          fi
+      - name: Upload all versions and redirects to Pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
       - name: Deploy the verified site
         id: deployment
         uses: actions/deploy-pages@v5

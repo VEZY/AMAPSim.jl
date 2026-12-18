@@ -1,7 +1,8 @@
 # Arabica coffee
 
 ```@raw html
-<div data-growth="Coffea arabica" data-end="3" data-rows="5"><img alt="Coffea arabica at stage 3" src="assets/coffee-final.webp"></div>
+<div id="growth-coffee" data-growth="Coffea arabica" data-end="3" data-rows="5"><img alt="Coffea arabica at stage 3" src="assets/coffee-final.webp"></div>
+<p style="text-align:center"><a href="gallery.html?plant=coffee#plant-motion">Explore flexion and wind in 3D ↗</a></p>
 ```
 
 Start near stage 1. Find the first spreading branches on the upright trunk.

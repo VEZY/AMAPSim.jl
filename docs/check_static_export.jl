@@ -619,8 +619,8 @@ function check_documentation_asset_ledger(docs_root=@__DIR__)
         "Documentation asset roots must be exactly src/assets and src/coffee-assets",
     )
     rows = get(ledger, "assets", nothing)
-    rows isa Vector && length(rows) == 55 || error(
-        "Documentation asset ledger must contain exactly 55 assets",
+    rows isa Vector && length(rows) == 66 || error(
+        "Documentation asset ledger must contain exactly 66 assets",
     )
 
     resolved_roots = Dict{String,String}()
@@ -672,8 +672,9 @@ function check_documentation_asset_ledger(docs_root=@__DIR__)
         occursin(expected_hash, release_source) || error(
             "Release checklist does not record current documentation asset hash $expected_hash",
         )
-        get(row, "license", nothing) == "MIT" || error(
-            "$context.license must record the repository MIT license",
+        expected_license = get(row, "provenance_kind", "") == "organ_meshes" ? "CC-BY-4.0" : "MIT"
+        get(row, "license", nothing) == expected_license || error(
+            "$context.license must record $expected_license",
         )
         get(row, "media_type", nothing) isa AbstractString || error(
             "$context.media_type must be recorded",
@@ -801,8 +802,8 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
     occursin("class=\"VPFeatures\"", home_html) || error(
         "Documentation home page contains no feature cards",
     )
-    occursin("assets/amapsim-architecture.svg", home_html) || error(
-        "Documentation home page is missing its architecture illustration",
+    occursin("assets/amapsim-architecture.svg", home_html) && error(
+        "Keep the oversized architecture illustration off the home page",
     )
     occursin("12-native-quickstart.html", home_html) || error(
         "Documentation home page does not link the native API quickstart",
@@ -818,7 +819,13 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
     for field in AMAPSim.Modeling.legacy_parameter_schema()
         occursin(string(field.legacy_name), catalogue) || error("Missing $(field.name)")
     end
+    gallery = read(joinpath(build_dir, "gallery.html"), String)
+    for field in ("plant-motion", "stem-bend", "leaf-bend", "wind-toggle", "assets/motion/viewer.js")
+        occursin(field, gallery) || error("Missing 3D gallery control or script: $field")
+    end
     for name in ("coffee", "rauh", "merisier", "CheryTree", "Coco", "fagus", "eucapf2", "pinmar", "pinoir")
+        occursin("value=\"$name\"", gallery) || error("Missing 3D plant: $name")
+        isfile(joinpath(build_dir, "assets", "motion", "$name.js")) || error("Missing scene: $name")
         for suffix in (".webp", "-final.webp")
             isfile(joinpath(build_dir, "assets", name * suffix)) || error("Missing frame set for $name")
         end

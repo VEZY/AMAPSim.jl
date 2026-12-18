@@ -54,8 +54,8 @@
     include(joinpath(docs_root, "check_static_export.jl"))
     @test docs_assets["schema_version"] == 2
     @test docs_assets["asset_roots"] == ["src/assets", "src/coffee-assets"]
-    @test length(docs_assets["assets"]) == 55
-    @test Base.invokelatest(check_documentation_asset_ledger, docs_root) == 55
+    @test length(docs_assets["assets"]) == 66
+    @test Base.invokelatest(check_documentation_asset_ledger, docs_root) == 66
     documentation_asset = only(filter(
         asset -> asset["path"] == "src/assets/amapsim-architecture.svg",
         docs_assets["assets"],

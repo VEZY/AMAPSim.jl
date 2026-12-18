@@ -1,4 +1,5 @@
 using Test
+using Base64
 import JSON
 
 const DOCS_ROOT = normpath(joinpath(@__DIR__, ".."))
@@ -7,7 +8,42 @@ include(joinpath(DOCS_ROOT, "make.jl"))
 @testset "Bonito documentation static export" begin
     home_path = joinpath(DOCS_ROOT, "build", "index.html")
     @test isfile(home_path)
-    @test occursin("class=\"VPHome\"", read(home_path, String))
+    home_html = read(home_path, String)
+    @test occursin("class=\"VPHome\"", home_html)
+    @test !occursin("amapsim-architecture.svg", home_html)
+    if !isempty(get(ENV, "AMAPSIM_DOCS_VERSION", ""))
+        @test occursin("class=\"VPVersion\"", home_html)
+        @test occursin("../versions.js", home_html)
+    end
+    @testset "Final stages for whole-plant motion" begin
+        assets = joinpath(DOCS_ROOT, "build", "assets", "motion")
+        for (name,count) in (("coffee",924), ("rauh",2129), ("merisier",2334),
+                             ("CheryTree",354), ("Coco",1319), ("fagus",245),
+                             ("eucapf2",215), ("pinmar",560), ("pinoir",153))
+            payload = strip(read(joinpath(assets, "$name.js"), String))
+            groups = JSON.parse(chopsuffix(chopprefix(payload, "document.currentScript.plant="), ";"))
+            total = 0
+            guides = Set{NTuple{12,UInt8}}()
+            for group in groups
+                @test length(group["faces"]) % 3 == 0
+                @test all(i -> 0 <= i < group["size"], group["faces"])
+                bytes = base64decode(group["xyz"])
+                stride = 6 * (group["size"] + 2)
+                @test length(bytes) % stride == 0
+                total += length(bytes) ÷ stride
+                if group["kind"] == "leaf"
+                    for i in 1:stride:length(bytes)
+                        push!(guides, Tuple(bytes[i:i+11]))
+                    end
+                end
+            end
+            @test total == count
+            @test !isempty(guides)
+            if name == "Coco"
+                @test length(guides) == 233 # 1,165 sections move in groups of five
+            end
+        end
+    end
     @test isfile(joinpath(DOCS_ROOT, "build", "12-native-quickstart.html"))
     @test isfile(joinpath(DOCS_ROOT, "build", "65-interactive-visualization.html"))
     page = read(joinpath(DOCS_ROOT, "build", "meshes.html"), String)

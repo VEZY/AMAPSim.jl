@@ -1,9 +1,8 @@
 # Build and review the AMAPSim guide
 
-The [published guide](https://vezy.github.io/AMAPSim.jl/) follows `main`.
-The Docs workflow builds and checks the site, then publishes the verified
-`docs/build` directory through GitHub Pages. Pull requests, tags and manual
-workflow runs validate the site without replacing the public version.
+The [published guide](https://vezy.github.io/AMAPSim.jl/) opens the latest
+release, or [dev](https://vezy.github.io/AMAPSim.jl/dev/) before the first
+release. Use the version menu in the top bar to switch guides.
 
 Use the docs project in a fresh Kaimon session and work from the repository
 root. The docs project points at the local AMAPSim checkout and pins
@@ -24,6 +23,26 @@ keyboard controls, check the four silhouettes under **Build the axes**, and
 search for **immediate probability** in the catalogue. The catalogue and
 teaching silhouettes are regenerated from the schema and FPA files during
 each export.
+
+## Publish a version
+
+The Docs workflow updates `dev` on documentation builds from `main`. A push
+of a tag such as `v0.1.0` requests a build of that tag from the workflow on
+`main`, the branch allowed to deploy to Pages. The tagged commit must belong
+to the history of `main`, and the tag must match the package version in
+`Project.toml`. Preview tags such as `v0.1.0-rc1` are excluded.
+
+When TagBot uses the repository token, it requests a guide explicitly for
+each new stable release. With an SSH key, the tag push starts Docs directly.
+To retry a failed publication, select **Actions → Docs → Run workflow** on
+`main` and enter the tag in **release**. Leaving the field blank runs the
+checks only. Pull requests also run just the checks.
+
+The `docs-pages` branch stores verified snapshots. Each publication
+regenerates Bonito’s `versions.js`, the links at the original URLs and
+the `stable/` redirects to the highest release. Retrying a release leaves
+its archived guide unchanged. Run `python3 docs/test/versions_test.py` to
+exercise the first release and later updates locally without creating tags.
 
 ## Refresh the growth plates
 
@@ -52,6 +71,30 @@ a sheet contains five frames. The last frame doubles as the fallback image.
 Check the projected plant, frame counts, final stage and seed against each
 gallery caption before updating the SHA-256 values in `docs/assets.toml` and
 `docs/src/92-release-checklist.md`. Rebuild and run the static checks again.
+
+## Refresh the interactive plants
+
+The 3D viewer uses the final stages of the same nine sequences. To refresh
+coffee, wild cherry and Rauh, use a Kaimon session in the root environment.
+
+```julia
+include("docs/plant_motion.jl")
+PlantMotion.generate()
+```
+
+For all nine, supply the database to
+`PlantMotion.generate(PlantMotion.snapshots("/path/to/AmapSimEnv/bdd/ParameterFiles.Plant"))`.
+The exporter writes only the geometry in `docs/src/assets/motion`.
+Each file shares triangle indices between organs of the same shape. Positions
+are rounded to 1/30,000 of plant height. The coffee blades retain five rails
+at 15 positions along the midrib. Pine axes use a minimum display diameter.
+The coconut palm uses one guide per leaflet, spanning all five drawings.
+
+Review the changed scenes and update the same two SHA-256 inventories.
+On the gallery page, compare each still plant with its growth plate. Check
+that changing the bend keeps the base fixed, wind pauses and resumes, and
+**Reset** restores the original pose. The browser requests one scene at a
+time. It shows the last WebP image if WebGL 2 is unavailable.
 
 ## Reference mesh library
 

@@ -1,5 +1,56 @@
 # Compare growing plants
 
+Choose a plant and drag to turn it. Bend the stem, adjust the leaves
+or pause a gust to examine the crown. **Reset** returns to the last
+growth stage in still air.
+
+```@raw html
+<link rel="stylesheet" href="assets/motion/viewer.css">
+<section id="plant-motion" aria-label="Whole plant in 3D">
+  <div class="motion-head">
+    <select aria-label="Plant and final stage">
+      <option value="coffee" data-page="coffee.html#growth-coffee">Arabica coffee · Stage 3</option>
+      <option value="merisier" data-page="cherry.html#growth-merisier">Wild cherry · Stage 6</option>
+      <option value="rauh" data-page="rauh.html#growth-rauh">Rauh architecture · Stage 4</option>
+      <option value="Coco" data-page="collection.html#growth-Coco">Coconut palm · Stage 2</option>
+      <option value="eucapf2" data-page="collection.html#growth-eucapf2">Eucalyptus PF1 · Stage 16</option>
+      <option value="fagus" data-page="collection.html#growth-fagus">Beech · Stage 6</option>
+      <option value="pinmar" data-page="collection.html#growth-pinmar">Maritime pine · Stage 4</option>
+      <option value="pinoir" data-page="collection.html#growth-pinoir">Black pine · Stage 3</option>
+      <option value="CheryTree" data-page="collection.html#growth-CheryTree">Cherry variant · Stage 4</option>
+    </select>
+    <a href="coffee.html#growth-coffee">Watch growth ↗</a>
+  </div>
+  <div class="viewport">
+    <img src="assets/coffee-final.webp" alt="Arabica coffee at stage 3">
+    <canvas hidden tabindex="0" aria-label="Rotate with the arrow keys. Use plus and minus to zoom."></canvas>
+    <div class="camera" hidden>
+      <button type="button" aria-label="Zoom in">+</button>
+      <button type="button" aria-label="Zoom out">−</button>
+      <button type="button" aria-label="Reset camera, flexion and wind">Reset</button>
+    </div>
+    <span role="status">Interactive view requires JavaScript and WebGL 2.</span>
+  </div>
+  <div class="motion-controls" hidden>
+    <div><label for="stem-bend">Stem bend</label><output for="stem-bend"></output><input type="range" min="-25" max="25" value="0" id="stem-bend"></div>
+    <div><label for="leaf-bend">Leaf bend</label><output for="leaf-bend"></output><input type="range" min="-65" max="65" value="0" id="leaf-bend"></div>
+    <div><label for="wind">Wind</label><output for="wind"></output><input type="range" min="0" max="100" value="0" id="wind"></div>
+    <button type="button" id="wind-toggle">Start wind</button>
+  </div>
+</section>
+<script defer src="assets/motion/viewer.js"></script>
+```
+
+Try **Leaf bend** at +40° on the coffee tree. Each blade curves down
+from its own attachment. Now try **Stem bend**. The crown moves with
+the stem while its base stays fixed. On the young coconut palm, five
+sections of each leaflet bend together along one guide.
+
+The angles add to the shape at the final stage. Wind strength is relative.
+These visual effects leave growth unchanged and do not predict wind loads.
+
+## Follow growth
+
 Watch the timing of the first laterals, the spacing between successive
 tiers and the appearance of the leaves. Each sequence uses a fixed camera.
 Scale and virtual time differ between sequences. Use **Play** or drag

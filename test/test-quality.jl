@@ -54,8 +54,8 @@
     include(joinpath(docs_root, "check_static_export.jl"))
     @test docs_assets["schema_version"] == 2
     @test docs_assets["asset_roots"] == ["src/assets", "src/coffee-assets"]
-    @test length(docs_assets["assets"]) == 57
-    @test Base.invokelatest(check_documentation_asset_ledger, docs_root) == 57
+    @test length(docs_assets["assets"]) == 55
+    @test Base.invokelatest(check_documentation_asset_ledger, docs_root) == 55
     documentation_asset = only(filter(
         asset -> asset["path"] == "src/assets/amapsim-architecture.svg",
         docs_assets["assets"],
@@ -146,9 +146,7 @@
         :growth_intent_key,
         :import_fpa,
         :load_editor_toml!,
-        :mesh_catalogue,
         :plantviz,
-        :reference_mesh,
         :read_parameters,
         :read_reference_axis_project,
         :read_native_scene,

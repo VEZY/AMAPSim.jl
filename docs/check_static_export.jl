@@ -619,8 +619,8 @@ function check_documentation_asset_ledger(docs_root=@__DIR__)
         "Documentation asset roots must be exactly src/assets and src/coffee-assets",
     )
     rows = get(ledger, "assets", nothing)
-    rows isa Vector && length(rows) == 57 || error(
-        "Documentation asset ledger must contain exactly 57 assets",
+    rows isa Vector && length(rows) == 55 || error(
+        "Documentation asset ledger must contain exactly 55 assets",
     )
 
     resolved_roots = Dict{String,String}()
@@ -762,10 +762,13 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
     ))
     isempty(html_files) && error("Static export contains no HTML pages")
 
+    # PlantGeom exports a standalone HTML app. Its links still need checking.
+    library = joinpath(build_dir, "organ-library", "index.html")
+    isfile(library) || error("Missing PlantGeom organ library: $library")
     binary_references = String[]
     for html_path in html_files
         html = read(html_path, String)
-        occursin(r"Bonito\.init_session\([^;]*,\s*false\);"s, html) || error(
+        html_path == library || occursin(r"Bonito\.init_session\([^;]*,\s*false\);"s, html) || error(
             "Bonito page is not initialized as a static session: $html_path",
         )
 

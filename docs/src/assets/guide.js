@@ -49,7 +49,31 @@ function mountGrowth(figure, title, end, rows, autoplay) {
   sheet.src = img.src.replace("-final.webp", ".webp");
 }
 
+function mountOrganLibrary(frame) {
+  const mesh = new URLSearchParams(location.search).get("mesh");
+  if (mesh) {
+    const url = new URL(frame.src);
+    url.searchParams.set("mesh", mesh);
+    frame.src = url.href;
+  }
+  // Keep the frame tall enough for the current results. Browsers may
+  // isolate local files, in which case the frame has its own scrollbar.
+  if (!window.ResizeObserver) return;
+  let observer;
+  function resize() {
+    const main = frame.contentDocument?.querySelector("main");
+    if (!main) return;
+    observer?.disconnect();
+    observer = new ResizeObserver(() => { frame.height = main.offsetHeight; });
+    observer.observe(main);
+  }
+  frame.addEventListener("load", resize);
+  resize();
+}
+
 function guide() {
+  const library = document.querySelector("#plantgeom-organ-library");
+  if (library) mountOrganLibrary(library);
   const hero = document.querySelector(".VPHero .image");
   if (hero) mountGrowth(hero, "Coffea arabica", 3, 5, true);
   document.querySelectorAll("[data-growth]").forEach(el =>

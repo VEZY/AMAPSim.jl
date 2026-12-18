@@ -1798,9 +1798,9 @@ version = "0.18.1"
     MonteCarloMeasurements = "0987c9cc-fe09-11e8-30f0-b96dd679fdca"
 
 [[deps.PlantGeom]]
-deps = ["ColorSchemes", "Colors", "CoordinateTransformations", "EzXML", "FixedPointNumbers", "GeometryBasics", "LinearAlgebra", "MultiScaleTreeGraph", "OrderedCollections", "Printf", "RecipesBase", "Rotations", "StaticArrays", "Tables", "UUIDs", "Unitful"]
-git-tree-sha1 = "2f7f6910b826c92dedbfc645a65598fa76e1569d"
-repo-rev = "1e00511430def53c2a24790f4a8b9a57aa39fac2"
+deps = ["Artifacts", "ColorSchemes", "Colors", "CoordinateTransformations", "EzXML", "FixedPointNumbers", "GeometryBasics", "LinearAlgebra", "MultiScaleTreeGraph", "OrderedCollections", "Printf", "RecipesBase", "Rotations", "StaticArrays", "Tables", "UUIDs", "Unitful"]
+git-tree-sha1 = "33a759edb33d90a44654c7e849f9b8f1f27f8784"
+repo-rev = "d8ab730f01fac6d35b7dd9262b4984246271dd4c"
 repo-url = "https://github.com/VEZY/PlantGeom.jl"
 uuid = "5edaa67e-25db-4eb9-bf81-05d793b2238d"
 version = "0.20.0"

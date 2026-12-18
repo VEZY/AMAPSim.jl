@@ -403,7 +403,7 @@ function _geometry_prototypes(
     organ_prototypes::Union{Nothing,AbstractDict},
 )
     prototypes = Dict{Symbol,PlantGeom.AbstractMeshPrototype}(
-        :Internode => _internode_extrusion_prototype(internode_sides, cap_ends),
+        :Internode => PlantGeom.organ_prototype(:internode; n_sides=internode_sides, cap_ends),
     )
     organ_prototypes === nothing && return prototypes
 
@@ -1912,23 +1912,6 @@ function _geometry_width(node)
     return Float64(width)
 end
 
-function _internode_extrusion_prototype(
-    internode_sides::Int,
-    cap_ends::Bool,
-)
-    return PlantGeom.ExtrusionPrototype(
-        (parameters, _node) -> PlantGeom.ExtrudedTubeGeometry(
-            [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0)];
-            n_sides=internode_sides,
-            radii=[parameters.base_diameter_ratio, 1.0],
-            torsion=false,
-            cap_ends,
-        );
-        defaults=(base_diameter_ratio=1.0,),
-        attr_aliases=(base_diameter_ratio=(:BaseDiameterRatio,),),
-    )
-end
-
 const _HORIZONTAL_SYMPODIAL_WORLD_AXIS = (0.05, 0.05, 0.9)
 
 function _sympodial_orientation!(attributes, rng, policy)
@@ -2574,10 +2557,10 @@ contains no developed internode geometry.
 Pass an `organ_prototypes` dictionary to opt into organ-specific geometry.
 The supported keys are `:Internode` and `:Leaf`. When a `:Leaf` prototype is
 provided, a native leaf is represented as `:Leaf` in the temporary view and
-reconstructed directly from that prototype. A normalized
-PlantGeom `RefMeshPrototype` therefore lets every leaf share one reference mesh
-while PlantGeom applies an independent translation, rotation, and
-length/width/thickness scale to each instance. Omitting the dictionary
+reconstructed directly from that prototype. For example, use
+`Dict(:Leaf => PlantGeom.organ_prototype(:broadleaf; bend=15))` to give
+each leaf a blade that bends 15 degrees along its midrib. PlantGeom uses
+the dimensions and orientation of each organ. Omitting the dictionary
 preserves the historical tube fallback while the native Leaf remains the
 geometry owner.
 

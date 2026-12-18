@@ -1,6 +1,7 @@
 using AMAPSim
 using Bonito
 using Documenter
+import PlantGeom
 
 DocMeta.setdocmeta!(AMAPSim, :DocTestSetup, :(using AMAPSim); recursive = true)
 
@@ -104,16 +105,18 @@ makedocs(;
         devbranch = "main",
         devurl = "dev",
         home = home,
-        assets = ["assets/guide.css", "assets/guide.js", "assets/meshes.css", "assets/meshes.js"],
+        assets = ["assets/guide.css", "assets/guide.js"],
         description = "A Julia implementation of the AMAPSim plant architecture model.",
     ),
     pages,
 )
 
-include(joinpath(@__DIR__, "mesh_gallery.jl"))
+include(joinpath(pkgdir(PlantGeom), "docs", "export_organ_library.jl"))
 const LOCAL_DRAWINGS = get(ENV, "AMAPSIM_DOCS_MESHES", "false") == "true" &&
                        get(ENV, "CI", "false") != "true"
-const MESH_COUNT = export_mesh_gallery(joinpath(@__DIR__, "build"); historical=LOCAL_DRAWINGS)
+const MESH_COUNT = export_organ_library(
+    joinpath(@__DIR__, "build", "organ-library"); historical=LOCAL_DRAWINGS,
+)
 include(joinpath(@__DIR__, "check_static_export.jl"))
 check_static_export()
 

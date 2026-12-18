@@ -150,6 +150,15 @@
     @test :placement_axis_id ∉ propertynames(leaf_row)
     @test :placement_internode_id ∉ propertynames(leaf_row)
 
+    # A PlantGeom blade changes the shape, keeping the same developmental leaf.
+    for template in (:cereal, :broadleaf)
+        blade = PlantGeom.organ_prototype(template; bend=15, twist=8)
+        build_geometry!(topology; organ_prototypes=Dict(:Leaf => blade))
+        @test leaf[:geometry] isa PlantGeom.PointMappedGeometry
+        @test leaf[:geometry].ref_mesh === blade.ref_mesh
+        @test model_status(model, leaf) === leaf_status
+    end
+
     leaf[:OrganState] = :abscised
     build_geometry!(topology; organ_prototypes=Dict(:Leaf => leaf_prototype))
     @test get(node_attributes(leaf), :geometry, nothing) === nothing

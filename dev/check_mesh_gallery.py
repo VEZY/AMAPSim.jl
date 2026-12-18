@@ -1,4 +1,4 @@
-"""Compare a local mesh gallery export against the independent C++ SMB reader."""
+"""Compare all original PlantGeom surfaces against the independent C++ SMB reader."""
 import argparse
 import json
 from pathlib import Path
@@ -21,14 +21,17 @@ def triangles(vertices, polygons):
                 yield from (a, b, c)
 
 
-def compare(observer, symbols, script):
-    payload = script.read_text(encoding="utf-8").removeprefix("window.amapDrawings=").rstrip(";")
+def surfaces(path):
+    with path.open(encoding="utf-8") as stream:
+        for line in stream:
+            name, vertices, indices = line.rstrip("\n").split("\t")
+            yield name, [single(float(x)) for x in vertices.split(",")], [int(i) for i in indices.split(",")]
+
+
+def compare(observer, symbols, export):
     names = set()
     points = faces = 0
-    for row in json.loads(payload):
-        if row["source"] != "smb":
-            continue
-        name = row["name"]
+    for name, coordinates, faces_exported in surfaces(export):
         source = (symbols / (name + ".smb")).resolve()
         if source.parent != symbols.resolve() or name in names:
             raise ValueError(f"Unexpected drawing name {name!r}")
@@ -45,9 +48,9 @@ def compare(observer, symbols, script):
 
         vertices = field("reference_vertices")
         indices = list(triangles(vertices, field("native_polygons")))
-        if [a for p in vertices for a in p] != list(map(single, row["points"])):
+        if [a for p in vertices for a in p] != coordinates:
             raise ValueError(f"Reference vertices differ for {name}")
-        if indices != row["faces"]:
+        if indices != faces_exported:
             raise ValueError(f"Polygon triangulation differs for {name}")
         points += len(vertices)
         faces += len(indices) // 3
@@ -60,6 +63,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("observer", type=Path)
     parser.add_argument("symbols", type=Path)
-    parser.add_argument("script", type=Path, nargs="?", default=Path("docs/build/assets/mesh-data.js"))
+    parser.add_argument("export", type=Path, help="TSV file from MeshLibrary.write_surfaces")
     args = parser.parse_args()
-    compare(args.observer, args.symbols, args.script)
+    compare(args.observer, args.symbols, args.export)

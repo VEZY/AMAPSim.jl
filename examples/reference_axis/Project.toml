@@ -7,7 +7,7 @@ PlantSimEngine = "9a576370-710b-4269-adf9-4f603a9c6423"
 
 [sources]
 AMAPSim = {path = "../.."}
-PlantGeom = {url = "https://github.com/VEZY/PlantGeom.jl", rev = "1e00511430def53c2a24790f4a8b9a57aa39fac2"}
+PlantGeom = {url = "https://github.com/VEZY/PlantGeom.jl", rev = "d8ab730f01fac6d35b7dd9262b4984246271dd4c"}
 PlantSimEngine = {url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl.git", rev = "8df0ec97686893a883be5d156ee848938c97518d"}
 
 [compat]

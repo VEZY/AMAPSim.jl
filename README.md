@@ -7,9 +7,9 @@ Start with [your first plant](docs/src/first-plant.md), then
 [record a plant in the field](docs/src/field.md) and
 [build its branching orders](docs/src/axes.md).
 The [Bonito site](docs/README.md) includes interactive growth sequences,
-a searchable catalogue of FPA laws, [reference meshes](docs/src/meshes.md)
+a searchable catalogue of FPA laws, [PlantGeom reference meshes](docs/src/meshes.md)
 and worked calibration examples. The [local collection](docs/README.md#reference-mesh-library)
-adds AMAPsim SMB drawings to the six built-in shapes.
+adds a curated selection of AMAPsim SMB drawings to PlantGeom's six built-in shapes.
 
 The [project roadmap](ROADMAP.md) distinguishes implemented features from the
 remaining legacy-parity, performance, interface, and coupling work. It replaces

@@ -1,12 +1,12 @@
-"""Install an optional, local AMAPsim drawing library. No network or Git uploads."""
+"""Build the optional local AMAPsim archive and compare its surfaces with C++."""
 module MeshLibrary
-import AMAPSim
+import PlantGeom
 import Pkg
 using Pkg.Artifacts
 using TOML, SHA
 
-# Reviewed names used in the distributed example drawing tables. The label
-# "entre-noeud" alone cannot establish what a symbol depicts (see Rauh).
+# Frozen metadata for byte-identical reproduction of the original archive.
+# PlantGeom owns the curated names, categories and aliases shown to users.
 const GROUPS = (
     leaf = ("feulit2", "feumeri", "feumeri1", "feumeri2", "feucecro", "feueucapf1",
             "feuipopulus", "aigu101", "debfcocod", "debfcocog", "finfcocod",
@@ -41,7 +41,14 @@ function uses_by_symbol(folder)
     return uses
 end
 
-function build(source::AbstractString; archive=nothing, pin=false)
+function pinned_hash()
+    file = joinpath(pkgdir(PlantGeom), "Artifacts.toml")
+    hash = artifact_hash("amapsim_symbols", file)
+    isnothing(hash) && error("This PlantGeom installation has no AMAPsim drawing collection")
+    return hash
+end
+
+function build(source::AbstractString; archive=nothing)
     folder = joinpath(source, "symboles")
     uses = uses_by_symbol(joinpath(source, "bdd"))
     index = Dict{String,Any}()
@@ -53,7 +60,7 @@ function build(source::AbstractString; archive=nothing, pin=false)
             occursin(r"^[A-Za-z0-9_][A-Za-z0-9_.-]*\z", name) || error("Invalid file name $file")
             bytes = read(joinpath(folder, file))
             try
-                AMAPSim._read_smb_mesh(bytes)
+                PlantGeom._read_smb_mesh(bytes)
             catch e
                 e isa ArgumentError || rethrow()
                 rejected[name] = e.msg
@@ -70,24 +77,27 @@ function build(source::AbstractString; archive=nothing, pin=false)
             TOML.print(io, Dict("symbols"=>index, "rejected"=>rejected); sorted=true)
         end
     end
-    file = joinpath(pkgdir(AMAPSim), "Artifacts.toml")
-    if pin
-        bind_artifact!(file, "amapsim_symbols", hash; lazy=true, force=true)
-    else
-        artifact_hash("amapsim_symbols", file) == hash ||
-            error("Different source library. Review the catalogue before updating its pin.")
-    end
+    hash == pinned_hash() || error("Source library differs from the PlantGeom artifact")
     archive === nothing || archive_artifact(hash, archive)
     return (; hash, names=length(index), unique_files=length(unique(r["sha256"] for r in values(index))),
             linked=length(uses), placements=sum(length, values(uses)), rejected)
 end
 
-function install(archive::AbstractString)
-    hash = artifact_hash("amapsim_symbols", joinpath(pkgdir(AMAPSim), "Artifacts.toml"))
-    restored = create_artifact() do dir
-        Pkg.PlatformEngines.unpack(archive, dir)
+"""Write every original surface for comparison with the C++ reader, including hidden aliases."""
+function write_surfaces(io::IO)
+    hash = pinned_hash()
+    artifact_exists(hash) || error("Install the PlantGeom drawing collection first")
+    dir = artifact_path(hash)
+    gb = PlantGeom.GeometryBasics
+    for file in readdir(dir)
+        name, ext = splitext(file)
+        ext == ".smb" || continue
+        mesh = PlantGeom._read_smb_mesh(read(joinpath(dir, file)))
+        print(io, name, '\t')
+        join(io, (Float64(x) for p in gb.coordinates(mesh) for x in p), ',')
+        print(io, '\t')
+        join(io, (Int(i) - 1 for face in gb.faces(mesh) for i in face), ',')
+        println(io)
     end
-    hash == restored || error("The mesh archive does not match the pinned library")
-    return restored
 end
 end

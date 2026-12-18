@@ -547,7 +547,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/rauh-final.webp"
-sha256 = "8d12590510226cc5ed6bf2f66d861c3402a69b3b48c1a1b2e3ea28fd3f054162"
+sha256 = "e5ab19bd4c135d3bb0a51acf553a647643c99a7ce6ae1f0b3b04b0ae97dc129c"
 media_type = "image/webp"
 license = "MIT"
 provenance_kind = "simulation"
@@ -557,7 +557,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/rauh.webp"
-sha256 = "82b2c9e71b1f29dbfa20f199a2e07b1d87a88dc12120f04acd72233bba42365b"
+sha256 = "98703b0ae34215a23b7cf15dfd2cd82f9b43ff244134d68764205d389dcbf7d8"
 media_type = "image/webp"
 license = "MIT"
 provenance_kind = "simulation"

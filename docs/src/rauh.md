@@ -10,11 +10,17 @@ structure. Inspect the axis tips as well as their points of insertion.
 Read [Barthélémy & Caraglio (2007)](https://doi.org/10.1093/aob/mcl260)
 for the distinction between architectural strategy and species-specific form.
 
-The `mod_Rauh.fpa` example illustrates an architectural model. Its
-historical LP64 replay at seed 1 reaches 2,129 active organ records at
-stage 4. Only the production named *feuille* receives schematic blades.
-Other products appear as tapered segments, including the broad structures
-near the base. Interpret those as drawing primitives.
+## Look for the first flowers
+
+Move the slider from stage 1 to 1.167. Five pale flowers appear on the
+lower branches. The `inflo` production uses drawing symbol 5 (`fleu101`).
+Its width scales the entire flower. The stalk spans just 7.5% of that width.
+Symbol 6 (`feulit2`) sets the width of the green leaf blades.
+
+At stage 4, the historical LP64 replay of `mod_Rauh.fpa` with seed 1
+has 2,129 active organs. The gallery draws 1,652 stem segments, 318
+schematic blades and 159 floral symbols. Each five-petalled symbol
+represents one simulated `inflo` organ.
 
 Use the [cherry replay script](cherry.md) with `mod_Rauh.fpa` and stage
 `4`. Compare the first tier with the [coffee tree](coffee.md), paying

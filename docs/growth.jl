@@ -15,8 +15,10 @@ struct Organ
     tip::V
     bottom::Float64
     top::Float64
-    blade::Vector{V}
+    points::Vector{V}
+    kind::Symbol
 end
+Organ(a,b,bottom,top,pts) = Organ(a,b,bottom,top,pts,isempty(pts) ? :stem : :leaf)
 
 function coffee(t)
     iszero(t) && return Organ[]
@@ -48,6 +50,27 @@ function blade(a,b,width,side,up)
         for u in 0:0.05:1 for v in -1:0.2:1]
 end
 
+# Rauh's fleu101 drawing symbol. Two narrow crossed strips support five
+# diamond-shaped petals. The FPA width scales the whole drawing, not the
+# stalk. Use the same longitudinal, normal, secondary axes as the workshop.
+function flower(a,b,bottom,top,normal,secondary)
+    point(x,offset) = a + x*(b-a) + (bottom + x*(top-bottom))*offset
+    pts = V[]
+    for side in (normal,secondary)
+        radius = 0.0375side
+        push!(pts,point(0,radius),point(1,radius),point(1,-radius),point(0,-radius))
+    end
+    for k in 0:4
+        s,c = sincospi(2k/5)
+        radial = s*normal - c*secondary
+        tangent = c*normal + s*secondary
+        half = sqrt(0.08)
+        push!(pts,point(0.75,zero(V)),point(0.75+half,half*radial+0.257115tangent),
+            point(0.75+2half,2half*radial),point(0.75+half,half*radial-0.257115tangent))
+    end
+    pts
+end
+
 function historical(path, profile, stages)
     pars = read_parameters(path)
     model = NativeAMAP.NativeModel(pars;seed=1)
@@ -60,15 +83,19 @@ function historical(path, profile, stages)
             axis = p.axes[o.axis]
             o.active && axis.active || continue
             a,b = V(o.base),V(o.tip)
-            pts = V[]
-            lp = axis.lateral_index
-            if lp > 0 && startswith(pars.lateral_productions[lp].name,"feuille")
-                age = p.growth_units[p.sites[o.site].gu].reference_age
-                id = trunc(Int, AMAPSim.valueat(pars.axis.topology.symbol_number,age))
-                w = get(widths,id,demo_lamina_width(profile))*o.diameter_bottom
-                pts = blade(a,b,w,V(o.frame[3]),V(o.frame[2]))
+            age = p.growth_units[p.sites[o.site].gu].reference_age
+            id = trunc(Int, AMAPSim.valueat(pars.axis.topology.symbol_number,age))
+            bottom,top = o.diameter_bottom,o.diameter_top
+            normal,secondary = V(o.frame[3]),V(o.frame[2])
+            if profile === :rauh && id == 5
+                pts = flower(a,b,bottom,top,normal,secondary)
+                push!(organs,Organ(a,b,bottom,top,pts,:flower))
+            elseif haskey(widths,id)
+                pts = blade(a,b,widths[id]*bottom,normal,secondary)
+                push!(organs,Organ(a,b,bottom,top,pts,:leaf))
+            else
+                push!(organs,Organ(a,b,bottom,top,V[],:stem))
             end
-            push!(organs,Organ(a,b,o.diameter_bottom,o.diameter_top,pts))
         end
         organs
     end
@@ -103,7 +130,7 @@ function render(frames,dir,name;az=0.65,el=0.23)
     down = cross(right,look)
     project(p) = V(dot(p,right),dot(p,down),dot(p,look))
     lo,hi = V(0,0,0),V(0,0,0)
-    for frame in frames, o in frame, p in (isempty(o.blade) ? (o.base,o.tip) : o.blade)
+    for frame in frames, o in frame, p in (isempty(o.points) ? (o.base,o.tip) : o.points)
         q = project(p)
         lo,hi = min.(lo,q),max.(hi,q)
     end
@@ -115,7 +142,7 @@ function render(frames,dir,name;az=0.65,el=0.23)
         depth = fill(-Inf,sizepx,sizepx)
         for (index,o) in enumerate(frame)
             a,b = screen(o.base),screen(o.tip)
-            if isempty(o.blade)
+            if o.kind === :stem
                 delta = b-a
                 norm(delta[1:2]) > 1e-6 || continue
                 side = normalize(V(-delta[2],delta[1],0))
@@ -128,7 +155,19 @@ function render(frames,dir,name;az=0.65,el=0.23)
                 end
                 continue
             end
-            points = screen.(o.blade)
+            points = screen.(o.points)
+            if o.kind === :flower
+                for i in 1:4:length(points)
+                    p,q,r,s = points[i],points[i+1],points[i+2],points[i+3]
+                    n = cross(q-p,s-p)
+                    norm(n) < 1e-9 && continue
+                    brightness = 0.66 + 0.36abs(dot(normalize(n),light))
+                    color = brightness * (i <= 8 ? V(115,132,64) : V(255,249,230))
+                    triangle!(img,depth,p,q,r,color)
+                    triangle!(img,depth,p,r,s,color)
+                end
+                continue
+            end
             tone = 0.5+0.5sin(17.31index)
             for i in 1:length(points)-11
                 col = mod(i-1,11)

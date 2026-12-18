@@ -23,6 +23,10 @@ jobs:
     timeout-minutes: 70
     env:
       JULIA_NUM_THREADS: "2"
+      # Use the same AVX2 target for native caches, JIT code and BLAS.
+      # Host-specific reductions can change the last bit of the reported RMSE.
+      JULIA_CPU_TARGET: haswell
+      OPENBLAS_CORETYPE: Haswell
       RESEAU_PRECOMPILE_ONLY: eventloops,internal_poll,socket_ops,tcp,host_resolvers
     steps:
       - uses: actions/checkout@v7
@@ -35,6 +39,8 @@ jobs:
             *) exit 1 ;;
           esac
           mkdir -p "$RUNNER_TEMP/amapsim-coffee"
+          lscpu | grep -E '^Model name|^Architecture' | tee "$RUNNER_TEMP/amapsim-coffee/processor.txt"
+          echo "Julia $JULIA_CPU_TARGET, OpenBLAS $OPENBLAS_CORETYPE" >> "$RUNNER_TEMP/amapsim-coffee/processor.txt"
       - uses: julia-actions/setup-julia@v3
         with:
           version: "1.12.1"
@@ -47,11 +53,11 @@ jobs:
         run: rm examples/coffee/Manifest.toml
       - name: Resolve and record the registered coffee environment
         timeout-minutes: 20
-        run: julia --project=examples/coffee dev/coffee_ci.jl resolve "$RUNNER_TEMP/amapsim-coffee"
+        run: julia -C "$JULIA_CPU_TARGET" --project=examples/coffee dev/coffee_ci.jl resolve "$RUNNER_TEMP/amapsim-coffee"
       - name: Generate complete coffee scenario from the clean candidate
         if: ${{ inputs.mode == 'coffee-assets' }}
         timeout-minutes: 40
-        run: julia --project=examples/coffee dev/coffee_ci.jl generate "$RUNNER_TEMP/amapsim-coffee"
+        run: julia -C "$JULIA_CPU_TARGET" --project=examples/coffee dev/coffee_ci.jl generate "$RUNNER_TEMP/amapsim-coffee"
       - name: Compare scientific records and all thirteen SVGs
         if: ${{ inputs.mode == 'coffee-assets' }}
         run: >-

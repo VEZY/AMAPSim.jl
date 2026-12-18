@@ -63,34 +63,16 @@ coordinate_scale=1.0)`, but they are not silently presented as native AMAPSim
 state. OPS scene bundles and multiple linked OPF files remain deferred until a
 concrete application requires them.
 
-## Migrate a supported historical plant file
+## Convert a native MTG to OPF
 
-Use [`migrate_plant`](@ref) to normalize a supported historical schema and
-publish a separate canonical file:
+The reader and writer use AMAPSim.jl schema v0.3 for both file formats.
+Reconstruct the geometry before writing the OPF.
 
 ```julia
-migrate_plant("plant-v0.1.mtg", "plant-current.mtg")
+scene = read_plant("plant.mtg")
+build_geometry!(scene)
+write_plant("plant.opf", scene)
 ```
-
-Canonical output is schema v0.3. Both v0.1 and v0.2 inputs require this
-explicit migration boundary (or `read_plant(...; normalize_legacy=true)`).
-Version 0.1 additionally converts developmental `TestSite` nodes. Version 0.2
-renames `LegacyTestCount` to `DevelopmentSiteCount` on Axis, GrowthUnit,
-GrowthCycle, and Zone nodes and removes the historical `PhysiologicalAge`
-alias only from Axis and Bud nodes. GrowthUnit and product physiological-age
-provenance is preserved.
-
-The source is never modified, and source and destination cannot identify the
-same file. The destination is protected unless `overwrite=true`, using the same
-transactional writer as [`write_plant`](@ref). Future or unsupported schemas
-are rejected. This boundary migrates architectural state only; rebuild the
-PlantSimEngine model explicitly after import. Migration is format-preserving:
-MTG remains MTG, and OPF-to-OPF migration preserves embedded geometry. Native
-MTG intentionally omits materialized geometry, so direct MTG-to-OPF migration
-is rejected. For that conversion, call [`read_plant`](@ref), reconstruct
-geometry with [`build_geometry!`](@ref), then call [`write_plant`](@ref).
-Pass `input_format` or `output_format` for an extensionless path; when a
-recognized suffix is present, an explicit keyword must agree with it.
 
 ## Event tables
 
@@ -105,12 +87,9 @@ Different event kinds expose different trace fields. `event_table` constructs
 their deterministic union and fills non-applicable cells with `missing`, so a
 mixed apical-growth and pruning trace retains one concrete table schema.
 For an apical event, `phytomer_id` identifies the realized botanical result or
-is `nothing` when no phytomere was produced. `test_site_id` is retained only as
-an empty v0.1 compatibility column; it never identifies a canonical v0.3 node.
-`organ_id` and `organ_symbol` identify the product created below that phytomere.
-The retained `internode_id` compatibility alias equals `organ_id` only for an
-`:Internode` product and is empty for a `Leaf`, `Flower`, or another declared
-symbol.
+is `nothing` when no phytomere was produced. Use `organ_id` and `organ_symbol`
+to find the product created below that phytomere. For example, select
+`row.organ_symbol === :Internode` to inspect internode creation.
 
 ## Structural snapshots
 
@@ -154,8 +133,8 @@ coordinates = geometry_table(topology)
 
 The table deliberately excludes the in-memory PlantGeom object, every
 parameter-derived runtime scaffold, and every non-geometric developmental
-node. A Leaf row names the Leaf itself as `organ_id`; `internode_id` and
-`axis_internode_index` are empty because no substitute Internode exists. This
+node. Use `organ_id` for both leaves and internodes. A leaf row has
+`organ_symbol === :Leaf` and `axis_internode_index === nothing`. This
 makes the table suitable for CSV, Arrow, database, statistical, or
 legacy-coordinate comparison workflows chosen downstream. By default every
 selected developed geometric organ must have reconstructed geometry. Use
@@ -185,14 +164,13 @@ not reinterpret the legacy developmental horizon as a physical-time unit.
 The parameter-derived hierarchy includes the initialized root growth unit,
 zone, and internode scaffold, but no false root phytomere. The corresponding
 `developed_*_count` fields exclude nodes below a growth unit without a
-physiological age. `phytomer_count` is strictly botanical, while the retained
-`test_site_count` compatibility column is always zero in schema v0.3.
-Reference comparison uses the more specific `legacy_mtg_*` fields when
-present. They exclude nature-2 axes and axes without a developed numerical
-position, reproducing the historical writer's visible hierarchy without
-putting placeholders back into the MTG. `legacy_mtg_element_count` sums
-per-zone `DevelopmentSiteCount`, so failed and cycle-tail positions remain
-visible to the legacy `E` metric even though no `TestSite` node exists.
+physiological age. `phytomer_count` counts realized botanical units.
+For C++ comparisons, `legacy_mtg_element_count` counts realized internodes
+in the historical export scope. That scope excludes nature-2 subtrees,
+runtime scaffolds and axes with no developed internodes of their own.
+Use `DevelopmentSiteCount` on a scope to include failed and cycle-tail
+attempts.
+
 Canonical imports may omit every legacy modular container. In that case the
 ordinary botanical counts remain valid, while growth-unit/zone-dependent
 `legacy_mtg_*` strata are not synthesized and can be empty.
@@ -276,9 +254,9 @@ Each axis is identified by a path of bearer-phytomere
 `LegacyAxisTestIndex` values and local child ranks in the historical
 MTG-visible scope. The canonical contiguous bearer-internode rank is validated
 separately and is not substituted for the historical `E` position.
-For schema compatibility, the manifest record keeps the key
-`bearer_axis_internode_index`; its value is this historical test-position rank,
-not `BearerAxisInternodeIndex`.
+For C++ comparisons, the manifest key `bearer_axis_internode_index` holds
+the historical test-position rank. Use `BearerAxisInternodeIndex` on the
+MTG for the contiguous internode rank.
 Process-local node IDs are not part of that identity. The manifest records
 geometry and provenance only; reviewed tolerances and comparison outcomes
 belong in a separate reference report.

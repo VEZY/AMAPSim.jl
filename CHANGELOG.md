@@ -9,18 +9,14 @@ and this project adheres to [Semantic Versioning].
 
 ### Added
 
-- A source-preserving, format-preserving `migrate_plant` boundary that
-  normalizes supported native plant schemas into a separate canonical file
-  through the existing transactional MTG/OPF writer. Direct MTG-to-OPF
-  migration is rejected because native MTG omits materialized geometry; use an
-  explicit read, geometry reconstruction, and write workflow for conversion.
+- PlantGeom's `plantviz` accepts AMAPSim topologies and generated plants
+  after loading a Makie backend.
 - Native `AxisCategory` definitions with user-owned stable identifiers and a
   required immutable initial physiological age, without built-in
   trunk/primary/secondary semantics.
 - Explicit `InitialPhysiologicalAge` axis state and
-  `CurrentPhysiologicalAge` apical-meristem state. Historical axis and bud
-  `PhysiologicalAge` aliases are accepted and checked only during explicit
-  schema migration; GrowthUnit and product provenance remains unchanged.
+  `CurrentPhysiologicalAge` apical-meristem state. Growth units and products
+  keep their production-time `PhysiologicalAge`.
 - Named `Apply` declarations and ownership-aware botanical selectors that
   lower directly to PlantSimEngine `ModelSpec` targets.
 - Reusable native `PlantTemplate` and `PlantInstance` definitions plus
@@ -214,10 +210,18 @@ and this project adheres to [Semantic Versioning].
 
 ### Changed
 
-- Canonical native MTG schema v0.3 renames the scope-level
-  `LegacyTestCount` field to `DevelopmentSiteCount` and stops writing the
-  scale-dependent `PhysiologicalAge` alias on Axis and Bud nodes. Explicit
-  v0.1 and v0.2 normalization produces v0.3 without changing source files.
+- Native MTG and OPF I/O accepts only AMAPSim.jl schema v0.3. Use
+  `Phytomer` for realized units and `DevelopmentSiteCount` for attempts.
+  Workshop projects use version 2 with an explicit `product_symbols` table.
+  The C++ FPA and CFG readers keep their own format versions.
+- Native scene TOML requires the seed for each plant. Register each Julia
+  model type once with an explicit versioned reference.
+- Event and geometry rows identify all products by `organ_id` and
+  `organ_symbol`. Summary rows count realized phytomers. Numerical
+  attempts remain in the private ledger.
+- The immediate Markov sampler takes the previous site's branching
+  parameters and position. Neoformation reports `created_site` and
+  `realized`. Carbon allocation batches include exchange losses explicitly.
 - Benchmark setup now provisions `benchmark/` explicitly and records its
   workspace-root-relative local source paths, preventing a stale ancestor
   manifest from silently selecting unrelated sibling checkouts.

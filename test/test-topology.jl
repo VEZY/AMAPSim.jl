@@ -116,17 +116,6 @@ end
         native_leaf.internode[name] = previous_value
     end
 
-    legacy = build_initial_topology()
-    @test AMAPSim._validate_import_phytomer_structure(
-        legacy.phytomer,
-        "legacy import",
-    ) === legacy.internode
-    symbol!(legacy.internode, :Leaf)
-    @test_throws ArgumentError AMAPSim._validate_import_phytomer_structure(
-        legacy.phytomer,
-        "legacy import",
-    )
-
     missing = topology_with_product(:Flower)
     prune!(missing.internode)
     @test_throws ArgumentError AMAPSim._validate_canonical_mtg(

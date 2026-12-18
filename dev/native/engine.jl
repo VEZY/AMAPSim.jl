@@ -720,7 +720,7 @@ function commit_apical!(plant,event,prepared)
     gu.test_count=Int32(state.test_index_within_growth_unit)
     gu.realized_count=Int32(state.internode_count_within_growth_unit)
     gu.end_time=gu_end
-    sid=plan.creates_test_site ? append_site!(plant,id,plan,event.time) : Int32(0)
+    sid=plan.creates_site ? append_site!(plant,id,plan,event.time) : Int32(0)
     for offset in 1:Int(plan.cycle_tail_test_count);append_site!(plant,id,plan,event.time,offset);end
     for lp_id in eachindex(plant.parameters.lateral_productions)
         sid!=0 && plan.realized && immediate!(plant,id,Int(sid),lp_id,plan,event.time)
@@ -731,7 +731,7 @@ function commit_apical!(plant,event,prepared)
     plan.growth_unit_ended && (a.clip_first_gu_end=Inf)
     after_event!(plant.rng,plant,event,plan)
     push!(plant.trace,PlantTrace(event.time,id,APICAL,state.growth_unit_index,state.cycle_index,
-        plan.reference_age,plan.realized,plan.creates_test_site,plan.growth_unit_ended,plan.bud_died,
+        plan.reference_age,plan.realized,plan.creates_site,plan.growth_unit_ended,plan.bud_died,
         state.test_count_on_axis,state.internode_count_on_axis,plan.next_time===nothing ? Inf : plan.next_time))
     Science.finish_apical!(state,plan)
     if state.ended

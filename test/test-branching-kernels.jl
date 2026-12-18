@@ -72,28 +72,6 @@
     @test reset.branch_probability == 1.0
     @test reset.branched === true
 
-    compatibility_reset = sample_immediate_markov_state(
-        StableRNG(1),
-        branching(initial=1.0, unbranched_stay=1.0, branched_stay=0.0),
-        0.0,
-        0,
-        false;
-        previous_initial_probability=0.0,
-    )
-    @test compatibility_reset.state_reset === true
-    @test compatibility_reset.previous_branched === nothing
-    @test compatibility_reset.branched === true
-    @test_throws ArgumentError sample_immediate_markov_state(
-        StableRNG(1),
-        reset_branching,
-        0.0,
-        1,
-        false;
-        previous_branching=reset_branching,
-        previous_position=0,
-        previous_initial_probability=0.0,
-    )
-
     age_surface = ParameterSurface(
         [0.0, 1.0],
         AMAPSim.AbstractParameterCurve{Float64}[

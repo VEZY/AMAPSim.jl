@@ -25,10 +25,9 @@ import PlantGeom
     @test topology.internode[:geometry] === mesh
     @test which(plantviz, (typeof(topology.scene),)).module !==
           Base.get_extension(AMAPSim, :AMAPSimMakieExt)
-    visualize(topology; geometry_options=(internode_sides=7,))
-    @test topology.internode[:geometry].n_sides == 7
-    visualize(topology.scene; geometry_options=(internode_sides=9,))
-    @test topology.internode[:geometry].n_sides == 9
+    scene_figure, _, _ = plantviz(topology.scene)
+    @test scene_figure isa Figure
+    @test topology.internode[:geometry] === mesh
 
     generated_topology = build_initial_topology(
         internode_length=1.0,

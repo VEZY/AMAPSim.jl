@@ -508,8 +508,7 @@ function _plant_from_toml(table, templates, registry, context)
     _validate_toml_keys(
         table,
         ("id", "template", "seed", "initialization", "overrides"),
-        context;
-        required=("id", "template", "initialization", "overrides"),
+        context,
     )
     identifier = table["id"]
     template_identifier = table["template"]
@@ -547,7 +546,7 @@ function _plant_from_toml(table, templates, registry, context)
         )
     end
     overrides = NamedTuple{Tuple(names)}(Tuple(models))
-    seed = _toml_decode_value(get(table, "seed", 0), "$context seed")
+    seed = _toml_decode_value(table["seed"], "$context seed")
     seed isa Integer && !(seed isa Bool) || throw(ArgumentError(
         "$context seed must be an integer",
     ))

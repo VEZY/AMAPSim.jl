@@ -222,12 +222,12 @@ function next_cycle_test!(state::NativeCycleState,rng::AbstractRNG)
             completed_test_count=state.neoformed_tests)
         state.zone_started |= result.started_zone
         state.ended = result.ended_cycle
-        if result.created_test_site
+        if result.created_site
             state.tests += 1
             state.neoformed_tests = Int32(result.test_index)
         end
-        result.realized_internode && (state.realized += 1)
-        return NativeCycleStep(result.created_test_site,result.realized_internode,
+        result.realized && (state.realized += 1)
+        return NativeCycleStep(result.created_site,result.realized,
             result.started_zone,2,Int32(result.test_index),state.ended)
     end
     state.tests += 1
@@ -310,7 +310,7 @@ const NativeApicalPlan = @NamedTuple begin
     growth_unit_sympody::Union{Nothing,AMAPSim.SympodialTransition}
     cycle_sympody::Union{Nothing,AMAPSim.SympodialTransition}
     starts_neoformed_zone::Bool
-    creates_test_site::Bool
+    creates_site::Bool
     zone_kind::Symbol
     zone_test_index::Int
     realized::Bool
@@ -422,7 +422,7 @@ function apical_trace(parameters,rng::AbstractRNG,age::Real=1.0;
         plan = apical_test!(state,parameters,rng,time)
         push!(events,(time=time,reference_age=plan.reference_age,
             gu=state.growth_unit_index,realized=plan.realized,
-            creates_test=plan.creates_test_site,cycle_ended=plan.cycle_ended,
+            creates_test=plan.creates_site,cycle_ended=plan.cycle_ended,
             growth_unit_ended=plan.growth_unit_ended,axis_ended=plan.axis_ended,
             cycle_tail_tests=plan.cycle_tail_test_count,
             test_count=state.test_count_on_axis,realized_count=state.internode_count_on_axis,

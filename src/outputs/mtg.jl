@@ -53,10 +53,7 @@ function _unsupported_plant_schema(version::AbstractString, context::AbstractStr
         ))
     end
     throw(ArgumentError(
-        "$context uses unsupported AMAPSim MTG schema $version; supported input schemas are " *
-        "$(_AMAPSIM_MTG_SCHEMA_VERSION) and explicit legacy normalization from " *
-        "$(_AMAPSIM_LEGACY_MTG_SCHEMA_VERSION) or " *
-        "$(_AMAPSIM_PREVIOUS_MTG_SCHEMA_VERSION)",
+        "$context uses unsupported AMAPSim MTG schema $version; expected $(_AMAPSIM_MTG_SCHEMA_VERSION)",
     ))
 end
 
@@ -83,56 +80,11 @@ function _normalize_imported_symbol_attributes!(root::Node)
     return root
 end
 
-function _canonical_imported_plant(root::Node; normalize_legacy::Bool)
-    version = _plant_schema_version(root; context="read_plant")
-    if version == _AMAPSIM_MTG_SCHEMA_VERSION
-        _normalize_imported_symbol_attributes!(root)
-        validation = _canonical_validation_context(root; context="read_plant")
-        isempty(validation.metamers) && return _validate_canonical_mtg(
-            root;
-            context="read_plant",
-            validation_context=validation,
-        )
-        normalized = deepcopy(root)
-        normalized_validation = _canonical_validation_context(
-            normalized;
-            context="read_plant",
-        )
-        aliases = _metamer_aliases(normalized_validation)
-        _normalize_metamer_aliases!(normalized, aliases)
-        _normalize_imported_symbol_attributes!(normalized)
-        return _validate_canonical_mtg(normalized; context="read_plant")
-    elseif version == _AMAPSIM_PREVIOUS_MTG_SCHEMA_VERSION
-        normalize_legacy || throw(ArgumentError(
-            "read_plant found historical AMAPSim MTG schema " *
-            "$(_AMAPSIM_PREVIOUS_MTG_SCHEMA_VERSION); pass " *
-            "normalize_legacy=true to rename developmental-site counts and " *
-            "normalize axis and apical-meristem physiological-age fields",
-        ))
-        normalized = deepcopy(root)
-        _normalize_previous_mtg!(normalized)
-        _normalize_imported_symbol_attributes!(normalized)
-        return _validate_canonical_mtg(normalized; context="read_plant")
-    elseif version == _AMAPSIM_LEGACY_MTG_SCHEMA_VERSION
-        normalize_legacy || throw(ArgumentError(
-            "read_plant found legacy AMAPSim MTG schema " *
-            "$(_AMAPSIM_LEGACY_MTG_SCHEMA_VERSION); pass normalize_legacy=true " *
-            "to convert developmental TestSite nodes to canonical Phytomer topology",
-        ))
-        normalized = deepcopy(root)
-        _normalize_legacy_mtg!(normalized)
-        _normalize_imported_symbol_attributes!(normalized)
-        return _validate_canonical_mtg(normalized; context="read_plant")
-    else
-        _unsupported_plant_schema(version, "read_plant")
-    end
-end
-
 function _validate_writable_plant(root::Node)
     version = _plant_schema_version(root; context="write_plant")
     version == _AMAPSIM_MTG_SCHEMA_VERSION || throw(ArgumentError(
         "write_plant emits only canonical AMAPSim MTG schema " *
-        "$(_AMAPSIM_MTG_SCHEMA_VERSION); normalize schema $version before writing",
+        "$(_AMAPSIM_MTG_SCHEMA_VERSION); got $version",
     ))
     validation = _canonical_validation_context(root; context="write_plant")
     _validate_canonical_mtg(
@@ -190,8 +142,6 @@ const _NATIVE_MTG_NODE_REFERENCE_ATTRIBUTES = (
     :BearerInternodeID,
     :BendingAxisID,
 )
-
-_native_mtg_preorder(root::Node) = _normalization_preorder(root)
 
 function _native_mtg_serialized_reference_id(
     value,
@@ -256,7 +206,7 @@ end
 function _native_mtg_feature_overrides(
     root::Node,
     features,
-    nodes=_native_mtg_preorder(root),
+    nodes=_mtg_preorder(root),
 )
     dense_preorder_ids = all(eachindex(nodes)) do serialized_id
         node_id(nodes[serialized_id]) == serialized_id
@@ -478,122 +428,25 @@ function write_plant(
 end
 
 """
-    read_plant(path; format=nothing, normalize_legacy=false)
+    read_plant(path; format=nothing)
 
-Read a supported AMAPSim architectural output and return its ordinary
-MultiScaleTreeGraph root. Native MTG files preserve complete architectural
-state. OPF 2.0 files restore the embedded mesh geometry through PlantGeom and
-must contain the native AMAPSim `:Scene` hierarchy. Canonical schema v0.3 is
-accepted directly. Schemas v0.1 and v0.2 are rejected unless
-`normalize_legacy=true`. Version 0.1 developmental `TestSite` nodes are
-normalized to canonical `Phytomer` topology; version 0.2 scope counts and
-scale-dependent axis/bud physiological-age aliases are normalized to their
-v0.3 fields. Failed and cycle-tail sites remain absent from the returned
-topology but survive in `DevelopmentSiteCount`. `Metamer` is accepted only as
-an input alias and is always normalized to the stable `Phytomer` spelling.
+Read an AMAPSim.jl schema v0.3 architecture and return its MultiScaleTreeGraph
+root. Native MTG files preserve scalar architectural state. OPF 2.0 files
+restore embedded geometry through PlantGeom. Both formats require a `:Scene`
+root and use `:Phytomer` for realized units. Failed and cycle-tail sites
+contribute to `DevelopmentSiteCount` without creating nodes.
 """
-function read_plant(
-    path::AbstractString;
-    format=nothing,
-    normalize_legacy::Bool=false,
-)
+function read_plant(path::AbstractString; format=nothing)
     input_format = _plant_io_format(path, format)
     isfile(path) || throw(ArgumentError("plant input does not exist: $(abspath(path))"))
-    root = if input_format == :mtg
+    tree = if input_format == :mtg
         MultiScaleTreeGraph.read_mtg(path)
     else
         PlantGeom.read_opf(path; coordinate_scale=1.0)
     end
-    return _canonical_imported_plant(
-        _plant_root(root);
-        normalize_legacy,
-    )
-end
-
-function _same_plant_file(source::AbstractString, destination::AbstractString)
-    source_path = abspath(source)
-    destination_path = abspath(destination)
-    source_path == destination_path && return true
-    ispath(source_path) && ispath(destination_path) || return false
-    return Base.samefile(source_path, destination_path)
-end
-
-function _migration_plant_io_format(
-    path::AbstractString,
-    format,
-    keyword::Symbol,
-)
-    resolved = _plant_io_format(path, format)
-    isnothing(format) && return resolved
-    isempty(splitext(path)[2]) && return resolved
-    inferred = _plant_io_format(path, nothing)
-    resolved == inferred || throw(ArgumentError(
-        "$keyword=:$resolved conflicts with the format inferred from " *
-        "$(abspath(path)): :$inferred",
-    ))
-    return resolved
-end
-
-"""
-    migrate_plant(source, destination;
-                  input_format=nothing,
-                  output_format=nothing,
-                  overwrite=false)
-
-Read a supported AMAPSim plant file, normalize every supported historical
-schema to the current canonical representation, and write a new file in the
-same format through the transactional [`write_plant`](@ref) boundary.
-
-The source is never modified. `source` and `destination` must identify
-different files, including through symbolic links. Existing destinations are
-preserved unless `overwrite=true`. Input and output formats are inferred from
-recognized suffixes. An explicit `input_format` or `output_format` is required
-for an extensionless path and must agree with a recognized suffix when one is
-present; the two resolved formats must then match. Native MTG intentionally omits
-materialized geometry, so direct MTG-to-OPF migration is rejected. For format
-conversion, call [`read_plant`](@ref), reconstruct geometry when needed with
-[`build_geometry!`](@ref), then call [`write_plant`](@ref). Future and
-unsupported schemas are rejected by `read_plant`.
-
-This function is the supported replacement for ad hoc
-`read_plant(...; normalize_legacy=true)` followed by `write_plant(...)` scripts.
-It migrates architectural files, not live PlantSimEngine runtime state.
-"""
-function migrate_plant(
-    source::AbstractString,
-    destination::AbstractString;
-    input_format=nothing,
-    output_format=nothing,
-    overwrite::Bool=false,
-)
-    resolved_input_format = _migration_plant_io_format(
-        source,
-        input_format,
-        :input_format,
-    )
-    resolved_output_format = _migration_plant_io_format(
-        destination,
-        output_format,
-        :output_format,
-    )
-    resolved_input_format == resolved_output_format || throw(ArgumentError(
-        "plant migration is format-preserving; resolved input format " *
-        ":$resolved_input_format differs from output format " *
-        ":$resolved_output_format; use read_plant, build_geometry! when " *
-        "needed, and write_plant for format conversion",
-    ))
-    _same_plant_file(source, destination) && throw(ArgumentError(
-        "plant migration source and destination must identify different files",
-    ))
-    root = read_plant(
-        source;
-        format=resolved_input_format,
-        normalize_legacy=true,
-    )
-    return write_plant(
-        destination,
-        root;
-        format=resolved_output_format,
-        overwrite,
-    )
+    root = _plant_root(tree)
+    version = _plant_schema_version(root; context="read_plant")
+    version == _AMAPSIM_MTG_SCHEMA_VERSION || _unsupported_plant_schema(version, "read_plant")
+    _normalize_imported_symbol_attributes!(root)
+    return _validate_canonical_mtg(root; context="read_plant")
 end

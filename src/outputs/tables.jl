@@ -334,7 +334,6 @@ function geometry_table(
             organ_id,
             organ_symbol,
             organ_index=index(node),
-            internode_id=is_leaf ? nothing : organ_id,
             axis_internode_index,
             bearer_axis_internode_index,
             organ_kind=_geometry_organ_kind(node),
@@ -423,7 +422,7 @@ function _legacy_mtg_scope(nodes, axes, growth_units; require_realized::Bool=tru
         ) isa Real
     )
     is_developed_descendant(node) = begin
-        growth_unit = _normalization_scope(
+        growth_unit = _mtg_scope(
             node,
             AMAPSIM_MTG_SYMBOLS.growth_unit,
         )
@@ -705,10 +704,7 @@ function _legacy_mtg_axis_strata_summary(plant)
     primary_axis_count = 0
     for axis in visible_axes
         attributes = MultiScaleTreeGraph.node_attributes(axis)
-        physiological_age = _axis_initial_physiological_age(
-            axis;
-            allow_legacy=false,
-        )
+        physiological_age = _axis_initial_physiological_age(axis)
         physiological_age >= 1 || throw(DomainError(
             physiological_age,
             "axis InitialPhysiologicalAge must be at least one for run-manifest stratification",
@@ -908,10 +904,6 @@ function summary_table(source::Union{AMAPSimTopology,Node})
                         is_developed_descendant(node),
                 nodes,
             ),
-            # Compatibility columns make removal of public TestSite nodes
-            # explicit instead of silently changing the table schema.
-            test_site_count=0,
-            developed_test_site_count=0,
             internode_count=count(
                 node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.internode,
                 nodes,

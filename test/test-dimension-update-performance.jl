@@ -152,7 +152,7 @@
         sort!(child_axes; by=node_id)
         for child_axis in child_axes
             bearer_phytomer = parent(child_axis)
-            bearer_growth_unit = AMAPSim._normalization_scope(
+            bearer_growth_unit = AMAPSim._mtg_scope(
                 bearer_phytomer,
                 AMAPSIM_MTG_SYMBOLS.growth_unit,
             )

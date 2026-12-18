@@ -380,8 +380,8 @@ end
         zone_started=true,
         completed_test_count=1,
     )
-    @test after_lag.created_test_site === true
-    @test after_lag.realized_internode === false
+    @test after_lag.created_site === true
+    @test after_lag.realized === false
     @test after_lag.ended_cycle === true
 
     rng = StableRNG(31)

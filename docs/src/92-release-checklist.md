@@ -74,9 +74,10 @@ Before accepting the candidate:
 
 ## Versioning and serialized contracts
 
-AMAPSim is still below version 1.0. A backward-incompatible public change
-therefore requires a minor release, while a compatible correction may use a
-patch release. Apply that rule to more than exported Julia names:
+During prototyping we update calls, examples and tests together and remove
+superseded Julia interfaces. We retain the historical C++ input formats
+and the numerical evidence used to check the port. The table below applies
+to releases after the first published version.
 
 | Contract | Compatible change | Breaking or schema-changing action |
 | --- | --- | --- |
@@ -89,15 +90,13 @@ patch release. Apply that rule to more than exported Julia names:
 | CLI arguments, filenames, and exit codes | Add an optional flag with unchanged defaults | Rename or remove syntax, change default output, or change an exit code; require a minor release |
 
 - [x] review the exported symbol list and keep the common high-level API small:
-  `using AMAPSim` is pinned to 25 workflow names, while 126 expert bindings
-  require the explicit `AMAPSim.Modeling` namespace;
+  `test/test-quality.jl` checks the workflow names separately from the
+  expert bindings in `AMAPSim.Modeling`.
 - [x] compare generated API documentation with the intended public surface:
   the reference page lists the complete user tier, explains the implementer
   tier, and passes the Bonito cross-reference and static-export gates;
 - [x] record every deliberate deprecation or breaking change in the changelog:
-  the unreleased section records the two-tier export change and the corrected
-  complete-frame geometry behavior; no deprecation shim is introduced before
-  the first release;
+  the unreleased section records the current plotting, file and table APIs.
 - [x] verify that readers reject unsupported future schema versions rather than
   silently interpreting them as the current schema: the Julia parameter,
   benchmark-report, and benchmark-budget readers and the offline capture-manifest,

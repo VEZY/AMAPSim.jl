@@ -48,8 +48,9 @@ Each bundle also checks structural counts and per-plant floating-point length
 of developed internodes only, explicitly excluding the parameter-derived runtime
 scaffold, with an unchanged explicit tolerance. Normalization version 3 retains the explicit `missing` and `nothing`
 representation and records canonical MTG v0.3 identities: realized units are
-`Phytomer` nodes, failed attempts remain private, and the compatibility
-`test_site_id` field is empty for canonical apical events. These are algorithmic
+`Phytomer` nodes and failed attempts remain private. The test verifies
+that the archived test-site fields are empty or zero and compares recorded
+internode identities with the current `organ_id` for these woody examples. These are algorithmic
 regressions, not biological validation or evidence of legacy-executable
 parity. Every parameter file is a standalone copy so its bundle remains
 self-contained; the hash in `fixture.toml` owns that copy independently of

@@ -26,7 +26,7 @@ function _read_reference_axis_project(io::IO)
     data = TOML.parse(read(io, String))
     version = get(data, "version", nothing)
     get(data, "format", nothing) == "AMAPSim.reference-axis" && version isa Int &&
-        version in (1, 2) || throw(ArgumentError("Unsupported reference-axis project format or version."))
+        version == 2 || throw(ArgumentError("Unsupported reference-axis project format or version."))
     filename, hex = get(data, "filename", nothing), get(data, "fpa_hex", nothing)
     filename isa String && hex isa String || throw(ArgumentError("Missing FPA filename or content."))
     bytes = hex2bytes(hex)
@@ -40,15 +40,13 @@ function _read_reference_axis_project(io::IO)
         isempty(strip(name)) || (age_labels[i] = strip(name))
     end
     product_symbols = Dict{Int,Symbol}()
-    if version == 2
-        roles = get(data, "product_symbols", nothing)
-        roles isa AbstractDict || throw(ArgumentError("Missing product_symbols table."))
-        for (key,value) in roles
-            i = _workshop_index(key)
-            checkbounds(Bool, parameters.lateral_productions, i) ||
-                throw(ArgumentError("Unknown lateral production $key."))
-            product_symbols[i] = _workshop_role(value)
-        end
+    roles = get(data, "product_symbols", nothing)
+    roles isa AbstractDict || throw(ArgumentError("Missing product_symbols table."))
+    for (key,value) in roles
+        i = _workshop_index(key)
+        checkbounds(Bool, parameters.lateral_productions, i) ||
+            throw(ArgumentError("Unknown lateral production $key."))
+        product_symbols[i] = _workshop_role(value)
     end
     reference_columns = haskey(data, "reference_columns") ? _workshop_reference_columns(data["reference_columns"]) : nothing
     mode = get(data, "metamorphosis_mode", nothing)
@@ -60,7 +58,7 @@ function _read_reference_axis_project(io::IO)
         simple_productions=get(data,"simple_productions",Int[]),
         branch_states=get(data,"branch_states",[]),
         disabled_mechanisms=get(data,"disabled_mechanisms",[]),
-        disabled_production_zones=get(data,"disabled_production_zones",get(data,"disabled_cfg_zones",[])),
+        disabled_production_zones=get(data,"disabled_production_zones",[]),
         disabled_cfg_zones=get(data,"disabled_cfg_zones",[]),
         calibration_fpa_hex=get(data,"calibration_fpa_hex",nothing), disabled_branch_sections=get(data,"disabled_branch_sections",String[]),
         metamorphosis_mode=mode, semi_markov_backup=backup,
@@ -73,7 +71,7 @@ end
     read_reference_axis_project(path)
     read_reference_axis_project(io)
 
-Read a workshop `.axis.toml` file for a Julia simulation. Returns a named tuple
+Read a version 2 workshop `.axis.toml` file for a Julia simulation. Returns a named tuple
 with the FPA `parameters`, `age_labels`, and `product_symbols`, a dictionary
 mapping one-based lateral-production indices to explicit botanical roles.
 Pass the latter to the native PlantSimEngine adapter with

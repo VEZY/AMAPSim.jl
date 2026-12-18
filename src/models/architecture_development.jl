@@ -788,10 +788,7 @@ function _initialize_apical_bud_state(
     bud,
     ::Type{T},
 ) where {T<:Real}
-    physiological_age = _meristem_current_physiological_age(
-        bud;
-        allow_legacy=false,
-    )
+    physiological_age = _meristem_current_physiological_age(bud)
     vigor = _legacy_initial_vigor(rng, parameters, physiological_age)
     return _build_apical_bud_state(
         parameters,
@@ -1689,7 +1686,7 @@ function _plan_apical_test!(
         state.test_index_within_cycle >= cycle.preformed_internode_count
     )
     starts_neoformed_zone = false
-    creates_test_site = true
+    creates_site = true
     zone_kind = in_neoformed_zone ? :neoformed : :preformed
     zone_test_index = 0
     realized = false
@@ -1703,12 +1700,12 @@ function _plan_apical_test!(
             completed_test_count=state.neoformed_test_count,
         )
         starts_neoformed_zone = neoformed.started_zone
-        creates_test_site = neoformed.created_test_site
-        realized = neoformed.realized_internode
+        creates_site = neoformed.created_site
+        realized = neoformed.realized
         cycle_ended = neoformed.ended_cycle
         state.neoformed_zone_started |= neoformed.started_zone
         starts_neoformed_zone && (state.phytomer_count_within_zone = 0)
-        if creates_test_site
+        if creates_site
             state.test_index_within_growth_unit = Base.Checked.checked_add(
                 state.test_index_within_growth_unit,
                 1,
@@ -1737,7 +1734,7 @@ function _plan_apical_test!(
         )
     end
 
-    if creates_test_site
+    if creates_site
         state.test_count_on_axis = Base.Checked.checked_add(
             state.test_count_on_axis,
             1,
@@ -1814,7 +1811,7 @@ function _plan_apical_test!(
     ))
 
     growth_unit_ended = bud_died || (
-        creates_test_site &&
+        creates_site &&
         state.test_index_within_growth_unit >= state.growth_unit_test_count
     ) ||
                         (cycle_ended && state.cycle_index >= state.planned_cycle_count)
@@ -1876,7 +1873,7 @@ function _plan_apical_test!(
         growth_unit_sympody=cycle_start.growth_unit_sympody,
         cycle_sympody=cycle_start.cycle_sympody,
         starts_neoformed_zone,
-        creates_test_site,
+        creates_site,
         zone_kind,
         zone_test_index,
         realized,
@@ -1969,7 +1966,7 @@ function _development_site_batch(state, plan)
             "neoformed-zone developmental-site count",
         )
     end
-    main_outcome = if plan.creates_test_site
+    main_outcome = if plan.creates_site
         plan.realized ? RealizedDevelopmentSite : FailedDevelopmentSite
     else
         plan.realized && throw(ArgumentError(
@@ -2256,10 +2253,7 @@ function _materialize_apical_test!(
             :EmissionTime => event.time,
         )
         parent_axis_attributes = MultiScaleTreeGraph.node_attributes(parent_axis)
-        attributes[:PhysiologicalAge] = _axis_initial_physiological_age(
-            parent_axis;
-            allow_legacy=false,
-        )
+        attributes[:PhysiologicalAge] = _axis_initial_physiological_age(parent_axis)
         for name in (
             :BirthTime,
             :LateralProductionIndex,
@@ -2356,7 +2350,6 @@ function _development_site_record(
     cycle_id::UInt64,
     zone_id::UInt64,
     site::_DevelopmentSiteSpecification;
-    legacy_test_site_id::Union{Nothing,UInt64}=nothing,
     realized_object_id::Union{Nothing,UInt64}=nothing,
 ) where {T<:Real}
     realized = site.outcome === RealizedDevelopmentSite
@@ -2382,7 +2375,6 @@ function _development_site_record(
         site.cycle_internode_index,
         site.axis_internode_index,
         site.outcome,
-        legacy_test_site_id,
         realized_object_id,
     )
 end
@@ -2436,7 +2428,6 @@ function _append_development_site_records!(
                 cycle_id,
                 zone_id,
                 main_site;
-                legacy_test_site_id=nothing,
                 realized_object_id,
             ),
         )
@@ -2451,8 +2442,7 @@ function _append_development_site_records!(
                 growth_unit_id,
                 cycle_id,
                 zone_id,
-                _cycle_tail_development_site(site_batch, tail_index);
-                legacy_test_site_id=nothing,
+                _cycle_tail_development_site(site_batch, tail_index),
             ),
         )
     end
@@ -2494,7 +2484,7 @@ function _geometry_position_for_phytomer(
         (AMAPSIM_MTG_SYMBOLS.growth_cycle, :CycleInternodeIndex) :
         (AMAPSIM_MTG_SYMBOLS.axis, :AxisInternodeIndex)
     end
-    scope = _normalization_scope(phytomer, scope_symbol)
+    scope = _mtg_scope(phytomer, scope_symbol)
     effective_index_attribute = if symbol(scope) == AMAPSIM_MTG_SYMBOLS.axis &&
                                    scope_symbol != AMAPSIM_MTG_SYMBOLS.axis
         iszero(counting_base) ? :LegacyAxisTestIndex : :AxisInternodeIndex
@@ -2533,7 +2523,7 @@ function _geometry_position_for_phytomer(
 end
 
 function _geometry_reference_age(node, fallback::Float64)
-    growth_unit = _normalization_scope(
+    growth_unit = _mtg_scope(
         node,
         AMAPSIM_MTG_SYMBOLS.growth_unit,
     )
@@ -2835,12 +2825,9 @@ function _branch_phyllotaxy(
     end
     sort!(previous_sites; by=node -> node[:AxisInternodeIndex])
     current_phyllotaxy = 0.0
-    fallback_physiological_age = _axis_initial_physiological_age(
-        bearer_axis;
-        allow_legacy=false,
-    )
+    fallback_physiological_age = _axis_initial_physiological_age(bearer_axis)
     for phytomer in previous_sites
-        growth_unit = _normalization_scope(
+        growth_unit = _mtg_scope(
             phytomer,
             AMAPSIM_MTG_SYMBOLS.growth_unit,
         )
@@ -2898,7 +2885,7 @@ function _update_lateral_insertion_angles!(bearer_axis, parameters)
     sort!(child_axes; by=node_id)
     for child_axis in child_axes
         bearer_phytomer = parent(child_axis)
-        bearer_growth_unit = _normalization_scope(
+        bearer_growth_unit = _mtg_scope(
             bearer_phytomer,
             AMAPSIM_MTG_SYMBOLS.growth_unit,
         )
@@ -3440,7 +3427,7 @@ function _branching_position_for_existing_phytomer(
         (AMAPSIM_MTG_SYMBOLS.growth_cycle, :CycleInternodeIndex) :
         (AMAPSIM_MTG_SYMBOLS.axis, :AxisInternodeIndex)
     end
-    scope = _normalization_scope(phytomer, scope_symbol)
+    scope = _mtg_scope(phytomer, scope_symbol)
     if symbol(scope) == AMAPSIM_MTG_SYMBOLS.axis &&
        scope_symbol != AMAPSIM_MTG_SYMBOLS.axis
         attribute = iszero(counting_base) ?
@@ -3710,7 +3697,7 @@ end
 
 function _axis_initial_reference_age(parent_axis)
     initial_physiological_age = Float64(
-        _axis_initial_physiological_age(parent_axis; allow_legacy=false),
+        _axis_initial_physiological_age(parent_axis),
     )
     return max(initial_physiological_age - 1, 0.0)
 end
@@ -5527,9 +5514,6 @@ function _process_apical_growth_event!(
             cycle_index=Int(nodes.cycle_node[:CycleIndex]),
             zone_kind=plan.zone_kind,
             phytomer_id=isnothing(nodes.phytomer) ? nothing : node_id(nodes.phytomer),
-            # Retained as an explicit empty compatibility column for v0.1
-            # event consumers; canonical v0.3 never emits TestSite nodes.
-            test_site_id=nothing,
             growth_unit_test_index=isnothing(main_site) ?
                                    nothing : main_site.growth_unit_test_index,
             completed_growth_unit_test_count=plan.theoretical_growth_unit_test_count,
@@ -5581,10 +5565,6 @@ function _process_apical_growth_event!(
             cycle_ended=plan.cycle_ended,
             organ_id=isnothing(nodes.organ) ? nothing : node_id(nodes.organ),
             organ_symbol=isnothing(nodes.organ) ? nothing : symbol(nodes.organ),
-            # Compatibility alias for v0.1 consumers. It is intentionally
-            # empty when the realized product is not botanically an Internode.
-            internode_id=isnothing(nodes.organ) || symbol(nodes.organ) != :Internode ?
-                          nothing : node_id(nodes.organ),
         ),
     )
     _append_development_site_records!(
@@ -6110,7 +6090,6 @@ function _validate_initial_axis_categories!(scene, specification)
         _validate_physiological_age_state(
             plant;
             categories,
-            allow_legacy=false,
         )
     end
     return scene

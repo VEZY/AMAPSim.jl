@@ -60,7 +60,7 @@ end
     @test length(children(topology.scene)) == 2
 
     source_signature = topology_signature(topology.scene)
-    source_ids = node_id.(AMAPSim._normalization_preorder(topology.scene))
+    source_ids = node_id.(AMAPSim._mtg_preorder(topology.scene))
     source_scalar = added.internode[:PostCacheScalar]
 
     mktempdir() do directory
@@ -73,16 +73,16 @@ end
         )
         @test count(
             node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.plant,
-            AMAPSim._normalization_preorder(mtg_round_trip),
+            AMAPSim._mtg_preorder(mtg_round_trip),
         ) == 2
         @test mtg_internode[:PostCacheScalar] == source_scalar
         @test topology_signature(topology.scene) == source_signature
-        @test node_id.(AMAPSim._normalization_preorder(topology.scene)) == source_ids
+        @test node_id.(AMAPSim._mtg_preorder(topology.scene)) == source_ids
         @test added.internode[:PostCacheScalar] == source_scalar
 
         build_geometry!(topology)
         geometry_signature = topology_signature(topology.scene)
-        geometry_ids = node_id.(AMAPSim._normalization_preorder(topology.scene))
+        geometry_ids = node_id.(AMAPSim._mtg_preorder(topology.scene))
         opf_path = joinpath(directory, "post-cache.opf")
         @test write_plant(opf_path, topology) == abspath(opf_path)
         opf_round_trip = read_plant(opf_path)
@@ -92,11 +92,11 @@ end
         )
         @test count(
             node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.plant,
-            AMAPSim._normalization_preorder(opf_round_trip),
+            AMAPSim._mtg_preorder(opf_round_trip),
         ) == 2
         @test opf_internode[:PostCacheScalar] == source_scalar
         @test topology_signature(topology.scene) == geometry_signature
-        @test node_id.(AMAPSim._normalization_preorder(topology.scene)) == geometry_ids
+        @test node_id.(AMAPSim._mtg_preorder(topology.scene)) == geometry_ids
         @test added.internode[:PostCacheScalar] == source_scalar
     end
 end
@@ -272,7 +272,7 @@ end
     end
 
     features = AMAPSim._native_mtg_features(topology.scene)
-    source_nodes = AMAPSim._normalization_preorder(topology.scene)
+    source_nodes = AMAPSim._mtg_preorder(topology.scene)
     serialized = _legacy_native_mtg_serialization_root(
         topology.scene,
         features,
@@ -598,574 +598,38 @@ end
 end
 
 
-@testitem "Legacy runtime scaffold normalization stays outside Phytomer" begin
-    using AMAPSim
-    using AMAPSim.Modeling
+@testitem "Plant I/O requires current Julia schemas and canonical node names" begin
     using MultiScaleTreeGraph
-
-    topology = build_initial_topology(runtime_scaffold=true)
-    legacy_site = AMAPSim._amapsim_node(
-        topology.zone,
-        :/,
-        :TestSite,
-        1,
-        AMAPSIM_MTG_SCALES.test_site;
-        attributes=(
-            TestSiteIndex=1,
-            GrowthUnitTestIndex=1,
-            CycleTestIndex=1,
-            AxisTestIndex=1,
-            RealizedInternode=true,
-        ),
-    )
-    MultiScaleTreeGraph.reparent!(topology.internode, legacy_site)
-    MultiScaleTreeGraph.reparent!(topology.bud, legacy_site)
-    topology.scene[:SchemaVersion] = "0.1"
-    for scope in (
-        topology.axis,
-        topology.growth_unit,
-        topology.growth_cycle,
-        topology.zone,
-    )
-        scope[:LegacyTestCount] = scope[:DevelopmentSiteCount]
-        delete!(node_attributes(scope), :DevelopmentSiteCount)
-    end
-    topology.axis[:PhysiologicalAge] = topology.axis[:InitialPhysiologicalAge]
-    topology.bud[:PhysiologicalAge] = topology.bud[:CurrentPhysiologicalAge]
-    delete!(node_attributes(topology.axis), :InitialPhysiologicalAge)
-    delete!(node_attributes(topology.bud), :CurrentPhysiologicalAge)
-
+    import PlantGeom
     mktempdir() do directory
-        path = joinpath(directory, "legacy-scaffold.mtg")
-        write_mtg(path, topology.scene)
-        normalized = read_plant(path; normalize_legacy=true)
-        @test !any(
-            node -> symbol(node) in (:Phytomer, :TestSite),
-            traverse(normalized, identity),
-        )
-        internode = only(
-            node for node in traverse(normalized, identity)
-            if symbol(node) == :Internode
-        )
-        bud = only(
-            node for node in traverse(normalized, identity)
-            if symbol(node) == :Bud
-        )
-        @test internode[:RuntimeScaffold] === true
-        @test parent(internode) === parent(bud)
-        @test symbol(parent(internode)) == :Zone
-        @test write_plant(joinpath(directory, "canonical-scaffold.mtg"), normalized) ==
-              abspath(joinpath(directory, "canonical-scaffold.mtg"))
-    end
-end
-
-@testitem "Plant-file migration is explicit, transactional, and source preserving" begin
-    using AMAPSim
-    using AMAPSim.Modeling
-    using MultiScaleTreeGraph
-    using PlantGeom
-
-    function downgrade_schema!(root, version; alias_only::Bool)
-        root[:SchemaVersion] = version
-        for node in traverse(root, identity)
-            node_symbol = symbol(node)
-            attributes = node_attributes(node)
-            if node_symbol in (:Axis, :GrowthUnit, :GrowthCycle, :Zone)
-                count = get(attributes, :DevelopmentSiteCount, nothing)
-                if !(count === nothing || ismissing(count))
-                    attributes[:LegacyTestCount] = count
-                    delete!(attributes, :DevelopmentSiteCount)
+        for version in ("0.1", "0.2")
+            topology = build_initial_topology()
+            build_geometry!(topology)
+            topology.scene[:SchemaVersion] = version
+            for ext in ("mtg", "opf")
+                path = joinpath(directory, "old.$ext")
+                if ext == "mtg"
+                    write_mtg(path, topology.scene)
+                else
+                    PlantGeom.write_opf(path, topology.scene; coordinate_scale=1.0)
                 end
-            end
-            if node_symbol == :Axis
-                age = get(attributes, :InitialPhysiologicalAge, nothing)
-                if !(age === nothing || ismissing(age))
-                    attributes[:PhysiologicalAge] = age
-                    alias_only && delete!(attributes, :InitialPhysiologicalAge)
-                end
-            elseif node_symbol == :Bud
-                age = get(attributes, :CurrentPhysiologicalAge, nothing)
-                if !(age === nothing || ismissing(age))
-                    attributes[:PhysiologicalAge] = age
-                    alias_only && delete!(attributes, :CurrentPhysiologicalAge)
-                end
+                original = read(path)
+                @test_throws "unsupported AMAPSim MTG schema $version" read_plant(path)
+                @test_throws ArgumentError write_plant(path, topology; overwrite=true)
+                @test read(path) == original
             end
         end
-        return root
-    end
-
-    topology = build_initial_topology(runtime_scaffold=true)
-    legacy_site = AMAPSim._amapsim_node(
-        topology.zone,
-        :/,
-        :TestSite,
-        1,
-        AMAPSIM_MTG_SCALES.test_site;
-        attributes=(
-            TestSiteIndex=1,
-            GrowthUnitTestIndex=1,
-            CycleTestIndex=1,
-            AxisTestIndex=1,
-            RealizedInternode=true,
-        ),
-    )
-    MultiScaleTreeGraph.reparent!(topology.internode, legacy_site)
-    MultiScaleTreeGraph.reparent!(topology.bud, legacy_site)
-    downgrade_schema!(topology.scene, "0.1"; alias_only=true)
-
-    mktempdir() do directory
-        source = joinpath(directory, "legacy.mtg")
-        destination = joinpath(directory, "canonical.mtg")
-        write_mtg(source, topology.scene)
-        source_bytes = read(source)
-
-        @test_throws ArgumentError read_plant(source)
-        @test migrate_plant(
-            source,
-            destination;
-            input_format=:mtg,
-            output_format=:mtg,
-        ) == abspath(destination)
-        @test read(source) == source_bytes
-        @test read_plant(source; normalize_legacy=true)[:SchemaVersion] == "0.3"
-
-        migrated = read_plant(destination)
-        @test migrated[:SchemaVersion] == "0.3"
-        @test migrated[:NormalizedFromSchemaVersion] == "0.1"
-        @test !any(
-            node -> symbol(node) in (:TestSite, :Metamer),
-            traverse(migrated, identity),
-        )
-        migrated_axis = only(
-            node for node in traverse(migrated, identity) if symbol(node) == :Axis
-        )
-        migrated_bud = only(
-            node for node in traverse(migrated, identity) if symbol(node) == :Bud
-        )
-        @test migrated_axis[:DevelopmentSiteCount] == 0
-        @test migrated_axis[:InitialPhysiologicalAge] == 1
-        @test migrated_bud[:CurrentPhysiologicalAge] == 1
-        @test get(node_attributes(migrated_axis), :LegacyTestCount, nothing) === nothing
-        @test get(node_attributes(migrated_axis), :PhysiologicalAge, nothing) === nothing
-        @test get(node_attributes(migrated_bud), :PhysiologicalAge, nothing) === nothing
-
-        @test_throws ArgumentError migrate_plant(source, source; overwrite=true)
-        source_link = joinpath(directory, "legacy-link.mtg")
-        symlink(source, source_link)
-        @test_throws ArgumentError migrate_plant(source_link, source; overwrite=true)
-        @test read(source) == source_bytes
-
-        sentinel = joinpath(directory, "sentinel.mtg")
-        write(sentinel, "preserve me")
-        @test_throws ArgumentError migrate_plant(source, sentinel)
-        @test read(sentinel, String) == "preserve me"
-        @test migrate_plant(source, sentinel; overwrite=true) == abspath(sentinel)
-        @test read_plant(sentinel)[:SchemaVersion] == "0.3"
-
-        extensionless_source = joinpath(directory, "legacy-without-extension")
-        write_mtg(extensionless_source, topology.scene)
-        explicit = joinpath(directory, "canonical-without-extension")
-        @test migrate_plant(
-            extensionless_source,
-            explicit;
-            input_format=:mtg,
-            output_format=:mtg,
-        ) == abspath(explicit)
-        @test read_plant(explicit; format=:mtg)[:SchemaVersion] == "0.3"
-
-        previous = build_initial_topology(
-            runtime_scaffold=false,
-            physiological_age=3,
-        )
-        previous.growth_unit[:PhysiologicalAge] = 3
-        previous.internode[:PhysiologicalAge] = 3
-        downgrade_schema!(previous.scene, "0.2"; alias_only=false)
-        previous_lateral_axis = AMAPSim._amapsim_node(
-            previous.phytomer,
-            :+,
-            :Axis,
-            1,
-            AMAPSIM_MTG_SCALES.axis;
-            attributes=(
-                LegacyTestCount=4,
-                PhytomerCount=0,
-                InitialPhysiologicalAge=2,
-                PhysiologicalAge=2,
-                BranchingType="immediate",
-                LateralProductionIndex=1,
-                WhorlSlot=1,
-                WhorlSize=1,
-            ),
-        )
-        previous_lateral_axis[:InitializationBearerID] =
-            node_id(previous_lateral_axis)
-        previous_source = joinpath(directory, "previous-v0.2.mtg")
-        previous_destination = joinpath(directory, "previous-v0.3.mtg")
-        write_mtg(previous_source, previous.scene)
-        previous_source_bytes = read(previous_source)
-        @test_throws ArgumentError read_plant(previous_source)
-
-        normalized_previous = read_plant(
-            previous_source;
-            normalize_legacy=true,
-        )
-        @test read(previous_source) == previous_source_bytes
-        @test normalized_previous[:SchemaVersion] == "0.3"
-        @test normalized_previous[:NormalizedFromSchemaVersion] == "0.2"
-        previous_nodes = collect(traverse(normalized_previous, identity))
-        previous_axis = only(
-            node for node in previous_nodes
-            if symbol(node) == :Axis && symbol(parent(node)) == :Plant
-        )
-        normalized_lateral_axis = only(
-            node for node in previous_nodes
-            if symbol(node) == :Axis && symbol(parent(node)) == :Phytomer
-        )
-        previous_bud = only(node for node in previous_nodes if symbol(node) == :Bud)
-        previous_growth_unit = only(
-            node for node in previous_nodes if symbol(node) == :GrowthUnit
-        )
-        previous_internode = only(
-            node for node in previous_nodes if symbol(node) == :Internode
-        )
-        @test previous_axis[:DevelopmentSiteCount] == 1
-        @test previous_axis[:InitialPhysiologicalAge] == 3
-        @test normalized_lateral_axis[:DevelopmentSiteCount] == 4
-        @test normalized_lateral_axis[:InitialPhysiologicalAge] == 2
-        @test previous_bud[:CurrentPhysiologicalAge] == 3
-        @test previous_growth_unit[:PhysiologicalAge] == 3.0
-        @test previous_internode[:PhysiologicalAge] == 3.0
-        @test all(previous_nodes) do node
-            attributes = node_attributes(node)
-            node_symbol = symbol(node)
-            node_symbol in (:Axis, :GrowthUnit, :GrowthCycle, :Zone) ||
-                return true
-            return get(attributes, :LegacyTestCount, nothing) === nothing
+        for name in (:TestSite, :Metamer)
+            topology = build_initial_topology()
+            MultiScaleTreeGraph.symbol!(topology.phytomer, name)
+            path = joinpath(directory, "$name.mtg")
+            write_mtg(path, topology.scene)
+            @test_throws "cannot contain $name" read_plant(path)
+            @test_throws "cannot contain $name" write_plant(path, topology; overwrite=true)
         end
-        @test get(node_attributes(previous_axis), :PhysiologicalAge, nothing) === nothing
-        @test get(
-            node_attributes(normalized_lateral_axis),
-            :PhysiologicalAge,
-            nothing,
-        ) === nothing
-        @test get(node_attributes(previous_bud), :PhysiologicalAge, nothing) === nothing
 
-        @test migrate_plant(previous_source, previous_destination) ==
-              abspath(previous_destination)
-        @test read(previous_source) == previous_source_bytes
-        migrated_previous = read_plant(previous_destination)
-        @test topology_signature(migrated_previous) ==
-              topology_signature(normalized_previous)
-        migrated_previous_nodes = collect(traverse(migrated_previous, identity))
-        @test only(
-            node[:PhysiologicalAge] for node in migrated_previous_nodes
-            if symbol(node) == :GrowthUnit
-        ) == 3.0
-        @test only(
-            node[:PhysiologicalAge] for node in migrated_previous_nodes
-            if symbol(node) == :Internode
-        ) == 3.0
-
-        count_conflict = build_initial_topology(runtime_scaffold=false)
-        downgrade_schema!(count_conflict.scene, "0.2"; alias_only=false)
-        count_conflict.axis[:DevelopmentSiteCount] =
-            count_conflict.axis[:LegacyTestCount] + 1
-        count_conflict_source = joinpath(directory, "v0.2-count-conflict.mtg")
-        write_mtg(count_conflict_source, count_conflict.scene)
-        count_conflict_bytes = read(count_conflict_source)
-        count_conflict_destination = joinpath(
-            directory,
-            "v0.2-count-conflict-destination.mtg",
-        )
-        write(count_conflict_destination, "preserve count conflict")
-        count_error = try
-            migrate_plant(
-                count_conflict_source,
-                count_conflict_destination;
-                overwrite=true,
-            )
-            nothing
-        catch caught
-            caught
-        end
-        @test count_error isa ArgumentError
-        @test occursin("conflicting LegacyTestCount", sprint(showerror, count_error))
-        @test read(count_conflict_source) == count_conflict_bytes
-        @test read(count_conflict_destination, String) == "preserve count conflict"
-
-        age_conflict = build_initial_topology(
-            runtime_scaffold=false,
-            physiological_age=2,
-        )
-        downgrade_schema!(age_conflict.scene, "0.2"; alias_only=false)
-        age_conflict.axis[:PhysiologicalAge] = 3
-        age_conflict_source = joinpath(directory, "v0.2-age-conflict.mtg")
-        write_mtg(age_conflict_source, age_conflict.scene)
-        age_conflict_bytes = read(age_conflict_source)
-        age_conflict_destination = joinpath(
-            directory,
-            "v0.2-age-conflict-destination.mtg",
-        )
-        write(age_conflict_destination, "preserve age conflict")
-        age_error = try
-            migrate_plant(
-                age_conflict_source,
-                age_conflict_destination;
-                overwrite=true,
-            )
-            nothing
-        catch caught
-            caught
-        end
-        @test age_error isa ArgumentError
-        @test occursin(
-            "inconsistent InitialPhysiologicalAge",
-            sprint(showerror, age_error),
-        )
-        @test read(age_conflict_source) == age_conflict_bytes
-        @test read(age_conflict_destination, String) == "preserve age conflict"
-
-        conflicting_suffix = joinpath(directory, "conflicting.opf")
-        @test_throws "output_format=:mtg conflicts" migrate_plant(
-            source,
-            conflicting_suffix;
-            output_format=:mtg,
-        )
-
-        future = build_initial_topology()
-        future.scene[:SchemaVersion] = "9.0"
-        future_path = joinpath(directory, "future.mtg")
-        write_mtg(future_path, future.scene)
-        rejected_destination = joinpath(directory, "future-migrated.mtg")
-        @test_throws "future AMAPSim MTG schema" migrate_plant(
-            future_path,
-            rejected_destination,
-        )
-        @test !ispath(rejected_destination)
-
-        geometric = build_initial_topology(
-            internode_length=0.2,
-            internode_width=0.02,
-        )
-        build_geometry!(geometric)
-        opf_source = joinpath(directory, "geometric-source.opf")
-        opf_destination = joinpath(directory, "geometric-current.opf")
-        write_plant(opf_source, geometric)
-        opf_source_bytes = read(opf_source)
-        @test migrate_plant(opf_source, opf_destination) ==
-              abspath(opf_destination)
-        @test read(opf_source) == opf_source_bytes
-        opf_source_round_trip = read_plant(opf_source)
-        opf_destination_round_trip = read_plant(opf_destination)
-        @test topology_signature(opf_destination_round_trip) ==
-              topology_signature(opf_source_round_trip)
-        source_internode = only(
-            node for node in traverse(opf_source_round_trip, identity)
-            if symbol(node) == :Internode
-        )
-        destination_internode = only(
-            node for node in traverse(opf_destination_round_trip, identity)
-            if symbol(node) == :Internode
-        )
-        @test PlantGeom.has_geometry(source_internode) &&
-              PlantGeom.has_geometry(destination_internode)
-        geometry_bounds(node) = (
-            PlantGeom.xmin(node),
-            PlantGeom.xmax(node),
-            PlantGeom.ymin(node),
-            PlantGeom.ymax(node),
-            PlantGeom.zmin(node),
-            PlantGeom.zmax(node),
-        )
-        @test collect(geometry_bounds(destination_internode)) ≈
-              collect(geometry_bounds(source_internode)) atol = 1.0e-12
-
-        unbuilt = build_initial_topology(
-            internode_length=0.2,
-            internode_width=0.02,
-        )
-        unbuilt_source = joinpath(directory, "unbuilt.mtg")
-        unbuilt_opf = joinpath(directory, "unbuilt.opf")
-        write_plant(unbuilt_source, unbuilt)
-        @test_throws "plant migration is format-preserving" migrate_plant(
-            unbuilt_source,
-            unbuilt_opf,
-        )
-        @test !ispath(unbuilt_opf)
-    end
-end
-
-@testitem "Legacy native MTG normalization is explicit and botanical" begin
-    using AMAPSim
-    using AMAPSim.Modeling
-    using MultiScaleTreeGraph
-
-    topology = build_initial_topology()
-    legacy_site = topology.phytomer
-    topology.scene[:SchemaVersion] = "0.1"
-    for scope in (
-        topology.axis,
-        topology.growth_unit,
-        topology.growth_cycle,
-        topology.zone,
-    )
-        scope[:LegacyTestCount] = scope[:DevelopmentSiteCount]
-        delete!(node_attributes(scope), :DevelopmentSiteCount)
-    end
-    topology.axis[:PhysiologicalAge] = topology.axis[:InitialPhysiologicalAge]
-    topology.bud[:PhysiologicalAge] = topology.bud[:CurrentPhysiologicalAge]
-    delete!(node_attributes(topology.axis), :InitialPhysiologicalAge)
-    delete!(node_attributes(topology.bud), :CurrentPhysiologicalAge)
-    MultiScaleTreeGraph.symbol!(legacy_site, :TestSite)
-    for name in (
-        :AxisPhytomerIndex,
-        :GrowthUnitPhytomerIndex,
-        :CyclePhytomerIndex,
-        :ZonePhytomerIndex,
-        :LegacyAxisTestIndex,
-        :LegacyGrowthUnitTestIndex,
-        :LegacyCycleTestIndex,
-        :LegacyZoneTestIndex,
-    )
-        delete!(node_attributes(legacy_site), name)
-    end
-    legacy_site[:TestSiteIndex] = 1
-    legacy_site[:GrowthUnitTestIndex] = 1
-    legacy_site[:CycleTestIndex] = 1
-    legacy_site[:AxisTestIndex] = 1
-    legacy_site[:RealizedInternode] = true
-    legacy_lateral_axis = AMAPSim._amapsim_node(
-        legacy_site,
-        :+,
-        :Axis,
-        1,
-        AMAPSIM_MTG_SCALES.axis;
-        attributes=(
-            LegacyTestCount=0,
-            PhytomerCount=0,
-            PhysiologicalAge=1,
-            BranchingType="immediate",
-            LateralProductionIndex=1,
-            WhorlSlot=1,
-            WhorlSize=1,
-        ),
-    )
-    legacy_lateral_axis[:InitializationBearerID] = node_id(legacy_lateral_axis)
-    failed_site = AMAPSim._amapsim_node(
-        topology.zone,
-        :/,
-        :TestSite,
-        2,
-        AMAPSIM_MTG_SCALES.test_site;
-        attributes=(
-            TestSiteIndex=2,
-            GrowthUnitTestIndex=2,
-            CycleTestIndex=2,
-            AxisTestIndex=2,
-            RealizedInternode=false,
-            BranchingState="undifferentiated",
-        ),
-    )
-    MultiScaleTreeGraph.reparent!(topology.bud, failed_site)
-
-    mktempdir() do directory
-        legacy_path = joinpath(directory, "legacy.mtg")
-        write_mtg(legacy_path, topology.scene)
-        @test_throws ArgumentError read_plant(legacy_path)
-
-        normalized = read_plant(legacy_path; normalize_legacy=true)
-        @test normalized[:SchemaVersion] == "0.3"
-        @test normalized[:NormalizedFromSchemaVersion] == "0.1"
-        @test !any(
-            node -> symbol(node) in (:TestSite, :Metamer),
-            traverse(normalized, identity),
-        )
-        phytomer = only(
-            node for node in traverse(normalized, identity)
-            if symbol(node) == :Phytomer
-        )
-        @test node_id(phytomer) == node_id(legacy_site)
-        @test phytomer[:LegacyAxisTestIndex] == 1
-        @test phytomer[:AxisPhytomerIndex] == 1
-        @test parent(only(
-            node for node in traverse(normalized, identity)
-            if symbol(node) == :Internode
-        )) === phytomer
-        @test parent(only(
-            node for node in traverse(normalized, identity)
-            if symbol(node) == :Bud
-        )) === phytomer
-        axis = only(
-            node for node in traverse(normalized, identity)
-            if symbol(node) == :Axis && symbol(parent(node)) == :Plant
-        )
-        @test axis[:DevelopmentSiteCount] == 2
-        @test axis[:PhytomerCount] == 1
-        @test axis[:InitialPhysiologicalAge] == 1
-        @test get(node_attributes(axis), :LegacyTestCount, nothing) === nothing
-        @test get(node_attributes(axis), :PhysiologicalAge, nothing) === nothing
-        lateral_axis = only(
-            node for node in traverse(normalized, identity)
-            if symbol(node) == :Axis && parent(node) === phytomer
-        )
-        @test parent(lateral_axis) === phytomer
-        @test lateral_axis[:BearerPhytomerID] == node_id(phytomer)
-        @test lateral_axis[:BearerAxisID] == node_id(axis)
-        @test lateral_axis[:BearerAxisPhytomerIndex] ==
-              phytomer[:AxisPhytomerIndex]
-        @test lateral_axis[:BearerAxisInternodeIndex] ==
-              phytomer[:AxisInternodeIndex]
-        @test lateral_axis[:BearerInternodeID] == node_id(only(
-            child for child in children(phytomer) if symbol(child) == :Internode
-        ))
-        @test lateral_axis[:InitialPhysiologicalAge] == 1
-        @test get(node_attributes(lateral_axis), :PhysiologicalAge, nothing) === nothing
-
-        canonical_path = joinpath(directory, "normalized.mtg")
-        @test write_plant(canonical_path, normalized) == abspath(canonical_path)
-        round_tripped = read_plant(canonical_path)
-        topology_shape(root) = begin
-            nodes = collect(traverse(root, identity))
-            positions = Dict(node_id(node) => position for
-                             (position, node) in enumerate(nodes))
-            [(
-                parent_position=isnothing(parent(node)) ?
-                                nothing : positions[node_id(parent(node))],
-                link=link(node),
-                symbol=symbol(node),
-                index=index(node),
-                scale=scale(node),
-            ) for node in nodes]
-        end
-        @test topology_shape(round_tripped) == topology_shape(normalized)
-    end
-end
-
-@testitem "Metamer is import-only and future schemas are rejected" begin
-    using AMAPSim
-    using AMAPSim.Modeling
-    using MultiScaleTreeGraph
-
-    alias_topology = build_initial_topology()
-    MultiScaleTreeGraph.symbol!(alias_topology.phytomer, :Metamer)
-    future_topology = build_initial_topology()
-    future_topology.scene[:SchemaVersion] = "9.0"
-
-    mktempdir() do directory
-        alias_path = joinpath(directory, "metamer.mtg")
-        write_mtg(alias_path, alias_topology.scene)
-        normalized = read_plant(alias_path)
-        @test normalized[:SchemaVersion] == "0.3"
-        @test normalized[:NormalizedMetamerAlias] === true
-        @test count(
-            node -> symbol(node) == :Phytomer,
-            traverse(normalized, identity),
-        ) == 1
-        @test !any(
-            node -> symbol(node) == :Metamer,
-            traverse(normalized, identity),
-        )
-
+        future_topology = build_initial_topology()
+        future_topology.scene[:SchemaVersion] = "9.0"
         future_path = joinpath(directory, "future.mtg")
         write_mtg(future_path, future_topology.scene)
         error = try

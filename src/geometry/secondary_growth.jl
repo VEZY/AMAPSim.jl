@@ -204,15 +204,8 @@ function _pipe_model_primary_diameter(node)
 end
 
 function _pipe_model_axis_pa(axis)
-    attributes = MultiScaleTreeGraph.node_attributes(axis)
-    explicit = get(attributes, :InitialPhysiologicalAge, nothing)
-    legacy = get(attributes, :PhysiologicalAge, nothing)
-    (explicit === nothing || ismissing(explicit)) &&
-        (legacy === nothing || ismissing(legacy)) && return nothing
     value = _axis_initial_physiological_age(axis)
-    value isa Integer && return Int(value)
-    value isa Real && isfinite(value) && isinteger(value) && return Int(value)
-    return nothing
+    return isinteger(value) ? Int(value) : nothing
 end
 
 """
@@ -225,8 +218,8 @@ conductive demand that they support.
 
 `demand_attribute` names a non-negative organ attribute such as leaf area.
 Native `Leaf` products on non-woody developmental axes contribute at the woody
-bearer position declared by their owning axis. Compatible programs that still
-realize `Internode` products contribute the demand stored on those products.
+bearer position declared by their owning axis. FPA programs that realize
+`Internode` products contribute the demand stored on those products.
 `demand_scale` converts its stored unit into the unit expected by the allometry.
 For each internode, AMAPSim accumulates demand from organs borne distally on the
 same axis and from all descendant axes, then computes

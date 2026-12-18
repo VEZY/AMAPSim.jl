@@ -34,7 +34,10 @@ you chose to keep.
 **Geometry** to see organ shapes and thickness. The table and graph show the
 numerical diameter.
 
-Pass your own FPA or saved workshop path to `serve_reference_axis(path)`.
+Pass an FPA or a version 2 workshop project (`.axis.toml`) to
+`serve_reference_axis(path)`. The workshop stores botanical roles in
+`product_symbols`. This table is empty until you assign a role. AmapSimEdit
+CFG files use separate version numbers. Both CFG v1 and v2 are supported.
 To embed the workshop in a Bonito application, use
 [`reference_axis_editor`](@ref). Close the local server with `close(server)`
 when finished.

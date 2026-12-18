@@ -924,9 +924,6 @@ end
         @test record.realized_object_id == UInt64(node_id(organ))
         @test trace.organ_id == node_id(organ)
         @test trace.organ_symbol == organ_symbol
-        @test trace.internode_id == (
-            organ_symbol == :Internode ? node_id(organ) : nothing
-        )
 
         return (;
             child_bud_id,
@@ -969,7 +966,7 @@ end
             zip(reference.event_trace, candidate.event_trace)
             @test propertynames(candidate_trace) == propertynames(reference_trace)
             for field in propertynames(reference_trace)
-                field in (:organ_symbol, :internode_id) && continue
+                field === :organ_symbol && continue
                 @test isequal(
                     getfield(candidate_trace, field),
                     getfield(reference_trace, field),
@@ -1778,7 +1775,6 @@ end
     @test symbol(parent(bud)) == :Phytomer
     @test parent(bud)[:GrowthUnitPhytomerIndex] == 2
     @test parent(bud)[:LegacyGrowthUnitTestIndex] == 2
-    @test getfield.(plant.status.event_trace, :test_site_id) == [nothing, nothing]
     @test all(id -> !isnothing(id), getfield.(plant.status.event_trace, :phytomer_id))
     new_internodes = filter(
         node -> symbol(node) == :Internode && node !== topology.internode,
@@ -1923,10 +1919,7 @@ end
         :PhysiologicalAge,
         nothing,
     ) === nothing
-    @test AMAPSim._meristem_current_physiological_age(
-        aging_topology.bud;
-        allow_legacy=false,
-    ) == 3.0
+    @test AMAPSim._meristem_current_physiological_age(aging_topology.bud) == 3.0
 end
 
 @testitem "Initial test dormancy uses aggregate and aging schedules" setup=[BotanicalArchitectureFixtures] begin
@@ -2083,7 +2076,6 @@ end
     @test length(trace.immediate_branch_axis_ids) == 2
     @test length(trace.immediate_branch_bud_ids) == 2
     @test topology.phytomer === nothing
-    @test trace.test_site_id === nothing
     @test trace.phytomer_id !== nothing
     bearer_phytomer = parent(topology.bud)
     @test symbol(bearer_phytomer) == :Phytomer
@@ -2379,7 +2371,6 @@ end
     @test AMAPSim._validate_physiological_age_state(
         topology.scene;
         categories,
-        allow_legacy=false,
     )
 
     blocked_calls = Ref(0)
@@ -4426,7 +4417,6 @@ end
     @test count(node -> symbol(node) == :TestSite, nodes) == 0
     @test count(node -> symbol(node) == :Internode, nodes) == 2
     @test trace.phytomer_id !== nothing
-    @test trace.test_site_id === nothing
 end
 
 @testitem "Cycle-end mortality records unrealized tests without phytomers" setup=[BotanicalArchitectureFixtures] begin
@@ -4456,8 +4446,7 @@ end
     @test trace.survived === true
     @test trace.mortality_death_position === nothing
     @test trace.phytomer_id === nothing
-    @test trace.test_site_id === nothing
-    @test trace.internode_id === nothing
+    @test trace.organ_id === nothing
     nodes = traverse(topology.scene, identity)
     @test count(node -> symbol(node) == :Phytomer, nodes) == 0
     @test count(node -> symbol(node) == :TestSite, nodes) == 0
@@ -4510,8 +4499,7 @@ end
     @test topology.axis[:State] == "dead"
     @test topology.bud[:State] == "dead"
     @test trace.phytomer_id === nothing
-    @test trace.test_site_id === nothing
-    @test trace.internode_id === nothing
+    @test trace.organ_id === nothing
     @test parent(topology.bud) === topology.zone
     nodes = traverse(topology.scene, identity)
     @test count(node -> symbol(node) == :Phytomer, nodes) == 0
@@ -4580,8 +4568,7 @@ end
     trace = only(plant.status.event_trace)
     @test trace.zone_kind == :neoformed
     @test trace.phytomer_id === nothing
-    @test trace.test_site_id === nothing
-    @test trace.internode_id === nothing
+    @test trace.organ_id === nothing
     @test trace.cycle_ended === true
     @test trace.growth_unit_ended === true
     @test parent(topology.bud) === original_bud_parent

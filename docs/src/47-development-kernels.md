@@ -74,11 +74,9 @@ event handler uses it to create zones, private developmental records, and
 realized phytomeres. Keeping the sampling step independent makes its random
 draw order and parameter routing directly testable.
 
-`CycleInitialization.preformed_internode_count` and
-`NeoformedTestResult.realized_internode` are compatibility spellings inherited
-from the historical kernel. In the native event layer they count or report a
-realized product; the active program's `organ_symbol`, not either field name,
-defines that product's botanical identity.
+For a neoformed zone, check `NeoformedTestResult.created_site` to see
+whether a numerical test took place. If `realized` is true, the active
+program's `organ_symbol` determines which organ grows at that site.
 
 The C++ reference has a counterintuitive preformation cap: in some over-limit
 cases, it replaces the distribution shift with the entire available count. The

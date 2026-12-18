@@ -53,17 +53,9 @@ saved native MTG files:
 - `PhysiologicalAge` on a `GrowthUnit` is the production-time snapshot, and on
   a realized product it is production provenance.
 
-Schemas v0.1 and v0.2 may contain the older scale-dependent
-`PhysiologicalAge` field on axes and buds. Explicit legacy normalization checks
-that alias against the scale-specific field when both are present, derives a
-missing scale-specific value from the alias, then removes the alias from the
-canonical v0.3 Axis or Bud. `PhysiologicalAge` remains valid on GrowthUnit and
-product nodes because it records production provenance there. Reading or
-migrating an older file never rewrites the source file.
-
-The generic pipe-model secondary-growth helper still accepts an alias-only
-external axis as a compatibility fallback. That adapter does not make the
-alias part of a canonical AMAPSim v0.3 Axis.
+Use these same attributes when building a graph by hand. For example,
+the pipe model reads the axis's `InitialPhysiologicalAge` to decide
+whether that axis contributes woody demand.
 
 ## Deliberately small first definition
 

@@ -398,8 +398,8 @@ initialize_cycle(
 """Result of one neoformed-zone event in the legacy growth-cycle kernel."""
 struct NeoformedTestResult
     started_zone::Bool
-    created_test_site::Bool
-    realized_internode::Bool
+    created_site::Bool
+    realized::Bool
     ended_cycle::Bool
     test_index::Int
 end
@@ -440,9 +440,8 @@ Subsequent tests repeat the realization and stopping draws.
 `completed_test_count` counts only tests already created in the neoformed zone.
 The result reports whether this event starts the zone, creates a developmental
 site record, realizes the active program's botanical product, and ends the
-cycle. The fields `created_test_site` and `realized_internode` retain legacy
-kernel spellings for compatibility; they do not imply a public canonical
-`TestSite` node or force the realized product to have symbol `:Internode`.
+cycle. `created_site` records a numerical attempt. Only `realized` means
+that a botanical product was created.
 """
 function sample_neoformed_test(
     rng::AbstractRNG,

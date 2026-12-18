@@ -78,7 +78,7 @@ function project_final_state(topology, rng, site_records)
         row = Dict{String,Any}("axis_id"=>id,
             "parent_axis_id"=>id == 1 ? 0 : axis_id(ancestor(MTG.parent(axis), :Axis)),
             "nature"=>Int(required(axis,:Nature)),
-            "physiological_age_initial"=>AMAPSim._axis_initial_physiological_age(axis;allow_legacy=false),
+            "physiological_age_initial"=>AMAPSim._axis_initial_physiological_age(axis),
             "growth_unit_count"=>length(units),
             "test_count"=>Int(required(axis,:DevelopmentSiteCount)),
             "realized_count"=>length(own_internodes))

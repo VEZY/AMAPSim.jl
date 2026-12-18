@@ -1,4 +1,4 @@
-@testitem "Pipe-model secondary growth preserves compatible Internode demand" begin
+@testitem "Pipe-model secondary growth uses demand on Internode products" begin
     using AMAPSim
     using MultiScaleTreeGraph
 
@@ -7,7 +7,7 @@
     trunk = Node(
         plant,
         NodeMTG(:/, :Axis, 1, 2),
-        Dict{Symbol,Any}(:PhysiologicalAge => 1),
+        Dict{Symbol,Any}(:InitialPhysiologicalAge => 1),
     )
     trunk_base = Node(
         trunk,
@@ -31,7 +31,7 @@
         trunk,
         NodeMTG(:+, :Axis, 2, 2),
         Dict{Symbol,Any}(
-            :PhysiologicalAge => 2,
+            :InitialPhysiologicalAge => 2,
             :BearerAxisID => node_id(trunk),
             :BearerAxisInternodeIndex => 2,
         ),
@@ -50,7 +50,7 @@
         branch,
         NodeMTG(:+, :Axis, 3, 2),
         Dict{Symbol,Any}(
-            :PhysiologicalAge => 4,
+            :InitialPhysiologicalAge => 4,
             :BearerAxisID => node_id(branch),
             :BearerAxisInternodeIndex => 1,
         ),
@@ -67,7 +67,7 @@
         trunk,
         NodeMTG(:+, :Axis, 4, 2),
         Dict{Symbol,Any}(
-            :PhysiologicalAge => 4,
+            :InitialPhysiologicalAge => 4,
             :BearerAxisID => node_id(trunk),
             :BearerAxisInternodeIndex => 1,
         ),
@@ -130,6 +130,14 @@
         branch_internode[:Width],
     )
 
+    # A missing initial age would silently reclassify this woody branch.
+    branch[:InitialPhysiologicalAge] = missing
+    @test_throws ArgumentError AMAPSim.apply_pipe_model!(
+        scene;
+        demand_attribute=:EstimatedArea,
+        woody_physiological_ages=(1, 2),
+    )
+    branch[:InitialPhysiologicalAge] = 2
     branch_leaf_organ[:EstimatedArea] = -1.0
     @test_throws DomainError AMAPSim.apply_pipe_model!(
         scene;
@@ -192,7 +200,7 @@ end
     trunk = Node(
         plant,
         NodeMTG(:/, :Axis, 1, 2),
-        Dict{Symbol,Any}(:PhysiologicalAge => 1),
+        Dict{Symbol,Any}(:InitialPhysiologicalAge => 1),
     )
 
     function add_phytomer_internode!(axis, position, width)
@@ -226,7 +234,7 @@ end
             NodeMTG(:+, :Axis, axis_index, 2),
             Dict{Symbol,Any}(
                 :Nature => 0,
-                :PhysiologicalAge => 4,
+                :InitialPhysiologicalAge => 4,
                 :BearerAxisID => node_id(bearer_axis),
                 :BearerAxisInternodeIndex => bearer_position,
             ),
@@ -254,7 +262,7 @@ end
         trunk_tip.phytomer,
         NodeMTG(:+, :Axis, 2, 2),
         Dict{Symbol,Any}(
-            :PhysiologicalAge => 2,
+            :InitialPhysiologicalAge => 2,
             :BearerAxisID => node_id(trunk),
             :BearerAxisInternodeIndex => 2,
         ),

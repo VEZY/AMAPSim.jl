@@ -9,15 +9,6 @@ import TOML
 import LinearAlgebra
 
 """
-    visualize(plant; kwargs...)
-
-Compatibility entry point for older scripts. Use `plantviz(topology)` or
-`plantviz(result)` after loading a Makie backend. For a bare MTG node,
-`visualize` also reconstructs geometry by default and plots the root scene.
-"""
-function visualize end
-
-"""
     scene_editor(scene; registry=ModelRegistry(), readonly=false)
 
 Create the optional Bonito native-scene editor. A method is installed when
@@ -90,7 +81,7 @@ include("development/kernels.jl")
 include("development/branching.jl")
 include("development/geometry.jl")
 include("topology/schema.jl")
-include("topology/normalization.jl")
+include("topology/validation.jl")
 include("native/templates.jl")
 include("native/replacement.jl")
 include("native/switching.jl")
@@ -147,7 +138,6 @@ export AMAPSimParameters,
     growth_intent_key,
     import_fpa,
     load_editor_toml!,
-    migrate_plant,
     plantviz,
     read_parameters,
     read_reference_axis_project,
@@ -163,7 +153,6 @@ export AMAPSimParameters,
     select_model_variant,
     snapshot_table,
     summary_table,
-    visualize,
     write_native_scene,
     write_plant,
     write_run_manifest

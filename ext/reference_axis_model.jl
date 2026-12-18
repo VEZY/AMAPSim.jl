@@ -260,7 +260,7 @@ function _axis_set_columns(draft::AxisDraft, indices)
 end
 
 function _axis_project(draft::AxisDraft)
-    data = Dict("format" => "AMAPSim.reference-axis", "version" => 1,
+    data = Dict("format" => "AMAPSim.reference-axis", "version" => 2,
         "filename" => draft.filename, "fpa_hex" => bytes2hex(draft.bytes),
         "labels" => Dict(string(k) => v for (k,v) in draft.labels))
     data["disabled_production_zones"] = [[p,z] for (p,z) in sort!(collect(draft.disabled_zones))]
@@ -272,10 +272,7 @@ function _axis_project(draft::AxisDraft)
         data["calibration_fpa_hex"] = data["fpa_hex"]
         data["fpa_hex"] = bytes2hex(_effective_branch_draft(draft).bytes)
     end
-    if !isempty(draft.product_symbols)
-        data["version"] = 2
-        data["product_symbols"] = Dict(string(i) => string(role) for (i, role) in draft.product_symbols)
-    end
+    data["product_symbols"] = Dict(string(i) => string(role) for (i, role) in draft.product_symbols)
     if draft.reference_columns isa CFGTable
         data["cfg_header"] = draft.reference_columns.header
         data["disabled_cfg_zones"] = [[p,z] for (p,z) in sort!(collect(draft.reference_columns.disabled_zones))]
@@ -322,11 +319,14 @@ function _axis_read_project(text::AbstractString)
     parameters = bytes === r.bytes ? r.parameters : AMAPSim.read_parameters(IOBuffer(bytes); source=r.filename)
     d = AxisDraft(bytes, r.filename, parameters, r.age_labels, r.product_symbols, drawing, r.reference_columns)
     if !isnothing(r.calibration_columns)
-        table = CFGTable([CFGColumn(c["title"], c["production"], c["zone"], Symbol.(c["laws"]), c["axis"],
-            get(c,"automatic") do
-                _legacy_automatic_column(c, parameters.lateral_productions)
-            end, get(c,"qt_record",""))
-            for c in r.calibration_columns], Set{Tuple{Int,Int}}((p,z) for (p,z) in r.disabled_cfg_zones), Int.(r.cfg_header))
+        columns = CFGColumn[]
+        for c in r.calibration_columns
+            get(c, "automatic", nothing) isa Bool && get(c, "qt_record", nothing) isa String ||
+                throw(ArgumentError("Each calibration column requires automatic and qt_record."))
+            push!(columns, CFGColumn(c["title"], c["production"], c["zone"], Symbol.(c["laws"]),
+                c["axis"], c["automatic"], c["qt_record"]))
+        end
+        table = CFGTable(columns, Set{Tuple{Int,Int}}((p,z) for (p,z) in r.disabled_cfg_zones), Int.(r.cfg_header))
         d = AxisDraft(d.bytes, d.filename, d.parameters, d.labels, d.product_symbols, drawing, table)
     end
     d = _with_production_zones(d, Set{Tuple{Int,Int}}((p,z) for (p,z) in r.disabled_production_zones))

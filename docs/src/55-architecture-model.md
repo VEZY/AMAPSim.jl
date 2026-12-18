@@ -77,7 +77,7 @@ result = GrowthDemandExample.run_demo(
 )
 (intentions=length(result.history), demand_gC=result.total_demand_gC,
  demand_by_organ_gC=result.demand_by_organ_gC,
- event_seconds=result.physical_event_seconds)
+ potential_event_seconds=result.potential_event_seconds)
 ```
 
 These coefficients are illustrative, without calibration. One internode at
@@ -193,9 +193,8 @@ Scheduled `GrowthIntent.development_time` and MTG `BirthTime` retain their
 original virtual developmental dates. The potential clock continues while an
 organ waits, and resumed events can therefore appear out of date order in the
 trace. `potential_event_seconds` maps those planned dates through the example's
-constant rate; it is not an observed realization timestamp. The older
-`physical_event_seconds` example field is an alias. `deferred_growth_count`
-counts refused attempts, including retries. The caller can inspect successive
+constant rate. Use `deferred_growth_count` to count refused attempts, including
+retries. The caller can inspect successive
 outer executions to observe actual realization. A calendar-based scheduling
 policy remains separate work.
 

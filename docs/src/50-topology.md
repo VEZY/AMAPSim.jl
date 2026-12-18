@@ -18,7 +18,7 @@ Scene / Plant / Axis / [AnnualShoot / GrowthUnit / GrowthCycle / Zone] / Phytome
 numerical scales zero through eight to these levels. `Phytomer` occupies scale
 seven and its product organs scale eight. The active developmental program's
 `organ_symbol` selects the product-node symbol, with `:Internode` as the
-compatibility default; it does not select any organ-specific model. Symbols
+default for FPA input. Organ-specific models are assigned separately. Symbols
 remain the semantic selector used by AMAPSim and PlantSimEngine. Every realized
 `Phytomer` contains exactly one direct botanical product: that node has MTG
 `index == 1` and the attribute `OrganIndex=1`. This product position is
@@ -84,19 +84,15 @@ for the ownership and evolution rules.
 
 The graph round-trips structurally through [`write_plant`](@ref) and
 [`read_plant`](@ref).
-Native output uses AMAPSim MTG schema v0.3. Reading v0.1 or v0.2 requires the
-explicit `normalize_legacy=true` boundary. Version 0.1 converts realized
-`TestSite` nodes to `Phytomer`, removes failed placeholders, and preserves each
-realized site's numerical ranks as `Legacy*TestIndex` attributes. Version 0.2
-renames scope-level `LegacyTestCount` to `DevelopmentSiteCount` and normalizes
-Axis and Bud age ownership. Failed and cycle-tail positions survive in the
-aggregate `DevelopmentSiteCount` values of their scopes; an MTG import does
-not reconstruct the private runtime developmental-site ledger. `Metamer` is
-accepted only as an importer alias and is normalized to `Phytomer`.
+Both use AMAPSim.jl schema v0.3. Each realized `Phytomer` carries
+`Legacy*TestIndex` attributes for matching the numerical positions in C++.
+`DevelopmentSiteCount` also includes failed and cycle-tail attempts. The
+private runtime ledger stays in memory.
+
 [`topology_signature`](@ref AMAPSim.topology_signature) provides a
 structural comparison containing node ID, parent ID, link, symbol, index, and
 scale. Those IDs are process-local: when a pruned or imported graph has sparse
-IDs, MTG output builds a private dense preorder copy and rewrites
+IDs, the MTG writer projects references onto dense preorder IDs for
 `InitializationBearerID`, all three `Bearer*ID` references, and `BendingAxisID`.
 `SourceNodeID` and `EventID` retain their own provenance namespaces, and the
 live graph is not mutated. Consequently, compare exact ID-bearing signatures

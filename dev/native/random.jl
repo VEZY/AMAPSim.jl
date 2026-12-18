@@ -248,13 +248,12 @@ function markov_result(rng::AbstractLegacyRNG,branching,age,position,previous,pr
 end
 function AMAPSim.sample_immediate_markov_state(rng::AbstractLegacyRNG,
     branching::AMAPSim.ParameterGroup,age::Real,position::Real,previous::Union{Nothing,Bool}=nothing;
-    previous_branching=nothing,previous_position=nothing,previous_initial_probability=nothing,
+    previous_branching=nothing,previous_position=nothing,
     policy::AMAPSim.AbstractSamplingPolicy=AMAPSim.StandardSampling())
-    prior = previous_initial_probability
-    if previous_branching !== nothing
-        previous_position === nothing && throw(ArgumentError("previous site position is required"))
-        prior = AMAPSim.valueat(previous_branching.immediate_initial_probability,age,previous_position)
-    end
+    xor(isnothing(previous_branching), isnothing(previous_position)) &&
+        throw(ArgumentError("previous branching parameters and position must be provided together"))
+    prior = isnothing(previous_branching) ? nothing :
+        AMAPSim.valueat(previous_branching.immediate_initial_probability, age, previous_position)
     return AMAPSim.ImmediateMarkovTransition(markov_result(rng,branching,age,position,
         previous,prior,:immediate_initial_probability,:immediate_unbranched_state_probability,
         :immediate_branched_state_probability)...)

@@ -151,7 +151,7 @@ end
         unbuilt_geometry = geometry_table(result; require_geometry = false)
         @test !isempty(unbuilt_geometry)
         @test all(
-            row -> row.internode_id != node_id(result.topology.internode),
+            row -> row.organ_id != node_id(result.topology.internode),
             unbuilt_geometry,
         )
 

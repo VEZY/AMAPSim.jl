@@ -119,7 +119,7 @@ end
     @test keys(probe_metadata.parameters) == (:gain, :label)
     @test probe_metadata.parameters.gain.minimum == 0.0
     @test probe_metadata.parameters.gain.maximum == 10.0
-    register_model!(
+    @test_throws ArgumentError register_model!(
         registry,
         "AMAPSimTests.NativeTomlProbe@2",
         NativeTomlFixtures.NativeTomlProbe;
@@ -128,12 +128,12 @@ end
             label=ModelParameterSpec(Symbol; default=:default),
         ),
     )
-    latest = AMAPSim._registered_model_record(
+    record = AMAPSim._registered_model_record(
         registry,
         NativeTomlFixtures.NativeTomlProbe(; gain=1.0),
         "test model",
     )
-    @test latest.reference == "AMAPSimTests.NativeTomlProbe@2"
+    @test record.reference == "AMAPSimTests.NativeTomlProbe@1"
     @test_throws ArgumentError AMAPSim._construct_registered_model(
         registry,
         "AMAPSimTests.NativeTomlProbe@9",
@@ -255,6 +255,13 @@ end
     io = IOBuffer()
     write_native_scene(io, fixture.definition; registry=fixture.registry)
     document = TOML.parse(String(take!(io)))
+
+    missing_seed = deepcopy(document)
+    delete!(first(missing_seed["plants"]), "seed")
+    @test_throws "missing required field" read_native_scene(
+        IOBuffer(sprint(stream -> TOML.print(stream, missing_seed; sorted=true)));
+        registry=fixture.registry,
+    )
 
     future = deepcopy(document)
     future["schema_version"] = 2

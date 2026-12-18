@@ -102,8 +102,6 @@ end
     @test getfield.(rows, :developed_zone_count) == [0, 0]
     @test getfield.(rows, :phytomer_count) == [1, 1]
     @test getfield.(rows, :developed_phytomer_count) == [0, 0]
-    @test getfield.(rows, :test_site_count) == [0, 0]
-    @test getfield.(rows, :developed_test_site_count) == [0, 0]
     @test getfield.(rows, :internode_count) == [1, 1]
     @test getfield.(rows, :developed_internode_count) == [0, 0]
     @test getfield.(rows, :leaf_count) == [0, 0]
@@ -131,7 +129,6 @@ end
     @test visible.legacy_mtg_developed_zone_count == 1
     @test visible.phytomer_count == 1
     @test visible.developed_phytomer_count == 1
-    @test visible.test_site_count == 0
     @test visible.legacy_mtg_element_count == 1
 
     test_only_topology = build_initial_topology()
@@ -156,7 +153,6 @@ end
     end
     failed_only = only(summary_table(failed_only_topology))
     @test failed_only.phytomer_count == 0
-    @test failed_only.test_site_count == 0
     @test failed_only.total_internode_length == 0.0
     @test failed_only.legacy_mtg_axis_count == 0
     @test failed_only.legacy_mtg_element_count == 0
@@ -274,7 +270,7 @@ end
     build_geometry!(first_topology)
     rows = geometry_table(first_topology.scene)
     @test Tables.istable(rows)
-    @test getfield.(rows, :internode_id) ==
+    @test getfield.(rows, :organ_id) ==
           sort([node_id(first_topology.internode), node_id(second_topology.internode)])
     @test propertynames(first(rows)) == (
         :plant_id,
@@ -284,7 +280,6 @@ end
         :organ_id,
         :organ_symbol,
         :organ_index,
-        :internode_id,
         :axis_internode_index,
         :bearer_axis_internode_index,
         :organ_kind,
@@ -309,7 +304,6 @@ end
     @test first_row.organ_id == node_id(first_topology.internode)
     @test first_row.organ_symbol == :Internode
     @test first_row.organ_index == 1
-    @test first_row.internode_id == node_id(first_topology.internode)
     @test first_row.axis_internode_index == 1
     @test first_row.bearer_axis_internode_index === nothing
     @test first_row.model_length == 1.0
@@ -391,7 +385,6 @@ end
     leaf_row = only(filter(row -> row.organ_symbol == :Leaf, native_rows))
     @test leaf_row.organ_id == node_id(native_leaf)
     @test leaf_row.organ_index == 1
-    @test leaf_row.internode_id === nothing
     @test :placement_axis_id ∉ propertynames(leaf_row)
     @test :placement_internode_id ∉ propertynames(leaf_row)
     @test leaf_row.axis_id == node_id(leaf_axis)

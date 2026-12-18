@@ -471,7 +471,7 @@ end
         zip(raw_status.event_trace, direct_status.event_trace)
         @test propertynames(direct_trace) == propertynames(raw_trace)
         for name in propertynames(raw_trace)
-            name in (:organ_symbol, :internode_id) && continue
+            name === :organ_symbol && continue
             @test isequal(getfield(direct_trace, name), getfield(raw_trace, name))
         end
     end
@@ -1477,7 +1477,6 @@ end
     @test length(leaf_geometry_rows) == length(leaf_nodes)
     @test Set(getfield.(leaf_geometry_rows, :organ_id)) ==
           Set(MultiScaleTreeGraph.node_id.(leaf_nodes))
-    @test all(row -> isnothing(row.internode_id), leaf_geometry_rows)
     @test all(row -> isnothing(row.axis_internode_index), leaf_geometry_rows)
     @test all(row -> row.organ_index == 1, leaf_geometry_rows)
     @test all(leaf_nodes) do leaf

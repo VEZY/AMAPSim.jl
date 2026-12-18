@@ -456,7 +456,6 @@ function compile_scene(scene::SceneDefinition)
         _validate_physiological_age_state(
             topology.plant;
             categories=plant.template.axis_categories,
-            allow_legacy=false,
         )
         push!(
             runtime_instances,

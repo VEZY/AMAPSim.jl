@@ -368,7 +368,6 @@ advance_traumatic_semimarkov_state(
     sample_immediate_markov_state(
         rng, branching, reference_age, position, previous_branched=nothing;
         previous_branching=nothing, previous_position=nothing,
-        previous_initial_probability=nothing,
         policy=StandardSampling(),
     )
 
@@ -379,9 +378,6 @@ its stay probability. When the initial-probability surface differs between the
 current and previous sites at the current physiological age, the old state is
 discarded before sampling, as in the reference implementation. The previous
 site therefore needs both its zone-specific branching parameters and position.
-The older `previous_initial_probability` keyword remains accepted for callers
-that already evaluated the previous site; it cannot be combined with the
-site-coordinate keywords.
 """
 function sample_immediate_markov_state(
     rng::AbstractRNG,
@@ -391,7 +387,6 @@ function sample_immediate_markov_state(
     previous_branched::Union{Nothing,Bool}=nothing;
     previous_branching::Union{Nothing,ParameterGroup}=nothing,
     previous_position::Union{Nothing,Real}=nothing,
-    previous_initial_probability::Union{Nothing,Real}=nothing,
     policy::AbstractSamplingPolicy=StandardSampling(),
 )
     xor(isnothing(previous_branching), isnothing(previous_position)) && throw(
@@ -399,20 +394,12 @@ function sample_immediate_markov_state(
             "previous branching parameters and position must be provided together",
         ),
     )
-    if !isnothing(previous_initial_probability) &&
-       (!isnothing(previous_branching) || !isnothing(previous_position))
-        throw(ArgumentError(
-            "previous_initial_probability cannot be combined with previous site coordinates",
-        ))
-    end
     initial_probability = _validate_probability(valueat(
         branching.immediate_initial_probability,
         reference_age,
         position,
     ))
-    resolved_previous_initial_probability = if !isnothing(previous_initial_probability)
-        _validate_probability(previous_initial_probability::Real)
-    elseif isnothing(previous_branching)
+    resolved_previous_initial_probability = if isnothing(previous_branching)
         nothing
     else
         _validate_probability(valueat(

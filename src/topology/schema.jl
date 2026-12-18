@@ -14,8 +14,6 @@ const AMAPSIM_MTG_SCALES = (
     growth_cycle=5,
     zone=6,
     phytomer=7,
-    # Legacy v0.1 input only. Canonical v0.3 scenes never emit TestSite.
-    test_site=7,
     organ=8,
 )
 
@@ -29,15 +27,11 @@ const AMAPSIM_MTG_SYMBOLS = (
     growth_cycle=:GrowthCycle,
     zone=:Zone,
     phytomer=:Phytomer,
-    # Legacy v0.1 input only. Canonical v0.3 scenes never emit TestSite.
-    test_site=:TestSite,
     internode=:Internode,
     bud=:Bud,
     leaf=:Leaf,
 )
 
-const _AMAPSIM_LEGACY_MTG_SCHEMA_VERSION = "0.1"
-const _AMAPSIM_PREVIOUS_MTG_SCHEMA_VERSION = "0.2"
 const _AMAPSIM_MTG_SCHEMA_VERSION = "0.3"
 
 function _reject_mtg_runtime_status(node, context::AbstractString)
@@ -174,7 +168,6 @@ indices must be unique within the scene; graph node IDs remain monotonic across
 all plants. When `axis_category` is supplied, its initial physiological age is
 used unless the same value is given explicitly through `physiological_age`.
 The new axis and apical bud receive only their scale-specific age attributes.
-Legacy aliases are accepted only through explicit plant-file normalization.
 """
 function add_initial_plant!(
     scene::Node;

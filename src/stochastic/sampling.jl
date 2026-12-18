@@ -414,9 +414,9 @@ end
     organ_is_active(target; state_attribute=:OrganState, active_states=(:active,))
 
 Return whether an organ should participate in current-state consumers such as
-geometry reconstruction. A target without an explicit state remains active for
-backward compatibility. Once a lifecycle state exists, only `active_states`
-are considered active.
+geometry reconstruction. Lifecycle tracking is optional. Organs and axes
+without a lifecycle state participate by default. When a state is assigned,
+only `active_states` participate.
 """
 function organ_is_active(
     target;

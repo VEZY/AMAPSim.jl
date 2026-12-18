@@ -12,18 +12,14 @@ Private, typed correspondence record for one numerical developmental test.
 
 A record is not a botanical node. It retains the scheduling provenance and
 legacy test ranks needed to explain a realized organ, a failed test, or a
-cycle-tail test after public `TestSite` nodes are removed from the canonical
-MTG. Node identifiers are the stable identifiers of the runtime MTG at the
-time of materialization; `realized_object_id` is present only when the test
-created its declared botanical product. The canonical Phytomer is that
-product's parent, so this field keeps its v0.1 meaning while exposing the
-botanical hierarchy without assuming that every product is an Internode.
+cycle-tail test. Node IDs identify the runtime MTG at materialization.
+`realized_object_id` identifies the organ created by a successful test.
+Its parent is the corresponding Phytomer.
 
 Branching decisions are intentionally not copied into this immutable record:
 delayed and traumatic scans may decide them during a later event. Their latest
 live state belongs to the realized canonical Phytomer; emitted child axes are
-the structural authority. Canonical v0.3 records leave `legacy_test_site_id`
-empty. Legacy MTG normalization does not reconstruct runtime ledger rows.
+the structural authority.
 
 The live developmental counters in `ApicalBudState` are the authority for
 scheduling, ranks, and the next event. Records are appended only after the
@@ -51,7 +47,6 @@ struct DevelopmentSiteRecord{T<:Real}
     cycle_internode_index::Int
     axis_internode_index::Int
     outcome::DevelopmentSiteOutcome
-    legacy_test_site_id::Union{Nothing,UInt64}
     realized_object_id::Union{Nothing,UInt64}
 end
 

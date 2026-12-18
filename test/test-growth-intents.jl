@@ -123,10 +123,10 @@ end
         @test small_status.development_time === one(T)
         @test small.total_demand_gC isa T
         @test small.total_demand_gC ≈ T(0.02)
-        @test small.physical_event_seconds == T[1, 2]
+        @test small.potential_event_seconds == T[1, 2]
         @test length(small.history) == 2
         @test small.history == large.history
-        @test small.physical_event_seconds == large.physical_event_seconds
+        @test small.potential_event_seconds == large.potential_event_seconds
         @test isequal(small_status.event_trace, large_status.event_trace)
         @test topology_signature(small.topology.scene) == topology_signature(large.topology.scene)
         @test rand(copy(small_status.rng), 16) == rand(copy(large_status.rng), 16)
@@ -487,7 +487,7 @@ end
     @test retained_example.total_demand_gC ≈ 0.022
     @test retained_example.demand_by_organ_gC.Internode ≈ 0.01
     @test retained_example.demand_by_organ_gC.Leaf ≈ 0.012
-    @test retained_example.physical_event_seconds == [1.0, 2.0, 2.0]
+    @test retained_example.potential_event_seconds == [1.0, 2.0, 2.0]
     @test length(model_objects(retained_example.model; scale=:Leaf)) == 2
     @test length(model_objects(retained_example.model; scale=:Internode)) == 2 # One scaffold.
 end

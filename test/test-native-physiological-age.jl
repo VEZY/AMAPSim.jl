@@ -12,7 +12,6 @@
     @test AMAPSim._validate_physiological_age_state(
         topology.scene;
         categories=(category,),
-        allow_legacy=false,
     )
 
     AMAPSim._set_meristem_current_physiological_age!(topology.bud, 6)
@@ -27,7 +26,6 @@
     @test AMAPSim._validate_physiological_age_state(
         topology.scene;
         categories=(category,),
-        allow_legacy=false,
     )
 
     mktempdir() do directory
@@ -58,7 +56,6 @@
         @test AMAPSim._validate_physiological_age_state(
             restored;
             categories=(category,),
-            allow_legacy=false,
         )
     end
 
@@ -68,7 +65,7 @@
     )
 end
 
-@testitem "Legacy physiological-age aliases remain readable but explicit" begin
+@testitem "Axes and meristems require scale-specific physiological ages" begin
     using MultiScaleTreeGraph
 
     topology = build_initial_topology(physiological_age=3)
@@ -79,17 +76,9 @@ end
     pop!(axis_attributes, :InitialPhysiologicalAge)
     pop!(bud_attributes, :CurrentPhysiologicalAge)
 
-    @test AMAPSim._axis_initial_physiological_age(topology.axis) == 3
-    @test AMAPSim._meristem_current_physiological_age(topology.bud) == 3
-    @test AMAPSim._validate_physiological_age_state(topology.scene)
-    @test_throws ArgumentError AMAPSim._axis_initial_physiological_age(
-        topology.axis;
-        allow_legacy=false,
-    )
-    @test_throws ArgumentError AMAPSim._meristem_current_physiological_age(
-        topology.bud;
-        allow_legacy=false,
-    )
+    @test_throws ArgumentError AMAPSim._axis_initial_physiological_age(topology.axis)
+    @test_throws ArgumentError AMAPSim._meristem_current_physiological_age(topology.bud)
+    @test_throws ArgumentError AMAPSim._validate_physiological_age_state(topology.scene)
 
     axis_attributes[:InitialPhysiologicalAge] = 4
     @test_throws ArgumentError AMAPSim._axis_initial_physiological_age(topology.axis)

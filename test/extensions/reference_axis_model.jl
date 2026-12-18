@@ -74,7 +74,10 @@ using AMAPSim, Test
     @test recovered.filename == "café.fpa"
     @test recovered.labels == named.labels
     @test ext._axis_project(recovered) == project
-    @test_throws ArgumentError ext._axis_read_project(replace(project, "version = 1" => "version = 2"))
+    @test occursin("version = 2", project)
+    @test isempty(read_reference_axis_project(IOBuffer(project)).product_symbols)
+    @test_throws ArgumentError ext._axis_read_project(replace(project, "version = 2" => "version = 1"))
+    @test_throws ArgumentError ext._axis_read_project(replace(project, "[product_symbols]" => "[other]"))
     @test_throws ArgumentError ext._axis_read_project("format = 'other'")
 
     trial = ext._axis_trial_parameters(changed, 7)

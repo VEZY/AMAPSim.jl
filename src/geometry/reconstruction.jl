@@ -461,7 +461,7 @@ function _clear_inactive_geometry!(scope)
 end
 
 function _bending_axis_initial_reference_age(axis)
-    value = _axis_initial_physiological_age(axis; allow_legacy=false)
+    value = _axis_initial_physiological_age(axis)
     return Float64(value) - 1.0
 end
 
@@ -1129,8 +1129,8 @@ function _bearer_deviation_runtime_scaffold_growth_unit(
 )
     for node in traverse(growth_unit, identity)
         symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || continue
-        _normalization_owner_axis(node) === bearer_axis || continue
-        _normalization_scope(
+        _mtg_owner_axis(node) === bearer_axis || continue
+        _mtg_scope(
             node,
             AMAPSIM_MTG_SYMBOLS.growth_unit,
         ) === growth_unit || continue
@@ -1208,7 +1208,7 @@ function _bearer_deviation_growth_unit_count(bearer_axis)
 end
 
 function _bearer_deviation_position_from_tip(bearer_axis, successor_source)
-    growth_unit = _normalization_scope(
+    growth_unit = _mtg_scope(
         successor_source,
         AMAPSIM_MTG_SYMBOLS.growth_unit,
     )
@@ -1790,7 +1790,7 @@ function _validated_axis_bearer_phytomer(axis)
     bearer_phytomer_id == node_id(phytomer) || throw(ArgumentError(
         "lateral axis $(node_id(axis)) BearerPhytomerID disagrees with its MTG parent",
     ))
-    bearer_axis = _normalization_owner_axis(phytomer)
+    bearer_axis = _mtg_owner_axis(phytomer)
     bearer_axis_id = get(attributes, :BearerAxisID, nothing)
     bearer_axis_id isa Integer || throw(ArgumentError(
         "lateral axis $(node_id(axis)) requires an integer BearerAxisID",

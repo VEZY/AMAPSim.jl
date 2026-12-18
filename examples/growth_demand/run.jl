@@ -148,14 +148,13 @@ function run_demo(; kwargs...)
         row.time / setup.clock.rate_per_second for row in status.event_trace
         if hasproperty(row, :organ_id) && row.organ_id !== nothing
     ]
-    physical_event_seconds = potential_event_seconds # Compatibility for the demand-only example.
     initial_demand = PlantSimEngine.outputs_(setup.demand).current_demand_gC
     total_demand_gC = sum((row.demand_gC for row in history); init=initial_demand)
     demand_by_organ_gC = NamedTuple{keys(setup.demand.organs)}(Tuple(
         sum((row.demand_gC for row in history if row.organ_symbol === symbol); init=initial_demand)
         for symbol in keys(setup.demand.organs)
     ))
-    return (; setup..., simulation, history, potential_event_seconds, physical_event_seconds, total_demand_gC,
+    return (; setup..., simulation, history, potential_event_seconds, total_demand_gC,
             demand_by_organ_gC)
 end
 

@@ -52,60 +52,24 @@ function _axis_meristem_initialization_attributes(
     return (; axis, meristem)
 end
 
-function _read_explicit_or_legacy_age(
-    attributes,
-    explicit_name::Symbol,
-    context::AbstractString;
-    allow_legacy::Bool=true,
-)
-    explicit = get(attributes, explicit_name, nothing)
+function _required_physiological_age(node, name::Symbol, context::AbstractString)
+    attributes = MultiScaleTreeGraph.node_attributes(node)
+    value = get(attributes, name, nothing)
+    (value === nothing || ismissing(value)) && throw(ArgumentError(
+        "$context is missing required $name",
+    ))
     legacy = get(attributes, :PhysiologicalAge, nothing)
-    if explicit !== nothing && !ismissing(explicit)
-        explicit = _validated_physiological_age(explicit, "$context $explicit_name")
-        if legacy !== nothing && !ismissing(legacy)
-            allow_legacy || throw(ArgumentError(
-                "$context cannot retain legacy PhysiologicalAge when $explicit_name is required",
-            ))
-            legacy = _validated_physiological_age(
-                legacy,
-                "$context legacy PhysiologicalAge",
-            )
-            explicit == legacy || throw(ArgumentError(
-                "$context has inconsistent $explicit_name=$(repr(explicit)) " *
-                "and legacy PhysiologicalAge=$(repr(legacy))",
-            ))
-        end
-        return explicit
-    end
-    allow_legacy || throw(ArgumentError(
-        "$context is missing required $explicit_name",
+    (legacy === nothing || ismissing(legacy)) || throw(ArgumentError(
+        "$context cannot retain legacy PhysiologicalAge when $name is required",
     ))
-    (legacy === nothing || ismissing(legacy)) && throw(ArgumentError(
-        "$context is missing both $explicit_name and legacy PhysiologicalAge",
-    ))
-    return _validated_physiological_age(
-        legacy,
-        "$context legacy PhysiologicalAge",
-    )
+    return _validated_physiological_age(value, "$context $name")
 end
 
-function _axis_initial_physiological_age(axis; allow_legacy::Bool=true)
-    return _read_explicit_or_legacy_age(
-        MultiScaleTreeGraph.node_attributes(axis),
-        :InitialPhysiologicalAge,
-        "axis node $(node_id(axis))";
-        allow_legacy,
-    )
-end
+_axis_initial_physiological_age(axis) =
+    _required_physiological_age(axis, :InitialPhysiologicalAge, "axis node $(node_id(axis))")
 
-function _meristem_current_physiological_age(meristem; allow_legacy::Bool=true)
-    return _read_explicit_or_legacy_age(
-        MultiScaleTreeGraph.node_attributes(meristem),
-        :CurrentPhysiologicalAge,
-        "apical-meristem node $(node_id(meristem))";
-        allow_legacy,
-    )
-end
+_meristem_current_physiological_age(meristem) =
+    _required_physiological_age(meristem, :CurrentPhysiologicalAge, "apical-meristem node $(node_id(meristem))")
 
 function _axis_category_identifier(axis)
     value = get(
@@ -134,42 +98,9 @@ function _set_meristem_current_physiological_age!(meristem, physiological_age)
     return age
 end
 
-function _normalized_axis_meristem_ages(root; allow_legacy::Bool)
-    updates = NamedTuple[]
-    for node in traverse(root, identity)
-        node_symbol = symbol(node)
-        if node_symbol == AMAPSIM_MTG_SYMBOLS.axis
-            push!(updates, (
-                node=node,
-                name=:InitialPhysiologicalAge,
-                value=_axis_initial_physiological_age(node; allow_legacy),
-            ))
-        elseif node_symbol == AMAPSIM_MTG_SYMBOLS.bud
-            push!(updates, (
-                node=node,
-                name=:CurrentPhysiologicalAge,
-                value=_meristem_current_physiological_age(node; allow_legacy),
-            ))
-        end
-    end
-    return updates
-end
-
-function _apply_normalized_axis_meristem_ages!(updates)
-    for update in updates
-        attributes = MultiScaleTreeGraph.node_attributes(update.node)
-        attributes[update.name] = update.value
-        legacy = get(attributes, :PhysiologicalAge, nothing)
-        (legacy === nothing || ismissing(legacy)) ||
-            delete!(attributes, :PhysiologicalAge)
-    end
-    return updates
-end
-
 function _validate_physiological_age_state(
     root;
     categories=nothing,
-    allow_legacy::Bool=true,
 )
     category_index = if categories === nothing
         nothing
@@ -180,7 +111,7 @@ function _validate_physiological_age_state(
     for node in traverse(root, identity)
         node_symbol = symbol(node)
         if node_symbol == AMAPSIM_MTG_SYMBOLS.axis
-            initial_age = _axis_initial_physiological_age(node; allow_legacy)
+            initial_age = _axis_initial_physiological_age(node)
             identifier = _axis_category_identifier(node)
             if category_index !== nothing
                 identifier === nothing && throw(ArgumentError(
@@ -201,7 +132,7 @@ function _validate_physiological_age_state(
                 )
             end
         elseif node_symbol == AMAPSIM_MTG_SYMBOLS.bud
-            _meristem_current_physiological_age(node; allow_legacy)
+            _meristem_current_physiological_age(node)
         elseif node_symbol == AMAPSIM_MTG_SYMBOLS.growth_unit
             attributes = MultiScaleTreeGraph.node_attributes(node)
             snapshot = get(attributes, :PhysiologicalAge, nothing)

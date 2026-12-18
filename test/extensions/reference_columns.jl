@@ -4,9 +4,9 @@
     original = ext.AxisDraft(read(path), basename(path))
     angle = only(s for s in ext.RULES if s.index == 117)
     surface = first(s for s in AMAPSim.LEGACY_AXIS_SPECS if s.kind == :surface)
-    old_project = ext._axis_project(original)
-    @test !haskey(ext.TOML.parse(old_project), "reference_columns")
-    @test isnothing(ext._axis_read_project(old_project).reference_columns)
+    project = ext._axis_project(original)
+    @test !haskey(ext.TOML.parse(project), "reference_columns")
+    @test isnothing(ext._axis_read_project(project).reference_columns)
     @test ext._visible_reference_columns(original, angle) == [115, 116, 19, 117]
     @test ext._visible_reference_columns(original, surface) == [115, 116, 19]
 
@@ -34,7 +34,7 @@
     @test ext._reference_ages(no_curves, []) == [5000]
     for indices in ([117, 117], [surface.index], [5], [10000], [true], ["115"], [115.0], 115)
         @test_throws ArgumentError ext._axis_set_columns(original, indices)
-        payload = ext.TOML.parse(old_project)
+        payload = ext.TOML.parse(project)
         payload["reference_columns"] = indices
         @test_throws ArgumentError ext._axis_read_project(sprint(io -> ext.TOML.print(io, payload)))
     end
@@ -45,7 +45,13 @@ end
     dir = joinpath(pkgdir(AMAPSim), "test", "fixtures", "native_originals")
     d = ext.AxisDraft(read(joinpath(dir, "merisier.fpa")), "merisier.fpa")
     imported = ext._axis_import_cfg(d, read(joinpath(dir, "merisier.cfg")))
-    for model in (imported, ext._axis_read_project(ext._axis_project(imported)))
+    project = ext._axis_project(imported)
+    for key in ("automatic", "qt_record")
+        payload = ext.TOML.parse(project)
+        delete!(first(payload["calibration_columns"]), key)
+        @test_throws ArgumentError ext._axis_read_project(sprint(io -> ext.TOML.print(io, payload)))
+    end
+    for model in (imported, ext._axis_read_project(project))
         columns = model.reference_columns.columns
         @test getproperty.(columns, :production) == [1,1,1,1,2,2]
         @test getproperty.(columns, :zone) == [1,1,2,2,1,2]

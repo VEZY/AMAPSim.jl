@@ -103,14 +103,6 @@ function _production_columns(p,name,zones,mechanisms,states)
     return columns
 end
 
-function _legacy_automatic_column(c, productions)
-    p,z = c["production"],c["zone"]
-    p in eachindex(productions) && z in 1:2 && !isempty(c["laws"]) || return false
-    return any(_CFG_FAMILIES) do (_,law,suffix)
-        c["title"] == "$(productions[p].name)-Z$z-$suffix" && first(c["laws"]) == String(law)
-    end
-end
-
 function _current_cfg_columns(d)
     columns = CFGColumn[]
     for (p,lp) in pairs(d.parameters.lateral_productions)

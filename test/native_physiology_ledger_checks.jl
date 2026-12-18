@@ -89,10 +89,10 @@ function check_signed_exchange_settlement()
                 state.organ_growth.revision, initial, supply, loss, zero(T),
                 zero(T), zero(T), Adapter.AllocatedOrganGrowth{T}[])
             @test_throws ArgumentError settle(state, stale_loss)
-            old_zero_loss = Adapter.OrganAllocationBatch(state.plant_id,
+            unpaid_loss = Adapter.OrganAllocationBatch(state.plant_id,
                 state.organ_growth.revision, initial, supply, zero(T), zero(T),
-                Adapter.AllocatedOrganGrowth{T}[])
-            @test_throws ArgumentError settle(state, old_zero_loss)
+                zero(T), zero(T), Adapter.AllocatedOrganGrowth{T}[])
+            @test_throws ArgumentError settle(state, unpaid_loss)
             @test isequal(ledger_snapshot(state), before)
 
             increased = Adapter._quote_growth_allocation(state, demands,
@@ -104,15 +104,14 @@ function check_signed_exchange_settlement()
             @test initial + supply ≈ result3.remaining_carbon_gC +
                 result3.paid_carbon_loss_gC + result3.spent_carbon_gC
 
-            # The old seven-argument proposal remains compatible for the
-            # construction-only case where no signed losses have been paid.
-            old_state = fresh_state(T)
-            old_quote = Adapter.OrganAllocationBatch(old_state.plant_id,
-                old_state.organ_growth.revision, initial, supply, zero(T), zero(T),
-                Adapter.AllocatedOrganGrowth{T}[])
-            old_result = settle(old_state, old_quote)
-            @test iszero(old_result.paid_carbon_loss_gC)
-            @test old_result.remaining_carbon_gC === T(3)
+            # Construction without gas exchange explicitly carries zero losses.
+            fresh = fresh_state(T)
+            quote_without_loss = Adapter.OrganAllocationBatch(fresh.plant_id,
+                fresh.organ_growth.revision, initial, supply, zero(T), zero(T),
+                zero(T), zero(T), Adapter.AllocatedOrganGrowth{T}[])
+            construction = settle(fresh, quote_without_loss)
+            @test iszero(construction.paid_carbon_loss_gC)
+            @test construction.remaining_carbon_gC === T(3)
         end
     end
 end

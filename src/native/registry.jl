@@ -200,7 +200,7 @@ end
     register_model!(registry, reference, model_type;
                     parameters=NamedTuple(), construct=nothing, extract=nothing)
 
-Register one versioned model representation. `reference` uses the stable
+Register a unique versioned representation for a model type. `reference` uses the stable
 `"Namespace.Name@version"` form. `construct` receives a validated named tuple;
 `extract` receives a model and must return parameters with the same names.
 When omitted, keyword construction and same-named properties are used.
@@ -229,11 +229,9 @@ function register_model!(
         "or AbstractAxisCategoryInitiationModel",
     ))
     for registration in values(registry.entries)
-        registration.model_type === model_type || continue
-        registration.identifier == identifier || throw(ArgumentError(
+        registration.model_type === model_type && throw(ArgumentError(
             "model type $model_type is already registered as " *
-            "$(registration.identifier); one type cannot serialize under two " *
-            "stable identifiers",
+            "$(registration.identifier)@$(registration.version)",
         ))
     end
     schema = _validated_model_parameter_schema(parameters)
@@ -299,12 +297,10 @@ function _registration_for_model(registry::ModelRegistry, model, context)
         "$context uses unregistered script-only model $(typeof(model)); call " *
         "register_model! with a stable versioned identifier before TOML export",
     ))
-    identifiers = unique(registration.identifier for registration in candidates)
-    length(identifiers) == 1 || throw(ArgumentError(
-        "$context matches several registered model identifiers $(Tuple(identifiers))",
+    length(candidates) == 1 || throw(ArgumentError(
+        "$context matches several registered model types for $(typeof(model))",
     ))
-    sort!(candidates; by=registration -> registration.version)
-    return last(candidates)
+    return only(candidates)
 end
 
 function _registered_model_parameters(registration, model, context)

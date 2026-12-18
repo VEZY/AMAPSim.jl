@@ -59,10 +59,9 @@ can supply `construct=values -> ...` and `extract=model -> (...)`. These are
 trusted Julia functions installed by the package or script that builds the
 registry; they are never read from TOML.
 
-Several versions of one identifier may be registered for loading older files.
-When the same Julia type has several registered versions, export uses the
-highest version; registering the same type under unrelated identifiers is
-rejected as ambiguous.
+Register each Julia model type once. A scene names the exact versioned
+reference used to construct the model. Export requires a single matching
+registration for each model.
 
 ## Describe the editor palette
 
@@ -129,13 +128,10 @@ plant order and application order remain meaningful and are preserved.
 
 ## Schema version 1
 
-Every document has these top-level fields:
-
-Each plant's nonnegative integer `seed` is optional on input for backward
-compatibility, defaults to zero, and is always emitted. This keeps stochastic
-instances reproducible without sharing random state between plants. Values
-above TOML's signed 64-bit integer limit use an explicit, validated `uint64`
-tag rather than executable code.
+Every plant entry requires a nonnegative integer `seed`. The writer records
+the seed even when the plant uses the default value of zero. Each plant has
+its own random state. Values above TOML's signed 64-bit limit use an explicit
+`uint64` tag.
 
 ```toml
 format = "AMAPSim.native_scene"

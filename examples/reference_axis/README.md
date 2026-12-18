@@ -204,7 +204,7 @@ ranks 11 and 6 and produces 84 segments for the respective edits.
 
 ## Keep your edits
 
-**Save project** downloads an `.axis.toml` containing the current FPA bytes,
+**Save project** downloads a version 2 `.axis.toml` containing the current FPA bytes,
 the metamorphosis settings, age labels, the selected reference-axis columns, assigned botanical roles
 and any imported organ shapes. Reopen
 this file to keep working on the same model. **Export FPA** downloads the numerical model for an AMAPSim

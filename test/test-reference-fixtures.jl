@@ -101,7 +101,6 @@ end
         "cycle_index",
         "zone_kind",
         "phytomer_id",
-        "test_site_id",
         "growth_unit_test_index",
         "realized",
         "growth_unit_ended",
@@ -109,7 +108,7 @@ end
         "axis_ended",
         "survived",
         "bud_died",
-        "internode_id",
+        "organ_id",
         "immediate_branch_count",
         "delayed_branch_count",
         "cycle_delayed_branch_count",
@@ -145,6 +144,23 @@ end
             measurement in rows
         )
         return nothing
+    end
+
+    # Compare against the immutable, hash-checked synthetic captures. All their
+    # realized products are internodes. Verify the redundant fields before
+    # projecting the recorded rows onto today's event and summary tables.
+    function fixture_tables(path)
+        expected = TOML.parsefile(path)
+        for event in expected["events"]
+            @test pop!(event, "test_site_id") in ("<nothing>", "<missing>")
+            event["organ_id"] = pop!(event, "internode_id")
+        end
+        summaries = haskey(expected, "summary") ? (expected["summary"],) : expected["summaries"]
+        for summary in summaries
+            @test pop!(summary, "test_site_count") == 0
+            @test pop!(summary, "developed_test_site_count") == 0
+        end
+        return expected
     end
 
     function normalize_event_value(field::AbstractString, value)
@@ -231,7 +247,7 @@ end
         expected_path = resolve_within(case_root, fixture["expected_file"])
         parameter_hash_before = file_sha256(parameter_path)
         expected_hash_before = file_sha256(expected_path)
-        expected = TOML.parsefile(expected_path)
+        expected = fixture_tables(expected_path)
         assert_measurement_contract(expected)
 
         @test fixture["case_name"] == case_name
@@ -284,7 +300,7 @@ end
                 # 12 and 22. Zone 21 is the empty second-cycle preformed zone.
                 by_id = Dict(row["node_id"] => row for row in expected["topology"])
                 realized_zone_ids = Set(
-                    by_id[by_id[event["internode_id"]]["parent_id"]]["parent_id"]
+                    by_id[by_id[event["organ_id"]]["parent_id"]]["parent_id"]
                     for event in expected["events"] if event["realized"]
                 )
                 @test realized_zone_ids == Set([12, 22])
@@ -332,7 +348,7 @@ end
         expected_path = resolve_within(case_root, fixture["expected_file"])
         parameter_hash_before = file_sha256(parameter_path)
         expected_hash_before = file_sha256(expected_path)
-        expected = TOML.parsefile(expected_path)
+        expected = fixture_tables(expected_path)
         assert_measurement_contract(expected)
 
         @test fixture["case_name"] == case_name
@@ -464,7 +480,7 @@ end
         expected_path = resolve_within(case_root, fixture["expected_file"])
         parameter_hash_before = file_sha256(parameter_path)
         expected_hash_before = file_sha256(expected_path)
-        expected = TOML.parsefile(expected_path)
+        expected = fixture_tables(expected_path)
         assert_measurement_contract(expected)
 
         @test fixture["case_name"] == case_name
@@ -776,13 +792,10 @@ end
     summary = only(summary_table(result))
     @test event.realized === false
     @test event.phytomer_id === nothing
-    @test event.test_site_id === nothing
-    @test event.internode_id === nothing
+    @test event.organ_id === nothing
     @test event.growth_unit_ended === true
     @test summary.phytomer_count == 0
     @test summary.developed_phytomer_count == 0
-    @test summary.test_site_count == 0
-    @test summary.developed_test_site_count == 0
     @test summary.developed_internode_count == 0
 end
 

@@ -49,18 +49,11 @@ struct OrganAllocationBatch{T<:AbstractFloat}
     rows::Vector{AllocatedOrganGrowth{T}}
 end
 
-# Preserve the original construction-only quote interface. Its zero-loss
-# proposal is rejected if a plant has already paid nonzero exchange losses.
-OrganAllocationBatch(plant_id, revision, reserve::T, supply::T, spent_before::T,
-    spent_after::T, rows::Vector{AllocatedOrganGrowth{T}}) where {T<:AbstractFloat} =
-    OrganAllocationBatch(plant_id, revision, reserve, supply, zero(T), zero(T),
-        spent_before, spent_after, rows)
-
 _empty_organ_demands(::Type{T}) where {T} = OrganDemandBatch(
     PSE.ObjectId(:_unassigned_native_growth), UInt64(0), OrganGrowthDemand{T}[])
 _empty_organ_allocations(::Type{T}, reserve) where {T} = OrganAllocationBatch(
     PSE.ObjectId(:_unassigned_native_growth), UInt64(0), T(reserve), zero(T),
-    zero(T), zero(T), AllocatedOrganGrowth{T}[])
+    zero(T), zero(T), zero(T), zero(T), AllocatedOrganGrowth{T}[])
 
 """
     FrustumGrowthDemand(; density_gDM_per_cm3,

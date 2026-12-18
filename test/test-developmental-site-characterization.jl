@@ -100,14 +100,13 @@ end
     )
     realized_events = AMAPSim.event_table(realized.model)
     @test getproperty.(realized_events, :realized) == [true, true]
-    @test all(isnothing, getproperty.(realized_events, :test_site_id))
     @test all(
         value -> !isnothing(value),
         getproperty.(realized_events, :phytomer_id),
     )
     @test all(
         value -> !isnothing(value),
-        getproperty.(realized_events, :internode_id),
+        getproperty.(realized_events, :organ_id),
     )
     for event in realized_events
         phytomer = MultiScaleTreeGraph.get_node(
@@ -116,7 +115,7 @@ end
         )
         internode = MultiScaleTreeGraph.get_node(
             realized.topology.scene,
-            event.internode_id,
+            event.organ_id,
         )
         @test symbol(phytomer) == :Phytomer
         @test parent(internode) === phytomer
@@ -160,8 +159,7 @@ end
     )
     @test failed_event.realized === false
     @test failed_event.phytomer_id === nothing
-    @test failed_event.test_site_id === nothing
-    @test failed_event.internode_id === nothing
+    @test failed_event.organ_id === nothing
     @test symbol(parent(failed_bud)) == :Zone
     @test isempty(
         DevelopmentalSiteCharacterization.nodes_with_symbol(
@@ -176,7 +174,6 @@ end
     @test failed_record.growth_unit_test_index ==
           failed_event.growth_unit_test_index
     @test failed_record.time == failed_event.time
-    @test failed_record.legacy_test_site_id === nothing
 
     failed_parameters = failed.parameters
     preformed_count = failed_parameters.axis.growth.first_cycle_preformed_test_count
@@ -203,7 +200,6 @@ end
     @test length(tail_events) == 2
     @test all(event -> event.realized === false, tail_events)
     @test all(event -> event.phytomer_id === nothing, tail_events)
-    @test all(event -> event.test_site_id === nothing, tail_events)
     @test all(event -> event.growth_unit_test_index == 1, tail_events)
     @test all(event -> event.cycle_tail_test_count == 1, tail_events)
     @test all(event -> event.cycle_tail_survival_test_count == 1, tail_events)
@@ -235,7 +231,6 @@ end
         @test tail_record.zone_id == main_record.zone_id
         @test tail_record.axis_test_index == main_record.axis_test_index + 1
         @test tail_record.realized_object_id === nothing
-        @test tail_record.legacy_test_site_id === nothing
     end
     tail_bud = only(
         DevelopmentalSiteCharacterization.nodes_with_symbol(
@@ -348,7 +343,6 @@ end
     @test getindex.(delayed_axes, :BearerAxisInternodeIndex) == [1, 2]
     @test getindex.(delayed_axes, :BearerAxisPhytomerIndex) == [1, 2]
     @test all(axis -> symbol(parent(axis)) == :Phytomer, delayed_axes)
-    @test delayed_event.test_site_id === nothing
     @test delayed_event.phytomer_id == node_id(parent(last(delayed_axes)))
 end
 

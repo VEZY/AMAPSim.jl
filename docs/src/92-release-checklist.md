@@ -15,8 +15,8 @@ Status terms on this page have narrow meanings:
 
 !!! warning "The first release is not ready yet"
     The dependency migration requires fresh acceptance against registered
-    PlantSimEngine 0.15 and PlantGeom 0.20; a compatibility entry alone does not
-    establish that validation. The current scientific evidence also lacks approved Merisier
+    PlantSimEngine 0.15 and PlantGeom 0.21. Record the resolved versions
+    and test results. The current scientific evidence also lacks approved Merisier
     ensemble criteria, completed calibration and holdout runs, and promoted
     authentic Rauh and Merisier fixtures. Do not tag or register AMAPSim while
     either boundary remains open.
@@ -57,7 +57,7 @@ it does not establish release acceptance for these environments.
 | Package | AMAPSim contract | Candidate acceptance |
 | --- | --- | --- |
 | PlantSimEngine | Direct, `0.15` | Version 0.15.0 is registered; record fresh AMAPSim test and documentation results |
-| PlantGeom | Direct, `0.20` | Complete registration and fresh AMAPSim acceptance for the compatible release |
+| PlantGeom | Direct, `0.21` | Record fresh test and documentation results with the registered version |
 | MultiScaleTreeGraph | Direct, `0.16` | Version 0.16.0 is registered; record the resolved tree hash |
 | PlantMeteo | Integration and docs, `0.9`; transitive in the core graph | Version 0.9.0 is registered; record the resolved tree hash |
 

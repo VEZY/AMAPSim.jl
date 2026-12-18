@@ -7,8 +7,8 @@ workflow runs validate the site without replacing the public version.
 
 Use the docs project in a fresh Kaimon session and work from the repository
 root. The docs project points at the local AMAPSim checkout and pins
-PlantSimEngine and PlantGeom. The static export includes the growth controls
-and the parameter filter. Running the local reference-axis workshop is optional.
+PlantSimEngine. PlantGeom 0.21 comes from General. The static export includes
+the growth controls and the parameter filter. Running the local reference-axis workshop is optional.
 
 ```julia
 import Pkg

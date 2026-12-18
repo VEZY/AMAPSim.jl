@@ -2,10 +2,10 @@
 
 julia_version = "1.12.1"
 manifest_format = "2.0"
-project_hash = "8b23e0f875afaf8ca34dcc0508424cbc5a9e514d"
+project_hash = "59e40ea9cc6a5f9b9d9a2d7ba40cf56e1f5a294d"
 
 [[deps.AMAPSim]]
-deps = ["DataStructures", "Distributions", "Interpolations", "LinearAlgebra", "MultiScaleTreeGraph", "PlantGeom", "PlantSimEngine", "Random", "SHA", "TOML", "Tables"]
+deps = ["DataStructures", "Distributions", "Interpolations", "LinearAlgebra", "MultiScaleTreeGraph", "PlantGeom", "PlantSimEngine", "Random", "SHA", "TOML", "Tables", "ZipArchives"]
 path = "../.."
 uuid = "976a412c-0a3f-5fcc-b76f-370f5516f661"
 version = "0.1.0"
@@ -13,6 +13,7 @@ version = "0.1.0"
     [deps.AMAPSim.extensions]
     AMAPSimBonitoExt = "Bonito"
     AMAPSimMakieExt = "Makie"
+    AMAPSimReferenceAxisExt = ["Bonito", "Makie"]
 
     [deps.AMAPSim.weakdeps]
     Bonito = "824d6782-a2ef-11e9-3a09-e5662e0c26f8"
@@ -670,10 +671,10 @@ weakdeps = ["REPL"]
     REPLExt = "REPL"
 
 [[deps.PlantGeom]]
-deps = ["ColorSchemes", "Colors", "CoordinateTransformations", "EzXML", "FixedPointNumbers", "GeometryBasics", "LinearAlgebra", "MultiScaleTreeGraph", "OrderedCollections", "Printf", "RecipesBase", "Rotations", "StaticArrays", "Tables", "UUIDs", "Unitful"]
-git-tree-sha1 = "b0530e2c65a9d04df263417f89a23627fc34259a"
+deps = ["ColorSchemes", "Colors", "CoordinateTransformations", "EzXML", "FixedPointNumbers", "GeometryBasics", "JSON", "LinearAlgebra", "MultiScaleTreeGraph", "OrderedCollections", "Printf", "RecipesBase", "Rotations", "StaticArrays", "Tables", "Tar", "UUIDs", "Unitful"]
+git-tree-sha1 = "d42e8b0cdafbcfbe9e7f5170214b7e957f79e948"
 uuid = "5edaa67e-25db-4eb9-bf81-05d793b2238d"
-version = "0.20.0"
+version = "0.21.0"
 
     [deps.PlantGeom.extensions]
     PlantGeomMakie = "Makie"

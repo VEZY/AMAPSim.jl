@@ -11,17 +11,18 @@ TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 Tables = "bd369af6-aec1-5ad0-b16a-f7cc5008161c"
 
 [sources]
-PlantGeom = {url = "https://github.com/VEZY/PlantGeom.jl", rev = "098f623d6d3cce341eea724cbb8af5310eea01d3"}
+# Use the PlantGeom 0.21 compatibility commit until the next ArchimedLight release.
+ArchimedLight = {url = "https://github.com/VEZY/ArchimedLight.jl.git", rev = "4fd53ca90f1456681e259ee21fd5e444ee1df256"}
 AMAPSim = {path = "../.."}
 
 [compat]
 AMAPSim = "0.1"
-ArchimedLight = "0.2"
+ArchimedLight = "0.3"
 CSV = "0.10"
 CairoMakie = "0.15"
 Dates = "1"
 MultiScaleTreeGraph = "0.16"
-PlantGeom = "0.20"
+PlantGeom = "0.21"
 SHA = "0.7"
 TOML = "1"
 Tables = "1"

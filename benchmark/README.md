@@ -10,7 +10,7 @@ julia --project=benchmark -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); P
 
 The repository declares `benchmark/` as a Julia workspace project, so recent
 Julia versions use the root workspace manifest. AMAPSim itself is the only
-local source; PlantSimEngine 0.15 and PlantGeom 0.20 resolve from General.
+local source; PlantSimEngine 0.15 and PlantGeom 0.21 resolve from General.
 Use `dev/setup.jl --core-only --benchmark` only when intentionally testing
 reviewed sibling checkouts, and retain their resolved revisions in the report.
 

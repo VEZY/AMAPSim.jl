@@ -1,5 +1,5 @@
 schema_version = 1
-recorded_at = "2026-09-21"
+recorded_at = "2026-12-18"
 
 [packages.PlantSimEngine]
 uuid = "9a576370-710b-4269-adf9-4f603a9c6423"
@@ -12,8 +12,8 @@ environment = "core"
 [packages.PlantGeom]
 uuid = "5edaa67e-25db-4eb9-bf81-05d793b2238d"
 url = "https://github.com/VEZY/PlantGeom.jl.git"
-branch = "v0.20.0"
-commit = "d5b005fa931a235bd1d55fcbe830e2e20321df26"
+branch = "v0.21.0"
+commit = "04e184e178936f36244b41945d901e230cacc9f7"
 relative_path = "PlantGeom"
 environment = "core"
 

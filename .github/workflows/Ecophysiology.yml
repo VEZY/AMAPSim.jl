@@ -31,23 +31,27 @@ concurrency:
 jobs:
   native-history:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v7
       - uses: julia-actions/setup-julia@v3
         with:
           version: "1"
       - uses: julia-actions/cache@v3
+        with:
+          delete-old-caches: false
       - name: Instantiate the pinned example environment
         run: julia --project=examples/ecophysiology -e 'using Pkg; Pkg.instantiate(; allow_autoprecomp=false)'
       - name: Record resolved environment
         run: julia --project=examples/ecophysiology dev/record_environment.jl "${{ runner.temp }}/ecophysiology-environment.txt"
       - name: Precompile the scientific dependencies
         run: julia --project=examples/ecophysiology -e 'using Pkg; Pkg.precompile()'
+      # Cold LLVM compilation can exceed five minutes on hosted runners.
+      # Bound shutdown too, as Julia may defer SIGTERM while compiling.
       - name: Check native histories, carbon balances and RNG
-        run: timeout 300s julia --project=examples/ecophysiology examples/ecophysiology/test/native_history_runtests.jl
+        run: timeout --kill-after=30s 15m julia --project=examples/ecophysiology examples/ecophysiology/test/native_history_runtests.jl
       - name: Check Rauh and Merisier FPA coupling
-        run: timeout 300s julia --project=examples/ecophysiology -e 'include("examples/ecophysiology/test/fpa_runtests.jl"); FpaCouplingValidation.run_tests()'
+        run: timeout --kill-after=30s 15m julia --project=examples/ecophysiology -e 'include("examples/ecophysiology/test/fpa_runtests.jl"); FpaCouplingValidation.run_tests()'
       - name: Archive resolved environment
         if: ${{ always() }}
         uses: actions/upload-artifact@v7

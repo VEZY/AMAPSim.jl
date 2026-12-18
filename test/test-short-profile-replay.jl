@@ -87,9 +87,17 @@ end
         @test rng.draws == 0
     end
 
+    # At zero progression the public negative-binomial sampler rejects the
+    # distribution, while historical binodecf draws once and reaches its cap.
+    zero_rng = CountingRNG()
+    @test_throws DomainError AMAPSim.sample_shifted_count(zero_rng, -1, 0.0, 0)
+    @test zero_rng.draws == 0
+    @test AMAPSim._sample_legacy_shifted_count(zero_rng, -1, 0.0, 0; policy=standard) == 5000
+    @test zero_rng.draws == 1
+
     for (args, error_type) in (((NaN,1.0,0),ArgumentError),
             ((-1,1.0,Inf),ArgumentError), ((-1,1.1,0),DomainError),
-            ((-1,0.0,0),DomainError),
+            ((-1,-0.1,0),DomainError),
             ((-1,1.0,big(typemax(Int))+1),ArgumentError))
         rng = CountingRNG()
         @test_throws error_type AMAPSim._sample_legacy_shifted_count(rng, args...; policy=standard)

@@ -25,6 +25,10 @@
         value = TOML.parsefile(PROTOCOL)
         projection = value["projection"]
         receipt = TOML.parsefile(joinpath(package_root, projection["validation_receipt_path"]))
+        # Only the synthetic mirror follows the replacement of the topology
+        # normalizer. The historical receipt must stay unchanged.
+        pins = receipt["file_sha256"]
+        pins["src/topology/validation.jl"] = pop!(pins, "src/topology/normalization.jl")
         paths = Set([relpath(PROTOCOL, package_root), value["reference"]["contract_path"],
             projection["validation_receipt_path"]])
         union!(paths, (p["path"] for p in value["tool_pins"]))
@@ -126,7 +130,8 @@ end
         rm(manifest)
 
         # The single ignored context exception cannot conceal tracked inputs.
-        for path in ("Project.toml", "test/Project.toml", "src/stochastic/sampling.jl")
+        for path in ("Project.toml", "test/Project.toml", "src/stochastic/sampling.jl",
+                     "src/topology/validation.jl")
             destination = joinpath(mirror.root, path)
             rm(destination)
             @test_throws ArgumentError Preparation.prepare_plan(mirror.protocol; root=mirror.root)
@@ -181,8 +186,10 @@ end
     for row in original["prior_observations"]["files"]
         historical_pins[row["path"]] = row["sha256"]
     end
+    removed = [path for path in keys(historical_pins) if !isfile(joinpath(pkgdir(AMAPSim), path))]
+    @test removed == ["src/topology/normalization.jl"]
     changed = [path for (path, digest) in historical_pins if
-        Preparation.file_sha256(joinpath(pkgdir(AMAPSim), path)) != digest]
+        path ∉ removed && Preparation.file_sha256(joinpath(pkgdir(AMAPSim), path)) != digest]
     @test !isempty(changed)
     @test any(path -> startswith(path, "src/"), changed)
     error = try
@@ -191,7 +198,8 @@ end
         exception
     end
     @test error isa ArgumentError
-    @test error.msg in ["SHA256 mismatch: $path" for path in changed]
+    @test error.msg in ["SHA256 mismatch: $path" for path in changed] ||
+          error.msg in ["missing pinned file: $path" for path in removed]
     mktempdir(mirror_inputs)
     @test all(Preparation.file_sha256(path) == digest for (path, digest) in original_hashes)
 end

@@ -48,8 +48,17 @@ jobs:
         with:
           save-always: false
           delete-old-caches: ${{ github.event_name != 'pull_request' }}
-      - name: Instantiate registered dependencies
-        run: julia --project=. -e 'using Pkg; Pkg.instantiate()'
+      - name: Instantiate the package with its declared PlantSimEngine source
+        # Pkg 1.10 predates [sources]. Pass the same revision explicitly.
+        run: |
+          julia --project=. -e '
+            using Pkg, TOML
+            sources = get(TOML.parsefile("Project.toml"), "sources", Dict())
+            if VERSION < v"1.11" && haskey(sources, "PlantSimEngine")
+                pse = sources["PlantSimEngine"]
+                Pkg.add(PackageSpec(url=pse["url"], rev=pse["rev"]))
+            end
+            Pkg.instantiate()'
       - uses: julia-actions/julia-buildpkg@v1
       - name: Snapshot immutable package fixtures
         run: julia --project=test test/fixture_integrity.jl snapshot "${{ runner.temp }}/amapsim-fixture-snapshot.toml"

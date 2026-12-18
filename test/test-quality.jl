@@ -46,6 +46,10 @@
     )
     app_project = TOML.parsefile(joinpath(pkgdir(AMAPSim), "app", "Project.toml"))
     docs_project = TOML.parsefile(joinpath(pkgdir(AMAPSim), "docs", "Project.toml"))
+    extension_project = TOML.parsefile(joinpath(pkgdir(AMAPSim), "test", "extensions", "Project.toml"))
+    # A standalone environment does not inherit the package's [sources].
+    @test get(extension_project["sources"], "PlantSimEngine", nothing) ==
+          get(get(project, "sources", Dict()), "PlantSimEngine", nothing)
     docs_preferences = TOML.parsefile(
         joinpath(pkgdir(AMAPSim), "docs", "LocalPreferences.toml"),
     )

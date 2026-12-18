@@ -1,0 +1,87 @@
+#plant-motion {
+  --motion-brand: #176749;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  margin: 20px 0;
+  padding: 14px 18px;
+  font: 500 14px/1.45 system-ui, sans-serif;
+  container-type: inline-size;
+}
+#plant-motion [hidden] { display: none; }
+#plant-motion .motion-head, #plant-motion .motion-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+#plant-motion .motion-head { justify-content: space-between; }
+#plant-motion select, #plant-motion button {
+  background: var(--vp-c-bg);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  padding: 0 10px;
+  height: 36px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+}
+#plant-motion select { appearance: auto; font-weight: 600; }
+#plant-motion button:hover, #plant-motion select:hover { border-color: var(--vp-c-brand-1); }
+#plant-motion :focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
+#plant-motion .viewport {
+  position: relative;
+  height: clamp(310px, 53vh, 480px);
+  margin: 10px 0;
+  background: radial-gradient(ellipse, transparent 40%, var(--paper)),
+    radial-gradient(var(--hair) .7px, transparent .8px) 0 0/16px 16px;
+}
+#plant-motion canvas, #plant-motion img {
+  display: block;
+  width: 100%;
+  /* Bonito otherwise forces an intrinsic 150px canvas height. */
+  height: 100% !important;
+  object-fit: contain;
+}
+#plant-motion canvas { cursor: grab; touch-action: none; }
+#plant-motion canvas:active { cursor: grabbing; }
+#plant-motion .camera {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 4px;
+}
+#plant-motion .camera button:nth-child(-n+2) { width: 36px; font-size: 19px; }
+#plant-motion [role=status]:not(:empty) {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  background: var(--vp-c-bg);
+  padding: 6px 12px;
+  border-radius: 8px;
+  text-align: center;
+  width: max-content;
+  max-width: 95%;
+}
+#plant-motion .motion-controls {
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+  gap: 18px;
+}
+#plant-motion .motion-controls > div { flex: 1; min-width: 0; }
+#plant-motion input { display: block; width: 100%; margin: 5px 0 0; cursor: pointer; accent-color: var(--vp-c-brand-1); }
+#plant-motion output { float: right; font: 13px/1.55 ui-monospace, monospace; }
+#plant-motion #wind-toggle { background: var(--motion-brand); color: white; width: 108px; }
+#plant-motion #wind-toggle:hover { background: #104632; }
+@container (max-width: 520px) {
+  #plant-motion .motion-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  #plant-motion #wind-toggle { width: 100%; }
+  #plant-motion .viewport { height: clamp(275px, 100cqw, 390px); }
+  #plant-motion .viewport:has(canvas:not([hidden])) { margin-bottom: 50px; }
+  #plant-motion .camera { bottom: -36px; }
+  #plant-motion .motion-head { gap: 8px; }
+}

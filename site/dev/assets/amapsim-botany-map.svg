@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 620" role="img" aria-labelledby="title desc">
+  <title id="title">From botanical state to AMAPSim architecture</title>
+  <desc id="desc">A flow diagram connects physiological-age-indexed parameters and bud state to scheduled events, private developmental tests, realized phytomeres and branches, the multiscale tree graph, PlantGeom geometry, and exported tables, MTG, and OPF files.</desc>
+  <defs>
+    <style>
+      .head{font:700 26px system-ui,-apple-system,sans-serif;fill:#172554}
+      .title{font:700 20px system-ui,-apple-system,sans-serif;fill:#1e293b}
+      .text{font:500 16px system-ui,-apple-system,sans-serif;fill:#475569}
+      .flow{fill:none;stroke:#64748b;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="1180" height="620" rx="24" fill="#f8fafc"/>
+  <text class="head" x="42" y="52">Botanical rules first; shape second</text>
+
+  <g transform="translate(40 88)">
+    <rect width="255" height="128" rx="18" fill="#fffbeb" stroke="#d97706" stroke-width="3"/>
+    <text class="title" x="20" y="34">Bud potential</text>
+    <text class="text" x="20" y="64">• physiological age / vigor</text>
+    <text class="text" x="20" y="88">• reference-axis parameters</text>
+    <text class="text" x="20" y="112">• plant-local random stream</text>
+  </g>
+  <path class="flow" d="M300 152 H354"/>
+  <g transform="translate(365 88)">
+    <rect width="205" height="128" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+    <text class="title" x="20" y="34">Bud event</text>
+    <text class="text" x="20" y="64">ordered virtual time</text>
+    <text class="text" x="20" y="88">survival + growth</text>
+    <text class="text" x="20" y="112">branching + pruning</text>
+  </g>
+  <path class="flow" d="M575 152 H629"/>
+  <g transform="translate(640 88)">
+    <rect width="240" height="128" rx="18" fill="#f0fdf4" stroke="#15803d" stroke-width="3"/>
+    <text class="title" x="20" y="34">Development record</text>
+    <text class="text" x="20" y="64">growth unit + cycle</text>
+    <text class="text" x="20" y="88">preformed / neoformed</text>
+    <text class="text" x="20" y="112">private outcomes + ranks</text>
+  </g>
+  <path class="flow" d="M885 152 H919"/>
+  <g transform="translate(930 88)">
+    <rect width="210" height="128" rx="18" fill="#fdf2f8" stroke="#be185d" stroke-width="3"/>
+    <text class="title" x="20" y="34">Realized structure</text>
+    <text class="text" x="20" y="64">phytomeres + organs</text>
+    <text class="text" x="20" y="88">lateral axes</text>
+    <text class="text" x="20" y="112">active or ended buds</text>
+  </g>
+
+  <path class="flow" d="M1040 222 V274 H590 V314"/>
+  <g transform="translate(330 318)">
+    <rect width="520" height="120" rx="18" fill="#ecfeff" stroke="#0e7490" stroke-width="3"/>
+    <text class="title" x="20" y="34">MultiScaleTreeGraph topology</text>
+    <text class="text" x="20" y="64">plant → axis → optional modular levels → phytomer → organ</text>
+    <text class="text" x="20" y="92">connections · scales · identities · attributes · provenance</text>
+  </g>
+
+  <path class="flow" d="M478 444 V479"/>
+  <path class="flow" d="M700 444 V479"/>
+  <g transform="translate(140 490)">
+    <rect width="365" height="96" rx="18" fill="#fff" stroke="#64748b" stroke-width="2.5"/>
+    <text class="title" x="20" y="34">Structural outputs</text>
+    <text class="text" x="20" y="65">tables · event traces · manifests · MTG</text>
+  </g>
+  <g transform="translate(675 490)">
+    <rect width="365" height="96" rx="18" fill="#fff" stroke="#64748b" stroke-width="2.5"/>
+    <text class="title" x="20" y="34">PlantGeom reconstruction</text>
+    <text class="text" x="20" y="65">3D frames · meshes · Makie · OPF</text>
+  </g>
+  <text class="text" x="260" y="472">usable without geometry</text>
+  <text class="text" x="716" y="463">geometry is explicit and optional</text>
+</svg>

@@ -1,0 +1,55 @@
+example = "AMAPSim yearly architecture growth coupled to daily ArchimedLight interception"
+schema_version = 1
+scope = "pedagogical synthetic coupling; not a calibrated species or weather simulation"
+video_rendered = true
+
+[artifacts."amapsim-archimedlight-year-daily.csv"]
+bytes = 27965
+sha256 = "7c7e2d4b68e088f4f8a78487ae5236262fd2083fed7940a110cfb42824f84fcc"
+
+[artifacts."amapsim-archimedlight-year-poster.png"]
+bytes = 226909
+sha256 = "d4973067414f5b32fc406491fd92459802a0ae0ff5b7a9a60b858a6bf0967b22"
+
+[artifacts."amapsim-archimedlight-year.mp4"]
+bytes = 299035
+sha256 = "5dbbdcd140fcb419351f79c3a7dd1cd31ef747ad8b8f92dfef724fb6b3d648f5"
+
+[environment]
+amapsim_version = "0.1.0"
+archimedlight_version = "0.1.3"
+driver_sha256 = "3de732ed7d49e238d4fd18f932284f0f37889db6e229a4834c34da858e4aae60"
+julia_version = "1.12.1"
+manifest_sha256 = "4109365b11d6a724f93f270ec26f7c6455c4e4a35f06f6bbdff7327ba0b464a8"
+plantgeom_version = "0.19.2"
+project_sha256 = "70384a133c9494d72f80c292fe1893a6b43136004eab2bd92f1ea71eb4be6618"
+
+[geometry]
+conversion = "AMAPSim procedural meshes materialized in centimetres, then transformed to metres"
+final_bounds_m = [-0.23352642071653384, -0.005, -3.061616997868383e-19, 0.005000000000000024, 0.005, 0.7305286402697511]
+final_surface_area_m2 = 0.03758613764447245
+
+[light]
+forcing = "synthetic daily-mean PAR"
+latitude_degrees = 43.61
+pixel_size_m = 0.005
+radiation_timestep_minutes = 360.0
+scattering = false
+toricity = false
+turtle_sectors = 8
+
+[simulation]
+amapsim_length_unit = "cm"
+archimedlight_length_unit = "m"
+day_count = 365
+development_end = 2.0
+development_start = 0.5
+end_date = "2023-12-31"
+growth_end_day = 240
+growth_start_day = 60
+parameter_path = "examples/yearly_light/input/tutorial_branching.fpa"
+parameter_sha256 = "7d76c3ea9e1ca11e3e03cff5c25fe230c97cb026c0d149f5522d7e6af826edcb"
+scene_scale = 0.01
+scene_update_dates = ["2023-01-01", "2023-04-30", "2023-06-29", "2023-08-28"]
+seed = 79
+start_date = "2023-01-01"

@@ -30,13 +30,15 @@ Switch between Skeleton, Branches and Plant, then try Wind. The stage and
 measurements should stay fixed. Without WebGL 2, the skeleton is still
 interactive. Compare B and C at stage 3 and check that four axes give six
 and nine segments. Set `ENV["AMAPSIM_CHECK_WASM"] = "true"`
-before the test include to compare the two shipped modules with 85 native
+before the test include to compare the two shipped modules with 86 native
 field trees, 600 wild cherries and 400 Rauh simulations, as in CI (Node 24). On the
 [wild cherry page](http://127.0.0.1:8000/cherry.html) compare seeds 1
 and 2 at stage 6, then return to seed 1 at stage 2 and count 25 leaves.
 On [Rauh](http://127.0.0.1:8000/rauh.html) the same two seeds at stage 2
 give five and four inflorescences. Follow the [calibration exercise](http://127.0.0.1:8000/calibrate.html)
-and check for a prediction of seven segments versus six observed.
+and check for a prediction of seven segments versus six observed. Open the
+fitted tree in 3D from the last step. F should show seven segments with
+a combined length of 9.8 cm at stage 3.
 See the [compiler and validation notes](wasm/README.md) to regenerate
 the modules and their PlantGeom drawings.
 

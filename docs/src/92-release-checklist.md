@@ -230,7 +230,7 @@ pull request and link it from the candidate evidence table.
 ## Metadata, licenses, and publication
 
 The schema-2 documentation-asset ledger governs the exact union of
-`docs/src/assets` and `docs/src/coffee-assets`: 66 files, with no unregistered
+`docs/src/assets` and `docs/src/coffee-assets`: 70 files, with no unregistered
 file permitted in either root. Every row records its SHA-256, media type,
 redistribution basis, provenance kind, and publication status. The static gate
 also rejects absolute or escaping paths and follows resolved paths to prevent a
@@ -240,6 +240,10 @@ The gallery serves one 3D plant at a time. Historical organ drawings are credite
 
 | Asset | SHA-256 | Origin and redistribution |
 | --- | --- | --- |
+| `docs/src/assets/branching/lab.css` | `f5bb295a08289ae58c67e5ef5fe9ce85cf64cf73e8d26125d88e4950d691c520` | Original styling for the interactive branching lab. MIT. |
+| `docs/src/assets/branching/lab.js` | `b9996a0de71e27e9c61cf087690ef97ed08b6a5ad6df42e5edaf14b649075ee7` | Original controls and 3D projection of simulated internodes. MIT. |
+| `docs/src/assets/branching/model.mjs` | `aa23f0c59614f0af968e83f2b21415f80ea2fdc7fb145d486f8127dee98dc05a` | Original JavaScript interface to the Julia field tree kernel. MIT. |
+| `docs/src/assets/branching/tree.wasm` | `74d240a344b14a909ad8bc0039649a6cde7a4b57442eff0b03e76cf11fc0acb8` | Compiled from docs/wasm/field_tree.jl and AMAPSim.jl using WasmTarget 0.5.3. See docs/wasm/README.md. MIT. |
 | `docs/src/assets/motion/CheryTree.js` | `73ff5ad9cd72c78e47fbd760c6308a04112b7274a767e3f1fb1fab8ab8279ba1` | Final stage exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). |
 | `docs/src/assets/motion/Coco.js` | `2c891d300399b1413474f0a17637bbdb110d1a54b8e23d645503d98e8b6d958d` | Final stage exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). |
 | `docs/src/assets/motion/coffee.js` | `c2d3584f249c0a7ba73c332e8e7b679a869ac5510b48b1c9230d6581ef601294` | Final stage exported by docs/plant_motion.jl. Sampled coffee blades from the teaching model. Included under the repository MIT license. |

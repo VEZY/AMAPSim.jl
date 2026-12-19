@@ -1,5 +1,9 @@
 # 2. Build the axes one order at a time
 
+[Try these four plants in the branching lab](branching-lab.md).
+Change the stage and branching rules in your browser, then download
+the corresponding files below to explore the full model.
+
 Use the [local workshop](first-plant.md) with **Julia architecture
 (PlantSimEngine)**, seed **1**, stages **0–3** and **Skeleton**. The four
 small FPA files below are editable checkpoints. Open each through

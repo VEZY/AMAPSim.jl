@@ -714,3 +714,43 @@ provenance_kind = "script"
 publication_status = "published"
 provenance = "Original controls and WebGL rendering for the AMAPSim gallery."
 redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/branching/lab.css"
+sha256 = "f5bb295a08289ae58c67e5ef5fe9ce85cf64cf73e8d26125d88e4950d691c520"
+media_type = "text/css"
+license = "MIT"
+provenance_kind = "stylesheet"
+publication_status = "reviewed"
+provenance = "Original styling for the interactive branching lab."
+redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/branching/lab.js"
+sha256 = "b9996a0de71e27e9c61cf087690ef97ed08b6a5ad6df42e5edaf14b649075ee7"
+media_type = "text/javascript"
+license = "MIT"
+provenance_kind = "script"
+publication_status = "reviewed"
+provenance = "Original controls and 3D projection of simulated internodes."
+redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/branching/model.mjs"
+sha256 = "aa23f0c59614f0af968e83f2b21415f80ea2fdc7fb145d486f8127dee98dc05a"
+media_type = "text/javascript"
+license = "MIT"
+provenance_kind = "script"
+publication_status = "reviewed"
+provenance = "Original JavaScript interface to the Julia field tree kernel."
+redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/branching/tree.wasm"
+sha256 = "74d240a344b14a909ad8bc0039649a6cde7a4b57442eff0b03e76cf11fc0acb8"
+media_type = "application/wasm"
+license = "MIT"
+provenance_kind = "compiled_model"
+publication_status = "reviewed"
+provenance = "Compiled from docs/wasm/field_tree.jl and AMAPSim.jl using WasmTarget 0.5.3. See docs/wasm/README.md."
+redistribution = "Included under the repository MIT license."

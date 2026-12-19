@@ -15,7 +15,8 @@ Geometry gives the shoot a direction and the organs their dimensions.
 PlantSimEngine can then connect processes such as growth and
 [light interception](58-yearly-light-coupling.md).
 
-**New to AMAPSim?** [Grow a merisier and edit a first axis](first-plant.md).
+**New to AMAPSim?** [Grow a branching plant in your browser](branching-lab.md)
+or [grow a merisier and edit a first axis in Julia](first-plant.md).
 If you already use Julia, the [native API quickstart](12-native-quickstart.md)
 shows how to combine different plant templates in one scene.
 

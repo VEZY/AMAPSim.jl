@@ -619,8 +619,8 @@ function check_documentation_asset_ledger(docs_root=@__DIR__)
         "Documentation asset roots must be exactly src/assets and src/coffee-assets",
     )
     rows = get(ledger, "assets", nothing)
-    rows isa Vector && length(rows) == 66 || error(
-        "Documentation asset ledger must contain exactly 66 assets",
+    rows isa Vector && length(rows) == 70 || error(
+        "Documentation asset ledger must contain exactly 70 assets",
     )
 
     resolved_roots = Dict{String,String}()
@@ -819,6 +819,16 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
     for field in AMAPSim.Modeling.legacy_parameter_schema()
         occursin(string(field.legacy_name), catalogue) || error("Missing $(field.name)")
     end
+    lab = read(joinpath(build_dir, "branching-lab.html"), String)
+    for field in ("id=\"branching-lab\"", "assets/branching/lab.js", "assets/branching/lab.css")
+        occursin(field, lab) || error("Missing branching lab element: $field")
+    end
+    for name in ("lab.js", "lab.css", "model.mjs", "tree.wasm")
+        asset = joinpath("assets", "branching", name)
+        read(joinpath(build_dir, asset)) == read(joinpath(@__DIR__, "src", asset)) ||
+            error("Altered branching lab asset: $asset")
+    end
+
     gallery = read(joinpath(build_dir, "gallery.html"), String)
     for field in ("plant-motion", "stem-bend", "leaf-bend", "wind-toggle", "assets/motion/viewer.js")
         occursin(field, gallery) || error("Missing 3D gallery control or script: $field")

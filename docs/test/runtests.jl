@@ -5,6 +5,19 @@ import JSON
 const DOCS_ROOT = normpath(joinpath(@__DIR__, ".."))
 include(joinpath(DOCS_ROOT, "make.jl"))
 
+if get(ENV, "AMAPSIM_CHECK_WASM", "") == "true"
+    include(joinpath(DOCS_ROOT, "wasm", "reference.jl"))
+    @testset "Browser field trees match native AMAPSim" begin
+        mktempdir() do directory
+            reference = joinpath(directory, "reference.json")
+            @test BranchingReference.generate(reference) == 85
+            binary = joinpath(DOCS_ROOT, "build", "assets", "branching", "tree.wasm")
+            check = joinpath(DOCS_ROOT, "wasm", "check.mjs")
+            @test success(`node $check $binary $reference`)
+        end
+    end
+end
+
 @testset "Bonito documentation static export" begin
     home_path = joinpath(DOCS_ROOT, "build", "index.html")
     @test isfile(home_path)

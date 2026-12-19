@@ -2,7 +2,7 @@
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { measure, readSheet } from "../src/assets/branching/calibration.mjs";
-import { initialize } from "../src/assets/branching/model.mjs";
+import { fittedTree, initialize } from "../src/assets/branching/model.mjs";
 import { unpack, surfaces } from "../src/assets/branching/geometry.mjs";
 
 const source = process.argv[2] || new URL("../src/assets/branching/tree.wasm", import.meta.url);
@@ -28,6 +28,8 @@ const exercise = (stage,order,timing) => measure(simulate(stage,order,timing,fit
 assert.deepEqual([1,2,3].map(s=>exercise(s,1,0).laterals),[0,1,2]);
 assert.deepEqual([1,2,3].map(s=>exercise(s,1,1).laterals),[1,2,3]);
 const prediction = exercise(3,2,0);
+assert.deepEqual(fittedTree, [3,2,0,Number(fit.length.toFixed(1)),fit.angle,180,10000]);
+assert.deepEqual(measure(simulate(...fittedTree)), prediction);
 assert.ok(Math.abs(prediction.leader - fit.leader) < 1e-6);
 assert.ok(Math.abs(prediction.leader - held.leader_cm - .2) < 1e-6);
 assert.equal(prediction.secondaries, fit.secondaries);
@@ -138,7 +140,8 @@ function check(test) {
 
 if (process.argv[3]) {
   const references = JSON.parse(await readFile(process.argv[3], "utf8"));
-  assert.equal(references.length, 85);
+  assert.equal(references.length, 86);
+  assert.deepEqual(references.find(test => test.name === "fitted").input, fittedTree);
   let largest = 0, segments = 0;
   for (const test of references) {
     try {

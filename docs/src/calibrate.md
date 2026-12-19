@@ -43,6 +43,7 @@ at a time or choose **Use estimate** to follow the worked solution.
         <fieldset hidden>
           <legend>Check a new plant</legend>
           Compare the prediction with plant D. The orange segment shows where the tree differs.
+          <a href="branching-lab.html?example=fit#branching-lab">Explore the fitted tree in 3D</a>
         </fieldset>
         <div aria-live="polite" aria-atomic="true">
           <div id="fit-metric"></div>

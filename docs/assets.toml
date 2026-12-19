@@ -727,7 +727,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/branching/lab.js"
-sha256 = "2f93a68de47cd6a1d66796389e61b5a51c2e27e62047c2a4a03d04d7b22d78fd"
+sha256 = "6ce14be7575ca3d50433cab5a889000b011ad6846a2516c2dfa0109e2316920b"
 media_type = "text/javascript"
 license = "MIT"
 provenance_kind = "script"
@@ -737,7 +737,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/branching/model.mjs"
-sha256 = "4f78268520ad9bf1b364f0471b515bf425c3c8f637ad01c92eef0e52751dff01"
+sha256 = "a8b401102b8735cfd9dc7b2105b6b8b9b22c80e0e8927a4357ecb80b16b923bf"
 media_type = "text/javascript"
 license = "MIT"
 provenance_kind = "script"

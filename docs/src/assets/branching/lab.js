@@ -238,10 +238,13 @@ function start(simulate) {
     } else reportFieldTree(values);
     updateSurfaces();
   }
-  function apply(name = historical ? null : "E") {
+  if (!historical) examples.F = species.fittedTree;
+  const fromGuide = new URLSearchParams(location.search).get("example") === "fit";
+  const opening = historical ? null : fromGuide ? "F" : "E";
+  function apply(name = opening) {
     stop();
     wind = false;
-    view = !name || name === "E" ? "plant" : "skeleton";
+    view = !name || name === "E" ? "plant" : name === "F" ? "wood" : "skeleton";
     if (!historical) field("example").value = name;
     const defaults = name ? examples[name] : initialControls;
     controls.forEach((input, i) => { input.value = defaults[i]; });

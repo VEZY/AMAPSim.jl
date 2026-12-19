@@ -851,7 +851,8 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
             error("Altered historical plant asset: $asset")
     end
     tutorial = read(joinpath(build_dir,"calibrate.html"),String)
-    for field in ("calibration.mjs", "calibration.csv", "tree-fitted.fpa", "calibration-lab")
+    for field in ("calibration.mjs", "calibration.csv", "tree-fitted.fpa", "calibration-lab",
+                  "branching-lab.html?example=fit#branching-lab")
         occursin(field,tutorial) || error("Missing calibration exercise element: $field")
     end
 

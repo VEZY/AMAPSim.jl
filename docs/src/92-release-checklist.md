@@ -255,8 +255,8 @@ The gallery serves one 3D plant at a time. Historical organ drawings are credite
 | `docs/src/assets/branching/geometry.mjs` | `ae48844fd6a867159b3d4a17ea4654eece25cd72bec74dafc8ccd9f55b729d42` | Local placement of PlantGeom organ templates on the simulated field tree. MIT. |
 | `docs/src/assets/motion/surface.js` | `eb95d2674bb5d3bb949c0857dd602462c96c785dd7034fca2fd4a6a62b069e62` | Shared WebGL renderer for the AMAPSim gallery and branching lab. MIT. |
 | `docs/src/assets/branching/lab.css` | `68b365998af9e812ab9728b15868825d42de62d59ceab44fa015e6561da3a54d` | Original styling for the interactive branching lab. MIT. |
-| `docs/src/assets/branching/lab.js` | `2f93a68de47cd6a1d66796389e61b5a51c2e27e62047c2a4a03d04d7b22d78fd` | Original controls and 3D projection of simulated internodes. MIT. |
-| `docs/src/assets/branching/model.mjs` | `4f78268520ad9bf1b364f0471b515bf425c3c8f637ad01c92eef0e52751dff01` | Original JavaScript interface to the Julia field tree kernel. MIT. |
+| `docs/src/assets/branching/lab.js` | `6ce14be7575ca3d50433cab5a889000b011ad6846a2516c2dfa0109e2316920b` | Original controls and 3D projection of simulated internodes. MIT. |
+| `docs/src/assets/branching/model.mjs` | `a8b401102b8735cfd9dc7b2105b6b8b9b22c80e0e8927a4357ecb80b16b923bf` | Original JavaScript interface to the Julia field tree kernel. MIT. |
 | `docs/src/assets/branching/tree.wasm` | `11ddd14cd013eaab5af24995e0a599efb507ab250ef1bfab9c405998a9b1989b` | Compiled from docs/wasm/field_tree.jl and AMAPSim.jl using WasmTarget 0.5.3. See docs/wasm/README.md. MIT. |
 | `docs/src/assets/motion/CheryTree.js` | `73ff5ad9cd72c78e47fbd760c6308a04112b7274a767e3f1fb1fab8ab8279ba1` | Final stage exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). |
 | `docs/src/assets/motion/Coco.js` | `2c891d300399b1413474f0a17637bbdb110d1a54b8e23d645503d98e8b6d958d` | Final stage exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). |

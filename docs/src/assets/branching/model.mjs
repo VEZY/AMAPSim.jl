@@ -1,3 +1,6 @@
+// The tutorial checkpoint. Verified against both the calibration CSV and tree-fitted.fpa.
+export const fittedTree = [3, 2, 0, 1.4, 48, 180, 10000];
+
 // The only browser boundary to the Julia kernel. The same adapter runs in Node.
 export async function initialize(bytes) {
   const module = await WebAssembly.compile(bytes);

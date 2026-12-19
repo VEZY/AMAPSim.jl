@@ -24,7 +24,11 @@ function reference(stage, order, immediate, length_cm, angle, divergence, young)
         geometry.initial_organ_insertion_angle.values[2] = angle * AMAPSim.LEGACY_DEGREE_TO_RADIAN
     end
     young == 10000 || (geometry.young_modulus.values[1] = young)
-    tree = generate_plant(p; stage, seed=1, outputs=:none)
+    return snapshot(p, name, (stage, order, immediate, length_cm, angle, divergence, young))
+end
+
+function snapshot(p, name, input)
+    tree = generate_plant(p; stage=first(input), seed=1, outputs=:none)
     build_geometry!(tree)
     nodes = snapshot_table(tree; attributes=(:Order, :BirthTime, :BearerAxisID, :BearerAxisInternodeIndex))
     axes = [(; id=r.node_id, parent=something(r.attr_BearerAxisID, 0),
@@ -34,7 +38,7 @@ function reference(stage, order, immediate, length_cm, angle, divergence, young)
                  base=(r.base_x, r.base_y, r.base_z), tip=(r.tip_x, r.tip_y, r.tip_z),
                  bottom=r.base_width, top=r.top_width)
                 for r in geometry_table(tree)]
-    return (; input=(stage, order, immediate, length_cm, angle, divergence, young), name, axes, segments)
+    return (; input, name, axes, segments)
 end
 
 function generate(path)
@@ -48,6 +52,9 @@ function generate(path)
             push!(cases, reference(stage, order, immediate, edits...))
         end
     end
+    # Exercise the actual download without overriding any of its settings.
+    fitted = AMAPSim.read_parameters(joinpath(ASSETS, "tree-fitted.fpa"))
+    push!(cases, snapshot(fitted, "fitted", (3, 2, 0, 1.4, 48., 180., 10000.)))
     open(io -> JSON.json(io, cases), path, "w")
     return length(cases)
 end

@@ -17,6 +17,7 @@ Drag to turn the tree.
         <option value="C">C · Immediate</option>
         <option value="D">D · Third level</option>
         <option value="E" selected>E · Leafy tree</option>
+        <option value="F">F · Fitted tree</option>
         <option value="custom" hidden>Custom tree</option>
       </select>
       <div id="tree-modes" role="group" aria-label="Representation">
@@ -112,12 +113,17 @@ Try the [four workshop examples](axes.md) at stage 3.
   set branching to *Immediate*. The limit on consecutive immediate
   branching keeps the new order-2 axes from elongating.
 
+**F · Fitted tree** reopens the [guided calibration](calibrate.md) at
+stage 3. Turn the seven segments in **Branches**. The leader measures
+4.2 cm and the total length of all shoots is 9.8 cm. Switch to **Plant**
+to add illustrative foliage.
+
 ## Give the shoots shape
 
 Choose **Plant** on any example. Each internode carries a blade at its tip.
 The second node on each lateral bears a flower. When the next internode
 appears, a berry takes its place. These are illustrative rules for the
-viewer. The four workshop files describe shoots only.
+viewer. The workshop files describe shoots only.
 
 Under **Adjust the tree**, change **Divergence** to turn successive
 insertions around their parent. **Leaf angle** opens a blade away from

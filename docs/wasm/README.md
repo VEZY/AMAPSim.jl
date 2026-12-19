@@ -103,8 +103,9 @@ decimal places.
 
 [Branching lab](../src/branching-lab.md) runs a small Julia simulation whenever
 the stage or a growth parameter changes. The guide ships `src/assets/branching/tree.wasm` relative to
-the docs directory. The browser needs JavaScript and WebAssembly GC. Only
-this page requests the module. The four static diagrams remain available on
+the docs directory. The browser needs JavaScript and WebAssembly GC.
+The branching lab and the calibration exercise share this module. The
+four static diagrams remain available on
 [Build the axes](../src/axes.md) if loading fails.
 
 ### Scope
@@ -172,10 +173,10 @@ workshop file and runs `generate_plant`, `snapshot_table`, `build_geometry!`
 and `geometry_table` independently of the browser kernel. Node runs the
 shipped bytecode through the same interface as the page. It checks topology,
 rank, unextended axes, birth time (absolute tolerance 1e-12), diameters
-(1e-6 cm) and endpoints (1e-5 cm) in 85 cases. At the first segment of
+(1e-6 cm) and endpoints (1e-5 cm) in 86 cases. At the first segment of
 each lateral, the native radial offset checks the insertion direction.
-These cases cover the four unedited files, the
-extra immediate order, stages 0–8 and combined edits to geometry.
+These cases cover the four original files, the fitted tree downloaded
+from the tutorial, the extra immediate order, stages 0–8 and combined edits to geometry.
 
 ### Rebuild after a model change
 

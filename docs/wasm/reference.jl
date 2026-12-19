@@ -44,10 +44,10 @@ end
 function generate(path)
     cases = []
     for (order, immediate) in ((0,0), (1,0), (1,1), (2,0), (2,1))
-        for stage in 0:8
+        for stage in 0:12
             push!(cases, reference(stage, order, immediate, 1.0, 60., 180., 10000.))
         end
-        for stage in (3, 8), edits in ((0.5, 20., 90., 100.), (2., 80., 180., 10000.),
+        for stage in (3, 8, 12), edits in ((0.5, 20., 90., 100.), (2., 80., 180., 10000.),
                                       (1.3, 43., 137.5, 500.), (1., 60., 120., 100.))
             push!(cases, reference(stage, order, immediate, edits...))
         end

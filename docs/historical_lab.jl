@@ -1,5 +1,5 @@
 # One set of controls for the reviewed historical profiles.
-function historical_lab(species, label, last_stage; show_flowers=false)
+function historical_lab(species, label, opening, limit; show_flowers=false)
     flowers = show_flowers ? """<span><b id="tree-flowers"></b> flowers</span>""" : ""
     settings = species == "rauh" ? """
     <div class="rauh-settings" role="group" aria-label="Rauh growth and geometry">
@@ -47,8 +47,9 @@ function historical_lab(species, label, last_stage; show_flowers=false)
     </div>
     <div class="tree-play">
       <button id="tree-run">Grow</button>
-      <input id="tree-stage" type="range" min="1" max="$last_stage" value="$last_stage">
       <label for="tree-stage">Stage <output for="tree-stage"></output></label>
+      <input id="tree-stage" type="range" min="1" max="$limit" value="$opening">
+      <label>Max <select id="tree-max" aria-label="Maximum stage"></select></label>
     </div>
     <div class="tree-summary">
       <div id="tree-counts" aria-live="polite" aria-atomic="true">
@@ -63,6 +64,7 @@ function historical_lab(species, label, last_stage; show_flowers=false)
   </div>
 </section>
 <script src="assets/motion/surface.js"></script>
+<script src="assets/motion/timeline.js"></script>
 <script type="module" src="assets/branching/lab.js"></script>
 """)
 end

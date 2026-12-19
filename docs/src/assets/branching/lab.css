@@ -15,7 +15,7 @@
   --third: #ffae67;
   --bud: #deeddb;
 }
-#branching-lab [hidden] { display: none; }
+#branching-lab [hidden] { display: none !important; }
 #tree-controls { border: 1px solid var(--hair); border-radius: 14px; overflow: hidden; }
 #branching-lab button, #branching-lab select, #branching-lab input {
   font: inherit;
@@ -103,9 +103,15 @@
   #tree-modes { order: 1; width: 100%; }
   #tree-modes button { flex: 1; }
   .tree-legend { font-size: 11px; gap: 9px; }
-  .tree-play { padding: 10px; }
+  .tree-play { padding: 10px; gap: 7px; font-size: 13px; }
+  #branching-lab #tree-run { min-width: 62px; }
+  #branching-lab #tree-max { padding: 7px 4px; }
   #tree-counts b { display: block; font-size: 14px; margin: 0; }
   .tree-summary { font-size: 12px; padding: 0 10px 10px; gap: 4px; }
   #tree-counts { gap: 10px; }
   .rauh-settings { gap: 2px 16px; padding: 12px 10px; }
+}
+@container (max-width: 310px) {
+  .tree-play { flex-wrap: wrap; }
+  .tree-play input { order: 1; flex-basis: 100%; }
 }

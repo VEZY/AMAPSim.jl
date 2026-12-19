@@ -607,97 +607,97 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/motion/CheryTree.js"
-sha256 = "73ff5ad9cd72c78e47fbd760c6308a04112b7274a767e3f1fb1fab8ab8279ba1"
+sha256 = "722d01dfe0e0150a01446035ff5dada86797a47acb8ba75b65687ed458647b2e"
 media_type = "text/javascript"
 license = "CC-BY-4.0"
 provenance_kind = "organ_meshes"
 publication_status = "published"
-provenance = "Final stage exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD)."
+provenance = "Stages 1–6 exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD)."
 redistribution = "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
 
 [[assets]]
 path = "src/assets/motion/Coco.js"
-sha256 = "2c891d300399b1413474f0a17637bbdb110d1a54b8e23d645503d98e8b6d958d"
+sha256 = "8c05f6c0a15c11407bb5cf4e748409f64e6cf11835d8a3857c717846d5b8a09d"
 media_type = "text/javascript"
 license = "CC-BY-4.0"
 provenance_kind = "organ_meshes"
 publication_status = "published"
-provenance = "Final stage exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD)."
+provenance = "Stages 1–4 exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD)."
 redistribution = "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
 
 [[assets]]
 path = "src/assets/motion/coffee.js"
-sha256 = "c2d3584f249c0a7ba73c332e8e7b679a869ac5510b48b1c9230d6581ef601294"
+sha256 = "245d1c2efef04d8525cf1aca0cd8c28306a44759a196593ec89a8d45d0d03160"
 media_type = "text/javascript"
 license = "MIT"
 provenance_kind = "simulation"
 publication_status = "published"
-provenance = "Final stage exported by docs/plant_motion.jl. Sampled coffee blades from the teaching model."
+provenance = "Stages 1–6 exported by docs/plant_motion.jl. Sampled coffee blades from the teaching model."
 redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/motion/eucapf2.js"
-sha256 = "f3a7806b1a74c2aa36da640af5925b76195aafbfd53215ee2386f2d5793c4337"
+sha256 = "582004e53d85fb6380582cce4cebb65086c8b7f66cc3bf276ba4b40f161ab94d"
 media_type = "text/javascript"
 license = "MIT"
 provenance_kind = "simulation"
 publication_status = "published"
-provenance = "Final stage exported by docs/plant_motion.jl. Generic PlantGeom broadleaves."
+provenance = "Stages 1–40 exported by docs/plant_motion.jl. Generic PlantGeom broadleaves."
 redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/motion/fagus.js"
-sha256 = "987e0b8bba26054fe4ddab393e9630bd96f1f822a577def13452bbfdd8c575f5"
+sha256 = "0b6cceec03d5c8f52ebc3d0f80ec38d5b35a337c3e8b025237c002b2cefcd6fb"
 media_type = "text/javascript"
 license = "CC-BY-4.0"
 provenance_kind = "organ_meshes"
 publication_status = "published"
-provenance = "Final stage exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD)."
+provenance = "Stages 1–10 exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD)."
 redistribution = "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
 
 [[assets]]
 path = "src/assets/motion/merisier.js"
-sha256 = "659ffd09c83be80b9f13c4718ce486d3c43500637723f7c83ffe31f04e9253cb"
+sha256 = "e2f0b6b866ea127a853ecb2ff73dde1f90d6765d89f83355c68c158bf37250b9"
 media_type = "text/javascript"
 license = "CC-BY-4.0"
 provenance_kind = "organ_meshes"
 publication_status = "published"
-provenance = "Final stage exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD)."
+provenance = "Offline stage 6 exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD)."
 redistribution = "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
 
 [[assets]]
 path = "src/assets/motion/pinmar.js"
-sha256 = "bb4f337c5ec035f20ed272f6c04c9a7fc71fe1df5858b2ff1f99d3a6902741f0"
+sha256 = "7fd946ffcc3fdb51ef952979d7904d91106121da6dc7cf638467c5dc2d667504"
 media_type = "text/javascript"
 license = "CC-BY-4.0"
 provenance_kind = "organ_meshes"
 publication_status = "published"
-provenance = "Final stage exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD)."
+provenance = "Stages 1–4 exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD)."
 redistribution = "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
 
 [[assets]]
 path = "src/assets/motion/pinoir.js"
-sha256 = "4521c5dcc5e46ddf00b38e4ffbc96a747e5301e88e7bcb30e2711375e0266576"
+sha256 = "51280f275d1f1bb4b92137e57e8bd7f61e8e1609d6fdff1918085ae23993042a"
 media_type = "text/javascript"
 license = "CC-BY-4.0"
 provenance_kind = "organ_meshes"
 publication_status = "published"
-provenance = "Final stage exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD)."
+provenance = "Stages 1–8 exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD)."
 redistribution = "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
 
 [[assets]]
 path = "src/assets/motion/rauh.js"
-sha256 = "099738085ab65e85bf4c59c24a4880f99f808e2e2b32f1e9c5b03539713169c0"
+sha256 = "760c03d024f7f718cc68d620069c7afefc60709a242a9f0cb05f2563bb231f7f"
 media_type = "text/javascript"
 license = "CC-BY-4.0"
 provenance_kind = "organ_meshes"
 publication_status = "published"
-provenance = "Final stage exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD)."
+provenance = "Offline stage 4 exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD)."
 redistribution = "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
 
 [[assets]]
 path = "src/assets/motion/viewer.css"
-sha256 = "f40f0389d9b6178eed425005710bec4814600c6e3fb327e122f64e1bce79fcc2"
+sha256 = "f041e78cdca22b7afab61aa724d9369270c26d50012a5a5aa1dfca1ec97d1371"
 media_type = "text/css"
 license = "MIT"
 provenance_kind = "stylesheet"
@@ -707,7 +707,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/motion/viewer.js"
-sha256 = "b0974e67afa468fe70c97a65536921b71984ce5c650818692427f46ac9db7599"
+sha256 = "bc26eb99f9be43570eab8f6815cbafd14f4c58795b2038433bb1e24b142b7837"
 media_type = "text/javascript"
 license = "MIT"
 provenance_kind = "script"
@@ -717,7 +717,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/branching/lab.css"
-sha256 = "d4e044c84adece485a7724ae7ab778a60503d57f0bed13cc586777623aa89a28"
+sha256 = "f4e0875a33d6396cde934dde1c4cdbc7cac7955b950f91971d51b3fa34f27f94"
 media_type = "text/css"
 license = "MIT"
 provenance_kind = "stylesheet"
@@ -727,7 +727,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/branching/lab.js"
-sha256 = "d196601a8ea4d432fad7a4af860e3ee3bd5112de6da6969c8084c0d00e8d1c03"
+sha256 = "25632e82f00a13088018ff9f134df8ac581b7f06c6b308685b5f7d792c7213cd"
 media_type = "text/javascript"
 license = "MIT"
 provenance_kind = "script"
@@ -737,7 +737,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/branching/model.mjs"
-sha256 = "a8b401102b8735cfd9dc7b2105b6b8b9b22c80e0e8927a4357ecb80b16b923bf"
+sha256 = "2743d6718c243e79c1b6269824ce0886438d676b125ab6d4f0633561b09d92ae"
 media_type = "text/javascript"
 license = "MIT"
 provenance_kind = "script"
@@ -747,7 +747,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/branching/tree.wasm"
-sha256 = "11ddd14cd013eaab5af24995e0a599efb507ab250ef1bfab9c405998a9b1989b"
+sha256 = "c60b1876eef1ad1f6047f3e1ba5633e8dd394b38f5c625452dcc61816900ea75"
 media_type = "application/wasm"
 license = "MIT"
 provenance_kind = "compiled_model"
@@ -763,6 +763,16 @@ license = "MIT"
 provenance_kind = "script"
 publication_status = "reviewed"
 provenance = "Shared WebGL renderer for the AMAPSim gallery and branching lab."
+redistribution = "Included under the MIT license."
+
+[[assets]]
+path = "src/assets/motion/timeline.js"
+sha256 = "ad149c9a99fb3e0a88c4c9d1f349dc64b0f8fc20549de24932c7e1a2e2860b88"
+media_type = "text/javascript"
+license = "MIT"
+provenance_kind = "script"
+publication_status = "reviewed"
+provenance = "Shared stage limits and playback controls for the AMAPSim gallery and branching lab."
 redistribution = "Included under the MIT license."
 
 [[assets]]
@@ -787,7 +797,7 @@ redistribution = "Included under the MIT license."
 
 [[assets]]
 path = "src/assets/historical/growth.wasm"
-sha256 = "c6b407f6ee4468ffe860ab7af25f256ecb91578024b3bdb605a801c7586d0a95"
+sha256 = "02d7a797e78de4d49ec4caa16c2ea397603ea21863591e8470eea24ceae3306d"
 media_type = "application/wasm"
 license = "GPL-3.0-or-later"
 provenance_kind = "compiled_model"
@@ -797,7 +807,7 @@ redistribution = "GNU GPL v3 or later. Sources and build instructions in docs/wa
 
 [[assets]]
 path = "src/assets/historical/merisier.json"
-sha256 = "9b48d9f72b1f2540354044ca81c0b4a4b53df81721f5461054adc754d87fe024"
+sha256 = "bc9c41d2534f7e85e59c69860e42ba87a9ded31973a92e9127c5cea1d2ea2e0c"
 media_type = "application/json"
 license = "MIT"
 provenance_kind = "model_laws"
@@ -807,7 +817,7 @@ redistribution = "Generated model table. Original AMAPSim file credited in test/
 
 [[assets]]
 path = "src/assets/historical/rauh.json"
-sha256 = "efb77139fc53e108711bde5c8526f4bc3c21ed7b64f5474f9a1df5669b42f718"
+sha256 = "3d2c81be07694af92b3988bfecd2ba43a5eb82122be6adf0d8d1d1f42fbcf726"
 media_type = "application/json"
 license = "MIT"
 provenance_kind = "model_laws"
@@ -817,7 +827,7 @@ redistribution = "Generated model table. Original AMAPSim file credited in test/
 
 [[assets]]
 path = "src/assets/historical/model.mjs"
-sha256 = "272584cd3eee9c1c2a505a85cbe7725ae594fc3c0462f1cee199d579312de142"
+sha256 = "e01bb9a7fde80590e4da0bc94f4037f6ce659ba73f84be385cdbc7461f784bc9"
 media_type = "text/javascript"
 license = "MIT"
 provenance_kind = "script"

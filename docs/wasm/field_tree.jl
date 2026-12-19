@@ -18,7 +18,7 @@ const IMMEDIATE_LIMIT = A.valueat(BASE.axis.topology.maximum_immediate_branching
 const DIAMETER = A.valueat(BASE.axis.geometry.initial_organ_diameter, 0)
 const RAD = A.LEGACY_DEGREE_TO_RADIAN
 
-const MAX_STAGE = 8
+const MAX_STAGE = 12
 # At most one child per segment. An immediate child can start in the
 # same growth unit. Its own children are inhibited in these files.
 const MAX_AXES = 1 + MAX_STAGE + MAX_STAGE * (MAX_STAGE + 1) ÷ 2

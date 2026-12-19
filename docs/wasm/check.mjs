@@ -37,16 +37,16 @@ assert.equal(prediction.segments - held.segments,1);
 
 const initial = simulate(0, 2, 0, ...defaults);
 assert.deepEqual([initial.axes, initial.segments, initial.rows[0].rank], [1, 0, 0]);
-for (const [index, bad] of [[0,9], [0,-1], [1,3], [1,1.1], [2,2], [3,0], [4,NaN], [5,360], [6,Infinity]]) {
+for (const [index, bad] of [[0,13], [0,-1], [1,3], [1,1.1], [2,2], [3,0], [4,NaN], [5,360], [6,Infinity]]) {
   const args = [3, 1, 0, ...defaults];
   args[index] = bad;
   assert.throws(() => simulate(...args), RangeError);
 }
 
 // Exercise all corners of the sliders for each allowed topology and stage.
-// In particular, stage 8 with two immediate orders fills the axis queue.
+// In particular, stage 12 with two immediate orders fills the axis queue.
 let largestQueue = 0;
-for (let stage = 0; stage <= 8; ++stage) {
+for (let stage = 0; stage <= 12; ++stage) {
   for (const order of [0, 1, 2]) for (const time of [0, 1]) {
     for (const length of [.5, 2]) for (const angle of [20, 80]) {
       for (const phase of [90, 180]) for (const stiffness of [100, 10000]) {
@@ -58,11 +58,11 @@ for (let stage = 0; stage <= 8; ++stage) {
     }
   }
 }
-assert.equal(largestQueue, 45);
+assert.equal(largestQueue, 91);
 
 // E adds surfaces to an existing plant. Verify the mesh ranges separately
 // from the native FPA comparison, which only describes shoot architecture.
-for (const stage of [0, 1, 3, 6, 8]) {
+for (const stage of [0, 1, 3, 6, 8, 12]) {
   const tree = simulate(stage, 2, 0, 1, 33, 137.5, 1000);
   const before = structuredClone(tree);
   const buds = tree.rows.filter(r => !r.rank).length;
@@ -140,7 +140,7 @@ function check(test) {
 
 if (process.argv[3]) {
   const references = JSON.parse(await readFile(process.argv[3], "utf8"));
-  assert.equal(references.length, 86);
+  assert.equal(references.length, 126);
   assert.deepEqual(references.find(test => test.name === "fitted").input, fittedTree);
   let largest = 0, segments = 0;
   for (const test of references) {
@@ -154,4 +154,4 @@ if (process.argv[3]) {
   console.log(`Matched ${references.length} plants, ${segments} segments. Maximum coordinate error ${largest} cm.`);
 }
 assert.deepEqual(simulate(0, 2, 0, ...defaults), initial);
-console.log("Passed four checkpoints, 864 boundary cases, input validation and replay.");
+console.log("Passed four checkpoints, 1248 boundary cases, input validation and replay.");

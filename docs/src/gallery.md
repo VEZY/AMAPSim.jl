@@ -1,27 +1,25 @@
 # Compare growing plants
 
-Choose a plant and drag to turn it. Bend the stem, adjust the leaves
-or pause a gust to examine the crown. **Reset** returns to the last
-growth stage in still air. To change how new shoots form, try the
-[branching lab](branching-lab.md). Try 100 seeds on [wild cherry](cherry.md) or
-[Rauh](rauh.md) to compare branching with flowering.
+Choose **Eucalyptus PF1** and slide from stage 16 to 40. Choose **Max**
+to jump to a stage and stop playback there. Press **Grow** to watch the
+plant reach it with the camera fixed. Drag to turn the plant.
 
 ```@raw html
 <link rel="stylesheet" href="assets/motion/viewer.css">
 <section id="plant-motion" aria-label="Whole plant in 3D">
   <div class="motion-head">
-    <select aria-label="Plant and final stage">
-      <option value="coffee" data-page="coffee.html#growth-coffee">Arabica coffee · Stage 3</option>
-      <option value="merisier" data-page="cherry.html#branching-lab">Wild cherry · Stage 6</option>
-      <option value="rauh" data-page="rauh.html#branching-lab">Rauh architecture · Stage 4</option>
-      <option value="Coco" data-page="collection.html#growth-Coco">Coconut palm · Stage 2</option>
-      <option value="eucapf2" data-page="collection.html#growth-eucapf2">Eucalyptus PF1 · Stage 16</option>
-      <option value="fagus" data-page="collection.html#growth-fagus">Beech · Stage 6</option>
-      <option value="pinmar" data-page="collection.html#growth-pinmar">Maritime pine · Stage 4</option>
-      <option value="pinoir" data-page="collection.html#growth-pinoir">Black pine · Stage 3</option>
-      <option value="CheryTree" data-page="collection.html#growth-CheryTree">Cherry variant · Stage 4</option>
+    <select aria-label="Plant">
+      <option value="coffee" data-page="coffee.html#growth-coffee">Arabica coffee</option>
+      <option value="merisier" data-page="cherry.html#branching-lab">Wild cherry</option>
+      <option value="rauh" data-page="rauh.html#branching-lab">Rauh architecture</option>
+      <option value="Coco" data-page="collection.html#growth-Coco">Coconut palm</option>
+      <option value="eucapf2" data-page="collection.html#growth-eucapf2">Eucalyptus PF1</option>
+      <option value="fagus" data-page="collection.html#growth-fagus">Beech</option>
+      <option value="pinmar" data-page="collection.html#growth-pinmar">Maritime pine</option>
+      <option value="pinoir" data-page="collection.html#growth-pinoir">Black pine</option>
+      <option value="CheryTree" data-page="collection.html#growth-CheryTree">Cherry variant</option>
     </select>
-    <a href="coffee.html#growth-coffee">Watch growth ↗</a>
+    <a href="coffee.html#growth-coffee">Growth notes</a>
   </div>
   <div class="viewport">
     <img src="assets/coffee-final.webp" alt="Arabica coffee at stage 3">
@@ -33,6 +31,13 @@ growth stage in still air. To change how new shoots form, try the
     </div>
     <span role="status">Interactive view requires JavaScript and WebGL 2.</span>
   </div>
+  <div class="motion-growth" hidden>
+    <button id="motion-grow" type="button">Grow</button>
+    <label for="motion-stage">Stage <output for="motion-stage"></output></label>
+    <input id="motion-stage" type="range" min="1" max="6" value="3">
+    <label>Max <select id="motion-max" aria-label="Maximum stage"></select></label>
+  </div>
+  <div class="motion-summary" hidden aria-live="polite"></div>
   <div class="motion-controls" hidden>
     <div><label for="stem-bend">Stem bend</label><output for="stem-bend"></output><input type="range" min="-25" max="25" value="0" id="stem-bend"></div>
     <div><label for="leaf-bend">Leaf bend</label><output for="leaf-bend"></output><input type="range" min="-65" max="65" value="0" id="leaf-bend"></div>
@@ -41,15 +46,23 @@ growth stage in still air. To change how new shoots form, try the
   </div>
 </section>
 <script defer src="assets/motion/surface.js"></script>
+<script defer src="assets/motion/timeline.js"></script>
 <script defer src="assets/motion/viewer.js"></script>
 ```
+
+**Live** runs [wild cherry](cherry.md) and [Rauh](rauh.md) in the browser
+with seed 1. Follow their links to change the seed or try the
+[branching lab](branching-lab.md) to change how shoots form.
+**Julia replay** shows successive 3D snapshots of one simulation per
+plant. These are model stages. Their duration varies between profiles.
+**Reset** returns to the opening stage in still air.
 
 Try **Leaf bend** at +40° on the coffee tree. Each blade curves down
 from its own attachment. Now try **Stem bend**. The crown moves with
 the stem while its base stays fixed. On the young coconut palm, five
 sections of each leaflet bend together along one guide.
 
-The angles add to the shape at the final stage. Wind strength is relative.
+The angles add to the shape at the selected stage. Wind strength is relative.
 These visual effects leave growth unchanged and do not predict wind loads.
 
 ## Follow growth

@@ -8,8 +8,8 @@ examples run a second, shared module. No simulation server is required.
 
 | Example | Input | Whole stages | PlantGeom drawings |
 | --- | --- | --- | --- |
-| [Wild cherry](../src/cherry.md) | `merisier.fpa` | 1–6 | `feumeri2` |
-| [Rauh architecture](../src/rauh.md) | `mod_Rauh.fpa` | 1–4 | `feulit2`, `fleu101` |
+| [Wild cherry](../src/cherry.md) | `merisier.fpa` | 1–7 | `feumeri2` |
+| [Rauh architecture](../src/rauh.md) | `mod_Rauh.fpa` | 1–8 | `feulit2`, `fleu101` |
 
 Both examples accept seeds 1–100. At stage 6 on wild cherry, change seed 1
 to 2 to see the leaf count fall from 534 to 336. For Rauh try stage 2.
@@ -50,7 +50,9 @@ a two-state transition and an axillary trial. In Rauh a single preformed
 test can fail on a floral axis. The result still records the completed unit.
 A zero rank with no completed unit represents a waiting bud. Those with a
 completed unit get no mesh. A terminal axis and its descendants disappear
-when its pruning lag expires. The engine retains the random draws and IDs
+when its pruning lag expires. The engine fixes the unit and physiological
+age limits at each axis's birth. This matters for the short shoots that
+disappear at stage 7 on wild cherry. The engine retains the random draws and IDs
 of leaves shed by the observation stage.
 
 The profiles share one seasonal clock, a deterministic sequence of sites
@@ -97,14 +99,14 @@ organ counts and triangle buffers. The full guide tests with
 - For seed 1 at stage 2, the independent C++ fixtures check each complete
   axis digest and all 71 cherry and 195 Rauh organs by physical path. The
   original absolute and relative tolerances are both 1e-6.
-- Across 600 cherry and 400 Rauh cases, `historical_reference.jl` runs the
+- Across 700 cherry and 800 Rauh cases, `historical_reference.jl` runs the
   native LP64 engine independently. Node checks axes, attachments, order,
   age, growth units, rank, length, diameter and draw count. Birth times
   allow 1e-12 model units, coordinates 0.001 cm and frame components 0.0001.
   Trigonometric rounding can exceed the stricter C++ criterion on other
   stages and seeds. Use native geometry for that precision. Biological
   validation requires independent measurements.
-- For 32 additional Rauh cases, the native test edits a copy of the
+- For 64 additional Rauh cases, the native test edits a copy of the
   FPA parameters in memory, serializes and reads it back, then compares
   growth, random draws and geometry at each stage. The standalone Node
   check also verifies seed independence of all original vegetative rows.
@@ -139,7 +141,7 @@ The compiler reads the shared constants from `tree-delayed.fpa`. Constant
 laws and a bounded axis queue let Julia specialize AMAPSim's timing,
 branching limits, dimensions, insertion and bending functions. The code
 also reproduces the relative frame update for these files (mode 9). It
-assumes stages 0–8 and orders 0–2. Arbitrary FPA parsing, stochastic development,
+assumes stages 0–12 and orders 0–2. Arbitrary FPA parsing, stochastic development,
 MTG construction and PlantSimEngine scheduling stay in native Julia.
 
 `model.mjs` validates the inputs and reads the kernel's output. `grow`
@@ -180,7 +182,7 @@ works independently if WebGL or the template file is unavailable.
 ### Check the shipped module
 
 With Node 24, run `node docs/wasm/check.mjs` from the repository root for
-the four stage-3 checkpoints, 864 combinations at slider limits, invalid
+the four stage-3 checkpoints, 1,248 combinations at slider limits, invalid
 inputs, stage zero and replay. The same test checks both blade shapes,
 triangle ranges, buds, flowers and berries, and that placement preserves
 the original growth result.
@@ -192,10 +194,10 @@ workshop file and runs `generate_plant`, `snapshot_table`, `build_geometry!`
 and `geometry_table` independently of the browser kernel. Node runs the
 shipped bytecode through the same interface as the page. It checks topology,
 rank, unextended axes, birth time (absolute tolerance 1e-12), diameters
-(1e-6 cm) and endpoints (1e-5 cm) in 86 cases. At the first segment of
+(1e-6 cm) and endpoints (1e-5 cm) in 126 cases. At the first segment of
 each lateral, the native radial offset checks the insertion direction.
 These cases cover the four original files, the fitted tree downloaded
-from the tutorial, the extra immediate order, stages 0–8 and combined edits to geometry.
+from the tutorial, the extra immediate order, stages 0–12 and combined edits to geometry.
 
 ### Rebuild after a model change
 

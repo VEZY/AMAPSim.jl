@@ -30,15 +30,15 @@ Switch between Skeleton, Branches and Plant, then try Wind. The stage and
 measurements should stay fixed. Without WebGL 2, the skeleton is still
 interactive. Compare B and C at stage 3 and check that four axes give six
 and nine segments. Set `ENV["AMAPSIM_CHECK_WASM"] = "true"`
-before the test include to compare the two shipped modules with 86 native
-field trees, 600 wild cherries and 400 Rauh simulations, as in CI (Node 24). On the
+before the test include to compare the two shipped modules with 126 native
+field trees, 700 wild cherries and 800 Rauh simulations, as in CI (Node 24). On the
 [wild cherry page](http://127.0.0.1:8000/cherry.html) compare seeds 1
 and 2 at stage 6, then return to seed 1 at stage 2 and count 25 leaves.
 On [Rauh](http://127.0.0.1:8000/rauh.html) the same two seeds at stage 2
 give five and four inflorescences. At stage 4, set **Branching** to 60%.
 The same seeds give 58 and 67 developed branches. In **Plant**, turn
 **Leaf insertion** from 45° to 90° without changing the branch count.
-The test suite compares 32 additional edited cases against native Julia.
+The test suite compares 64 additional edited cases against native Julia.
 Follow the [calibration exercise](http://127.0.0.1:8000/calibrate.html)
 and check for a prediction of seven segments versus six observed. Open the
 fitted tree in 3D from the last step. F should show seven segments with
@@ -96,7 +96,7 @@ gallery caption before updating the SHA-256 values in `docs/assets.toml` and
 
 ## Refresh the interactive plants
 
-The 3D viewer uses the final stages of the same nine sequences. To refresh
+The 3D viewer opens at the final stages of the nine growth plates. To refresh
 coffee, wild cherry and Rauh, use a Kaimon session in the root environment.
 
 ```julia
@@ -105,17 +105,24 @@ PlantMotion.generate()
 ```
 
 For all nine, supply the database to
-`PlantMotion.generate(PlantMotion.snapshots("/path/to/AmapSimEnv/bdd/ParameterFiles.Plant"))`.
+`PlantMotion.generate("/path/to/AmapSimEnv/bdd/ParameterFiles.Plant")`.
 The exporter writes only the geometry in `docs/src/assets/motion`.
-Each file shares triangle indices between organs of the same shape. Positions
-are rounded to 1/30,000 of plant height. The coffee blades retain five rails
-at 15 positions along the midrib. Pine axes use a minimum display diameter.
+Wild cherry and Rauh run the same Wasm profiles as their experiment pages.
+Their single recorded stages remain available offline. The other seven
+profiles store one Julia snapshot per integer stage, through the limits in
+`docs/plant_motion.jl`. Each frame shares triangle indices and stores
+coordinates at 1/30,000 of its extent. Stems and eucalyptus blades share
+unit templates across frames. Coffee blades retain five rails at 15 positions
+through stage 3 and three rails at eight positions for stages 4–6.
+Pine axes use a minimum display diameter.
 The coconut palm uses one guide per leaflet, spanning all five drawings.
 
 Review the changed scenes and update the same two SHA-256 inventories.
 On the gallery page, compare each still plant with its growth plate. Check
 that changing the bend keeps the base fixed, wind pauses and resumes, and
-**Reset** restores the original pose. The browser requests one scene at a
+**Reset** restores the opening stage. For eucalyptus, choose **Max** 32,
+press **Grow** and check for 1,232 organs. Raise the limit to 40 and
+look for 2,218 organs. The browser requests one scene at a
 time. It shows the last WebP image if WebGL 2 is unavailable.
 
 ## Reference mesh library

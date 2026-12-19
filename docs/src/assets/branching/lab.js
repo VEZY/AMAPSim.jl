@@ -9,7 +9,7 @@ const controls = (historical ? ["stage", "seed"] :
 const rauh = historical === "rauh";
 if (rauh) controls.push(field("branching"), field("insertion"));
 const leaves = historical ? [] : ["shape", "blade", "tilt", "bend"].map(field);
-const lastStage = Number(field("stage").max);
+const limit = Number(field("stage").max);
 const initialLeaves = leaves.map(input => input.value);
 const initialControls = controls.map(input => Number(input.value));
 const examples = {
@@ -20,9 +20,9 @@ const examples = {
   E: initialControls,
 };
 
-let plant, playbackFrame, timer, drag;
+let plant, playbackFrame, timeline, drag;
 let azimuth, elevation;
-let gl, uniforms, geometry, shapes, scene, finalScene, species;
+let gl, uniforms, renderPlant, scene, finalScene, species;
 let view = "plant", wind = false, animation = 0, visible = true;
 
 function paint(now) {
@@ -168,7 +168,7 @@ function show(mode) {
   draw();
 }
 function skeletonOnly(error) {
-  scene = finalScene = shapes = null;
+  scene = finalScene = renderPlant = null;
   field("modes").hidden = field("wind").hidden = true;
   field("notice").hidden = false;
   field("notice").textContent = "3D surfaces need WebGL 2 and the organ meshes. You can still grow the skeleton.";
@@ -183,11 +183,10 @@ function updateSurfaces() {
     output("tilt", angle + "°");
     output("bend", bend + "°");
   }
-  if (shapes) {
-    const build = model => historical ? species.surfaces(model, shapes, geometry.buffers) :
-      geometry.surfaces(model, shapes, {shape, length: +length, angle: +angle});
-    scene = build(plant);
-    if (playbackFrame && !finalScene) finalScene = build(playbackFrame);
+  if (renderPlant) {
+    const options = {shape, length: +length, angle: +angle};
+    scene = renderPlant(plant, options);
+    if (playbackFrame && !finalScene) finalScene = renderPlant(playbackFrame, options);
     gl.bufferData(gl.ARRAY_BUFFER, scene.vertices, gl.DYNAMIC_DRAW);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, scene.indices, gl.DYNAMIC_DRAW);
   }
@@ -197,13 +196,8 @@ function output(name, value) {
   lab.querySelector('output[for="tree-' + name + '"]').value = value;
 }
 
-function stop(paused = false) {
-  clearInterval(timer);
-  timer = null;
-  field("run").textContent = paused ? "Resume" : "Grow";
-}
 function unavailable(error) {
-  stop();
+  timeline?.stop();
   field("controls").hidden = true;
   field("status").hidden = false;
   console.error("Could not run the AMAPSim simulation.", error);
@@ -221,10 +215,10 @@ function start(simulate) {
       probability === 100 ? "Only flowering varies with the seed. Try 60%." :
       "Change the seed to sample another branching pattern.";
   }
-  function reportFieldTree([stage, order, , length, angle, phase, stiffness]) {
+  function reportFieldTree([, order, , length, angle, phase, stiffness]) {
     for (const key of ["time", "angle"]) field(key).disabled = order === 0;
     for (const [key, value] of Object.entries({
-      stage, length: length.toFixed(1) + " cm", angle: angle + "°", phase: phase + "°", stiffness
+      length: length.toFixed(1) + " cm", angle: angle + "°", phase: phase + "°", stiffness
     })) output(key, value);
     const total = plant.rows.reduce((sum, {tip, base}) =>
       sum + Math.hypot(...tip.map((x, i) => x-base[i])), 0);
@@ -236,7 +230,7 @@ function start(simulate) {
     const values = controls.map(input => Number(input.value));
     try {
       if (!playing) finalScene = playbackFrame = null;
-      if (playing && !playbackFrame) playbackFrame = simulate(lastStage, ...values.slice(1));
+      if (playing && !playbackFrame) playbackFrame = simulate(+field("stage").max, ...values.slice(1));
       plant = simulate(...values);
     } catch (error) {
       unavailable(error);
@@ -245,7 +239,6 @@ function start(simulate) {
     field("axes").textContent = plant.axes;
     field("segments").textContent = plant.segments;
     if (historical) {
-      output("stage", values[0]);
       output("seed", values[1]);
       field("size").textContent = plant.leaves;
       if (field("flowers")) field("flowers").textContent = plant.flowers;
@@ -253,15 +246,16 @@ function start(simulate) {
     } else reportFieldTree(values);
     updateSurfaces();
   }
+  timeline = createGrowthTimeline(field("stage"), field("max"), field("run"), update);
   if (!historical) examples.F = species.fittedTree;
   const fromGuide = new URLSearchParams(location.search).get("example") === "fit";
   const opening = historical ? null : fromGuide ? "F" : "E";
   function apply(name = opening) {
-    stop();
     wind = false;
     view = !name || name === "E" ? "plant" : name === "F" ? "wood" : "skeleton";
     if (!historical) field("example").value = name;
     const defaults = name ? examples[name] : initialControls;
+    timeline.configure(defaults[0], limit);
     controls.forEach((input, i) => { input.value = defaults[i]; });
     leaves.forEach((input, i) => { input.value = initialLeaves[i]; });
     resetView();
@@ -269,7 +263,7 @@ function start(simulate) {
   }
   if (historical) {
     for (const button of lab.querySelectorAll("[data-shift]")) button.onclick = () => {
-      stop();
+      timeline.stop();
       const seed = field("seed");
       seed.value = (+seed.value-1 + Number(button.dataset.shift)+100)%100 + 1;
       update();
@@ -285,31 +279,16 @@ function start(simulate) {
     output("bend", field("bend").value + "°");
     if (!animation) animation = requestAnimationFrame(paint);
   };
-  for (const input of controls) input.oninput = () => {
-    stop();
-    if (!historical && input !== field("stage")) field("example").value = "custom";
+  for (const input of controls.slice(1)) input.oninput = () => {
+    timeline.stop();
+    if (!historical) field("example").value = "custom";
     update();
   };
   field("reset").onclick = () => {
     if (!historical) field("settings").open = false;
     apply();
   };
-  field("run").onclick = () => {
-    if (timer) return stop(true);
-    const stage = field("stage");
-    if (!playbackFrame || +stage.value === lastStage) stage.value = stage.min;
-    field("run").textContent = "Pause";
-    timer = setInterval(() => {
-      stage.stepUp();
-      if (+stage.value === lastStage) stop();
-      update(true);
-    }, 850);
-    update(true);
-  };
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden && timer) stop(true);
-    draw();
-  });
+  document.addEventListener("visibilitychange", draw);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; draw(); }).observe(lab);
   new ResizeObserver(draw).observe(canvas);
   new MutationObserver(draw).observe(document.documentElement, {
@@ -327,34 +306,31 @@ async function asset(path, binary = false) {
 }
 
 try {
-  const [model, bytes, laws] = await Promise.all([
-    historical ? import("../historical/model.mjs") : import("./model.mjs"),
-    asset(historical ? "../historical/growth.wasm" : "./tree.wasm", true),
-    historical ? asset(`../historical/${historical}.json`) : null,
-  ]);
-  if (historical && (laws.name !== historical || laws.stages !== lastStage))
-    throw Error("Growth controls and model do not match");
-  species = model;
-  const simulate = await species.initialize(bytes, laws);
+  let simulate;
+  if (historical) {
+    const {loadProfile} = await import("../historical/model.mjs");
+    species = await loadProfile(historical);
+    if (species.limit !== limit) throw Error("Growth controls and model do not match");
+    simulate = species.simulate;
+  } else {
+    species = await import("./model.mjs");
+    simulate = await species.initialize(await asset("./tree.wasm", true));
+  }
   try {
     gl = surface.getContext("webgl2", {antialias: true, alpha: true});
     if (!gl) throw Error("WebGL 2 is unavailable");
     uniforms = createPlantRenderer(gl);
-    geometry = await import("./geometry.mjs");
-    const drawings = historical ? [laws.leaf, laws.flower].filter(Boolean).map(d => d.name) : [];
-    const [meshes, ...organs] = await Promise.all([
-      asset("./organs.json"), ...drawings.map(name => asset(`../historical/${name}.json`))
-    ]);
-    organs.forEach((drawing, i) => {
-      if (drawing.name !== drawings[i]) throw Error("Unexpected organ drawing");
-      meshes[drawing.name] = drawing;
-    });
-    shapes = geometry.unpack(meshes, historical ? ["stem", ...drawings] : undefined);
+    if (historical) renderPlant = await species.renderer();
+    else {
+      const geometry = await import("./geometry.mjs");
+      const shapes = geometry.unpack(await asset("./organs.json"));
+      renderPlant = (tree, options) => geometry.surfaces(tree, shapes, options);
+    }
     surface.addEventListener("webglcontextlost", () => skeletonOnly("WebGL context lost"));
   } catch (error) {
     skeletonOnly(error);
   }
-  start(historical ? (...values) => species.describe(simulate(...values), laws) : simulate);
+  start(simulate);
 } catch (error) {
   unavailable(error);
 }

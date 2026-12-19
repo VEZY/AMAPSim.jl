@@ -1,6 +1,35 @@
 // The page and the native comparison use exactly the same Wasm entry points.
 export const stride = 27;
 
+async function asset(path, binary = false) {
+  const response = await fetch(new URL(path, import.meta.url));
+  if (!response.ok) throw Error(path+" download failed ("+response.status+")");
+  return binary ? response.arrayBuffer() : response.json();
+}
+
+// The gallery and the experiment pages share one instance per selected
+// profile. Keep the simulation usable if surface assets are unavailable.
+export async function loadProfile(name) {
+  const [bytes, laws] = await Promise.all([asset("growth.wasm", true), asset(name+".json")]);
+  if (laws.name !== name) throw Error("Unexpected growth profile");
+  const run = await initialize(bytes, laws);
+  const simulate = (...values) => describe(run(...values), laws);
+  async function renderer() {
+    const names = [laws.leaf, laws.flower].filter(Boolean).map(d => d.name);
+    const [{unpack, buffers}, meshes, ...organs] = await Promise.all([
+      import("../branching/geometry.mjs"), asset("../branching/organs.json"),
+      ...names.map(id => asset(id+".json"))
+    ]);
+    organs.forEach((drawing, i) => {
+      if (drawing.name !== names[i]) throw Error("Unexpected organ drawing");
+      meshes[drawing.name] = drawing;
+    });
+    const shapes = unpack(meshes, ["stem", ...names]);
+    return plant => surfaces(plant, shapes, buffers);
+  }
+  return {simulate, renderer, limit: laws.stages};
+}
+
 export async function initialize(bytes, profile) {
   const module = await WebAssembly.compile(bytes);
   if (WebAssembly.Module.imports(module).length) throw Error("Unexpected model dependency");
@@ -8,7 +37,7 @@ export async function initialize(bytes, profile) {
   const {table, stages, leaf, controls} = profile;
   if (!Array.isArray(table) || table.length < 5 || table.length > 20000 ||
       !table.every(Number.isFinite) || !Number.isInteger(stages) || stages !== table[0] ||
-      leaf?.age !== table[3] || stages < 1 || stages > 6) throw Error("Invalid FPA profile");
+      leaf?.age !== table[3] || stages < 1 || stages > 8) throw Error("Invalid FPA profile");
   if (profile.name === "rauh" && (!controls?.branching?.length ||
       !controls.branching.every(i => table[i] === 1) ||
       table[controls.leafAngle] !== Math.fround(45 * controls.radiansPerDegree)))
@@ -34,7 +63,7 @@ export async function initialize(bytes, profile) {
     }
     const result = kernel.grow(laws, stage, seed);
     const count = kernel.read_value(result, 0);
-    if (!Number.isInteger(count) || count < 1 || count > 20000)
+    if (!Number.isInteger(count) || count < 1 || count > 24000)
       throw Error("Invalid plant dimensions");
     const out = new Float64Array(4 + stride*count);
     for (let i=0; i<out.length; ++i) {

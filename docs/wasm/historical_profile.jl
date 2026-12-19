@@ -31,7 +31,11 @@ function unit_plan(p, age, interval, leaf)
     else
         @assert rng.draws == 3
     end
-    return zones, state.ended, probability
+    # Each supported growth unit advances reference age by one. Both
+    # limits are sampled once, on initialization of the axis.
+    lifetime = max(1, min(state.maximum_growth_unit_count, Int(state.maximum_reference_age) - age))
+    @assert state.ended == (lifetime == 1)
+    return zones, lifetime, probability
 end
 
 const DISABLED = (initial=1., stay0=1., stay1=0., child=0)
@@ -84,7 +88,7 @@ function profile(spec)
         age in seen && continue
         push!(seen, age)
         leaf = age == spec.leaf
-        zones, terminal, elongation = unit_plan(p,age,interval,leaf)
+        zones, lifetime, elongation = unit_plan(p,age,interval,leaf)
         n = length(zones)
         @assert val(topology.maximum_branching_order_nature_zero,age) == order
         @assert val(g.length_variation_ratio,age) == 1 && val(g.conicity,age) == 0
@@ -102,7 +106,7 @@ function profile(spec)
         secondary = length(productions) == 3 ? val(productions[2].global_parameters.axillary_probability,age) : 0.
         lag = val(topology.pruning_lag_after_axis_end,age)
         @assert 0 <= occurrence <= 1 && 0 <= secondary <= 1
-        @assert !terminal || lag >= 1
+        @assert lifetime > 1 || lag >= 1
         @assert elongation == 1 || occurrence == secondary == 0
         table[length(H.PROFILE)+age+1] = length(table)
         header = (; count=n, occurrence, length=val(g.initial_organ_length,age),
@@ -112,7 +116,7 @@ function profile(spec)
             young=val(g.young_modulus,age), noise=val(g.geometric_randomness_ratio,age),
             straightening=val(g.straightening_angle,age), terminal_zone=val(g.straightening_zone,age),
             inflexion=val(g.bending_force_location_ratio,age+1), divergence=val(phase.phyllotaxy_angle,age+1),
-            phase=val(phase.axillary_phase_angle,age), bend=val(g.organ_bending_angle,age), terminal, lag,
+            phase=val(phase.axillary_phase_angle,age), bend=val(g.organ_bending_angle,age), lifetime, lag,
             elongation, secondary)
         @assert keys(header) == keys(H.UNIT)
         append!(table,values(header))
@@ -135,7 +139,7 @@ function profile(spec)
                 end
             end
         end
-        if remaining > 1 && !terminal
+        if remaining > 1 && lifetime > 1
             pending[age+1] = max(get(pending,age+1,0), remaining-1)
         end
     end

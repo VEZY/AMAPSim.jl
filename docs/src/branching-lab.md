@@ -2,7 +2,8 @@
 
 Press **Grow** to watch the tree develop. Switch between **Skeleton**,
 **Branches** and **Plant** to see how the same shoots carry leaves.
-Drag to turn the tree.
+Drag to turn the tree. Move **Stage** to inspect any stage up to 12.
+Choose **Max** to jump to a stage and end playback there.
 
 ```@raw html
 <link rel="stylesheet" href="assets/branching/lab.css">
@@ -44,8 +45,9 @@ Drag to turn the tree.
     </div>
     <div class="tree-play">
       <button id="tree-run">Grow</button>
-      <input type="range" id="tree-stage" aria-label="Stage" min="0" max="8" value="6">
       <label for="tree-stage">Stage <output for="tree-stage"></output></label>
+      <input type="range" id="tree-stage" aria-label="Stage" min="0" max="12" value="6">
+      <label>Max <select id="tree-max" aria-label="Maximum stage"></select></label>
     </div>
     <div class="tree-summary">
       <div id="tree-counts" aria-live="polite" aria-atomic="true">
@@ -92,6 +94,7 @@ Drag to turn the tree.
   </div>
 </section>
 <script src="assets/motion/surface.js"></script>
+<script src="assets/motion/timeline.js"></script>
 <script type="module" src="assets/branching/lab.js"></script>
 ```
 
@@ -136,7 +139,7 @@ unchanged. Explore more shapes in the [PlantGeom library](meshes.md).
 A small Julia model compiled to WebAssembly runs on your device. It uses
 AMAPSim's timing, branching limits, dimensions and bending functions.
 Each growing axis produces one internode per unit. The controls cover
-stages 0–8 and orders 0–2. A stage has no fixed calendar duration.
+stages 0–12 and orders 0–2. A stage has no fixed calendar duration.
 WebGL 2 draws PlantGeom meshes on this skeleton. The skeleton also works
 without WebGL.
 

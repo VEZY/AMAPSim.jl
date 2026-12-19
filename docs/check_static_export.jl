@@ -619,8 +619,8 @@ function check_documentation_asset_ledger(docs_root=@__DIR__)
         "Documentation asset roots must be exactly src/assets and src/coffee-assets",
     )
     rows = get(ledger, "assets", nothing)
-    rows isa Vector && length(rows) == 84 || error(
-        "Documentation asset ledger must contain exactly 84 assets",
+    rows isa Vector && length(rows) == 85 || error(
+        "Documentation asset ledger must contain exactly 85 assets",
     )
 
     resolved_roots = Dict{String,String}()
@@ -826,7 +826,7 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
         occursin(string(field.legacy_name), catalogue) || error("Missing $(field.name)")
     end
     lab = read(joinpath(build_dir, "branching-lab.html"), String)
-    for field in ("id=\"branching-lab\"", "assets/branching/lab.js", "assets/branching/lab.css",
+    for field in ("id=\"tree-max\"", "assets/motion/timeline.js", "id=\"branching-lab\"", "assets/branching/lab.js", "assets/branching/lab.css",
                   "assets/motion/surface.js", "id=\"tree-wind\"", "value=\"E\"", "data-view=\"plant\"",
                   "data-view=\"skeleton\"", "data-view=\"wood\"")
         occursin(field, lab) || error("Missing branching lab element: $field")
@@ -839,7 +839,7 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
 
     for (page, species) in (("cherry","merisier"),("rauh","rauh"))
         content = read(joinpath(build_dir, page*".html"), String)
-        for field in ("data-species=\"$species\"", "id=\"tree-seed\"", "id=\"growth-$species\"",
+        for field in ("data-species=\"$species\"", "id=\"tree-seed\"", "id=\"tree-max\"", "assets/motion/timeline.js", "id=\"growth-$species\"",
                       "assets/branching/lab.js", "assets/motion/surface.js")
             occursin(field,content) || error("Missing $species element: $field")
         end
@@ -861,7 +861,8 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
     end
 
     gallery = read(joinpath(build_dir, "gallery.html"), String)
-    for field in ("plant-motion", "stem-bend", "leaf-bend", "wind-toggle",
+    for field in ("motion-stage", "motion-grow", "motion-max", "assets/motion/timeline.js",
+                  "plant-motion", "stem-bend", "leaf-bend", "wind-toggle",
                   "assets/motion/surface.js", "assets/motion/viewer.js")
         occursin(field, gallery) || error("Missing 3D gallery control or script: $field")
     end

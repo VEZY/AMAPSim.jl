@@ -10,7 +10,7 @@ const RNG = Native.NativeAMAPLegacyRNG
 const Geo = Native.NativeAMAPPlantGeometry
 const Bending = Native.NativeAMAPGeometryBending
 const Scalars = Native.NativeAMAPGeometryScalars
-const MAX_AXES = 4096
+const MAX_AXES = 24576
 const MAX_SEED = 100
 # A profile starts with this header, then offsets indexed by reference age.
 # The same module accepts both reviewed files. No simulated axes are stored.
@@ -18,7 +18,7 @@ const PROFILE = (stages=1, max_order=2, interval=3, leaf_age=4)
 const UNIT = (count=1, occurrence=2, length=3, diameter=4, thickening=5,
               thickening_zone=6, angle=7, angle_ratio=8, angle_zone=9, young=10,
               noise=11, straightening=12, terminal_zone=13, inflexion=14,
-              divergence=15, phase=16, bend=17, terminal=18, lag=19, elongation=20,
+              divergence=15, phase=16, bend=17, lifetime=18, lag=19, elongation=20,
               secondary=21)
 const SITE = (leaf=1, ratio=2)
 const SCAN = (initial=1, stay0=2, stay1=3, child=4)
@@ -70,6 +70,9 @@ end
 unit(table, age) = Int(table[length(PROFILE)+age+1])
 site(offset, i) = offset + length(UNIT) + (length(SITE)+2*length(SCAN)) * (i-1)
 count_at(table, age) = Int(table[unit(table, age)+UNIT.count])
+# The native planner fixes both limits when an axis is born. Looking up
+# the current age instead would extend the life of short cherry shoots.
+ended(table, axis, units) = units >= table[unit(table, axis.age)+UNIT.lifetime]
 
 # Both profiles use one unit per season on a common clock. Equal-time
 # dispatch visits deeper axes, then later births first. A leaf has a faster
@@ -86,7 +89,7 @@ function develop!(axes, ranks, units, table, stage, seed)
         longest = deepest = 0
         for k in 1:cohort
             a = axes[k]
-            if units[k] > 0 && table[unit(table, a.age+units[k]-1)+UNIT.terminal] == 1
+            if ended(table, a, units[k])
                 continue
             end
             longest = max(longest, count_at(table, a.age+year-a.year))
@@ -98,7 +101,7 @@ function develop!(axes, ranks, units, table, stage, seed)
             for order in deepest:-1:0, k in cohort:-1:1
                 a = axes[k]
                 a.order == order || continue
-                year > a.year && table[unit(table, a.age+units[k]-1)+UNIT.terminal] == 1 && continue
+                year > a.year && ended(table, a, units[k]) && continue
                 age = a.age + year - a.year
                 u = unit(table, age)
                 n = Int(table[u+UNIT.count])
@@ -146,7 +149,7 @@ function develop!(axes, ranks, units, table, stage, seed)
                             draws = skip(words, draws, 2)
                             id += 1
                             total += 1
-                            total <= MAX_AXES || return (0, 0)
+                            total <= length(axes) || return (0, 0)
                             axes[total] = Axis(id, k, ranks[k]-n+j, order+1,
                                 Int(table[s+SCAN.child]), year+1, Float64(year))
                         end
@@ -158,7 +161,7 @@ function develop!(axes, ranks, units, table, stage, seed)
                     id += 1
                     if year == stage
                         total += 1
-                        total <= MAX_AXES || return (0, 0)
+                        total <= length(axes) || return (0, 0)
                         axes[total] = Axis(id, k, ranks[k], order, leaf_age, year, time-interval)
                         ranks[total] = units[total] = 1
                     end
@@ -295,9 +298,12 @@ end
 
 function grow(table::Vector{Float64}, stage::Int32, seed::Int32)
     1 <= stage <= table[PROFILE.stages] && 1 <= seed <= MAX_SEED || return Float64[]
-    axes = Vector{Axis}(undef, MAX_AXES)
-    ranks = zeros(Int, MAX_AXES)
-    units = zeros(Int, MAX_AXES)
+    # Keep the small arena for early stages. Older Rauh trees
+    # also need slots for terminal axes until the pruning pass.
+    capacity = stage <= 4 ? 4096 : MAX_AXES
+    axes = Vector{Axis}(undef, capacity)
+    ranks = zeros(Int, capacity)
+    units = zeros(Int, capacity)
     total, draws = develop!(axes, ranks, units, table, Int(stage), Int(seed))
     total == 0 && return Float64[]
     start = zeros(Int, total)
@@ -306,11 +312,9 @@ function grow(table::Vector{Float64}, stage::Int32, seed::Int32)
         a = axes[k]
         # Parents precede children. A pruned axis removes its subtree.
         a.parent > 0 && start[a.parent] == 0 && continue
-        if units[k] > 0
-            last = unit(table, a.age+units[k]-1)
-            if table[last+UNIT.terminal] == 1 && stage >= a.year+units[k]-1+table[unit(table,a.age)+UNIT.lag]
-                continue
-            end
+        if units[k] > 0 && ended(table, a, units[k]) &&
+                stage >= a.year+units[k]-1+table[unit(table,a.age)+UNIT.lag]
+            continue
         end
         active += 1
         start[k] = META + rows*STRIDE

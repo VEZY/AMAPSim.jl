@@ -2,7 +2,7 @@
 
 ```@raw html
 <div id="growth-coffee" data-growth="Coffea arabica" data-end="3" data-rows="5"><img alt="Coffea arabica at stage 3" src="assets/coffee-final.webp"></div>
-<p style="text-align:center"><a href="gallery.html?plant=coffee#plant-motion">Explore flexion and wind in 3D ↗</a></p>
+<p style="text-align:center"><a href="gallery.html?plant=coffee#plant-motion">Follow the coffee tree to stage 6 in 3D</a></p>
 ```
 
 Start near stage 1. Find the first spreading branches on the upright trunk.
@@ -14,6 +14,9 @@ branch and leaf production.
 The example uses the Julia architecture engine, seed 2026 and a curved
 PlantGeom reference mesh for each blade. The sequence samples 25 horizons
 between 0 and 3. At stage 3 it contains 924 geometric records.
+In the [3D gallery](gallery.md), move **Stage** to 6. The same seed gives
+6,337 organs, including 4,091 leaves. Later stages extend the teaching
+example beyond the observations used to illustrate the model.
 The crown shape reflects the chosen traits and the example's post-processing.
 
 ## Reproduce the final view's geometry

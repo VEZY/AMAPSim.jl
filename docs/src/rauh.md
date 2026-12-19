@@ -6,7 +6,7 @@ Move **Leaf insertion** to see how the blades turn on the same branches.
 ```@example
 using AMAPSim # hide
 include(joinpath(pkgdir(AMAPSim), "docs", "historical_lab.jl")) # hide
-historical_lab("rauh", "Rauh", 4; show_flowers=true) # hide
+historical_lab("rauh", "Rauh", 4, 8; show_flowers=true) # hide
 ```
 
 ## What changes with the seed?
@@ -26,7 +26,9 @@ leaves or flowers.
 **Branching** sets the probability that an eligible site produces a
 woody side axis. At 60% each accepted axis can itself branch later.
 Skipping one early shoot removes all its potential descendants. Press
-**Grow** to follow the same seed through the four stages.
+**Grow** to follow the same seed up to **Max**. Change **Max** to jump
+to the chosen stage. With the original settings and seed 1, moving
+**Stage** from 4 to 8 takes the tree from 162 to 1,098 developed branches.
 
 Switch to **Plant** and try **Leaf insertion** at 15° and 90°. The angle
 is measured from the supporting stem before the model bends the blade.
@@ -81,7 +83,7 @@ across the drawing, so a diameter parameter of 30 cm gives a 9 cm blade.
 
 The interactive model uses the same WebAssembly module as the
 [wild cherry](cherry.md). Its growth laws come from `mod_Rauh.fpa`.
-The four whole stages and seeds 1–100 illustrate an architectural model.
+The eight whole stages and seeds 1–100 illustrate an architectural model.
 They do not establish the parameters of any particular species.
 
 To reproduce the last stage at the original settings in the historical
@@ -91,7 +93,7 @@ Julia engine, run this from the repository project.
 using AMAPSim
 include(joinpath(pkgdir(AMAPSim), "dev", "native", "native.jl"))
 file = joinpath(pkgdir(AMAPSim), "test", "fixtures", "native_originals", "mod_Rauh.fpa")
-plant = NativeAMAP.simulate(file, 4; seed=1)
+plant = NativeAMAP.simulate(file, 8; seed=1)
 NativeAMAP.observations(plant)["counts"]
 ```
 

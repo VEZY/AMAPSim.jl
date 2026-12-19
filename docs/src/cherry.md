@@ -7,8 +7,12 @@ arrows beside **Seed** to grow another tree with the same species parameters.
 ```@example
 using AMAPSim # hide
 include(joinpath(pkgdir(AMAPSim), "docs", "historical_lab.jl")) # hide
-historical_lab("merisier", "Wild cherry", 6) # hide
+historical_lab("merisier", "Wild cherry", 6, 7) # hide
 ```
+
+Move **Stage** from 6 to 7 to see the next flush. With seed 1 the
+tree now has 989 active axes and 830 leaves. Set **Max** to choose
+the last stage of **Grow**. The duration of a stage depends on the model.
 
 ## What changes with the seed?
 
@@ -25,7 +29,7 @@ the probability of branching at the next. A successful lateral shoot
 starts extending in the following unit. New leaves appear during growth
 and old leaves fall. Returning to a seed repeats the same random draws.
 
-This example covers six whole stages and seeds 1–100 of the historical
+This example covers seven whole stages and seeds 1–100 of the historical
 LP64 model. **Wind** animates the drawing only. For different growth laws
 or another species, use the [Julia workshop](first-plant.md).
 
@@ -58,13 +62,13 @@ with **Compare with starting model**. Look for 24 leaf segments. Follow rank
 11 of the trunk to rank 6 of the short shoot to locate the difference.
 
 The animation uses the developmental engine in `dev/native/native.jl`.
-Reproduce the last frame's analytical geometry from the root project.
+Reproduce the last interactive stage from the root project. Use 6 for the last recorded frame.
 
 ```julia
 using AMAPSim
 include(joinpath(pkgdir(AMAPSim), "dev", "native", "native.jl"))
 file = joinpath(pkgdir(AMAPSim), "test", "fixtures", "native_originals", "merisier.fpa")
-tree = NativeAMAP.simulate(file, 6; seed=1)
+tree = NativeAMAP.simulate(file, 7; seed=1)
 NativeAMAP.observations(tree)["counts"]
 ```
 

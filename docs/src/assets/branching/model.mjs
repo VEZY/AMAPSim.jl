@@ -10,7 +10,7 @@ export async function initialize(bytes) {
 
   return function simulate(stage, order, immediate, length, angle, divergence, stiffness) {
     const values = [stage, order, immediate, length, angle, divergence, stiffness];
-    const limits = [[0, 8], [0, 2], [0, 1], [.5, 2], [20, 80], [90, 180], [100, 10000]];
+    const limits = [[0, 12], [0, 2], [0, 1], [.5, 2], [20, 80], [90, 180], [100, 10000]];
     if (values.some((x, i) => !Number.isFinite(x) || (i < 3 && !Number.isInteger(x)) ||
         x < limits[i][0] || x > limits[i][1])) throw RangeError("Invalid field-tree controls");
 
@@ -19,7 +19,7 @@ export async function initialize(bytes) {
     const count = read(0);
     const axes = read(1);
     const segments = read(2);
-    if (!Number.isInteger(count) || count < 1 || count > 360) throw Error("Invalid plant size");
+    if (!Number.isInteger(count) || count < 1 || count > 1092) throw Error("Invalid plant size");
 
     const rows = [], stride = 18;
     for (let i = 0; i < count; ++i) {

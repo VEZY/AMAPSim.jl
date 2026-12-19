@@ -28,7 +28,7 @@ function checkRauh(simulate, profile) {
 
   // Under the original laws every non-floral row is seed-independent.
   // Keep the potential flower's ID, parent and bearer even when it fails.
-  for (let stage=1; stage<=4; ++stage) {
+  for (let stage=1; stage<=profile.stages; ++stage) {
     const baseline = simulate(stage,1);
     for (let seed=2; seed<=100; ++seed) {
       const sample = simulate(stage,seed);
@@ -49,7 +49,7 @@ for (const name of process.argv[3] ? [process.argv[3]] : ["merisier", "rauh"]) {
   const simulate = await initialize(bytes, profile);
   const last = profile.stages;
   const rauh = name === "rauh";
-  assert.equal(last, rauh ? 4 : 6);
+  assert.equal(last, rauh ? 8 : 7);
   for (const args of [[0,1],[last+1,1],[2,0],[1,101],[2.5,1],[2,NaN],[1,.5]])
     assert.throws(() => simulate(...args), RangeError);
   const reference = simulate(2, 1);
@@ -59,8 +59,12 @@ for (const name of process.argv[3] ? [process.argv[3]] : ["merisier", "rauh"]) {
     assert.equal(describe(reference,profile).flowers,5);
     assert.equal(describe(simulate(2,2),profile).flowers,4);
   } else assert.equal(describe(reference,profile).leaves,25);
+  const opening = simulate(rauh ? 4 : 6,1);
+  assert.deepEqual(Array.from(opening.slice(1,4)), rauh ? [1483,2129,4802] : [637,2334,5048]);
+  const before = describe(opening,profile);
+  assert.deepEqual([before.leaves,before.flowers],rauh ? [318,159] : [534,0]);
   const mature = simulate(last,1);
-  assert.deepEqual(Array.from(mature.slice(1,4)), rauh ? [1483,2129,4802] : [637,2334,5048]);
+  assert.deepEqual(Array.from(mature.slice(0,4)), rauh ? [22006,10186,16387,62583] : [3904,989,3847,8242]);
   assert.notDeepEqual(simulate(last,2), mature);
   assert.deepEqual(simulate(2,1), reference);
   const templates = JSON.parse(readFileSync(new URL("../src/assets/branching/organs.json",import.meta.url)));
@@ -71,7 +75,7 @@ for (const name of process.argv[3] ? [process.argv[3]] : ["merisier", "rauh"]) {
   }
   const shapes = unpack(templates, ["stem", ...drawings]);
   const tree = describe(mature,profile);
-  assert.deepEqual([tree.leaves,tree.flowers],rauh ? [318,159] : [534,0]);
+  assert.deepEqual([tree.leaves,tree.flowers],rauh ? [1662,1806] : [830,0]);
   const mesh = surfaces(tree, shapes, buffers);
   assert.equal(mesh.wood, (tree.segments-tree.leaves-tree.flowers)*shapes.stem.faces.length);
   assert.equal(mesh.indices.length-mesh.wood, tree.leaves*shapes[drawings[0]].faces.length +

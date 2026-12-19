@@ -11,7 +11,7 @@ if get(ENV, "AMAPSIM_CHECK_WASM", "") == "true"
     @testset "Browser growth matches LP64 for $(spec.name)" for spec in HistoricalReference.PROFILES
         mktempdir() do directory
             reference = joinpath(directory, spec.name*".bin")
-            expected = spec.name == "rauh" ? 432 : 600
+            expected = spec.name == "rauh" ? 864 : 700
             @test HistoricalReference.generate(reference,spec) == expected
             assets = joinpath(DOCS_ROOT, "build", "assets", "historical")
             check = joinpath(DOCS_ROOT, "wasm", "check_historical.mjs")
@@ -21,7 +21,7 @@ if get(ENV, "AMAPSIM_CHECK_WASM", "") == "true"
     @testset "Browser field trees match native AMAPSim" begin
         mktempdir() do directory
             reference = joinpath(directory, "reference.json")
-            @test BranchingReference.generate(reference) == 86
+            @test BranchingReference.generate(reference) == 126
             binary = joinpath(DOCS_ROOT, "build", "assets", "branching", "tree.wasm")
             check = joinpath(DOCS_ROOT, "wasm", "check.mjs")
             meshes = joinpath(dirname(binary), "organs.json")
@@ -40,32 +40,49 @@ end
         @test occursin("class=\"VPVersion\"", home_html)
         @test occursin("../versions.js", home_html)
     end
-    @testset "Final stages for whole-plant motion" begin
+    @testset "Gallery growth series and offline fallbacks" begin
         assets = joinpath(DOCS_ROOT, "build", "assets", "motion")
-        for (name,count) in (("coffee",924), ("rauh",2129), ("merisier",2334),
-                             ("CheryTree",354), ("Coco",1319), ("fagus",245),
-                             ("eucapf2",215), ("pinmar",560), ("pinoir",153))
+        for (name,opening,count,limit,lastcount) in (
+                ("coffee",3,924,6,6337), ("rauh",4,2129,4,2129), ("merisier",6,2334,6,2334),
+                ("CheryTree",4,354,6,1903), ("Coco",2,1319,4,3940), ("fagus",6,245,10,1220),
+                ("eucapf2",16,215,40,2218), ("pinmar",4,560,4,560), ("pinoir",3,153,8,2893))
             payload = strip(read(joinpath(assets, "$name.js"), String))
-            groups = JSON.parse(chopsuffix(chopprefix(payload, "document.currentScript.plant="), ";"))
-            total = 0
-            guides = Set{NTuple{12,UInt8}}()
-            for group in groups
-                @test length(group["faces"]) % 3 == 0
-                @test all(i -> 0 <= i < group["size"], group["faces"])
-                bytes = base64decode(group["xyz"])
-                stride = 6 * (group["size"] + 2)
-                @test length(bytes) % stride == 0
-                total += length(bytes) ÷ stride
-                if group["kind"] == "leaf"
-                    for i in 1:stride:length(bytes)
-                        push!(guides, Tuple(bytes[i:i+11]))
+            series = JSON.parse(chopsuffix(chopprefix(payload, "document.currentScript.plant="), ";"))
+            @test series["opening"] == opening
+            firststage = name in ("rauh","merisier") ? opening : 1
+            @test [f["stage"] for f in series["frames"]] == collect(firststage:limit)
+            for frame in series["frames"]
+                @test isfinite(frame["scale"]) && frame["scale"] > 0
+                total = 0
+                guides = Set{NTuple{12,UInt8}}()
+                for group in frame["groups"]
+                    @test length(group["faces"]) % 3 == 0
+                    @test all(i -> 0 <= i < group["size"], group["faces"])
+                    bytes = base64decode(group["xyz"])
+                    template = get(series["templates"], group["kind"], nothing)
+                    if !isnothing(template)
+                        @test length(template) == 3 * group["size"]
+                    end
+                    stride = isnothing(template) ? 6 * (group["size"] + 2) : 16
+                    @test length(bytes) % stride == 0
+                    total += length(bytes) ÷ stride
+                    if group["kind"] == "leaf"
+                        for i in 1:stride:length(bytes)
+                            push!(guides, Tuple(bytes[i:i+11]))
+                        end
                     end
                 end
-            end
-            @test total == count
-            @test !isempty(guides)
-            if name == "Coco"
-                @test length(guides) == 233 # 1,165 sections move in groups of five
+                @test total > 0
+                if frame["stage"] == opening
+                    @test total == count
+                    @test !isempty(guides)
+                    if name == "Coco"
+                        @test length(guides) == 233 # 1,165 sections move in groups of five
+                    end
+                end
+                if frame["stage"] == limit
+                    @test total == lastcount
+                end
             end
         end
     end

@@ -134,6 +134,7 @@ stages 0–8 and orders 0–2. A stage has no fixed calendar duration.
 WebGL 2 draws PlantGeom meshes on this skeleton. The skeleton also works
 without WebGL.
 
+[Fit a tree from measurements](calibrate.md) using the same model.
 To explore random branching with a historical species model,
 [grow a wild cherry](cherry.md) and change its seed. For your own FPA file
 or a PlantSimEngine coupling, continue in the [Julia workshop](first-plant.md)

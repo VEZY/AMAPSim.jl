@@ -4,47 +4,60 @@ import { readFileSync, openSync, readSync, closeSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { unpack, buffers } from "../src/assets/branching/geometry.mjs";
-import { initialize, describe, surfaces, stride } from "../src/assets/cherry/model.mjs";
+import { initialize, describe, surfaces, stride } from "../src/assets/historical/model.mjs";
 
-const folder = process.argv[2] || fileURLToPath(new URL("../src/assets/cherry/", import.meta.url));
-const bytes = readFileSync(join(folder, "cherry.wasm"));
-const simulate = await initialize(bytes,
-                                 JSON.parse(readFileSync(join(folder, "laws.json"))));
-for (const args of [[0,1],[7,1],[2,0],[1,101],[2.5,1],[2,NaN],[1,.5]])
-  assert.throws(() => simulate(...args), RangeError);
-const reference = simulate(2, 1);
-assert.deepEqual(Array.from(reference.slice(1,4)), [33,71,157]);
-assert.equal(describe(reference).leaves, 25);
-const mature = simulate(6,1);
-assert.deepEqual(Array.from(mature.slice(1,4)), [637,2334,5048]);
-assert.equal(describe(mature).leaves, 534);
-assert.notDeepEqual(simulate(6,2), mature);
-assert.deepEqual(simulate(2,1), reference);
-const templates = JSON.parse(readFileSync(new URL("../src/assets/branching/organs.json",import.meta.url)));
-templates.feumeri2 = JSON.parse(readFileSync(join(folder,"feumeri2.json")));
-assert.equal(templates.feumeri2.name,"feumeri2");
-const shapes = unpack(templates, ["stem", "feumeri2"]);
-const tree = describe(mature);
-const mesh = surfaces(tree, shapes, buffers);
-assert.equal(mesh.wood, (tree.segments-tree.leaves)*shapes.stem.faces.length);
-assert.equal(mesh.indices.length-mesh.wood, tree.leaves*shapes.feumeri2.faces.length);
-assert.ok(mesh.vertices.every(Number.isFinite));
-assert.ok(mesh.indices.every(i => i*12 < mesh.vertices.length));
-assert.deepEqual(mature, simulate(6,1));
-assert.throws(() => unpack({stem: {points:[0,0,0],faces:[0,0,1]}},["stem"]));
-await assert.rejects(() => initialize(bytes, [NaN]), /profile/);
-console.log("Merisier checkpoints, seed changes, replay and PlantGeom surfaces passed.");
+const folder = process.argv[2] || fileURLToPath(new URL("../src/assets/historical/", import.meta.url));
+const bytes = readFileSync(join(folder, "growth.wasm"));
+for (const name of process.argv[3] ? [process.argv[3]] : ["merisier", "rauh"]) {
+  const profile = JSON.parse(readFileSync(join(folder, name+".json")));
+  assert.equal(profile.name, name);
+  const simulate = await initialize(bytes, profile);
+  const last = profile.stages;
+  const rauh = name === "rauh";
+  assert.equal(last, rauh ? 4 : 6);
+  for (const args of [[0,1],[last+1,1],[2,0],[1,101],[2.5,1],[2,NaN],[1,.5]])
+    assert.throws(() => simulate(...args), RangeError);
+  const reference = simulate(2, 1);
+  assert.deepEqual(Array.from(reference.slice(1,4)), rauh ? [150,195,414] : [33,71,157]);
+  if (rauh) {
+    assert.equal(describe(reference,profile).flowers,5);
+    assert.equal(describe(simulate(2,2),profile).flowers,4);
+  } else assert.equal(describe(reference,profile).leaves,25);
+  const mature = simulate(last,1);
+  assert.deepEqual(Array.from(mature.slice(1,4)), rauh ? [1483,2129,4802] : [637,2334,5048]);
+  assert.notDeepEqual(simulate(last,2), mature);
+  assert.deepEqual(simulate(2,1), reference);
+  const templates = JSON.parse(readFileSync(new URL("../src/assets/branching/organs.json",import.meta.url)));
+  const drawings = rauh ? ["feulit2","fleu101"] : ["feumeri2"];
+  for (const mesh of drawings) {
+    templates[mesh] = JSON.parse(readFileSync(join(folder,mesh+".json")));
+    assert.equal(templates[mesh].name,mesh);
+  }
+  const shapes = unpack(templates, ["stem", ...drawings]);
+  const tree = describe(mature,profile);
+  assert.deepEqual([tree.leaves,tree.flowers],rauh ? [318,159] : [534,0]);
+  const mesh = surfaces(tree, shapes, buffers);
+  assert.equal(mesh.wood, (tree.segments-tree.leaves-tree.flowers)*shapes.stem.faces.length);
+  assert.equal(mesh.indices.length-mesh.wood, tree.leaves*shapes[drawings[0]].faces.length +
+    (rauh ? tree.flowers*shapes.fleu101.faces.length : 0));
+  assert.ok(mesh.vertices.every(Number.isFinite));
+  assert.ok(mesh.indices.every(i => i*12 < mesh.vertices.length));
+  assert.deepEqual(mature, simulate(last,1));
+  assert.throws(() => unpack({stem: {points:[0,0,0],faces:[0,0,1]}},["stem"]));
+  await assert.rejects(() => initialize(bytes, {...profile,table:[NaN]}), /profile/);
+  console.log(name, "checkpoints, seed changes, replay and PlantGeom surfaces passed.");
 
-if (process.argv[3]) {
+  if (!process.argv[4]) continue;
   // Match by physical path, never by enumeration order or a fitted transform.
-  const {fixture, atol, rtol} = JSON.parse(readFileSync(process.argv[3]+".cpp.json"));
+  const {fixture, atol, rtol} = JSON.parse(readFileSync(process.argv[4]+".cpp.json"));
   const paths = new Map([[0, []]]), byPath = new Map();
   assert.equal(fixture.stage,2);
   assert.equal(fixture.axes,reference[1]);
   assert.equal(fixture.organs,reference[2]);
   for (let i=4; i<reference.length; i+=stride) {
     const id=reference[i], parent=reference[i+1], rank=reference[i+6];
-    const lp = reference[i+4] === 600 ? 1 : 0;
+    const age = reference[i+4];
+    const lp = age === profile.leaf.age ? (rauh ? 2 : 1) : age === profile.flower?.age ? 1 : 0;
     const path = [...paths.get(parent), [lp, reference[i+2]-1, 0]];
     paths.set(id, path);
     if (rank) byPath.set(JSON.stringify([path,rank-1]),i);
@@ -68,7 +81,8 @@ if (process.argv[3]) {
   const word = Buffer.alloc(8);
   for (const {path,age,birth,rank,units} of [...axes.values()].sort(compare)) {
     const lp = path.at(-1)[0];
-    for (const v of [path.length,...path.flat(),lp*2,lp,0,1,units,rank,rank]) {
+    const nature = age-1 === profile.leaf.age ? 2 : 0;
+    for (const v of [path.length,...path.flat(),nature,lp,0,1,units,rank,rank || units]) {
       word.writeBigInt64LE(BigInt(v));
       hash.update(word);
     }
@@ -93,21 +107,21 @@ if (process.argv[3]) {
     });
   }
   assert.equal(byPath.size,0);
-  console.log("C++ merisier, stage 2, seed 1:",fixture.geometry.length,"organs, max error",worst);
+  console.log("C++ "+name+", stage 2, seed 1:",fixture.geometry.length,"organs, max error",worst);
 
-  const file = openSync(process.argv[3], "r");
+  const file = openSync(process.argv[4], "r");
   function take(count) {
     const b = Buffer.alloc(count*8);
     let offset = 0;
     while (offset < b.length) {
       const n = readSync(file, b, offset, b.length-offset);
-      assert(n, "Incomplete native cherry reference");
+      assert(n, "Incomplete native reference");
       offset += n;
     }
     return new DataView(b.buffer, b.byteOffset, b.byteLength);
   }
   let total=0, segments=0, maxPosition=0, maxFrame=0;
-  for (let seed=1; seed<=100; ++seed) for (let stage=1; stage<=6; ++stage) {
+  for (let seed=1; seed<=100; ++seed) for (let stage=1; stage<=last; ++stage) {
     const header = take(6);
     const data = simulate(stage, seed);
     assert.equal(header.getFloat64(0,true),stage);

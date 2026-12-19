@@ -1,6 +1,7 @@
 // Usage: node check.mjs [candidate.wasm [reference.json [organs.json]]]
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
+import { measure, readSheet } from "../src/assets/branching/calibration.mjs";
 import { initialize } from "../src/assets/branching/model.mjs";
 import { unpack, surfaces } from "../src/assets/branching/geometry.mjs";
 
@@ -13,6 +14,25 @@ for (const [order, immediate, axes, segments] of [[0,0,1,3], [1,0,4,6], [1,1,4,9
   const result = simulate(3, order, immediate, ...defaults);
   assert.deepEqual([result.axes, result.segments], [axes, segments]);
 }
+// Use the very same observations and measurement code as the live tutorial.
+// Altering the held-out plant must never change the fitted values.
+const sample = await readFile(new URL("../src/assets/calibration.csv", import.meta.url), "utf8");
+const {check: held, ...fit} = readSheet(sample);
+const {check: other, ...changed} = readSheet(sample.replace("4.0,2,2,0,6,51","5.5,2,2,0,6,27"));
+assert.notEqual(held.leader_cm,other.leader_cm);
+assert.deepEqual(fit,changed);
+assert.equal(fit.first,2);
+assert.equal(fit.angle,48);
+assert.ok(Math.abs(fit.length-1.4) < 1e-10);
+const exercise = (stage,order,timing) => measure(simulate(stage,order,timing,fit.length,fit.angle,180,10000));
+assert.deepEqual([1,2,3].map(s=>exercise(s,1,0).laterals),[0,1,2]);
+assert.deepEqual([1,2,3].map(s=>exercise(s,1,1).laterals),[1,2,3]);
+const prediction = exercise(3,2,0);
+assert.ok(Math.abs(prediction.leader - fit.leader) < 1e-6);
+assert.ok(Math.abs(prediction.leader - held.leader_cm - .2) < 1e-6);
+assert.equal(prediction.secondaries, fit.secondaries);
+assert.equal(prediction.segments - held.segments,1);
+
 const initial = simulate(0, 2, 0, ...defaults);
 assert.deepEqual([initial.axes, initial.segments, initial.rows[0].rank], [1, 0, 0]);
 for (const [index, bad] of [[0,9], [0,-1], [1,3], [1,1.1], [2,2], [3,0], [4,NaN], [5,360], [6,Infinity]]) {

@@ -1,12 +1,12 @@
 const lab = document.querySelector("#branching-lab");
-const cherry = lab.dataset.species === "merisier";
+const historical = lab.dataset.species;
 const field = name => lab.querySelector("#tree-" + name);
 const canvas = field("stage-view");
 const lines = field("lines"), surface = field("surfaces");
 const ctx = lines.getContext("2d");
-const controls = (cherry ? ["stage", "seed"] :
+const controls = (historical ? ["stage", "seed"] :
                   ["stage", "order", "time", "length", "angle", "phase", "stiffness"]).map(field);
-const leaves = cherry ? [] : ["shape", "blade", "tilt", "bend"].map(field);
+const leaves = historical ? [] : ["shape", "blade", "tilt", "bend"].map(field);
 const lastStage = Number(field("stage").max);
 const initialLeaves = leaves.map(input => input.value);
 const initialControls = controls.map(input => Number(input.value));
@@ -26,7 +26,7 @@ let view = "plant", wind = false, animation = 0, visible = true;
 function paint(now) {
   animation = 0;
   if (!scene || view === "skeleton" || !visible || document.hidden) return;
-  const bend = cherry ? 0 : Number(field("bend").value)*Math.PI/180;
+  const bend = historical ? 0 : Number(field("bend").value)*Math.PI/180;
   gl.uniform4f(uniforms.motion, 0, bend, now/1000, wind ? .5 : 0);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.drawElements(gl.TRIANGLES, view === "wood" ? scene.wood : scene.indices.length, gl.UNSIGNED_INT, 0);
@@ -82,14 +82,14 @@ function draw() {
   ctx.fill();
 
   if (view === "skeleton") {
-    const segments = plant.rows.filter(r => !r.leaf).map(r => ({
+    const segments = plant.rows.filter(r => !r.leaf && !r.flower).map(r => ({
       a: project(r.base), b: project(r.tip), order: Math.min(r.order, 2), rank: r.rank
     }));
     segments.sort((u, v) => (u.a.depth + u.b.depth) - (v.a.depth + v.b.depth));
     ctx.lineCap = "round";
     for (const {a, b, order, rank} of segments) {
       if (!rank) continue;
-      ctx.lineWidth = cherry ? [3, 1.8, 1][order] : [7, 4.8, 3.2][order] * Math.min(1, .6 + scale/130);
+      ctx.lineWidth = historical ? [3, 1.8, 1][order] : [7, 4.8, 3.2][order] * Math.min(1, .6 + scale/130);
       ctx.strokeStyle = palette[order];
       ctx.beginPath();
       ctx.moveTo(x(a), y(a));
@@ -97,9 +97,9 @@ function draw() {
       ctx.stroke();
     }
     for (const {b, order, rank} of segments.sort((a,b) => b.rank - a.rank)) {
-      if (cherry && rank) continue;
+      if (historical && rank) continue;
       ctx.beginPath();
-      ctx.arc(x(b), y(b), cherry ? 2 : rank ? [3.8, 3, 2.4][order] : 4.6, 0, 2*Math.PI);
+      ctx.arc(x(b), y(b), historical ? 2 : rank ? [3.8, 3, 2.4][order] : 4.6, 0, 2*Math.PI);
       ctx.fillStyle = rank ? palette[order] : colour("paper");
       ctx.fill();
       ctx.strokeStyle = rank ? colour("paper") : colour("bud");
@@ -116,7 +116,7 @@ function draw() {
   }
   ctx.fillStyle = colour("ink");
   ctx.font = "12px system-ui";
-  const cm = cherry ? [50,20,10,5,1].find(n => n*scale <= w/4) || 1 : 1;
+  const cm = historical ? [50,20,10,5,1].find(n => n*scale <= w/4) || 1 : 1;
   ctx.fillRect(15, h-14, scale*cm, 1);
   for (const px of [15, 15+scale*cm]) ctx.fillRect(px, h-17, 1, 7);
   ctx.fillText(cm+" cm", 15, h-22);
@@ -129,8 +129,8 @@ function rotate(horizontal, vertical) {
 }
 function resetView() {
   // Match the camera in docs/growth.jl for the historical gallery.
-  azimuth = cherry ? -.65 : +field("phase").value === 180 ? .24 : 1;
-  elevation = cherry ? .23 : .2;
+  azimuth = historical ? -.65 : +field("phase").value === 180 ? .24 : 1;
+  elevation = historical ? .23 : .2;
 }
 canvas.addEventListener("pointerdown", event => {
   canvas.setPointerCapture(event.pointerId);
@@ -161,7 +161,7 @@ function show(mode) {
   field("wind").disabled = surface.hidden;
   if (surface.hidden) wind = false;
   field("wind").setAttribute("aria-pressed", String(wind));
-  if (!cherry) field("foliage").hidden = view !== "plant";
+  if (!historical) field("foliage").hidden = view !== "plant";
   draw();
 }
 function skeletonOnly(error) {
@@ -175,13 +175,13 @@ function skeletonOnly(error) {
 
 function updateSurfaces() {
   const [shape, length, angle, bend] = leaves.map(input => input.value);
-  if (!cherry) {
+  if (!historical) {
     output("blade", length + " cm");
     output("tilt", angle + "°");
     output("bend", bend + "°");
   }
   if (shapes) {
-    const build = model => cherry ? species.surfaces(model, shapes, geometry.buffers) :
+    const build = model => historical ? species.surfaces(model, shapes, geometry.buffers) :
       geometry.surfaces(model, shapes, {shape, length: +length, angle: +angle});
     scene = build(plant);
     if (playbackFrame && !finalScene) finalScene = build(playbackFrame);
@@ -230,25 +230,26 @@ function start(simulate) {
     }
     field("axes").textContent = plant.axes;
     field("segments").textContent = plant.segments;
-    if (cherry) {
+    if (historical) {
       output("stage", values[0]);
       output("seed", values[1]);
       field("size").textContent = plant.leaves;
+      if (field("flowers")) field("flowers").textContent = plant.flowers;
     } else reportFieldTree(values);
     updateSurfaces();
   }
-  function apply(name = cherry ? null : "E") {
+  function apply(name = historical ? null : "E") {
     stop();
     wind = false;
     view = !name || name === "E" ? "plant" : "skeleton";
-    if (!cherry) field("example").value = name;
+    if (!historical) field("example").value = name;
     const defaults = name ? examples[name] : initialControls;
     controls.forEach((input, i) => { input.value = defaults[i]; });
     leaves.forEach((input, i) => { input.value = initialLeaves[i]; });
     resetView();
     update();
   }
-  if (cherry) {
+  if (historical) {
     for (const button of lab.querySelectorAll("[data-shift]")) button.onclick = () => {
       stop();
       const seed = field("seed");
@@ -262,17 +263,17 @@ function start(simulate) {
     finalScene = null;
     updateSurfaces();
   };
-  if (!cherry) field("bend").oninput = () => {
+  if (!historical) field("bend").oninput = () => {
     output("bend", field("bend").value + "°");
     if (!animation) animation = requestAnimationFrame(paint);
   };
   for (const input of controls) input.oninput = () => {
     stop();
-    if (!cherry && input !== field("stage")) field("example").value = "custom";
+    if (!historical && input !== field("stage")) field("example").value = "custom";
     update();
   };
   field("reset").onclick = () => {
-    if (!cherry) field("settings").open = false;
+    if (!historical) field("settings").open = false;
     apply();
   };
   field("run").onclick = () => {
@@ -309,10 +310,12 @@ async function asset(path, binary = false) {
 
 try {
   const [model, bytes, laws] = await Promise.all([
-    cherry ? import("../cherry/model.mjs") : import("./model.mjs"),
-    asset(cherry ? "../cherry/cherry.wasm" : "./tree.wasm", true),
-    cherry ? asset("../cherry/laws.json") : null,
+    historical ? import("../historical/model.mjs") : import("./model.mjs"),
+    asset(historical ? "../historical/growth.wasm" : "./tree.wasm", true),
+    historical ? asset(`../historical/${historical}.json`) : null,
   ]);
+  if (historical && (laws.name !== historical || laws.stages !== lastStage))
+    throw Error("Growth controls and model do not match");
   species = model;
   const simulate = await species.initialize(bytes, laws);
   try {
@@ -320,16 +323,20 @@ try {
     if (!gl) throw Error("WebGL 2 is unavailable");
     uniforms = createPlantRenderer(gl);
     geometry = await import("./geometry.mjs");
-    const [meshes, blade] = await Promise.all([
-      asset("./organs.json"), cherry ? asset("../cherry/feumeri2.json") : null,
+    const drawings = historical ? [laws.leaf, laws.flower].filter(Boolean).map(d => d.name) : [];
+    const [meshes, ...organs] = await Promise.all([
+      asset("./organs.json"), ...drawings.map(name => asset(`../historical/${name}.json`))
     ]);
-    if (cherry) meshes.feumeri2 = blade;
-    shapes = geometry.unpack(meshes, cherry ? ["stem", "feumeri2"] : undefined);
+    organs.forEach((drawing, i) => {
+      if (drawing.name !== drawings[i]) throw Error("Unexpected organ drawing");
+      meshes[drawing.name] = drawing;
+    });
+    shapes = geometry.unpack(meshes, historical ? ["stem", ...drawings] : undefined);
     surface.addEventListener("webglcontextlost", () => skeletonOnly("WebGL context lost"));
   } catch (error) {
     skeletonOnly(error);
   }
-  start(cherry ? (stage, seed) => species.describe(simulate(stage, seed)) : simulate);
+  start(historical ? (stage, seed) => species.describe(simulate(stage, seed), laws) : simulate);
 } catch (error) {
   unavailable(error);
 }

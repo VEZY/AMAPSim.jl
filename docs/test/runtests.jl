@@ -7,14 +7,14 @@ include(joinpath(DOCS_ROOT, "make.jl"))
 
 if get(ENV, "AMAPSIM_CHECK_WASM", "") == "true"
     include(joinpath(DOCS_ROOT, "wasm", "reference.jl"))
-    include(joinpath(DOCS_ROOT, "wasm", "cherry_reference.jl"))
-    @testset "Browser wild cherries match the historical LP64 engine" begin
+    include(joinpath(DOCS_ROOT, "wasm", "historical_reference.jl"))
+    @testset "Browser growth matches LP64 for $(spec.name)" for spec in HistoricalReference.PROFILES
         mktempdir() do directory
-            reference = joinpath(directory, "merisier.bin")
-            @test CherryReference.generate(reference) == 600
-            assets = joinpath(DOCS_ROOT, "build", "assets", "cherry")
-            check = joinpath(DOCS_ROOT, "wasm", "check_cherry.mjs")
-            @test success(`node $check $assets $reference`)
+            reference = joinpath(directory, spec.name*".bin")
+            @test HistoricalReference.generate(reference,spec) == 100 * spec.stages
+            assets = joinpath(DOCS_ROOT, "build", "assets", "historical")
+            check = joinpath(DOCS_ROOT, "wasm", "check_historical.mjs")
+            @test success(`node $check $assets $(spec.name) $reference`)
         end
     end
     @testset "Browser field trees match native AMAPSim" begin

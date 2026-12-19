@@ -16,7 +16,7 @@ const home = (
     ],
     features = [
         (title="Read a plant", details="Distinguish a flush, an axis and a branch. Follow one bud from a field sketch to a multiscale graph.", link="origins.html"),
-        (title="Calibrate a species", details="Start with the main axis. Add laterals, leaf blades and curvature as the measurements allow.", link="field.html"),
+        (title="Calibrate a species", details="Start with the main axis. Add laterals, leaf blades and curvature as the measurements allow.", link="calibrate.html"),
         (title="Look up a parameter", details="Find a law by its botanical name or FPA identifier. Check the units, allowed values and position in the file.", link="catalogue.html"),
     ],
 )
@@ -34,6 +34,7 @@ const pages = [
         "Historical plant collection" => "collection.md",
     ],
     "Calibrate a species" => [
+        "Guided first fit" => "calibrate.md",
         "1. Record a plant" => "field.md",
         "2. Build the axes" => "axes.md",
         "3. Give organs shape" => "shape.md",

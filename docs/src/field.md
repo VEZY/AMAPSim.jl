@@ -1,5 +1,8 @@
 # 1. Record a plant before fitting it
 
+For a first pass, [calibrate a small tree in five steps](calibrate.md).
+This page shows how to design a survey for your own species.
+
 Aim to predict something you can count, for example how many leafy branches
 appear by the end of the next flush. Define the genotype, age range, location,
 light treatment, pruning history and observation dates. Reserve whole individuals

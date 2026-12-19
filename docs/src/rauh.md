@@ -1,5 +1,33 @@
 # Rauh's architectural model
 
+Press **Grow** and follow a tier of side shoots. Switch to **Branches**
+to see where each one joins the trunk. Drag the plant to look up from
+below, then choose **Plant** to bring back the leaves and flowers.
+
+```@example
+using AMAPSim # hide
+include(joinpath(pkgdir(AMAPSim), "docs", "historical_lab.jl")) # hide
+historical_lab("rauh", "Rauh", 4; show_flowers=true) # hide
+```
+
+## Which buds become flowers?
+
+Set **Stage** to **2** and **Seed** to **1**. Five inflorescences have
+developed. Press **+** once. The second plant still has 150 axes, but
+only four inflorescences and 194 organs instead of 195. An axis can
+finish its first growth unit without producing a visible organ. The
+open circles in **Skeleton** mark buds still waiting to start.
+
+At stage 4, seed 1 has 2,129 active organs. The browser draws 1,652 stem
+segments, 318 leaf blades and 159 floral symbols. Each five-petalled
+symbol represents one simulated `inflo` organ. **Wind** moves the drawing
+without changing the counts.
+
+## Follow the first flush more closely
+
+This recorded sequence for seed 1 includes the intervals between whole
+stages. Move its slider from 1 to 1.167 to see the first five flowers.
+
 ```@raw html
 <div id="growth-rauh" data-growth="Rauh" data-end="4" data-rows="5"><img alt="Rauh at stage 4" src="assets/rauh-final.webp"></div>
 <p style="text-align:center"><a href="gallery.html?plant=rauh#plant-motion">Explore flexion and wind in 3D ↗</a></p>
@@ -11,22 +39,36 @@ structure. Inspect the axis tips as well as their points of insertion.
 Read [Barthélémy & Caraglio (2007)](https://doi.org/10.1093/aob/mcl260)
 for the distinction between architectural strategy and species-specific form.
 
-## Look for the first flowers
+## Read the drawings
 
 Open the [reference mesh library](meshes.md) and search for `mod_Rauh`
 to compare the drawings.
 
-Move the slider from stage 1 to 1.167. Five pale flowers appear on the
-lower branches. The `inflo` production uses drawing symbol 5 (`fleu101`).
+The `inflo` production uses drawing symbol 5 (`fleu101`).
 Its width scales the entire flower. The stalk spans just 7.5% of that width.
 PlantGeom supplies the green blade `feulit2` (symbol 6). It spans 0.30
 across the drawing, so a diameter parameter of 30 cm gives a 9 cm blade.
 
-At stage 4, the historical LP64 replay of `mod_Rauh.fpa` with seed 1
-has 2,129 active organs. The gallery draws 1,652 stem segments, 318
-leaf blades and 159 floral symbols. Each five-petalled symbol
-represents one simulated `inflo` organ.
+The interactive model uses the same WebAssembly module as the
+[wild cherry](cherry.md). Its growth laws come from `mod_Rauh.fpa`.
+The four whole stages and seeds 1–100 illustrate an architectural model.
+They do not establish the parameters of any particular species.
 
-Use the [cherry replay script](cherry.md) with `mod_Rauh.fpa` and stage
-`4`. Compare the first tier with the [coffee tree](coffee.md), paying
-attention to branch orientation and the sequence of bud breaks.
+To reproduce the last stage in the historical Julia engine, run this
+from the repository project.
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "dev", "native", "native.jl"))
+file = joinpath(pkgdir(AMAPSim), "test", "fixtures", "native_originals", "mod_Rauh.fpa")
+plant = NativeAMAP.simulate(file, 4; seed=1)
+NativeAMAP.observations(plant)["counts"]
+```
+
+[Calibrate a small plant step by step](calibrate.md) or compare the first
+tier with the [coffee tree](coffee.md).
+
+The `feulit2` and `fleu101` drawings come from the AMAPSim symbol library,
+AMAP (CIRAD), via PlantGeom, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The viewer converts the LineTree axes and winding, then rounds the
+coordinates to four decimals. See the [compiler and source notices](https://github.com/VEZY/AMAPSim.jl/tree/main/docs/wasm).

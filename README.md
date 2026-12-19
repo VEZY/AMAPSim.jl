@@ -4,6 +4,7 @@ AMAPSim.jl is a Julia implementation of the AMAPSim plant architecture model,
 built around PlantSimEngine, MultiScaleTreeGraph, and PlantGeom.
 
 Start with [your first plant](https://vezy.github.io/AMAPSim.jl/first-plant.html), then
+[calibrate a model from a field sheet](https://vezy.github.io/AMAPSim.jl/calibrate.html),
 [record a plant in the field](https://vezy.github.io/AMAPSim.jl/field.html) and
 [build its branching orders](https://vezy.github.io/AMAPSim.jl/axes.html).
 The [AMAPSim guide](https://vezy.github.io/AMAPSim.jl/) includes

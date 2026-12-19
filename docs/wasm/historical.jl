@@ -3,7 +3,7 @@
 # derived from A. Fog's AMAPsim mersenne.cpp (2001–2004, GNU GPL).
 # Growth and geometry follow AMAPsim by Jean-François Barczi and contributors
 # (LGPL-3.0-or-later). See dev/native and the build instructions in README.md.
-module Cherry
+module Historical
 import AMAPSim as A
 import ..NativeAMAP as Native
 const RNG = Native.NativeAMAPLegacyRNG
@@ -11,15 +11,17 @@ const Geo = Native.NativeAMAPPlantGeometry
 const Bending = Native.NativeAMAPGeometryBending
 const Scalars = Native.NativeAMAPGeometryScalars
 const MAX_AXES = 4096
-const MAX_STAGE = 6
 const MAX_SEED = 100
-const LEAF = 600
-# Offsets in the packed profile, shared with the table generator.
+# A profile starts with this header, then offsets indexed by reference age.
+# The same module accepts both reviewed files. No simulated axes are stored.
+const PROFILE = (stages=1, max_order=2, interval=3, leaf_age=4)
 const UNIT = (count=1, occurrence=2, length=3, diameter=4, thickening=5,
               thickening_zone=6, angle=7, angle_ratio=8, angle_zone=9, young=10,
               noise=11, straightening=12, terminal_zone=13, inflexion=14,
-              divergence=15, phase=16)
-const SITE = (initial=1, stay0=2, stay1=3, child=4, leaf=5, ratio=6)
+              divergence=15, phase=16, bend=17, terminal=18, lag=19, elongation=20,
+              secondary=21)
+const SITE = (leaf=1, ratio=2)
+const SCAN = (initial=1, stay0=2, stay1=3, child=4)
 
 # One LP64 growth stream. Geometry draws use separate structural indices.
 # The historical generator twists *before* returning its first word.
@@ -65,51 +67,70 @@ struct Axis
     birth::Float64
 end
 
-unit(table, age) = Int(table[age+1])
-site(offset, i) = offset + length(UNIT) + length(SITE) * (i-1)
+unit(table, age) = Int(table[length(PROFILE)+age+1])
+site(offset, i) = offset + length(UNIT) + (length(SITE)+2*length(SCAN)) * (i-1)
 count_at(table, age) = Int(table[unit(table, age)+UNIT.count])
 
-# A complete season has one growth unit on each existing woody axis. At a
-# common time the native queue visits deeper axes, then later births first.
-# A leaf dispatches before the next wood event and lives for one season.
-function develop!(axes, table, stage, seed)
+# Both profiles use one unit per season on a common clock. Equal-time
+# dispatch visits deeper axes, then later births first. A leaf has a faster
+# first dispatch and finishes before the next woody event.
+function develop!(axes, ranks, units, table, stage, seed)
     words = stream(seed)
     draws = skip(words, 0, 2)
     axes[1] = Axis(1, 0, 0, 0, 0, 1, 0.)
     id = total = 1
-    ranks = zeros(Int, MAX_AXES)
+    interval = table[PROFILE.interval]
+    leaf_age = Int(table[PROFILE.leaf_age])
     for year in 1:stage
         cohort = total
         longest = deepest = 0
         for k in 1:cohort
             a = axes[k]
+            if units[k] > 0 && table[unit(table, a.age+units[k]-1)+UNIT.terminal] == 1
+                continue
+            end
             longest = max(longest, count_at(table, a.age+year-a.year))
             deepest = max(deepest, a.order)
         end
         time = Float64(year-1)
         for i in 1:longest
-            time += 1/400
+            time += interval
             for order in deepest:-1:0, k in cohort:-1:1
                 a = axes[k]
                 a.order == order || continue
+                year > a.year && table[unit(table, a.age+units[k]-1)+UNIT.terminal] == 1 && continue
                 age = a.age + year - a.year
                 u = unit(table, age)
                 n = Int(table[u+UNIT.count])
                 i <= n || continue
+                # A one-test production can complete its unit without
+                # elongating. Keep the axis and its draw even if it fails.
+                probability = Float32(table[u+UNIT.elongation])
+                if probability < 1
+                    draws += 1
+                    if uniform(words,draws) >= probability
+                        draws = skip(words,draws,1)
+                        units[k] += 1
+                        continue
+                    end
+                end
                 ranks[k] += 1
                 if i == n
+                    units[k] += 1
                     draws = skip(words, draws, 1)
-                    occurrence = Float32(table[u+UNIT.occurrence])
-                    if occurrence > 0 && order < 6
-                        # LP1 scans from the tip back to the base. Markov
-                        # state is updated even if the axillary trial fails.
+                    # Ordered delayed productions, tip first then base first.
+                    # A zero occurrence disables a scan without using a draw.
+                    for lane in 1:2
+                        occurrence = Float32(table[u+(lane == 1 ? UNIT.occurrence : UNIT.secondary)])
+                        occurrence > 0 && order < table[PROFILE.max_order] || continue
                         branched = false
                         prior = -1.0
-                        for j in n:-1:1
-                            s = site(u, j)
-                            initial = table[s+SITE.initial]
+                        for step in 1:n
+                            j = lane == 1 ? n-step+1 : step
+                            s = site(u, j) + length(SITE) + (lane-1)*length(SCAN)
+                            initial = table[s+SCAN.initial]
                             reset = initial != prior
-                            threshold = Float32(reset ? initial : table[s+(branched ? SITE.stay1 : SITE.stay0)])
+                            threshold = Float32(reset ? initial : table[s+(branched ? SCAN.stay1 : SCAN.stay0)])
                             stay = threshold >= 1
                             if 0 < threshold < 1
                                 draws += 1
@@ -118,26 +139,28 @@ function develop!(axes, table, stage, seed)
                             branched = (reset || !branched) ? !stay : stay
                             prior = initial
                             branched || continue
-                            draws += 1
-                            uniform(words, draws) < occurrence || continue
+                            if occurrence < 1
+                                draws += 1
+                                uniform(words, draws) < occurrence || continue
+                            end
                             draws = skip(words, draws, 2)
                             id += 1
                             total += 1
                             total <= MAX_AXES || return (0, 0)
                             axes[total] = Axis(id, k, ranks[k]-n+j, order+1,
-                                Int(table[s+SITE.child]), year+1, Float64(year))
+                                Int(table[s+SCAN.child]), year+1, Float64(year))
                         end
                     end
                 end
                 if table[site(u,i)+SITE.leaf] == 1
-                    # LP2 follows the LP1 scan, including on the last node.
                     # Pruned leaves still consumed three draws and an ID.
                     draws = skip(words, draws, 3)
                     id += 1
                     if year == stage
                         total += 1
                         total <= MAX_AXES || return (0, 0)
-                        axes[total] = Axis(id, k, ranks[k], order, LEAF, year, time-1/400)
+                        axes[total] = Axis(id, k, ranks[k], order, leaf_age, year, time-interval)
+                        ranks[total] = units[total] = 1
                     end
                 end
             end
@@ -146,7 +169,7 @@ function develop!(axes, table, stage, seed)
     return total, draws
 end
 
-# Rows are grouped by axis. Zero rank is a delayed axis that has not
+# Rows are grouped by axis. Zero rank means the axis has not
 # elongated yet. Preserve full frames for the LineTree drawing convention.
 const STRIDE = 27
 const META = 4
@@ -174,18 +197,18 @@ function row!(out, offset, axis, parent, rank, age, gu, base, tip, bottom, top, 
 end
 point(data, i) = (Float32(data[i+1]), Float32(data[i+2]), Float32(data[i+3]))
 
-function geometry!(out, start, table, axes, k, stage, seed)
+function geometry!(out, start, table, axes, k, units, n, stage, seed)
     axis = axes[k]
-    leaf = axis.age == LEAF
-    units = stage-axis.year+1
+    leaf = axis.age == table[PROFILE.leaf_age]
     parent = axis.parent == 0 ? 0 : axes[axis.parent].id
     offset = start[k]
-    if units == 0
-        row!(out, offset, axis, parent, 0, axis.age, 0, Geo.Core.ZERO3, Geo.Core.ZERO3,
+    if n == 0
+        row!(out, offset, axis, parent, 0, axis.age, units, Geo.Core.ZERO3, Geo.Core.ZERO3,
             0f0, 0f0, Geo.Core.INITIAL_FRAME, 0f0)
         return
     end
-    n = (start[k+1]-offset) ÷ STRIDE
+    # For a retained terminal organ, project maturation to the current stage.
+    projected = n + stage - axis.year + 1 - units
     u = unit(table, axis.age)
     final = unit(table, axis.age+units-1)
     angle = Float32(table[u+UNIT.angle])
@@ -213,9 +236,9 @@ function geometry!(out, start, table, axes, k, stage, seed)
     frame = leaf ? Geo.insertion_frame(reference, angle, phase, 6, noise, draw) :
                    Geo.insertion_frame(reference, angle, phase, 1, noise, draw)
     if leaf
-        # The single-organ bending angle is zero in merisier, but the
-        # operation levels the transverse axes before insertion.
-        frame = Geo.bend(frame, 0f0)
+        z = frame[1][3]
+        bend = Float32(table[u+UNIT.bend])
+        frame = Geo.bend(frame, bend < 0 ? bend*(z-1f0) : -bend*(z+1f0))
     end
     if parent != 0
         b = start[axis.parent] + (axis.bearer-1)*STRIDE
@@ -256,7 +279,7 @@ function geometry!(out, start, table, axes, k, stage, seed)
             end
             length_cm = Float32(table[u+UNIT.length] * table[site(g,i)+SITE.ratio])
             bottom = diameter
-            factor = A._maturation_factor(distance, 0., table[u+UNIT.thickening_zone],
+            factor = A._maturation_factor(projected-rank-1, 0., table[u+UNIT.thickening_zone],
                                           table[u+UNIT.thickening])
             diameter = Float32(table[u+UNIT.diameter] * factor)
             tip = Geo.add(base, Geo.scale(frame[1], length_cm))
@@ -271,30 +294,37 @@ function geometry!(out, start, table, axes, k, stage, seed)
 end
 
 function grow(table::Vector{Float64}, stage::Int32, seed::Int32)
-    1 <= stage <= MAX_STAGE && 1 <= seed <= MAX_SEED || return Float64[]
+    1 <= stage <= table[PROFILE.stages] && 1 <= seed <= MAX_SEED || return Float64[]
     axes = Vector{Axis}(undef, MAX_AXES)
-    total, draws = develop!(axes, table, Int(stage), Int(seed))
+    ranks = zeros(Int, MAX_AXES)
+    units = zeros(Int, MAX_AXES)
+    total, draws = develop!(axes, ranks, units, table, Int(stage), Int(seed))
     total == 0 && return Float64[]
-    start = Vector{Int}(undef, total+1)
-    rows = segments = 0
+    start = zeros(Int, total)
+    rows = segments = active = 0
     for k in 1:total
         a = axes[k]
-        start[k] = META + rows*STRIDE
-        n = 0
-        for year in a.year:Int(stage)
-            n += count_at(table, a.age+year-a.year)
+        # Parents precede children. A pruned axis removes its subtree.
+        a.parent > 0 && start[a.parent] == 0 && continue
+        if units[k] > 0
+            last = unit(table, a.age+units[k]-1)
+            if table[last+UNIT.terminal] == 1 && stage >= a.year+units[k]-1+table[unit(table,a.age)+UNIT.lag]
+                continue
+            end
         end
-        rows += max(1,n)
-        segments += n
+        active += 1
+        start[k] = META + rows*STRIDE
+        rows += max(1,ranks[k])
+        segments += ranks[k]
     end
-    start[total+1] = META + rows*STRIDE
-    out = Vector{Float64}(undef, start[total+1])
+    out = Vector{Float64}(undef, META+rows*STRIDE)
     out[1] = rows
-    out[2] = total
+    out[2] = active
     out[3] = segments
     out[4] = draws
     for k in 1:total
-        geometry!(out, start, table, axes, k, Int(stage), Int(seed))
+        start[k] == 0 && continue
+        geometry!(out, start, table, axes, k, units[k], ranks[k], Int(stage), Int(seed))
     end
     return out
 end

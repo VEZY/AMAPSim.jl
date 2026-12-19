@@ -3,8 +3,8 @@
 Choose a plant and drag to turn it. Bend the stem, adjust the leaves
 or pause a gust to examine the crown. **Reset** returns to the last
 growth stage in still air. To change how new shoots form, try the
-[branching lab](branching-lab.md). You can also [grow a wild cherry](cherry.md)
-from 100 different random seeds.
+[branching lab](branching-lab.md). Try 100 seeds on [wild cherry](cherry.md) or
+[Rauh](rauh.md) to compare branching with flowering.
 
 ```@raw html
 <link rel="stylesheet" href="assets/motion/viewer.css">
@@ -13,7 +13,7 @@ from 100 different random seeds.
     <select aria-label="Plant and final stage">
       <option value="coffee" data-page="coffee.html#growth-coffee">Arabica coffee · Stage 3</option>
       <option value="merisier" data-page="cherry.html#branching-lab">Wild cherry · Stage 6</option>
-      <option value="rauh" data-page="rauh.html#growth-rauh">Rauh architecture · Stage 4</option>
+      <option value="rauh" data-page="rauh.html#branching-lab">Rauh architecture · Stage 4</option>
       <option value="Coco" data-page="collection.html#growth-Coco">Coconut palm · Stage 2</option>
       <option value="eucapf2" data-page="collection.html#growth-eucapf2">Eucalyptus PF1 · Stage 16</option>
       <option value="fagus" data-page="collection.html#growth-fagus">Beech · Stage 6</option>

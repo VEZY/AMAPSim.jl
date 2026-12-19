@@ -1,10 +1,10 @@
-module CherryReference
+module HistoricalReference
 import AMAPSim
 import JSON
 import TOML
 include(joinpath(pkgdir(AMAPSim), "dev", "native", "native.jl"))
 
-const FILE = joinpath(pkgdir(AMAPSim), "test", "fixtures", "native_originals", "merisier.fpa")
+include("profiles.jl")
 
 # Independent of the compiled code and its table. Keep the fixture local to
 # the test run and stream one case at a time in the Node comparison.
@@ -21,7 +21,7 @@ function record(io, model, stage, seed)
         head = (id, axis.parent, bearer, axis.order, axis.initial_age-1, axis.birth)
         if isempty(axis.organ_ids)
             emit(head)
-            emit((0, axis.initial_age-1, 0))
+            emit((0, axis.initial_age-1, length(axis.gu_ids)))
             emit(ntuple(_ -> 0., 18))
         end
         for (rank, oid) in enumerate(axis.organ_ids)
@@ -39,21 +39,21 @@ function record(io, model, stage, seed)
     end
 end
 
-function generate(path; seeds=1:100)
-    cpp = TOML.parsefile(joinpath(dirname(FILE), "reference.toml"))
-    fixture = only(case for case in cpp["cases"] if case["name"] == "merisier")
+function generate(path, spec; seeds=1:100)
+    cpp = TOML.parsefile(joinpath(FIXTURES, "reference.toml"))
+    fixture = only(case for case in cpp["cases"] if case["name"] == spec.name)
     write(path * ".cpp.json", JSON.json((; fixture,
         atol=cpp["absolute_tolerance"], rtol=cpp["relative_tolerance"])))
-    parameters = AMAPSim.read_parameters(FILE)
+    parameters = AMAPSim.read_parameters(joinpath(FIXTURES, spec.file))
     open(path,"w") do io
         for seed in seeds
             model = NativeAMAP.NativeModel(parameters; seed)
-            for stage in 1:6
+            for stage in 1:spec.stages
                 NativeAMAP.advance_to!(model, stage)
                 record(io, model, stage, seed)
             end
         end
     end
-    return 6 * length(seeds)
+    return spec.stages * length(seeds)
 end
 end

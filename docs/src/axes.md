@@ -1,5 +1,8 @@
 # 2. Build the axes one order at a time
 
+In the [guided calibration](calibrate.md), you choose between different
+branching rules. Here you will build each one from the workshop defaults.
+
 [Try these four plants in the branching lab](branching-lab.md).
 Change the stage and branching rules in your browser, then download
 the corresponding files below to explore the full model.

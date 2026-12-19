@@ -1,87 +1,100 @@
 # AMAPSim in WebAssembly
 
-The [field tree](../src/branching-lab.md) teaches how a shoot branches.
-The [wild cherry](../src/cherry.md) shows how a change of random seed
-affects one historical species model. Both run locally in the browser.
+Start with [a five-step calibration](../src/calibrate.md) or experiment with
+branch order in the [field tree](../src/branching-lab.md). The two historical
+examples run a second, shared module. No simulation server is required.
 
-## Wild cherry
+## Historical profiles
 
-Select **Seed 1** and **Stage 2**. The first 25 leaves use the PlantGeom
-`feumeri2` drawing. Select **Branches** to look through them. At stage 6,
-seed 1 has 534 leaves and seed 2 has 336. Moving back to a stage repeats
-the same draws. **Grow** keeps the final plant in frame for all six stages.
+| Example | Input | Whole stages | PlantGeom drawings |
+| --- | --- | --- | --- |
+| [Wild cherry](../src/cherry.md) | `merisier.fpa` | 1–6 | `feumeri2` |
+| [Rauh architecture](../src/rauh.md) | `mod_Rauh.fpa` | 1–4 | `feulit2`, `fleu101` |
 
-### From the FPA file to a browser model
+Both examples accept seeds 1–100. At stage 6 on wild cherry, change seed 1
+to 2 to see the leaf count fall from 534 to 336. For Rauh try stage 2.
+The number of axes stays at 150 and the number of inflorescences falls
+from five to four.
 
-`cherry_profile.jl` reads the original `test/fixtures/native_originals/merisier.fpa`
-and checks its hash. For each reachable physiological age it runs the native
-apical planner to determine the sequence of preformed and neoformed sites.
-It extracts probabilities, type-1 jumps, dimensions and insertion laws.
-The first 601 entries of `laws.json` index these age records. The remaining
-entries use the named unit and site offsets in `cherry.jl`. No coordinates,
-realized branches or random draws are stored in that table.
+### From an FPA file to a browser model
 
-For integer stages 1–6, every woody axis in this profile uses one unit
-per stage, with the same test interval. The browser visits the axes in
-native event order at each test. The delayed Markov scan runs from tip to
-base before the final immediate leaf. The model consumes the LP64 draws
-and identifiers of leaves shed by the observation stage. It retains the
-live leaves and the buds awaiting their first unit. The historical insertion
-and bending routines then place the organs in 3D. A row of rank zero
-represents a bud. The drawing code anchors it to its parent for display.
+`profiles.jl` lists the reviewed inputs. At build time
+`historical_profile.jl` checks each file hash, runs the native apical
+planner at each reachable age and extracts the unit timing, branching
+probabilities, age jumps, dimensions and insertion laws. The profile JSON
+identifies the drawings and holds the numerical table. A short header
+precedes the offsets by zero-based reference age. Each `UNIT` contains
+one `SITE` per node and two `SCAN` records per site. The layouts are in
+`historical.jl`. No coordinates, realized branches or random draws are
+stored in the profile.
 
-The specialization depends on the original timing, terminal ages, one-season
-leaves, deterministic vigor increments and branching laws. Changing the FPA
-requires checking these assumptions again. The browser accepts seeds 1–100.
-To extend the time range or use an arbitrary profile, run native Julia.
-The public `generate_plant` path uses a different random generator.
+The same `growth.wasm` reads either table. The runtime visits axes in LP64
+event order. At a unit boundary the first delayed production scans from tip
+to base. A second production can scan from base to tip. Wild cherry uses
+a two-state transition and an axillary trial. In Rauh a single preformed
+test can fail on a floral axis. The result still records the completed unit.
+A zero rank with no completed unit represents a waiting bud. Those with a
+completed unit get no mesh. A terminal axis and its descendants disappear
+when its pruning lag expires. The engine retains the random draws and IDs
+of leaves shed by the observation stage.
 
-### Rebuild and compare wild cherry
+The profiles share one seasonal clock, a deterministic sequence of sites
+on woody axes, deterministic vigor increments and one-season leaves.
+A generic FPA reader and the native event scheduler remain in Julia.
+Changing a file or adding a profile requires reviewing these assumptions,
+the production order, insertion modes, ages, pruning and the chosen
+horizon. Use native Julia for other files, fractional stages or longer
+runs. The public `generate_plant` path uses a different random generator.
+
+### Rebuild both profiles
 
 Use the pinned compiler environment described below in a fresh Kaimon
-session. The build needs Node 24 and about 110 MB of temporary space for
-the independent native reference. Set `scratch` to a task-specific temporary
-directory.
+session, with Node 24 on PATH. The build reuses the same module and
+streams one native reference at a time (about 110 MB per profile).
+Set `scratch` to a task-specific temporary directory.
 
 ```julia
 using AMAPSim
-include(joinpath(pkgdir(AMAPSim), "docs", "wasm", "compile_cherry.jl"))
-scratch = mktempdir(; prefix="amapsim-cherry-")
-result = CherryBuild.build(scratch)
+include(joinpath(pkgdir(AMAPSim), "docs", "wasm", "compile_historical.jl"))
+scratch = mktempdir(; prefix="amapsim-history-")
+result = HistoricalBuild.build(scratch)
 ```
 
 The compiler substitutes Julia trigonometry for system libm calls and
 widens the Float32 multiply-add before rounding back to frame precision.
-Only the Wasm compiler session uses these methods. The build tests the
-candidate with `check_cherry.mjs` before returning three files.
+Only the Wasm compiler session uses these methods. Review the counts,
+module size and digest before copying the verified output.
 
 ```julia
-target = joinpath(pkgdir(AMAPSim), "docs", "src", "assets", "cherry")
-for path in (result.candidate, result.laws, result.mesh)
-    cp(path, joinpath(target, basename(path)); force=true)
+target = joinpath(pkgdir(AMAPSim), "docs", "src", "assets", "historical")
+for name in ("growth.wasm", "rauh.json", "merisier.json",
+             "feulit2.json", "fleu101.json", "feumeri2.json")
+    cp(joinpath(scratch,name), joinpath(target,name); force=true)
 end
 ```
 
-Update the hashes in `docs/assets.toml` and `docs/src/92-release-checklist.md`.
-Run `node docs/wasm/check_cherry.mjs` for quick checks of the shipped
-module, controls and triangle buffers. The full guide tests with
-`AMAPSIM_CHECK_WASM=true` use the same comparison as the compiler.
+Refresh the corresponding hashes in `docs/assets.toml` and
+`docs/src/92-release-checklist.md`. Run
+`node docs/wasm/check_historical.mjs` for the shipped module, controls,
+organ counts and triangle buffers. The full guide tests with
+`AMAPSIM_CHECK_WASM=true` perform these additional comparisons.
 
-- For seed 1 at stage 2, the independent C++ fixture checks the complete
-  axis digest and all 71 organs by physical path. Its original absolute
-  and relative geometry tolerances are both 1e-6.
-- For all 600 seed and stage combinations, `cherry_reference.jl` runs the
-  native LP64 engine independently. Node checks every axis, attachment,
-  order, age, growth unit, organ rank, length, diameter and draw count.
-  Birth times allow 1e-12 model units, coordinates 0.001 cm and frame
-  components 0.0001. The check covers numerical agreement with the model.
-  Biological validation requires independent measurements.
+- For seed 1 at stage 2, the independent C++ fixtures check each complete
+  axis digest and all 71 cherry and 195 Rauh organs by physical path. The
+  original absolute and relative tolerances are both 1e-6.
+- Across 600 cherry and 400 Rauh cases, `historical_reference.jl` runs the
+  native LP64 engine independently. Node checks axes, attachments, order,
+  age, growth units, rank, length, diameter and draw count. Birth times
+  allow 1e-12 model units, coordinates 0.001 cm and frame components 0.0001.
+  Trigonometric rounding can exceed the stricter C++ criterion on other
+  stages and seeds. Use native geometry for that precision. Biological
+  validation requires independent measurements.
 
-The wild cherry Wasm module uses the [GNU GPL](../../dev/native/LICENSE.GPL-3.0-or-later)
+The historical Wasm module uses the [GNU GPL](../../dev/native/LICENSE.GPL-3.0-or-later)
 and incorporates the historical generator by Agner Fog and the
 [LGPL](../../dev/native/LICENSE.LGPL-3.0-or-later) routines by Jean-François
-Barczi and contributors. See [the source notices](../../dev/native/random.jl).
-The drawing is credited to the AMAPSim symbol library, AMAP (CIRAD), via
+Barczi and contributors. See the [source notices](../../dev/native/random.jl).
+The drawings are credited to the AMAPSim symbol library, AMAP (CIRAD), via
 PlantGeom, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 The exported coordinates follow LineTree axes and winding, rounded to four
 decimal places.

@@ -6,6 +6,9 @@ using PlantBiophysics
 using PlantGeom
 using PlantMeteo
 using PlantSimEngine
+using Unitful: @u_str
+
+include("light_geometry.jl")
 
 # Reuse the reviewed coffee architecture, traits, and geometry instead of
 # maintaining a second coffee parameterization in this coupling example.
@@ -175,31 +178,9 @@ function tutorial_light_models()
     )
 end
 
-function materialize_metres!(root)
-    centimetres_to_metres = PlantGeom.scale3(CENTIMETRES_TO_METRES)
-    pending = Any[root]
-    while !isempty(pending)
-        node = pop!(pending)
-        if PlantGeom.has_geometry(node)
-            mesh_cm = PlantGeom.refmesh_to_mesh(node)
-            node[:type] = is_coffee_leaf(node) ? "Leaf" : "Internode"
-            node[:geometry] = PlantGeom.Geometry(
-                ref_mesh=PlantGeom.RefMesh(
-                    "coffee_component_$(MultiScaleTreeGraph.node_id(node))",
-                    mesh_cm,
-                ),
-                transformation=centimetres_to_metres,
-            )
-        end
-        append!(pending, MultiScaleTreeGraph.children(node))
-    end
-    return root
-end
-
 function coffee_light_scene(snapshot)
-    plant = deepcopy(snapshot.result.topology.plant)
-    MultiScaleTreeGraph.reparent!(plant, nothing)
-    materialize_metres!(plant)
+    plant = LightGeometry.detached_plant(snapshot.result.topology.plant)
+    LightGeometry.tag_components!(plant)
     return make_scene(
         domain=(-1.0, -1.0, 1.0, 1.0),
         source_path="AMAPSim coffee horizon $(snapshot.horizon)",
@@ -209,6 +190,7 @@ function coffee_light_scene(snapshot)
             plant;
             group="coffee",
             id=COFFEE_LIGHT_PLANT_ID,
+            geometry_length_unit=u"cm",
             source_length_unit="cm",
             scene_length_unit="m",
             source_to_scene_scale=CENTIMETRES_TO_METRES,

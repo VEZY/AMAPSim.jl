@@ -3,11 +3,14 @@ using ArchimedLight
 using CairoMakie
 using CSV
 using Dates
-using MultiScaleTreeGraph: children, node_id, reparent!
 using PlantGeom
 using SHA
 using TOML
 using Tables
+using Unitful: @u_str
+
+const LIGHT_GEOMETRY_PATH = joinpath(@__DIR__, "..", "ecophysiology", "light_geometry.jl")
+include(LIGHT_GEOMETRY_PATH)
 
 const EXAMPLE_DIR = @__DIR__
 const REPOSITORY_ROOT = normpath(joinpath(EXAMPLE_DIR, "..", ".."))
@@ -63,27 +66,8 @@ function light_models()
     return models_for("amapsim" => ("*" => woody_surface,))
 end
 
-function materialize_metres!(root)
-    centimetres_to_metres = PlantGeom.scale3(AMAPSIM_CENTIMETRES_TO_METRES)
-    pending = Any[root]
-    while !isempty(pending)
-        node = pop!(pending)
-        if PlantGeom.has_geometry(node)
-            mesh_cm = PlantGeom.refmesh_to_mesh(node)
-            node[:geometry] = PlantGeom.Geometry(
-                ref_mesh=PlantGeom.RefMesh("amapsim_internode_$(node_id(node))", mesh_cm),
-                transformation=centimetres_to_metres,
-            )
-        end
-        append!(pending, children(node))
-    end
-    return root
-end
-
 function light_scene(topology, date::Date)
-    plant = deepcopy(topology.plant)
-    reparent!(plant, nothing)
-    materialize_metres!(plant)
+    plant = LightGeometry.detached_plant(topology.plant)
     return make_scene(
         domain=(-1.0, -1.0, 1.0, 1.0),
         source_path="AMAPSim generated architecture on $(date)",
@@ -94,6 +78,7 @@ function light_scene(topology, date::Date)
             group="amapsim",
             id=1,
             calendar_date=string(date),
+            geometry_length_unit=u"cm",
             source_length_unit="cm",
             scene_length_unit="m",
             source_to_scene_scale=AMAPSIM_CENTIMETRES_TO_METRES,
@@ -338,7 +323,7 @@ function write_run_record(path, dates, result, artifacts, scene_metrics; render_
             "toricity" => false,
         ),
         "geometry" => Dict(
-            "conversion" => "AMAPSim procedural meshes materialized in centimetres, then transformed to metres",
+            "conversion" => "PlantGeom converts procedural geometry from centimetres to metres during insertion",
             "final_bounds_m" => scene_metrics.bounds_m,
             "final_surface_area_m2" => scene_metrics.surface_area_m2,
         ),
@@ -348,6 +333,7 @@ function write_run_record(path, dates, result, artifacts, scene_metrics; render_
             "archimedlight_version" => string(pkgversion(ArchimedLight)),
             "plantgeom_version" => string(pkgversion(PlantGeom)),
             "driver_sha256" => file_sha256(@__FILE__),
+            "light_geometry_sha256" => file_sha256(LIGHT_GEOMETRY_PATH),
             "project_sha256" => file_sha256(joinpath(EXAMPLE_DIR, "Project.toml")),
             "manifest_sha256" => file_sha256(joinpath(EXAMPLE_DIR, "Manifest.toml")),
         ),

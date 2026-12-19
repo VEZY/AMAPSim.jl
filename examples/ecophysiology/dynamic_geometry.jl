@@ -5,6 +5,9 @@ import AMAPSim
 import MultiScaleTreeGraph
 import PlantGeom
 import PlantSimEngine
+using Unitful: @u_str
+
+include("light_geometry.jl")
 
 export DynamicSceneProvider, MultiPlantSceneProvider, prepare_scene, source_roots
 export cleanup_source_ids!
@@ -31,23 +34,6 @@ function _domain(value)
     return bounds
 end
 
-function _materialize_metres!(plant)
-    for node in MultiScaleTreeGraph.traverse(plant, identity)
-        PlantGeom.has_geometry(node) || continue
-        # Materialize the complete cm-space placement exactly once, then apply
-        # the sole cm -> m conversion at the radiative scene boundary.
-        mesh_cm = PlantGeom.refmesh_to_mesh(node)
-        node[:type] = MultiScaleTreeGraph.symbol(node) === :Leaf ? "Leaf" : "Internode"
-        node[:geometry] = PlantGeom.Geometry(
-            ref_mesh=PlantGeom.RefMesh(
-                "dynamic_component_$(MultiScaleTreeGraph.node_id(node))", mesh_cm,
-            ),
-            transformation=PlantGeom.scale3(CENTIMETRES_TO_METRES),
-        )
-    end
-    return plant
-end
-
 function _prepare_plant(
     topology,
     parameters,
@@ -67,8 +53,7 @@ function _prepare_plant(
         dimensions isa AbstractDict || throw(ArgumentError(
             "expanded dimensions must be a dictionary keyed by current runtime node ID",
         ))
-        target = deepcopy(topology.plant)
-        MultiScaleTreeGraph.reparent!(target, nothing)
+        target = LightGeometry.detached_plant(topology.plant)
         nodes = Dict(MultiScaleTreeGraph.node_id(node) => node
             for node in MultiScaleTreeGraph.traverse(target, identity))
         for (id, current) in pairs(dimensions)
@@ -98,13 +83,7 @@ function _prepare_plant(
         cap_ends=true,
         organ_prototypes,
     )
-    plant = if dimensions === nothing
-        copied = deepcopy(topology.plant)
-        MultiScaleTreeGraph.reparent!(copied, nothing)
-        copied
-    else
-        target
-    end
+    plant = dimensions === nothing ? LightGeometry.detached_plant(topology.plant) : target
     seed_stem_used = !any(PlantGeom.has_geometry, MultiScaleTreeGraph.traverse(plant, identity))
     if seed_stem_used
         # The AMAPSim seed has an existing registered scaffold Internode but
@@ -137,7 +116,7 @@ function _prepare_plant(
             cap_ends=true,
         )
     end
-    _materialize_metres!(plant)
+    LightGeometry.tag_components!(plant)
     return (; plant, seed_stem_used)
 end
 
@@ -151,6 +130,7 @@ function _assemble_scene(prepared_plants, domain)
                 builder, prepared.plant;
                 group="dynamic",
                 id=ordinal,
+                geometry_length_unit=u"cm",
                 source_length_unit="cm",
                 scene_length_unit="m",
                 source_to_scene_scale=CENTIMETRES_TO_METRES,

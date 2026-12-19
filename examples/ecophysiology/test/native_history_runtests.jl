@@ -1,3 +1,5 @@
+include("light_geometry_runtests.jl")
+
 module NativeHistoryValidation
 
 using AMAPSim

@@ -843,6 +843,10 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
                       "assets/branching/lab.js", "assets/motion/surface.js")
             occursin(field,content) || error("Missing $species element: $field")
         end
+        for id in ("tree-branching", "tree-insertion", "tree-branches")
+            occursin("id=\"$id\"",content) == (species == "rauh") ||
+                error("Unexpected $id control state on $page")
+        end
     end
     for name in ("growth.wasm", "model.mjs", "merisier.json", "rauh.json",
                  "feumeri2.json", "feulit2.json", "fleu101.json")

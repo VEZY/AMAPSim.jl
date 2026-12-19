@@ -16,6 +16,21 @@ to 2 to see the leaf count fall from 534 to 336. For Rauh try stage 2.
 The number of axes stays at 150 and the number of inflorescences falls
 from five to four.
 
+### Adjust Rauh in the browser
+
+The original branching probability is 100% at eligible sites. Flower
+elongation is the only stochastic outcome across these 100 seeds. Set
+**Branching** to 60% at stage 4, then switch from seed 1 to 2. The
+number of extended woody side axes changes from 58 to 67. **Leaf
+insertion** sets the angle to the parent axis before leaf bending.
+
+The profile exports zero-based offsets into the kernel's parameter table.
+The browser writes the first production's nonzero `repbaxil` steps and
+the leaf `anginsinit` value at FPA age 80 before running `grow`. The latter
+uses the native Float32 degree conversion. The original file, disabled
+sites and floral probability stay unchanged. These controls are specific
+to Rauh. Wild cherry has an age-dependent branching curve.
+
 ### From an FPA file to a browser model
 
 `profiles.jl` lists the reviewed inputs. At build time
@@ -89,6 +104,10 @@ organ counts and triangle buffers. The full guide tests with
   Trigonometric rounding can exceed the stricter C++ criterion on other
   stages and seeds. Use native geometry for that precision. Biological
   validation requires independent measurements.
+- For 32 additional Rauh cases, the native test edits a copy of the
+  FPA parameters in memory, serializes and reads it back, then compares
+  growth, random draws and geometry at each stage. The standalone Node
+  check also verifies seed independence of all original vegetative rows.
 
 The historical Wasm module uses the [GNU GPL](../../dev/native/LICENSE.GPL-3.0-or-later)
 and incorporates the historical generator by Agner Fog and the

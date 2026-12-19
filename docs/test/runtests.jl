@@ -11,7 +11,8 @@ if get(ENV, "AMAPSIM_CHECK_WASM", "") == "true"
     @testset "Browser growth matches LP64 for $(spec.name)" for spec in HistoricalReference.PROFILES
         mktempdir() do directory
             reference = joinpath(directory, spec.name*".bin")
-            @test HistoricalReference.generate(reference,spec) == 100 * spec.stages
+            expected = spec.name == "rauh" ? 432 : 600
+            @test HistoricalReference.generate(reference,spec) == expected
             assets = joinpath(DOCS_ROOT, "build", "assets", "historical")
             check = joinpath(DOCS_ROOT, "wasm", "check_historical.mjs")
             @test success(`node $check $assets $(spec.name) $reference`)

@@ -1,8 +1,7 @@
 # Rauh's architectural model
 
-Press **Grow** and follow a tier of side shoots. Switch to **Branches**
-to see where each one joins the trunk. Drag the plant to look up from
-below, then choose **Plant** to bring back the leaves and flowers.
+Set **Branching** to **60%**, then change **Seed** to grow another crown.
+Move **Leaf insertion** to see how the blades turn on the same branches.
 
 ```@example
 using AMAPSim # hide
@@ -10,7 +9,38 @@ include(joinpath(pkgdir(AMAPSim), "docs", "historical_lab.jl")) # hide
 historical_lab("rauh", "Rauh", 4; show_flowers=true) # hide
 ```
 
+## What changes with the seed?
+
+At stage 4, switch to **Branches** and compare these runs. The branch
+counter includes each woody side axis with at least one internode. The
+axis count also includes the trunk, waiting buds and axes that carry
+leaves or flowers.
+
+| Branching | Seed | Developed branches | Leaves | Inflorescences |
+|---|---|---|---|---|
+| 100% | 1 | 162 | 318 | 159 |
+| 100% | 2 | 162 | 318 | 157 |
+| 60% | 1 | 58 | 135 | 57 |
+| 60% | 2 | 67 | 165 | 54 |
+
+**Branching** sets the probability that an eligible site produces a
+woody side axis. At 60% each accepted axis can itself branch later.
+Skipping one early shoot removes all its potential descendants. Press
+**Grow** to follow the same seed through the four stages.
+
+Switch to **Plant** and try **Leaf insertion** at 15° and 90°. The angle
+is measured from the supporting stem before the model bends the blade.
+The final tilt also depends on the stem's orientation. The branch count
+and the sites bearing leaves stay fixed.
+
 ## Which buds become flowers?
+
+**Reset all** restores the historical settings of 100% branching and 45°
+leaf insertion. At these settings all 100 seeds produce the same woody
+structure and leaves at each stage. The potential flowering sites are
+fixed too. Each preformed floral axis has a 90% chance of elongating.
+At stage 4 the count ranges from 152 to 174 inflorescences across the
+100 seeds.
 
 Set **Stage** to **2** and **Seed** to **1**. Five inflorescences have
 developed. Press **+** once. The second plant still has 150 axes, but
@@ -25,8 +55,8 @@ without changing the counts.
 
 ## Follow the first flush more closely
 
-This recorded sequence for seed 1 includes the intervals between whole
-stages. Move its slider from 1 to 1.167 to see the first five flowers.
+This recording uses the original parameters and seed 1 regardless of
+the sliders above. Move its slider from 1 to 1.167 to see the first five flowers.
 
 ```@raw html
 <div id="growth-rauh" data-growth="Rauh" data-end="4" data-rows="5"><img alt="Rauh at stage 4" src="assets/rauh-final.webp"></div>
@@ -54,8 +84,8 @@ The interactive model uses the same WebAssembly module as the
 The four whole stages and seeds 1–100 illustrate an architectural model.
 They do not establish the parameters of any particular species.
 
-To reproduce the last stage in the historical Julia engine, run this
-from the repository project.
+To reproduce the last stage at the original settings in the historical
+Julia engine, run this from the repository project.
 
 ```julia
 using AMAPSim

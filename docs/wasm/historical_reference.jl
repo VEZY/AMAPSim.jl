@@ -39,21 +39,47 @@ function record(io, model, stage, seed)
     end
 end
 
+function adjusted_rauh(input, branching, leaf_angle)
+    # Reparse a copy so LP64 geometry also sees the original degree units.
+    p = AMAPSim.read_parameters(input)
+    probability = first(p.lateral_productions).global_parameters.axillary_probability
+    @assert probability.source_values == [1, 1, 0]
+    probability.source_values[1:2] .= branching / 100
+    angle = p.axis.geometry.initial_organ_insertion_angle
+    @assert angle.source_positions[end] == 80 && angle.source_values[end] == 45
+    angle.source_values[end] = leaf_angle
+    io = AMAPSim._write_legacy_parameters(IOBuffer(), p)
+    return AMAPSim.read_parameters(seekstart(io))
+end
+
+# (seed, branching percent, leaf insertion in degrees). Include both limits,
+# the guide's comparison and mixed changes on other seeds.
+const RAUH_TRIALS = [(1, 60, 45), (2, 60, 45), (1, 0, 45), (1, 100, 5),
+                     (100, 100, 120), (70, 60, 90), (27, 95, 115), (43, 5, 15)]
+
 function generate(path, spec; seeds=1:100)
     cpp = TOML.parsefile(joinpath(FIXTURES, "reference.toml"))
     fixture = only(case for case in cpp["cases"] if case["name"] == spec.name)
-    write(path * ".cpp.json", JSON.json((; fixture,
+    trials = spec.name == "rauh" ? RAUH_TRIALS : NTuple{3,Int}[]
+    write(path * ".cases.json", JSON.json((; fixture, seeds=collect(seeds), trials,
         atol=cpp["absolute_tolerance"], rtol=cpp["relative_tolerance"])))
-    parameters = AMAPSim.read_parameters(joinpath(FIXTURES, spec.file))
+    input = joinpath(FIXTURES, spec.file)
+    parameters = AMAPSim.read_parameters(input)
     open(path,"w") do io
-        for seed in seeds
+        function series(parameters, seed)
             model = NativeAMAP.NativeModel(parameters; seed)
             for stage in 1:spec.stages
                 NativeAMAP.advance_to!(model, stage)
                 record(io, model, stage, seed)
             end
         end
+        for seed in seeds
+            series(parameters, seed)
+        end
+        for (seed, branching, angle) in trials
+            series(adjusted_rauh(input, branching, angle), seed)
+        end
     end
-    return spec.stages * length(seeds)
+    return spec.stages * (length(seeds) + length(trials))
 end
 end

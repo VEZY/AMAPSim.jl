@@ -1,6 +1,19 @@
 # One set of controls for the reviewed historical profiles.
 function historical_lab(species, label, last_stage; show_flowers=false)
     flowers = show_flowers ? """<span><b id="tree-flowers"></b> flowers</span>""" : ""
+    settings = species == "rauh" ? """
+    <div class="rauh-settings" role="group" aria-label="Rauh growth and geometry">
+      <div>
+        <label for="tree-branching">Branching <output for="tree-branching">100%</output></label>
+        <input id="tree-branching" type="range" min="0" max="100" step="5" value="100" aria-describedby="tree-seed-hint">
+      </div>
+      <div id="tree-leaf-setting">
+        <label for="tree-insertion">Leaf insertion <output for="tree-insertion">45°</output></label>
+        <input id="tree-insertion" type="range" min="5" max="120" step="5" value="45">
+      </div>
+      <div class="rauh-note"><strong id="tree-branches" aria-live="polite"></strong>
+        <span id="tree-seed-hint"></span></div>
+    </div>""" : ""
     Base.HTML("""
 <link rel="stylesheet" href="assets/branching/lab.css">
 <section id="branching-lab" data-species="$species" aria-label="$label simulation">
@@ -46,6 +59,7 @@ function historical_lab(species, label, last_stage; show_flowers=false)
       </div>
       <button id="tree-reset">Reset all</button>
     </div>
+    $settings
   </div>
 </section>
 <script src="assets/motion/surface.js"></script>

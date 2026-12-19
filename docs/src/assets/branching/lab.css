@@ -77,6 +77,15 @@
 .tree-summary { padding: 0 16px 10px; font-size: 13px; }
 #tree-counts { gap: clamp(14px, 4cqw, 32px); }
 #tree-counts b { font-size: 16px; margin-right: 2px; }
+.rauh-settings {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 22px;
+  padding: 14px 16px; border-top: 1px solid var(--hair);
+}
+.rauh-settings label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px; font-weight: 550; }
+.rauh-settings output { color: var(--vp-c-brand-1); font-variant-numeric: tabular-nums; }
+#branching-lab .rauh-settings input { display: block; width: 100%; height: 34px; }
+.rauh-note { grid-column: 1 / -1; line-height: 1.45; }
+.rauh-note strong { color: var(--vp-c-brand-1); }
 #branching-lab #tree-settings {
   margin: 0; padding: 0; border: 0; border-top: 1px solid var(--hair); background: transparent;
 }
@@ -98,4 +107,5 @@
   #tree-counts b { display: block; font-size: 14px; margin: 0; }
   .tree-summary { font-size: 12px; padding: 0 10px 10px; gap: 4px; }
   #tree-counts { gap: 10px; }
+  .rauh-settings { gap: 2px 16px; padding: 12px 10px; }
 }

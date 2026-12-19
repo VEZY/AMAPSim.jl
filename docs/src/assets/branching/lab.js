@@ -6,6 +6,8 @@ const lines = field("lines"), surface = field("surfaces");
 const ctx = lines.getContext("2d");
 const controls = (historical ? ["stage", "seed"] :
                   ["stage", "order", "time", "length", "angle", "phase", "stiffness"]).map(field);
+const rauh = historical === "rauh";
+if (rauh) controls.push(field("branching"), field("insertion"));
 const leaves = historical ? [] : ["shape", "blade", "tilt", "bend"].map(field);
 const lastStage = Number(field("stage").max);
 const initialLeaves = leaves.map(input => input.value);
@@ -162,6 +164,7 @@ function show(mode) {
   if (surface.hidden) wind = false;
   field("wind").setAttribute("aria-pressed", String(wind));
   if (!historical) field("foliage").hidden = view !== "plant";
+  if (rauh) field("leaf-setting").hidden = view !== "plant";
   draw();
 }
 function skeletonOnly(error) {
@@ -207,6 +210,17 @@ function unavailable(error) {
 }
 
 function start(simulate) {
+  function reportRauh([stage, , probability, angle]) {
+    output("branching", probability + "%");
+    output("insertion", angle + "°");
+    field("branching").setAttribute("aria-valuetext", probability + " percent");
+    field("insertion").setAttribute("aria-valuetext", angle + " degrees");
+    field("branches").textContent = plant.branches + (plant.branches === 1 ? " branch." : " branches.");
+    field("seed-hint").textContent = probability === 0 ? "The trunk can still bear leaves and flowers." :
+      stage === 1 ? "Side shoots start extending at stage 2." :
+      probability === 100 ? "Only flowering varies with the seed. Try 60%." :
+      "Change the seed to sample another branching pattern.";
+  }
   function reportFieldTree([stage, order, , length, angle, phase, stiffness]) {
     for (const key of ["time", "angle"]) field(key).disabled = order === 0;
     for (const [key, value] of Object.entries({
@@ -235,6 +249,7 @@ function start(simulate) {
       output("seed", values[1]);
       field("size").textContent = plant.leaves;
       if (field("flowers")) field("flowers").textContent = plant.flowers;
+      if (rauh) reportRauh(values);
     } else reportFieldTree(values);
     updateSurfaces();
   }
@@ -339,7 +354,7 @@ try {
   } catch (error) {
     skeletonOnly(error);
   }
-  start(historical ? (stage, seed) => species.describe(simulate(stage, seed), laws) : simulate);
+  start(historical ? (...values) => species.describe(simulate(...values), laws) : simulate);
 } catch (error) {
   unavailable(error);
 }

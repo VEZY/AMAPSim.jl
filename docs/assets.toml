@@ -717,7 +717,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/branching/lab.css"
-sha256 = "68b365998af9e812ab9728b15868825d42de62d59ceab44fa015e6561da3a54d"
+sha256 = "d4e044c84adece485a7724ae7ab778a60503d57f0bed13cc586777623aa89a28"
 media_type = "text/css"
 license = "MIT"
 provenance_kind = "stylesheet"
@@ -727,7 +727,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/branching/lab.js"
-sha256 = "6ce14be7575ca3d50433cab5a889000b011ad6846a2516c2dfa0109e2316920b"
+sha256 = "d196601a8ea4d432fad7a4af860e3ee3bd5112de6da6969c8084c0d00e8d1c03"
 media_type = "text/javascript"
 license = "MIT"
 provenance_kind = "script"
@@ -807,7 +807,7 @@ redistribution = "Generated model table. Original AMAPSim file credited in test/
 
 [[assets]]
 path = "src/assets/historical/rauh.json"
-sha256 = "7fc8608f81a15f326a661c2e58e3ad72345acec1d8b4a1fa8eab5c1a4a77f5bf"
+sha256 = "efb77139fc53e108711bde5c8526f4bc3c21ed7b64f5474f9a1df5669b42f718"
 media_type = "application/json"
 license = "MIT"
 provenance_kind = "model_laws"
@@ -817,7 +817,7 @@ redistribution = "Generated model table. Original AMAPSim file credited in test/
 
 [[assets]]
 path = "src/assets/historical/model.mjs"
-sha256 = "6e4897b90c900d72f2db55d117aba8588e6f23d227cfa3322b16d4c474de0a7b"
+sha256 = "272584cd3eee9c1c2a505a85cbe7725ae594fc3c0462f1cee199d579312de142"
 media_type = "text/javascript"
 license = "MIT"
 provenance_kind = "script"

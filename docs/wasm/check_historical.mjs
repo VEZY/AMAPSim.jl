@@ -8,6 +8,41 @@ import { initialize, describe, surfaces, stride } from "../src/assets/historical
 
 const folder = process.argv[2] || fileURLToPath(new URL("../src/assets/historical/", import.meta.url));
 const bytes = readFileSync(join(folder, "growth.wasm"));
+
+function checkRauh(simulate, profile) {
+  const tree = (...args) => describe(simulate(...args), profile);
+  const defaults = simulate(4,1);
+  for (const [seed, chance, branches, leaves, flowers] of [
+    [1,100,162,318,159], [2,100,162,318,157], [1,60,58,135,57], [2,60,67,165,54], [1,0,0,12,0]
+  ]) {
+    const plant = tree(4,seed,chance,45);
+    assert.deepEqual([plant.branches,plant.leaves,plant.flowers], [branches,leaves,flowers]);
+  }
+  const original = tree(4,1,60,45), tilted = tree(4,1,60,90);
+  assert.deepEqual(original.rows.filter(r => !r.leaf), tilted.rows.filter(r => !r.leaf));
+  const tips = plant => plant.rows.filter(r => r.leaf).map(r => r.tip);
+  assert.notDeepEqual(tips(original), tips(tilted));
+  assert.deepEqual(simulate(4,1), defaults);
+  for (const args of [[-1,45],[101,45],[NaN,45],[60,0],[60,121],[60,Infinity]])
+    assert.throws(() => simulate(4,1,...args), RangeError);
+
+  // Under the original laws every non-floral row is seed-independent.
+  // Keep the potential flower's ID, parent and bearer even when it fails.
+  for (let stage=1; stage<=4; ++stage) {
+    const baseline = simulate(stage,1);
+    for (let seed=2; seed<=100; ++seed) {
+      const sample = simulate(stage,seed);
+      assert.equal(sample.length,baseline.length);
+      for (let i=4; i<sample.length; i+=stride) {
+        const n = baseline[i+4] === profile.flower.age ? 5 : stride;
+        for (let j=i; j<i+n; ++j) {
+          if (sample[j] !== baseline[j]) assert.fail(`Rauh seed ${seed} changed stage ${stage} row ${i}`);
+        }
+      }
+    }
+  }
+}
+
 for (const name of process.argv[3] ? [process.argv[3]] : ["merisier", "rauh"]) {
   const profile = JSON.parse(readFileSync(join(folder, name+".json")));
   assert.equal(profile.name, name);
@@ -20,6 +55,7 @@ for (const name of process.argv[3] ? [process.argv[3]] : ["merisier", "rauh"]) {
   const reference = simulate(2, 1);
   assert.deepEqual(Array.from(reference.slice(1,4)), rauh ? [150,195,414] : [33,71,157]);
   if (rauh) {
+    checkRauh(simulate,profile);
     assert.equal(describe(reference,profile).flowers,5);
     assert.equal(describe(simulate(2,2),profile).flowers,4);
   } else assert.equal(describe(reference,profile).leaves,25);
@@ -49,7 +85,7 @@ for (const name of process.argv[3] ? [process.argv[3]] : ["merisier", "rauh"]) {
 
   if (!process.argv[4]) continue;
   // Match by physical path, never by enumeration order or a fitted transform.
-  const {fixture, atol, rtol} = JSON.parse(readFileSync(process.argv[4]+".cpp.json"));
+  const {fixture, atol, rtol, seeds, trials} = JSON.parse(readFileSync(process.argv[4]+".cases.json"));
   const paths = new Map([[0, []]]), byPath = new Map();
   assert.equal(fixture.stage,2);
   assert.equal(fixture.axes,reference[1]);
@@ -121,9 +157,10 @@ for (const name of process.argv[3] ? [process.argv[3]] : ["merisier", "rauh"]) {
     return new DataView(b.buffer, b.byteOffset, b.byteLength);
   }
   let total=0, segments=0, maxPosition=0, maxFrame=0;
-  for (let seed=1; seed<=100; ++seed) for (let stage=1; stage<=last; ++stage) {
+  const scenarios = [...seeds.map(seed => [seed]), ...trials];
+  for (const [seed,...settings] of scenarios) for (let stage=1; stage<=last; ++stage) {
     const header = take(6);
-    const data = simulate(stage, seed);
+    const data = simulate(stage, seed, ...settings);
     assert.equal(header.getFloat64(0,true),stage);
     assert.equal(header.getFloat64(8,true),seed);
     for (let k=0; k<4; ++k)
@@ -140,7 +177,7 @@ for (const name of process.argv[3] ? [process.argv[3]] : ["merisier", "rauh"]) {
       if (frame) maxFrame = Math.max(maxFrame,err);
       const tolerance = position ? 1e-3 : frame ? 1e-4 : col === 5 ? 1e-12 : 0;
       if (err > tolerance)
-        assert.fail(JSON.stringify({stage,seed,axis:data[i-col],rank:data[i-col+6],col,
+        assert.fail(JSON.stringify({stage,seed,settings,axis:data[i-col],rank:data[i-col+6],col,
                                     actual:data[i],wanted,err}));
     }
     ++total;

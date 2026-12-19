@@ -144,7 +144,19 @@ function profile(spec)
         @assert d.kind === kind && (kind != :leaf || val(g.insertion_type,age)==6)
         return (; age, name=d.name)
     end
-    return (; name=spec.name, stages=spec.stages, table, leaf=drawing(spec.leaf,:leaf),
-            flower=isnothing(spec.flower) ? nothing : drawing(spec.flower,:flower))
+    result = (; name=spec.name, stages=spec.stages, table, leaf=drawing(spec.leaf,:leaf),
+              flower=isnothing(spec.flower) ? nothing : drawing(spec.flower,:flower))
+    spec.name == "rauh" || return result
+
+    # Export zero-based offsets for the browser from the kernel's own layout.
+    # Only the two nonzero steps of the branches production are adjustable.
+    probability = first(params.lateral_productions).global_parameters.axillary_probability
+    @assert probability.positions == [0, 70, 75] && probability.values == [1, 1, 0]
+    branching = [H.unit(table,age) + H.UNIT.occurrence - 1 for age in sort!(collect(seen))
+                 if val(probability,age) == 1]
+    leafAngle = H.unit(table,spec.leaf) + H.UNIT.angle - 1
+    radiansPerDegree = Float64(Float32(A.LEGACY_DEGREE_TO_RADIAN))
+    @assert table[leafAngle+1] == Float32(45 * radiansPerDegree)
+    return (; result..., controls=(; branching, leafAngle, radiansPerDegree))
 end
 end

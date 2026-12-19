@@ -35,7 +35,11 @@ field trees, 600 wild cherries and 400 Rauh simulations, as in CI (Node 24). On 
 [wild cherry page](http://127.0.0.1:8000/cherry.html) compare seeds 1
 and 2 at stage 6, then return to seed 1 at stage 2 and count 25 leaves.
 On [Rauh](http://127.0.0.1:8000/rauh.html) the same two seeds at stage 2
-give five and four inflorescences. Follow the [calibration exercise](http://127.0.0.1:8000/calibrate.html)
+give five and four inflorescences. At stage 4, set **Branching** to 60%.
+The same seeds give 58 and 67 developed branches. In **Plant**, turn
+**Leaf insertion** from 45° to 90° without changing the branch count.
+The test suite compares 32 additional edited cases against native Julia.
+Follow the [calibration exercise](http://127.0.0.1:8000/calibrate.html)
 and check for a prediction of seven segments versus six observed. Open the
 fitted tree in 3D from the last step. F should show seven segments with
 a combined length of 9.8 cm at stage 3.

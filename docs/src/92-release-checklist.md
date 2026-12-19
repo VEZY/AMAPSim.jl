@@ -230,7 +230,7 @@ pull request and link it from the candidate evidence table.
 ## Metadata, licenses, and publication
 
 The schema-2 documentation-asset ledger governs the exact union of
-`docs/src/assets` and `docs/src/coffee-assets`: 70 files, with no unregistered
+`docs/src/assets` and `docs/src/coffee-assets`: 73 files, with no unregistered
 file permitted in either root. Every row records its SHA-256, media type,
 redistribution basis, provenance kind, and publication status. The static gate
 also rejects absolute or escaping paths and follows resolved paths to prevent a
@@ -240,10 +240,13 @@ The gallery serves one 3D plant at a time. Historical organ drawings are credite
 
 | Asset | SHA-256 | Origin and redistribution |
 | --- | --- | --- |
-| `docs/src/assets/branching/lab.css` | `f5bb295a08289ae58c67e5ef5fe9ce85cf64cf73e8d26125d88e4950d691c520` | Original styling for the interactive branching lab. MIT. |
-| `docs/src/assets/branching/lab.js` | `b9996a0de71e27e9c61cf087690ef97ed08b6a5ad6df42e5edaf14b649075ee7` | Original controls and 3D projection of simulated internodes. MIT. |
-| `docs/src/assets/branching/model.mjs` | `aa23f0c59614f0af968e83f2b21415f80ea2fdc7fb145d486f8127dee98dc05a` | Original JavaScript interface to the Julia field tree kernel. MIT. |
-| `docs/src/assets/branching/tree.wasm` | `74d240a344b14a909ad8bc0039649a6cde7a4b57442eff0b03e76cf11fc0acb8` | Compiled from docs/wasm/field_tree.jl and AMAPSim.jl using WasmTarget 0.5.3. See docs/wasm/README.md. MIT. |
+| `docs/src/assets/branching/organs.json` | `62fa459ff16081438bc679f2251d0fc957658019959217035ae38eac2342c9a5` | Unit meshes from PlantGeom 0.21.0 built by docs/wasm/meshes.jl. PlantGeom attribution and license are embedded in the file. MIT. |
+| `docs/src/assets/branching/geometry.mjs` | `c168e90c0cbf06d758c5a3f8bce8d84425a4340a27bf08d6070fc8015b8572fa` | Local placement of PlantGeom organ templates on the simulated field tree. MIT. |
+| `docs/src/assets/motion/surface.js` | `eb95d2674bb5d3bb949c0857dd602462c96c785dd7034fca2fd4a6a62b069e62` | Shared WebGL renderer for the AMAPSim gallery and branching lab. MIT. |
+| `docs/src/assets/branching/lab.css` | `df7a7eeabe55d2c9312094ff76b75320e5819cf78f5ccd1a6359eb07da20d5f5` | Original styling for the interactive branching lab. MIT. |
+| `docs/src/assets/branching/lab.js` | `237b3601fc6a49ff683c0837fb95867046fba90676713cb8741c924b9c78f537` | Original controls and 3D projection of simulated internodes. MIT. |
+| `docs/src/assets/branching/model.mjs` | `4f78268520ad9bf1b364f0471b515bf425c3c8f637ad01c92eef0e52751dff01` | Original JavaScript interface to the Julia field tree kernel. MIT. |
+| `docs/src/assets/branching/tree.wasm` | `11ddd14cd013eaab5af24995e0a599efb507ab250ef1bfab9c405998a9b1989b` | Compiled from docs/wasm/field_tree.jl and AMAPSim.jl using WasmTarget 0.5.3. See docs/wasm/README.md. MIT. |
 | `docs/src/assets/motion/CheryTree.js` | `73ff5ad9cd72c78e47fbd760c6308a04112b7274a767e3f1fb1fab8ab8279ba1` | Final stage exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). |
 | `docs/src/assets/motion/Coco.js` | `2c891d300399b1413474f0a17637bbdb110d1a54b8e23d645503d98e8b6d958d` | Final stage exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). |
 | `docs/src/assets/motion/coffee.js` | `c2d3584f249c0a7ba73c332e8e7b679a869ac5510b48b1c9230d6581ef601294` | Final stage exported by docs/plant_motion.jl. Sampled coffee blades from the teaching model. Included under the repository MIT license. |
@@ -254,7 +257,7 @@ The gallery serves one 3D plant at a time. Historical organ drawings are credite
 | `docs/src/assets/motion/pinoir.js` | `4521c5dcc5e46ddf00b38e4ffbc96a747e5301e88e7bcb30e2711375e0266576` | Final stage exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). |
 | `docs/src/assets/motion/rauh.js` | `099738085ab65e85bf4c59c24a4880f99f808e2e2b32f1e9c5b03539713169c0` | Final stage exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). |
 | `docs/src/assets/motion/viewer.css` | `f40f0389d9b6178eed425005710bec4814600c6e3fb327e122f64e1bce79fcc2` | Original controls and WebGL rendering for the AMAPSim gallery. Included under the repository MIT license. |
-| `docs/src/assets/motion/viewer.js` | `d0ad8e3c5d7610c9167da5a92cbf225e1717cd80ebb589172aa7e1ae66ad1462` | Original controls and WebGL rendering for the AMAPSim gallery. Included under the repository MIT license. |
+| `docs/src/assets/motion/viewer.js` | `b0974e67afa468fe70c97a65536921b71984ce5c650818692427f46ac9db7599` | Original controls and WebGL rendering for the AMAPSim gallery. Included under the repository MIT license. |
 | `docs/src/assets/CheryTree-final.webp` | `6e1b4ae2f897dec182cd770b8a8e008c4715cfeee97b8407a5e8686bea99b4d7` | Rendered with docs/archived_growth.jl, docs/growth.jl and docs/encode_growth.py. AMAPSim positions, scales and shades the organ drawings from the AMAPSim symbol library, AMAP (CIRAD), via PlantGeom ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). |
 | `docs/src/assets/CheryTree.webp` | `f979dfa8a8f7cdc04c312b09e557a12cd75926171989d1e5a1c955b7113627c7` | Rendered with docs/archived_growth.jl, docs/growth.jl and docs/encode_growth.py. AMAPSim positions, scales and shades the organ drawings from the AMAPSim symbol library, AMAP (CIRAD), via PlantGeom ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). |
 | `docs/src/assets/Coco-final.webp` | `9858ce1610de2757a31fc2f2d74651b80341619408ff9929f766fcfccc185a41` | Rendered with docs/archived_growth.jl, docs/growth.jl and docs/encode_growth.py. AMAPSim positions, scales and shades the organ drawings from the AMAPSim symbol library, AMAP (CIRAD), via PlantGeom ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). |

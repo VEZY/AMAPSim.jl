@@ -39,6 +39,7 @@ growth stage in still air. To change how new shoots form, try the
     <button type="button" id="wind-toggle">Start wind</button>
   </div>
 </section>
+<script defer src="assets/motion/surface.js"></script>
 <script defer src="assets/motion/viewer.js"></script>
 ```
 

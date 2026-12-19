@@ -31,7 +31,8 @@ function reference(stage, order, immediate, length_cm, angle, divergence, young)
              bearer=something(r.attr_BearerAxisInternodeIndex, 0), order=r.attr_Order,
              birth=something(r.attr_BirthTime, 0.0)) for r in nodes if r.symbol == :Axis]
     segments = [(; axis=r.axis_id, rank=r.axis_internode_index,
-                 base=(r.base_x, r.base_y, r.base_z), tip=(r.tip_x, r.tip_y, r.tip_z))
+                 base=(r.base_x, r.base_y, r.base_z), tip=(r.tip_x, r.tip_y, r.tip_z),
+                 bottom=r.base_width, top=r.top_width)
                 for r in geometry_table(tree)]
     return (; input=(stage, order, immediate, length_cm, angle, divergence, young), name, axes, segments)
 end

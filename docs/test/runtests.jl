@@ -13,7 +13,8 @@ if get(ENV, "AMAPSIM_CHECK_WASM", "") == "true"
             @test BranchingReference.generate(reference) == 85
             binary = joinpath(DOCS_ROOT, "build", "assets", "branching", "tree.wasm")
             check = joinpath(DOCS_ROOT, "wasm", "check.mjs")
-            @test success(`node $check $binary $reference`)
+            meshes = joinpath(dirname(binary), "organs.json")
+            @test success(`node $check $binary $reference $meshes`)
         end
     end
 end

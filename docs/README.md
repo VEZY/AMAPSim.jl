@@ -25,8 +25,11 @@ teaching silhouettes are regenerated from the schema and FPA files during
 each export.
 
 Open the [branching lab](http://127.0.0.1:8000/branching-lab.html) in a
-browser with WebAssembly GC. Switch between B and C at stage 3 and check
-that four axes give six and nine segments. Set `ENV["AMAPSIM_CHECK_WASM"] = "true"`
+browser with WebAssembly GC. With WebGL 2, E opens with PlantGeom organs.
+Switch between Skeleton, Branches and Plant, then try Wind. The stage and
+measurements should stay fixed. Without WebGL 2, the skeleton is still
+interactive. Compare B and C at stage 3 and check that four axes give six
+and nine segments. Set `ENV["AMAPSIM_CHECK_WASM"] = "true"`
 before the test include to compare the shipped module with 85 native plants,
 as in CI (Node 24). The site uses the prebuilt binary. See the
 [compiler and validation notes](wasm/README.md) to regenerate it.

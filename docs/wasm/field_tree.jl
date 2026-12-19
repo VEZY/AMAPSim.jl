@@ -22,7 +22,7 @@ const MAX_STAGE = 8
 # At most one child per segment. An immediate child can start in the
 # same growth unit. Its own children are inhibited in these files.
 const MAX_AXES = 1 + MAX_STAGE + MAX_STAGE * (MAX_STAGE + 1) ÷ 2
-const STRIDE = 12
+const STRIDE = 18
 
 function dimensions(length_cm, degrees)
     one = Fixed(1.0)
@@ -91,7 +91,7 @@ end
 
 # Header: row count, axis count, segment count. One row per segment plus a
 # rank-zero point for every axis that has not elongated, including stage zero.
-function record!(out, row, id, axis, rank, base, tip)
+function record!(out, row, id, axis, rank, base, tip, radial, diameter, ornament)
     i = 3 + STRIDE * (row - 1)
     out[i+1] = id
     out[i+2] = axis.parent
@@ -102,7 +102,11 @@ function record!(out, row, id, axis, rank, base, tip)
     for j in 1:3
         out[i+6+j] = base[j]
         out[i+9+j] = tip[j]
+        out[i+12+j] = radial[j]
     end
+    out[i+16] = diameter
+    out[i+17] = diameter
+    out[i+18] = ornament
     return nothing
 end
 
@@ -140,7 +144,7 @@ function grow(stage::Int32, order::Int32, immediate::Int32, length_cm::Float64,
         base = axis.attachment
         if n == 0
             rows += 1
-            record!(out, rows, id, axis, 0, base, base)
+            record!(out, rows, id, axis, 0, base, base, ORIGIN, 0.0, 0)
         else
             f = axis.bearer
             if id != 1
@@ -158,7 +162,14 @@ function grow(stage::Int32, order::Int32, immediate::Int32, length_cm::Float64,
                 tip = base .+ size.length .* f.main
                 rows += 1
                 segments += 1
-                record!(out, rows, id, axis, rank, base, tip)
+                # Optional display layer E. One blade at the tip of each
+                # internode. The second node of a lateral bears a flower,
+                # then a fruit once the next internode extends. These
+                # illustrative organs never enter the FPA branching queue.
+                turn_angle = (rank - 1) * (divergence * RAD)
+                radial = -cos(turn_angle) .* f.side .- sin(turn_angle) .* cross(f.main, f.side)
+                ornament = axis.order > 0 && rank == 2 ? (n == 2 ? 1 : 2) : 0
+                record!(out, rows, id, axis, rank, base, tip, radial, size.diameter, ornament)
                 if axis.order < limit
                     birth = immediate == 1 ? first_test + (rank-1) * timing.duration :
                             axis.birth + rank * timing.duration

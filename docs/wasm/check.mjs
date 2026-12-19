@@ -1,10 +1,13 @@
-// Usage: node check.mjs candidate.wasm [reference.json]
+// Usage: node check.mjs [candidate.wasm [reference.json [organs.json]]]
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { initialize } from "../src/assets/branching/model.mjs";
+import { unpack, surfaces } from "../src/assets/branching/geometry.mjs";
 
 const source = process.argv[2] || new URL("../src/assets/branching/tree.wasm", import.meta.url);
 const simulate = await initialize(await readFile(source));
+const meshes = process.argv[4] || new URL("../src/assets/branching/organs.json", import.meta.url);
+const shapes = unpack(JSON.parse(await readFile(meshes, "utf8")));
 const defaults = [1, 60, 180, 10000];
 for (const [order, immediate, axes, segments] of [[0,0,1,3], [1,0,4,6], [1,1,4,9], [2,0,7,7]]) {
   const result = simulate(3, order, immediate, ...defaults);
@@ -35,6 +38,27 @@ for (let stage = 0; stage <= 8; ++stage) {
 }
 assert.equal(largestQueue, 45);
 
+// E adds surfaces to an existing plant. Verify the mesh ranges separately
+// from the native FPA comparison, which only describes shoot architecture.
+for (const stage of [0, 1, 3, 6, 8]) {
+  const tree = simulate(stage, 2, 0, 1, 33, 137.5, 1000);
+  const before = structuredClone(tree);
+  const buds = tree.rows.filter(r => !r.rank).length;
+  const flowers = tree.rows.filter(r => r.ornament === 1).length;
+  const fruits = tree.rows.filter(r => r.ornament === 2).length;
+  if (stage === 6) assert.ok(flowers && fruits);
+  const stem = shapes.stem.faces.length;
+  for (const shape of ["broadleaf", "lobed"]) {
+    const {vertices, indices, wood} = surfaces(tree, shapes, {shape, length: 1.9, angle: 49});
+    assert.ok(vertices.every(Number.isFinite));
+    assert.ok(indices.every(i => 12*i < vertices.length));
+    assert.equal(wood, tree.segments*stem + buds*shapes.bud.faces.length);
+    assert.equal(indices.length - wood, tree.segments*(stem + shapes[shape].faces.length)
+      + flowers*(stem + shapes.blossom.faces.length) + fruits*(stem + shapes.berry.faces.length));
+  }
+  assert.deepEqual(tree, before);
+}
+
 function check(test) {
   const {input, axes, segments} = test;
   const result = simulate(...input);
@@ -55,6 +79,7 @@ function check(test) {
     ids.set(r.id, axis.id);
     let reference;
     if (r.rank === 0) {
+      assert.deepEqual([r.bottom, r.top, r.ornament, ...r.radial], [0,0,0,0,0,0]);
       assert.ok(empty.delete(axis.id), "Unexpected unextended axis");
       const tip = parent ? segments.find(s => s.axis === parent && s.rank === r.bearer).tip : [0,0,0];
       reference = {tip, base: tip};
@@ -62,6 +87,20 @@ function check(test) {
       const key = [axis.id, r.rank].join("/");
       reference = remaining.get(key);
       assert.ok(remaining.delete(key), "Duplicate or missing rank");
+      assert.ok(Math.abs(r.bottom - reference.bottom) < 1e-6);
+      assert.ok(Math.abs(r.top - reference.top) < 1e-6);
+      assert.ok(Math.abs(Math.hypot(...r.radial) - 1) < 1e-6);
+      assert.ok(Math.abs(r.radial.reduce((s, v, j) => s + v*(r.tip[j]-r.base[j]), 0)) < 1e-6);
+      if (r.parent && r.rank === 1) {
+        // The child's native radial offset independently checks the leaf azimuth.
+        const node = segments.find(s => s.axis === parent && s.rank === r.bearer);
+        const source = result.rows.find(s => s.id === r.parent && s.rank === r.bearer);
+        const offset = reference.base.map((v, j) => v - node.tip[j]);
+        const radius = Math.hypot(...offset);
+        assert.ok(source.radial.every((v, j) => Math.abs(v - offset[j]/radius) < 1e-5));
+      }
+      const extended = segments.some(s => s.axis === axis.id && s.rank === 3);
+      assert.equal(r.ornament, r.order && r.rank === 2 ? (extended ? 2 : 1) : 0);
     }
     for (const end of ["base", "tip"]) {
       r[end].forEach((value, i) => {

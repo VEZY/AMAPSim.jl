@@ -18,12 +18,13 @@ export async function initialize(bytes) {
     const segments = read(2);
     if (!Number.isInteger(count) || count < 1 || count > 360) throw Error("Invalid plant size");
 
-    const rows = [];
+    const rows = [], stride = 18;
     for (let i = 0; i < count; ++i) {
-      const row = Array.from({length: 12}, (_, col) => read(3 + 12 * i + col));
+      const row = Array.from({length: stride}, (_, col) => read(3 + stride * i + col));
       if (!row.every(Number.isFinite)) throw Error("Non-finite plant coordinate");
       const [id, parent, bearer, order, birth, rank] = row;
-      rows.push({id, parent, bearer, order, birth, rank, base: row.slice(6, 9), tip: row.slice(9)});
+      rows.push({id, parent, bearer, order, birth, rank, base: row.slice(6, 9), tip: row.slice(9, 12),
+                 radial: row.slice(12, 15), bottom: row[15], top: row[16], ornament: row[17]});
     }
     return {axes, segments, rows};
   };

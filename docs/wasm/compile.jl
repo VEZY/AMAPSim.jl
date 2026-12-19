@@ -4,6 +4,7 @@ using WasmTarget, SHA
 include("compiler_compat.jl")
 include("field_tree.jl")
 include("reference.jl")
+include("meshes.jl")
 
 adapt_collector!()
 
@@ -23,8 +24,9 @@ function build(directory)
     write(candidate, bytes)
     oracle = joinpath(directory, "reference.json")
     cases = BranchingReference.generate(oracle)
-    run(`node $(joinpath(@__DIR__, "check.mjs")) $candidate $oracle`)
-    return (; candidate, bytes=length(bytes), sha256=bytes2hex(sha256(bytes)), cases)
+    meshes = BranchingMeshes.generate(joinpath(directory, "organs.json"))
+    run(`node $(joinpath(@__DIR__, "check.mjs")) $candidate $oracle $meshes`)
+    return (; candidate, meshes, bytes=length(bytes), sha256=bytes2hex(sha256(bytes)), cases)
 end
 
 end

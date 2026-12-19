@@ -1,0 +1,98 @@
+#branching-lab {
+  --stem: #865335;
+  --lateral: #157655;
+  --third: #ca651d;
+  --bud: #254537;
+  color: var(--ink);
+  font: 14px/1.35 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  margin: 24px 0;
+  container-type: inline-size;
+}
+.dark #branching-lab, [data-theme="dark"] #branching-lab {
+  --stem: #deb485;
+  --lateral: #7bdcae;
+  --third: #ffae67;
+  --bud: #deeddb;
+}
+#branching-lab [hidden] { display: none; }
+#tree-controls { border: 1px solid var(--hair); border-radius: 14px; overflow: hidden; }
+#branching-lab button, #branching-lab select, #branching-lab input {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  margin: 0;
+  min-width: 0;
+  accent-color: var(--vp-c-brand-1);
+}
+#branching-lab button { font-weight: 550; background: transparent; padding: 6px; border: 0; }
+#branching-lab button:hover { text-decoration: underline; }
+#branching-lab :focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: -2px; }
+.tree-toolbar, .tree-play, .tree-summary, #tree-counts, .tree-fields label {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.tree-toolbar, .tree-play { padding: 12px 16px; }
+.tree-toolbar { flex-wrap: wrap; border-bottom: 1px solid var(--hair); }
+#branching-lab select {
+  appearance: auto; border: 1px solid var(--hair); border-radius: 7px; padding: 7px;
+  background: var(--vp-c-bg, white);
+}
+#tree-modes { display: flex; background: var(--paper); border-radius: 9px; padding: 3px; }
+#tree-modes button, #branching-lab #tree-wind { font-size: 13px; padding: 7px 12px; border-radius: 7px; }
+#branching-lab #tree-wind { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--hair); }
+#branching-lab #tree-run, #branching-lab [aria-pressed=true] { color: white; background: #176749; }
+#branching-lab #tree-run { min-width: 76px; border-radius: 24px; padding: 8px; }
+#tree-notice { padding: 10px 16px; font-size: 13px; }
+.tree-view {
+  position: relative; background: radial-gradient(ellipse at center, transparent 38%, var(--paper)),
+    radial-gradient(var(--hair) .7px, transparent .8px) 0 0/16px 16px, var(--paper);
+}
+#tree-stage-view {
+  position: relative; height: clamp(330px, 60cqw, 440px);
+  touch-action: none; cursor: grab; outline-offset: -3px;
+}
+#tree-stage-view:active { cursor: grabbing; }
+/* Bonito applies an automatic height to every canvas. Keep both layers aligned. */
+#tree-stage-view canvas { position: absolute; inset: 0; width: 100%; height: 100% !important; }
+#branching-lab #tree-camera { position: absolute; bottom: 6px; right: 12px; font-size: 12px; }
+.tree-legend {
+  position: absolute; inset: 12px 0 auto; display: flex; justify-content: center;
+  font-size: 12px; gap: 18px; pointer-events: none;
+}
+.tree-legend span::before {
+  content: ""; display: inline-block; vertical-align: 2px;
+  margin-right: 5px; width: 14px; height: 4px; border-radius: 8px; background: var(--stem);
+}
+.tree-legend span:nth-child(2)::before { background: var(--lateral); }
+.tree-legend span:nth-child(3)::before { background: var(--third); }
+.tree-legend span:last-child::before {
+  width: 8px; height: 8px; border: 2px solid var(--bud); background: transparent; vertical-align: 0;
+}
+.tree-play { border-top: 1px solid var(--hair); }
+.tree-play input { flex: 1; }
+.tree-play label { white-space: nowrap; }
+.tree-summary { padding: 0 16px 10px; font-size: 13px; }
+#tree-counts { gap: clamp(14px, 4cqw, 32px); }
+#tree-counts b { font-size: 16px; margin-right: 2px; }
+#branching-lab #tree-settings {
+  margin: 0; padding: 0; border: 0; border-top: 1px solid var(--hair); background: transparent;
+}
+#branching-lab summary { margin: 0; cursor: pointer; font-weight: 550; padding: 12px 16px; color: var(--vp-c-brand-1); }
+.tree-fields { display: flex; flex-wrap: wrap; gap: 20px; padding: 8px 18px 16px; }
+.tree-fields fieldset { margin: 0; padding: 0; border: 0; flex: 1 1 230px; min-width: 0; }
+.tree-fields legend { font-weight: 650; margin-bottom: 10px; }
+.tree-fields label { font-size: 13px; font-weight: 550; margin-bottom: 4px; }
+.tree-fields output { color: var(--vp-c-brand-1); font-weight: 500; }
+#branching-lab input { height: 24px; }
+#branching-lab fieldset :is(input, select) { width: 100%; margin-bottom: 10px; }
+#branching-lab :is(input,button,select):disabled { opacity: .46; cursor: default; }
+@container (max-width: 550px) {
+  .tree-toolbar { gap: 8px; padding: 10px; }
+  #tree-modes { order: 1; width: 100%; }
+  #tree-modes button { flex: 1; }
+  .tree-legend { font-size: 11px; gap: 9px; }
+  .tree-play { padding: 10px; }
+  #tree-counts b { display: block; font-size: 14px; margin: 0; }
+  .tree-summary { font-size: 12px; padding: 0 10px 10px; gap: 4px; }
+  #tree-counts { gap: 10px; }
+}

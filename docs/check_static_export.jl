@@ -619,8 +619,8 @@ function check_documentation_asset_ledger(docs_root=@__DIR__)
         "Documentation asset roots must be exactly src/assets and src/coffee-assets",
     )
     rows = get(ledger, "assets", nothing)
-    rows isa Vector && length(rows) == 73 || error(
-        "Documentation asset ledger must contain exactly 73 assets",
+    rows isa Vector && length(rows) == 77 || error(
+        "Documentation asset ledger must contain exactly 77 assets",
     )
 
     resolved_roots = Dict{String,String}()
@@ -672,7 +672,13 @@ function check_documentation_asset_ledger(docs_root=@__DIR__)
         occursin(expected_hash, release_source) || error(
             "Release checklist does not record current documentation asset hash $expected_hash",
         )
-        expected_license = get(row, "provenance_kind", "") == "organ_meshes" ? "CC-BY-4.0" : "MIT"
+        expected_license = if normalized == "src/assets/cherry/cherry.wasm"
+            "GPL-3.0-or-later"
+        elseif get(row, "provenance_kind", "") == "organ_meshes"
+            "CC-BY-4.0"
+        else
+            "MIT"
+        end
         get(row, "license", nothing) == expected_license || error(
             "$context.license must record $expected_license",
         )
@@ -829,6 +835,17 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
         asset = joinpath("assets", "branching", name)
         read(joinpath(build_dir, asset)) == read(joinpath(@__DIR__, "src", asset)) ||
             error("Altered branching lab asset: $asset")
+    end
+
+    cherry = read(joinpath(build_dir, "cherry.html"), String)
+    for field in ("data-species=\"merisier\"", "id=\"tree-seed\"", "id=\"growth-merisier\"",
+                  "assets/branching/lab.js", "assets/motion/surface.js")
+        occursin(field, cherry) || error("Missing wild cherry element: $field")
+    end
+    for name in ("cherry.wasm", "model.mjs", "laws.json", "feumeri2.json")
+        asset = joinpath("assets", "cherry", name)
+        read(joinpath(build_dir, asset)) == read(joinpath(@__DIR__, "src", asset)) ||
+            error("Altered wild cherry asset: $asset")
     end
 
     gallery = read(joinpath(build_dir, "gallery.html"), String)

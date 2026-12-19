@@ -1,28 +1,33 @@
 const lab = document.querySelector("#branching-lab");
+const cherry = lab.dataset.species === "merisier";
 const field = name => lab.querySelector("#tree-" + name);
 const canvas = field("stage-view");
 const lines = field("lines"), surface = field("surfaces");
 const ctx = lines.getContext("2d");
-const controls = ["stage", "order", "time", "length", "angle", "phase", "stiffness"].map(field);
-const leaves = ["shape", "blade", "tilt", "bend"].map(field);
+const controls = (cherry ? ["stage", "seed"] :
+                  ["stage", "order", "time", "length", "angle", "phase", "stiffness"]).map(field);
+const leaves = cherry ? [] : ["shape", "blade", "tilt", "bend"].map(field);
+const lastStage = Number(field("stage").max);
 const initialLeaves = leaves.map(input => input.value);
+const initialControls = controls.map(input => Number(input.value));
 const examples = {
   A: [3, 0, 0, 1, 60, 180, 10000],
   B: [3, 1, 0, 1, 60, 180, 10000],
   C: [3, 1, 1, 1, 60, 180, 10000],
   D: [3, 2, 0, 1, 60, 180, 10000],
-  E: controls.map(input => Number(input.value)),
+  E: initialControls,
 };
 
 let plant, playbackFrame, timer, drag;
 let azimuth, elevation;
-let gl, uniforms, geometry, shapes, scene, finalScene;
+let gl, uniforms, geometry, shapes, scene, finalScene, species;
 let view = "plant", wind = false, animation = 0, visible = true;
 
 function paint(now) {
   animation = 0;
   if (!scene || view === "skeleton" || !visible || document.hidden) return;
-  gl.uniform4f(uniforms.motion, 0, Number(field("bend").value)*Math.PI/180, now/1000, wind ? .5 : 0);
+  const bend = cherry ? 0 : Number(field("bend").value)*Math.PI/180;
+  gl.uniform4f(uniforms.motion, 0, bend, now/1000, wind ? .5 : 0);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.drawElements(gl.TRIANGLES, view === "wood" ? scene.wood : scene.indices.length, gl.UNSIGNED_INT, 0);
   if (wind) animation = requestAnimationFrame(paint);
@@ -77,13 +82,14 @@ function draw() {
   ctx.fill();
 
   if (view === "skeleton") {
-    const segments = plant.rows.map(r => ({a: project(r.base), b: project(r.tip),
-                                           order: r.order, rank: r.rank}));
+    const segments = plant.rows.filter(r => !r.leaf).map(r => ({
+      a: project(r.base), b: project(r.tip), order: Math.min(r.order, 2), rank: r.rank
+    }));
     segments.sort((u, v) => (u.a.depth + u.b.depth) - (v.a.depth + v.b.depth));
     ctx.lineCap = "round";
     for (const {a, b, order, rank} of segments) {
       if (!rank) continue;
-      ctx.lineWidth = [7, 4.8, 3.2][order] * Math.min(1, .6 + scale/130);
+      ctx.lineWidth = cherry ? [3, 1.8, 1][order] : [7, 4.8, 3.2][order] * Math.min(1, .6 + scale/130);
       ctx.strokeStyle = palette[order];
       ctx.beginPath();
       ctx.moveTo(x(a), y(a));
@@ -91,8 +97,9 @@ function draw() {
       ctx.stroke();
     }
     for (const {b, order, rank} of segments.sort((a,b) => b.rank - a.rank)) {
+      if (cherry && rank) continue;
       ctx.beginPath();
-      ctx.arc(x(b), y(b), rank ? [3.8, 3, 2.4][order] : 4.6, 0, 2*Math.PI);
+      ctx.arc(x(b), y(b), cherry ? 2 : rank ? [3.8, 3, 2.4][order] : 4.6, 0, 2*Math.PI);
       ctx.fillStyle = rank ? palette[order] : colour("paper");
       ctx.fill();
       ctx.strokeStyle = rank ? colour("paper") : colour("bud");
@@ -109,9 +116,10 @@ function draw() {
   }
   ctx.fillStyle = colour("ink");
   ctx.font = "12px system-ui";
-  ctx.fillRect(15, h-14, scale, 1);
-  for (const px of [15, 15+scale]) ctx.fillRect(px, h-17, 1, 7);
-  ctx.fillText("1 cm", 15, h-22);
+  const cm = cherry ? [50,20,10,5,1].find(n => n*scale <= w/4) || 1 : 1;
+  ctx.fillRect(15, h-14, scale*cm, 1);
+  for (const px of [15, 15+scale*cm]) ctx.fillRect(px, h-17, 1, 7);
+  ctx.fillText(cm+" cm", 15, h-22);
 }
 
 function rotate(horizontal, vertical) {
@@ -120,8 +128,9 @@ function rotate(horizontal, vertical) {
   draw();
 }
 function resetView() {
-  azimuth = +field("phase").value === 180 ? .24 : 1;
-  elevation = .2;
+  // Match the camera in docs/growth.jl for the historical gallery.
+  azimuth = cherry ? -.65 : +field("phase").value === 180 ? .24 : 1;
+  elevation = cherry ? .23 : .2;
 }
 canvas.addEventListener("pointerdown", event => {
   canvas.setPointerCapture(event.pointerId);
@@ -152,7 +161,7 @@ function show(mode) {
   field("wind").disabled = surface.hidden;
   if (surface.hidden) wind = false;
   field("wind").setAttribute("aria-pressed", String(wind));
-  field("foliage").hidden = view !== "plant";
+  if (!cherry) field("foliage").hidden = view !== "plant";
   draw();
 }
 function skeletonOnly(error) {
@@ -166,13 +175,16 @@ function skeletonOnly(error) {
 
 function updateSurfaces() {
   const [shape, length, angle, bend] = leaves.map(input => input.value);
-  output("blade", length + " cm");
-  output("tilt", angle + "°");
-  output("bend", bend + "°");
+  if (!cherry) {
+    output("blade", length + " cm");
+    output("tilt", angle + "°");
+    output("bend", bend + "°");
+  }
   if (shapes) {
-    const options = {shape, length: +length, angle: +angle};
-    scene = geometry.surfaces(plant, shapes, options);
-    if (playbackFrame && !finalScene) finalScene = geometry.surfaces(playbackFrame, shapes, options);
+    const build = model => cherry ? species.surfaces(model, shapes, geometry.buffers) :
+      geometry.surfaces(model, shapes, {shape, length: +length, angle: +angle});
+    scene = build(plant);
+    if (playbackFrame && !finalScene) finalScene = build(playbackFrame);
     gl.bufferData(gl.ARRAY_BUFFER, scene.vertices, gl.DYNAMIC_DRAW);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, scene.indices, gl.DYNAMIC_DRAW);
   }
@@ -191,72 +203,86 @@ function unavailable(error) {
   stop();
   field("controls").hidden = true;
   field("status").hidden = false;
-  console.error("Could not run the AMAPSim field tree.", error);
+  console.error("Could not run the AMAPSim simulation.", error);
 }
 
 function start(simulate) {
-  function update(playing = false) {
-    const values = controls.map(input => Number(input.value));
-    const [stage, order, , length, angle, phase, stiffness] = values;
-    try {
-      if (!playing) finalScene = playbackFrame = null;
-      if (playing && !playbackFrame) playbackFrame = simulate(8, ...values.slice(1));
-      plant = simulate(...values);
-    } catch (error) {
-      unavailable(error);
-      return;
-    }
+  function reportFieldTree([stage, order, , length, angle, phase, stiffness]) {
     for (const key of ["time", "angle"]) field(key).disabled = order === 0;
     for (const [key, value] of Object.entries({
       stage, length: length.toFixed(1) + " cm", angle: angle + "°", phase: phase + "°", stiffness
     })) output(key, value);
     const total = plant.rows.reduce((sum, {tip, base}) =>
       sum + Math.hypot(...tip.map((x, i) => x-base[i])), 0);
-    field("axes").textContent = plant.axes;
     field("axes").nextSibling.textContent = plant.axes === 1 ? " axis" : " axes";
-    field("segments").textContent = plant.segments;
     field("segments").nextSibling.textContent = plant.segments === 1 ? " segment" : " segments";
     field("size").textContent = total.toFixed(1) + " cm";
+  }
+  function update(playing = false) {
+    const values = controls.map(input => Number(input.value));
+    try {
+      if (!playing) finalScene = playbackFrame = null;
+      if (playing && !playbackFrame) playbackFrame = simulate(lastStage, ...values.slice(1));
+      plant = simulate(...values);
+    } catch (error) {
+      unavailable(error);
+      return;
+    }
+    field("axes").textContent = plant.axes;
+    field("segments").textContent = plant.segments;
+    if (cherry) {
+      output("stage", values[0]);
+      output("seed", values[1]);
+      field("size").textContent = plant.leaves;
+    } else reportFieldTree(values);
     updateSurfaces();
   }
-  function apply(name) {
+  function apply(name = cherry ? null : "E") {
     stop();
     wind = false;
-    view = name === "E" ? "plant" : "skeleton";
-    field("example").value = name;
-    controls.forEach((input, i) => { input.value = examples[name][i]; });
+    view = !name || name === "E" ? "plant" : "skeleton";
+    if (!cherry) field("example").value = name;
+    const defaults = name ? examples[name] : initialControls;
+    controls.forEach((input, i) => { input.value = defaults[i]; });
     leaves.forEach((input, i) => { input.value = initialLeaves[i]; });
     resetView();
     update();
   }
-  field("example").onchange = e => apply(e.target.value);
+  if (cherry) {
+    for (const button of lab.querySelectorAll("[data-shift]")) button.onclick = () => {
+      stop();
+      const seed = field("seed");
+      seed.value = (+seed.value-1 + Number(button.dataset.shift)+100)%100 + 1;
+      update();
+    };
+  } else field("example").onchange = e => apply(e.target.value);
   for (const btn of lab.querySelectorAll("[data-view]")) btn.onclick = () => show(btn.dataset.view);
   field("wind").onclick = () => { wind = !wind; show(view); };
   for (const input of leaves.slice(0, 3)) input.oninput = () => {
     finalScene = null;
     updateSurfaces();
   };
-  field("bend").oninput = () => {
+  if (!cherry) field("bend").oninput = () => {
     output("bend", field("bend").value + "°");
     if (!animation) animation = requestAnimationFrame(paint);
   };
   for (const input of controls) input.oninput = () => {
     stop();
-    if (input !== field("stage")) field("example").value = "custom";
+    if (!cherry && input !== field("stage")) field("example").value = "custom";
     update();
   };
   field("reset").onclick = () => {
-    field("settings").open = false;
-    apply("E");
+    if (!cherry) field("settings").open = false;
+    apply();
   };
   field("run").onclick = () => {
     if (timer) return stop(true);
     const stage = field("stage");
-    if (!playbackFrame || +stage.value === 8) stage.value = 0;
+    if (!playbackFrame || +stage.value === lastStage) stage.value = stage.min;
     field("run").textContent = "Pause";
     timer = setInterval(() => {
       stage.stepUp();
-      if (+stage.value === 8) stop();
+      if (+stage.value === lastStage) stop();
       update(true);
     }, 850);
     update(true);
@@ -272,26 +298,38 @@ function start(simulate) {
   });
   field("status").hidden = true;
   field("controls").hidden = false;
-  apply("E");
+  apply();
+}
+
+async function asset(path, binary = false) {
+  const response = await fetch(new URL(path, import.meta.url));
+  if (!response.ok) throw Error(path+" download failed ("+response.status+")");
+  return binary ? response.arrayBuffer() : response.json();
 }
 
 try {
-  const {initialize} = await import("./model.mjs");
-  const response = await fetch(new URL("./tree.wasm", import.meta.url));
-  if (!response.ok) throw Error("Simulation download failed (" + response.status + ")");
-  const simulate = await initialize(await response.arrayBuffer());
+  const [model, bytes, laws] = await Promise.all([
+    cherry ? import("../cherry/model.mjs") : import("./model.mjs"),
+    asset(cherry ? "../cherry/cherry.wasm" : "./tree.wasm", true),
+    cherry ? asset("../cherry/laws.json") : null,
+  ]);
+  species = model;
+  const simulate = await species.initialize(bytes, laws);
   try {
     gl = surface.getContext("webgl2", {antialias: true, alpha: true});
     if (!gl) throw Error("WebGL 2 is unavailable");
     uniforms = createPlantRenderer(gl);
     geometry = await import("./geometry.mjs");
-    const templates = await fetch(new URL("./organs.json", import.meta.url));
-    shapes = geometry.unpack(await templates.json());
+    const [meshes, blade] = await Promise.all([
+      asset("./organs.json"), cherry ? asset("../cherry/feumeri2.json") : null,
+    ]);
+    if (cherry) meshes.feumeri2 = blade;
+    shapes = geometry.unpack(meshes, cherry ? ["stem", "feumeri2"] : undefined);
     surface.addEventListener("webglcontextlost", () => skeletonOnly("WebGL context lost"));
   } catch (error) {
     skeletonOnly(error);
   }
-  start(simulate);
+  start(cherry ? (stage, seed) => species.describe(simulate(stage, seed)) : simulate);
 } catch (error) {
   unavailable(error);
 }

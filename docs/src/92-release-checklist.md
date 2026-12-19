@@ -230,7 +230,7 @@ pull request and link it from the candidate evidence table.
 ## Metadata, licenses, and publication
 
 The schema-2 documentation-asset ledger governs the exact union of
-`docs/src/assets` and `docs/src/coffee-assets`: 73 files, with no unregistered
+`docs/src/assets` and `docs/src/coffee-assets`: 77 files, with no unregistered
 file permitted in either root. Every row records its SHA-256, media type,
 redistribution basis, provenance kind, and publication status. The static gate
 also rejects absolute or escaping paths and follows resolved paths to prevent a
@@ -240,11 +240,15 @@ The gallery serves one 3D plant at a time. Historical organ drawings are credite
 
 | Asset | SHA-256 | Origin and redistribution |
 | --- | --- | --- |
+| `docs/src/assets/cherry/cherry.wasm` | `25f786e2812356839eaf57e585ec322bbef99327e08d0f154283210b261ec2ca` | Compiled from docs/wasm/cherry.jl and dev/native using WasmTarget 0.5.3. LP64 routines derive from Agner Fog and AMAPSim by Jean-François Barczi and contributors. GPL-3.0-or-later. |
+| `docs/src/assets/cherry/laws.json` | `26c4d4755d351c508e14d3d533f71f0492da042ffb1002c19189270ab9a11f36` | Numerical coefficients computed by docs/wasm/cherry_profile.jl for the original merisier.fpa test fixture. No realized plants. MIT. |
+| `docs/src/assets/cherry/model.mjs` | `712e63bee8e80ddd60d3eb5983273a7c48447192dc3c322a9531550ff73d8c3b` | Browser adapter and historical organ placement for the wild cherry model. MIT. |
+| `docs/src/assets/cherry/feumeri2.json` | `24d7aa049e567c031c0d5fa7de6e8b5ce7740c314b32612ed83176a96cc21a5a` | AMAPSim symbol library, AMAP (CIRAD), through PlantGeom. Converted LineTree axes, winding and coordinates by docs/wasm/cherry_meshes.jl. CC-BY-4.0. |
 | `docs/src/assets/branching/organs.json` | `62fa459ff16081438bc679f2251d0fc957658019959217035ae38eac2342c9a5` | Unit meshes from PlantGeom 0.21.0 built by docs/wasm/meshes.jl. PlantGeom attribution and license are embedded in the file. MIT. |
-| `docs/src/assets/branching/geometry.mjs` | `c168e90c0cbf06d758c5a3f8bce8d84425a4340a27bf08d6070fc8015b8572fa` | Local placement of PlantGeom organ templates on the simulated field tree. MIT. |
+| `docs/src/assets/branching/geometry.mjs` | `ae48844fd6a867159b3d4a17ea4654eece25cd72bec74dafc8ccd9f55b729d42` | Local placement of PlantGeom organ templates on the simulated field tree. MIT. |
 | `docs/src/assets/motion/surface.js` | `eb95d2674bb5d3bb949c0857dd602462c96c785dd7034fca2fd4a6a62b069e62` | Shared WebGL renderer for the AMAPSim gallery and branching lab. MIT. |
-| `docs/src/assets/branching/lab.css` | `df7a7eeabe55d2c9312094ff76b75320e5819cf78f5ccd1a6359eb07da20d5f5` | Original styling for the interactive branching lab. MIT. |
-| `docs/src/assets/branching/lab.js` | `237b3601fc6a49ff683c0837fb95867046fba90676713cb8741c924b9c78f537` | Original controls and 3D projection of simulated internodes. MIT. |
+| `docs/src/assets/branching/lab.css` | `68b365998af9e812ab9728b15868825d42de62d59ceab44fa015e6561da3a54d` | Original styling for the interactive branching lab. MIT. |
+| `docs/src/assets/branching/lab.js` | `1aa4af0243d1ca52b306f3b6cfada1491cae7086a51c09d1d076358056f5352d` | Original controls and 3D projection of simulated internodes. MIT. |
 | `docs/src/assets/branching/model.mjs` | `4f78268520ad9bf1b364f0471b515bf425c3c8f637ad01c92eef0e52751dff01` | Original JavaScript interface to the Julia field tree kernel. MIT. |
 | `docs/src/assets/branching/tree.wasm` | `11ddd14cd013eaab5af24995e0a599efb507ab250ef1bfab9c405998a9b1989b` | Compiled from docs/wasm/field_tree.jl and AMAPSim.jl using WasmTarget 0.5.3. See docs/wasm/README.md. MIT. |
 | `docs/src/assets/motion/CheryTree.js` | `73ff5ad9cd72c78e47fbd760c6308a04112b7274a767e3f1fb1fab8ab8279ba1` | Final stage exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). |

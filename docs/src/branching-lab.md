@@ -134,6 +134,7 @@ stages 0–8 and orders 0–2. A stage has no fixed calendar duration.
 WebGL 2 draws PlantGeom meshes on this skeleton. The skeleton also works
 without WebGL.
 
-For a calibrated species, random events, your own FPA file or a
-PlantSimEngine coupling, continue in the [Julia workshop](first-plant.md)
+To explore random branching with a historical species model,
+[grow a wild cherry](cherry.md) and change its seed. For your own FPA file
+or a PlantSimEngine coupling, continue in the [Julia workshop](first-plant.md)
 and [give the organs shape](shape.md).

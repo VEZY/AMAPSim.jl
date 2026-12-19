@@ -717,7 +717,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/branching/lab.css"
-sha256 = "df7a7eeabe55d2c9312094ff76b75320e5819cf78f5ccd1a6359eb07da20d5f5"
+sha256 = "68b365998af9e812ab9728b15868825d42de62d59ceab44fa015e6561da3a54d"
 media_type = "text/css"
 license = "MIT"
 provenance_kind = "stylesheet"
@@ -727,7 +727,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/branching/lab.js"
-sha256 = "237b3601fc6a49ff683c0837fb95867046fba90676713cb8741c924b9c78f537"
+sha256 = "1aa4af0243d1ca52b306f3b6cfada1491cae7086a51c09d1d076358056f5352d"
 media_type = "text/javascript"
 license = "MIT"
 provenance_kind = "script"
@@ -767,7 +767,7 @@ redistribution = "Included under the MIT license."
 
 [[assets]]
 path = "src/assets/branching/geometry.mjs"
-sha256 = "c168e90c0cbf06d758c5a3f8bce8d84425a4340a27bf08d6070fc8015b8572fa"
+sha256 = "ae48844fd6a867159b3d4a17ea4654eece25cd72bec74dafc8ccd9f55b729d42"
 media_type = "text/javascript"
 license = "MIT"
 provenance_kind = "script"
@@ -784,3 +784,43 @@ provenance_kind = "generated_meshes"
 publication_status = "reviewed"
 provenance = "Unit meshes from PlantGeom 0.21.0 built by docs/wasm/meshes.jl. PlantGeom attribution and license are embedded in the file."
 redistribution = "Included under the MIT license."
+
+[[assets]]
+path = "src/assets/cherry/cherry.wasm"
+sha256 = "25f786e2812356839eaf57e585ec322bbef99327e08d0f154283210b261ec2ca"
+media_type = "application/wasm"
+license = "GPL-3.0-or-later"
+provenance_kind = "compiled_model"
+publication_status = "reviewed"
+provenance = "Compiled from docs/wasm/cherry.jl and dev/native using WasmTarget 0.5.3. LP64 routines derive from Agner Fog and AMAPSim by Jean-François Barczi and contributors."
+redistribution = "GNU GPL v3 or later. Sources and build instructions in docs/wasm, licenses in dev/native."
+
+[[assets]]
+path = "src/assets/cherry/laws.json"
+sha256 = "26c4d4755d351c508e14d3d533f71f0492da042ffb1002c19189270ab9a11f36"
+media_type = "application/json"
+license = "MIT"
+provenance_kind = "model_laws"
+publication_status = "reviewed"
+provenance = "Numerical coefficients computed by docs/wasm/cherry_profile.jl for the original merisier.fpa test fixture. No realized plants."
+redistribution = "Generated model table. Original AMAPSim species file credited in test/fixtures/native_originals."
+
+[[assets]]
+path = "src/assets/cherry/model.mjs"
+sha256 = "712e63bee8e80ddd60d3eb5983273a7c48447192dc3c322a9531550ff73d8c3b"
+media_type = "text/javascript"
+license = "MIT"
+provenance_kind = "script"
+publication_status = "reviewed"
+provenance = "Browser adapter and historical organ placement for the wild cherry model."
+redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/cherry/feumeri2.json"
+sha256 = "24d7aa049e567c031c0d5fa7de6e8b5ce7740c314b32612ed83176a96cc21a5a"
+media_type = "application/json"
+license = "CC-BY-4.0"
+provenance_kind = "organ_meshes"
+publication_status = "reviewed"
+provenance = "AMAPSim symbol library, AMAP (CIRAD), through PlantGeom. Converted LineTree axes, winding and coordinates by docs/wasm/cherry_meshes.jl."
+redistribution = "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."

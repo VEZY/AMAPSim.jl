@@ -707,10 +707,80 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/motion/viewer.js"
-sha256 = "d0ad8e3c5d7610c9167da5a92cbf225e1717cd80ebb589172aa7e1ae66ad1462"
+sha256 = "b0974e67afa468fe70c97a65536921b71984ce5c650818692427f46ac9db7599"
 media_type = "text/javascript"
 license = "MIT"
 provenance_kind = "script"
 publication_status = "published"
 provenance = "Original controls and WebGL rendering for the AMAPSim gallery."
 redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/branching/lab.css"
+sha256 = "df7a7eeabe55d2c9312094ff76b75320e5819cf78f5ccd1a6359eb07da20d5f5"
+media_type = "text/css"
+license = "MIT"
+provenance_kind = "stylesheet"
+publication_status = "reviewed"
+provenance = "Original styling for the interactive branching lab."
+redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/branching/lab.js"
+sha256 = "237b3601fc6a49ff683c0837fb95867046fba90676713cb8741c924b9c78f537"
+media_type = "text/javascript"
+license = "MIT"
+provenance_kind = "script"
+publication_status = "reviewed"
+provenance = "Original controls and 3D projection of simulated internodes."
+redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/branching/model.mjs"
+sha256 = "4f78268520ad9bf1b364f0471b515bf425c3c8f637ad01c92eef0e52751dff01"
+media_type = "text/javascript"
+license = "MIT"
+provenance_kind = "script"
+publication_status = "reviewed"
+provenance = "Original JavaScript interface to the Julia field tree kernel."
+redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/branching/tree.wasm"
+sha256 = "11ddd14cd013eaab5af24995e0a599efb507ab250ef1bfab9c405998a9b1989b"
+media_type = "application/wasm"
+license = "MIT"
+provenance_kind = "compiled_model"
+publication_status = "reviewed"
+provenance = "Compiled from docs/wasm/field_tree.jl and AMAPSim.jl using WasmTarget 0.5.3. See docs/wasm/README.md."
+redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/motion/surface.js"
+sha256 = "eb95d2674bb5d3bb949c0857dd602462c96c785dd7034fca2fd4a6a62b069e62"
+media_type = "text/javascript"
+license = "MIT"
+provenance_kind = "script"
+publication_status = "reviewed"
+provenance = "Shared WebGL renderer for the AMAPSim gallery and branching lab."
+redistribution = "Included under the MIT license."
+
+[[assets]]
+path = "src/assets/branching/geometry.mjs"
+sha256 = "c168e90c0cbf06d758c5a3f8bce8d84425a4340a27bf08d6070fc8015b8572fa"
+media_type = "text/javascript"
+license = "MIT"
+provenance_kind = "script"
+publication_status = "reviewed"
+provenance = "Local placement of PlantGeom organ templates on the simulated field tree."
+redistribution = "Included under the MIT license."
+
+[[assets]]
+path = "src/assets/branching/organs.json"
+sha256 = "62fa459ff16081438bc679f2251d0fc957658019959217035ae38eac2342c9a5"
+media_type = "application/json"
+license = "MIT"
+provenance_kind = "generated_meshes"
+publication_status = "reviewed"
+provenance = "Unit meshes from PlantGeom 0.21.0 built by docs/wasm/meshes.jl. PlantGeom attribution and license are embedded in the file."
+redistribution = "Included under the MIT license."

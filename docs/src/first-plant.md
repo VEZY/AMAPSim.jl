@@ -1,5 +1,8 @@
 # Grow your first plant
 
+To try branching rules without installing Julia, [grow a small tree in
+your browser](branching-lab.md).
+
 Start with a wild cherry (*merisier*). You can [watch the simulation](cherry.md)
 without installing anything. To change it, use a local checkout of AMAPSim.jl
 and Julia 1.12 or later. These examples use the development version and

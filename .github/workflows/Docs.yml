@@ -109,9 +109,13 @@ jobs:
             using AMAPSim
             DocMeta.setdocmeta!(AMAPSim, :DocTestSetup, :(using AMAPSim); recursive=true)
             doctest(AMAPSim)'
-      - name: Build and verify the Bonito site and organ gallery
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Build and verify the Bonito site, simulations and organ gallery
         run: julia --project=docs docs/test/runtests.jl
         env:
+          AMAPSIM_CHECK_WASM: "true"
           JULIA_PKG_SERVER: ""
           GKSwstype: "100" # https://discourse.julialang.org/t/generation-of-documentation-fails-qt-qpa-xcb-could-not-connect-to-display/60988
       - name: Upload the verified site

@@ -25,6 +25,7 @@ const pages = [
     "Home" => "index.md",
     "Your first plant" => "first-plant.md",
     "Growth gallery" => [
+        "Branching lab" => "branching-lab.md",
         "Compare models" => "gallery.md",
         "Reference meshes" => "meshes.md",
         "Arabica coffee" => "coffee.md",

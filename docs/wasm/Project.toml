@@ -1,0 +1,16 @@
+[deps]
+AMAPSim = "976a412c-0a3f-5fcc-b76f-370f5516f661"
+JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
+PlantSimEngine = "9a576370-710b-4269-adf9-4f603a9c6423"
+SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+WasmTarget = "9f3a1415-1112-405b-ae89-c61daf9872bd"
+
+[compat]
+JSON = "1"
+PlantSimEngine = "0.15"
+WasmTarget = "=0.5.3"
+julia = "=1.13.1"
+
+[sources]
+AMAPSim = {path = "../.."}
+PlantSimEngine = {url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl.git", rev = "8df0ec97686893a883be5d156ee848938c97518d"}

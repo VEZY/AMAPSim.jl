@@ -2,7 +2,8 @@
 
 Choose a plant and drag to turn it. Bend the stem, adjust the leaves
 or pause a gust to examine the crown. **Reset** returns to the last
-growth stage in still air.
+growth stage in still air. To change how new shoots form, try the
+[branching lab](branching-lab.md).
 
 ```@raw html
 <link rel="stylesheet" href="assets/motion/viewer.css">
@@ -38,6 +39,7 @@ growth stage in still air.
     <button type="button" id="wind-toggle">Start wind</button>
   </div>
 </section>
+<script defer src="assets/motion/surface.js"></script>
 <script defer src="assets/motion/viewer.js"></script>
 ```
 

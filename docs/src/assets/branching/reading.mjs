@@ -1,3 +1,4 @@
+import { bud } from "./apex.mjs";
 import { skeletons } from "./coffee-skeletons.mjs";
 
 // A fixed-size drawing keeps the number of metamers separate from their dimensions.
@@ -57,24 +58,50 @@ const label = (x,y,s,color="#184d41") =>
 const svg = (alt,content) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 290" role="img" aria-label="${alt}">${content}</svg>`;
 
-export function flushDiagram(tree, flush) {
-  const x = p => 250+63*p[0], y = p => 251-63*p[2];
-  const shoots = tree.rows.filter(r => r.order === 1 && r.rank === 1).length;
-  let art = line(166,252,335,252,1.5,"#babfad");
-  for (const r of tree.rows) {
-    if (!r.rank) {
-      // The unextended bud has no internode. Keep its axis off the branch count.
-      const u=x(r.base), v=y(r.base);
-      art += `<path d="M${u} ${v} q-18 0 -19 -15 q16 -2 19 15" fill="#d2924e" stroke="#794525"/>`;
-      art += label(u-76,v-20,"Waiting bud",secondary);
-    } else {
-      const col = r.order ? primary : trunk;
-      art += line(x(r.base),y(r.base),x(r.tip),y(r.tip),r.order?5:7,col);
-      art += dot(x(r.tip),y(r.tip),5.5,col)+dot(x(r.tip),y(r.tip),2.3,"#fbfaef");
+// Two synchronized projections share a scale. The mark in the leaf axil
+// identifies the site even before the delayed axis exists in the simulation.
+export function timingDiagram(immediate, delayed) {
+  function panel(tree, x, title, term, color) {
+    const main = tree.rows.filter(r => r.order === 0 && r.rank);
+    const branch = tree.rows.filter(r => r.order === 1 && r.rank);
+    const X = p => x - 53*p[0], Y = p => 243 - 53*p[2];
+    const text = (cx,y,str,size,fill) =>
+      `<text x="${cx}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="600" fill="${fill}">${str}</text>`;
+    let art = text(x+36,23,title,22,color) + text(x+36,46,term,19,"#485e51");
+    art += line(x-27,244,x+27,244,2,"#b7bda9");
+    for (const axis of [main,branch]) {
+      const col = axis===main ? trunk : primary;
+      for (const r of axis) {
+        const u=X(r.tip), v=Y(r.tip);
+        // Both extending tips advance during the same animation interval.
+        const fresh = r===axis.at(-1);
+        art += `<path d="M${pos(X(r.base))} ${pos(Y(r.base))} L${pos(u)} ${pos(v)}"
+          stroke="${col}" stroke-width="${axis===main?8:6}" stroke-linecap="round"
+          pathLength="1" class="${fresh?'read-extension':''}"/>`;
+      }
+      if (!axis.length) continue;
+      for (const r of axis) {
+        const u=X(r.tip), v=Y(r.tip);
+        art += `<g class="${r===axis.at(-1)?'read-tip':''}">`;
+        if (r===axis.at(-1)) art += bud(u,v,.92,axis===main?0:60);
+        art += dot(u,v,6.6,col) + dot(u,v,3,"#fbfaef");
+        if (axis===main) art += text(u-23,v+7,r.rank,20,trunk);
+        art += "</g>";
+      }
     }
+    const n=branch.length;
+    if (!n) {
+      const y=Y(main[0].tip);
+      art += bud(x+5,y,1.14,56,tree===delayed);
+      art += line(x+31,y-18,x+56,y-37,1.5,color) + text(x+80,y-36,"Bud",19,color);
+    }
+    art += text(x+36,275,n===1?"1 side internode":n+" side internodes",19,color);
+    return {art,n,rank:main.length};
   }
-  art += label(240,280,`${shoots} visible lateral${shoots===1?"":"s"} after flush ${flush}`);
-  return svg(`Flush ${flush}. ${shoots} laterals with an extended internode.`,art);
+  const left=panel(immediate,84,"Immediate","Syllepsis",primary);
+  const right=panel(delayed,324,"Delayed","Prolepsis",secondary);
+  return svg(`Main node ${left.rank}. Lateral internodes at node 1. Immediate ${left.n}, delayed ${right.n}.`,
+    line(240,8,240,282,1,"#b7bda9")+left.art+right.art);
 }
 
 // Schematic projection of the native MTG. The primary azimuth comes from

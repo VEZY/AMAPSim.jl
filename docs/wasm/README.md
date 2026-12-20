@@ -137,6 +137,17 @@ branches. The founding axis has order 0. Delayed axes start at unit end.
 Immediate ones can start in the same unit, subject to the limit on
 successive immediate orders. The model tracks unextended axes as well.
 
+**Timing** and **G · Follow one bud** share the optional two-node profile
+in `model.mjs`. Set the local growth rhythm to 0.5 units per step, with two
+tests per unit and two preformed internodes. Both tests succeed. Set
+`rcsautramiant` to −2 (absolute PA2) for the immediate lateral, so that
+the first position within a unit also uses the lateral insertion angle.
+The delayed axis starts at unit end, step 2. Each lateral needs one more
+step to emit its first internode. The two views isolate node 1 after the
+simulation. The native comparison checks every attachment before filtering.
+This profile accepts order 1 through step 3. The other examples continue
+to use the original workshop parameters.
+
 The compiler reads the shared constants from `tree-delayed.fpa`. Constant
 laws and a bounded axis queue let Julia specialize AMAPSim's timing,
 branching limits, dimensions, insertion and bending functions. The code
@@ -194,10 +205,11 @@ workshop file and runs `generate_plant`, `snapshot_table`, `build_geometry!`
 and `geometry_table` independently of the browser kernel. Node runs the
 shipped bytecode through the same interface as the page. It checks topology,
 rank, unextended axes, birth time (absolute tolerance 1e-12), diameters
-(1e-6 cm) and endpoints (1e-5 cm) in 126 cases. At the first segment of
+(1e-6 cm) and endpoints (1e-5 cm) in 134 cases. At the first segment of
 each lateral, the native radial offset checks the insertion direction.
 These cases cover the four original files, the fitted tree downloaded
-from the tutorial, the extra immediate order, stages 0–12 and combined edits to geometry.
+from the tutorial, the extra immediate order, stages 0–12, combined edits to geometry
+and both two-node profiles at steps 0–3.
 
 ### Rebuild after a model change
 

@@ -11,8 +11,9 @@ Inspect the [reference mesh library](meshes.md) before choosing a blade, stem or
 
 In **Control ages**, open the initial length curve at age 1. Change 1 to
 4 cm with **Update point**. Change the initial diameter from 0.1 to 0.4 cm.
-A single control point extends across ages. The length-to-diameter ratio
-stays at 10. Halving just the diameter gives 20. Simulate each edit.
+A single control point extends across ages. The ratio of length to
+diameter (**slenderness**) stays at 10. Halving just the diameter gives
+20. Simulate each edit.
 Return to the skeleton and check that all four axes still occur.
 
 Use length along the centreline and diameter at a defined end of the
@@ -31,8 +32,10 @@ r = first(geometry_table(tree))
    slenderness=round(r.geometric_length / r.top_width, digits=2))
 ```
 
-The unedited file gives about 10. If basal and distal lengths differ, use
-the length and diameter **ratio surfaces** (94 and 95). Measure profiles
+The unedited file gives about 10. Compare internodes near the base
+(**basal**) with those towards the tip (**distal**). A decrease in
+diameter towards the tip is **taper**. To vary dimensions along the shoot,
+use the length and diameter **ratio surfaces** (94 and 95). Measure profiles
 within units first. Divide the typical length at each rank by your chosen
 reference length. Check the counting direction and whether the organ has
 finished expanding. Initial size uses axis age at birth. Position-dependent
@@ -41,20 +44,24 @@ multipliers can use the current growth-unit age.
 ## Place a leaf
 
 1. Open a fresh merisier. Select **Organ surfaces**, stage 2, and highlight
-   **feuilles**. Inspect the insertion and phyllotaxy. Insertion gives the
-   divergence from the parent tangent. Phyllotaxy rotates successive
-   insertions around the bearer. For opposite pairs, measure within-pair
-   phase separately from rotation between pairs.
+   **feuilles**. From the side, measure the **insertion angle** between
+   the leaf base direction and the local stem direction. From above,
+   inspect the arrangement of leaves around the stem (**phyllotaxy**).
+   Measure the rotation between successive insertions (the
+   **divergence angle**). For opposite leaves, record the angle within a pair
+   separately from the rotation between pairs.
 2. In **Organs**, inspect the drawing symbol at age **601**. On the example
    wild cherry, change symbol 4 (`feumeri2`) to 3 (`feumeri1`), save the
    assignment and compare the blade outlines. The workshop uses PlantGeom's
    drawings for the bundled cherry and Rauh models. Opening an FPA with a
    matching `.headeropf` selects that file's drawings instead.
-3. For a new species photograph a flat blade beside a scale, trace half-width
-   at several fractions of blade length, and measure petiole length, curvature
-   and roll separately. Compare projected area against measured area.
-   The [coffee mesh](53-coffee-growth-and-geometry.md) uses a grid along the
-   midrib and across the lamina. Its template lives in
+3. For a new species, measure the leaf stalk (**petiole**) and record the
+   curvature and roll of the blade (**lamina**). Then flatten the blade
+   and photograph it beside a scale. Measure the half-width from the
+   central vein (**midrib**) to the margin at several points along the blade.
+   Compare projected area against measured area.
+   The [coffee mesh](53-coffee-growth-and-geometry.md) uses a grid along
+   the midrib and across the lamina. Its template lives in
    `examples/coffee/geometry/coffee_leaf_reference.jl`.
 4. Assign the **Leaf** role for a functional model. A role identifies the
    organs a model should receive. The drawing symbol selects a shape.

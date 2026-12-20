@@ -1,16 +1,15 @@
-import { initialize } from "./model.mjs";
+import { initialize, followBud } from "./model.mjs";
 import { apexDiagram, wornTwig } from "./apex.mjs";
-import { readTree, counts, population, stats, fieldCounts, coffeeDiagram, flushDiagram, distribution } from "./reading.mjs";
+import { readTree, counts, population, stats, fieldCounts, coffeeDiagram, timingDiagram, distribution } from "./reading.mjs";
 
 // The first two comparisons are generic. Coffee panels replay the Julia
 // example so that the field tree's single lateral never stands in for a pair.
 const lessons = [
   ["Tip", "Which bud continued the stem?",
-   "Follow the twig from base to tip. Compare two histories, then try reading the twig with only one faint mark.",
-   ["Same tip", "Lateral relay", "Faint mark"]],
-  ["Timing", "Did the lateral wait?",
-   "Follow the first side shoot. Switch the rule at the same flush, then replay the three flushes.",
-   ["Immediate", "After a rest"]],
+   "One tip keeps growing (monopodial), or a side shoot takes over (sympodial). Follow each twig from base to tip.",
+   ["Monopodial", "Sympodial", "Faint mark"]],
+  ["Timing", "When does the side shoot extend?",
+   "Follow the axillary bud at node 1. Each step adds one node to the main stem. Count the green segments on the side shoot.", []],
   ["Axes", "What grows from a coffee node?",
    "Build the skeleton in layers. Look down the trunk to see how successive pairs turn through a quarter turn.",
    ["Trunk", "+ Primaries", "+ Secondaries"]],
@@ -74,15 +73,15 @@ export function mount(root, simulate) {
         render();
       }
     })));
-    const unavailable = step===1 && !simulate;
-    options.hidden = unavailable;
+    options.hidden = labels.length===0;
+    get("bud-link").hidden = step !== 1;
     play.hidden = step >= 3;
     get("top").hidden = true;
     get("import").hidden = step !== 4;
     range.min = [0,1,1,1,2026][step];
     range.max = [3,3,24,24,2045][step];
-    range.setAttribute("aria-label",["Shoot history","Flush","Trunk metamer count","Attachment rank","Simulation seed"][step]);
-    get("source").textContent = ["Illustrated twig", simulate ? "Live Wasm · field tree" : "Field tree · reference counts",
+    range.setAttribute("aria-label",["Shoot history","Main stem node","Trunk metamer count","Attachment rank","Simulation seed"][step]);
+    get("source").textContent = ["Illustrated twig", simulate ? "Live Wasm · one node per step" : "Field tree · reference counts",
       "Julia replay · coffee 2026","Julia replay · coffee 2026","Julia ensemble · stage 3"][step];
     render();
     if (root.getBoundingClientRect().top < -8) {
@@ -105,21 +104,25 @@ export function mount(root, simulate) {
     } else if (step===0) {
       image=apexDiagram(k ? "relay" : "mono",frame);
       position=`View ${frame+1} / 4`;
-      headline=k ? "Sympodial extension" : "Monopodial extension";
+      headline=k ? "Sympodial · a lateral takes over" : "Monopodial · the same tip continues";
       note=tipNotes[k][frame];
     } else if (step===1) {
       if (simulate) {
-        const tree=simulate(frame,1,k===0?1:0,1,60,180,10000);
-        image=flushDiagram(tree,frame);
-        position=`Flush ${frame} / 3`;
-        headline=k ? "Delayed branching" : "Immediate branching";
-        note=k ? "Look for a cluster of short internodes and scale scars at a lateral’s base. Here the first lateral extends in flush 2."
-          : "The first lateral grows in flush 1. A long first internode with no basal scale scars can support this reading.";
+        image=timingDiagram(followBud(simulate,frame,1), followBud(simulate,frame,0));
+        position=`Step ${frame} / 3`;
+        [headline,note]=[
+          ["Node 1 · No side shoot has extended yet",
+           "The bud on the left starts developing straight away (syllepsis). The one on the right rests (prolepsis). Neither has produced an internode yet."],
+          ["Node 2 · The first side shoot extends",
+           "On the left, the first lateral internode grows as the main stem reaches node 2. On the right, the bud has waited one step and still has no internode."],
+          ["Node 3 · The delayed shoot extends",
+           "Both stems reach node 3. The immediate shoot adds its second internode as the delayed shoot adds its first. The length of the rest can vary in nature."]
+        ][frame-1];
       } else {
-        image='<span>Visible laterals in flushes 1, 2 and 3<br>Immediate · 1, 2, 3<br>Delayed · 0, 1, 2</span>';
+        image='<span>Side internodes at node 1 over steps 1, 2 and 3<br>Immediate (syllepsis) · 0, 1, 2<br>Delayed (prolepsis) · 0, 0, 1</span>';
         position="";
         headline="The live comparison needs WebAssembly GC.";
-        note="Use the counts or the Julia checkpoints below. The other four steps work independently.";
+        note="Use the step table below. The other four steps work independently.";
       }
     } else if (step===2) {
       const axes = readTree(2026,frame*1250);
@@ -169,7 +172,7 @@ export function mount(root, simulate) {
       frames[step]++;
       render();
       if (frames[step]>=+range.max) stop();
-    }, [1050,1100,220][step]);
+    }, [1050,2400,220][step]);
   }
   play.onclick=()=>timer ? stop() : replay();
   range.oninput=()=>{stop(); frames[step]=+range.value; render();};
@@ -204,17 +207,17 @@ export function mount(root, simulate) {
     render();
   };
   get("clear").onclick=()=>{clearTable();render();};
-  function reset(){
+  function reset(opening=0){
     clearTable();
     choices=[0,0,0,0,2];
-    frames=[3,3,24,8,2026];
+    frames=[3,1,24,8,2026];
     get("top").setAttribute("aria-pressed","false");
-    show(0);
+    show(opening);
   }
   get("back").onclick=()=>show(step-1);
   get("next").onclick=()=>step===4 ? reset() : show(step+1);
   document.addEventListener("visibilitychange",()=>{if(document.hidden) stop();});
-  reset();
+  reset(new URLSearchParams(location.search).get("step")==="timing" ? 1 : 0);
   get("activity").hidden=false;
   get("status").hidden=true;
 }

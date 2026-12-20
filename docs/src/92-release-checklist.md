@@ -249,10 +249,10 @@ The gallery serves one 3D plant at a time. Historical organ drawings are credite
 | `docs/src/assets/historical/fleu101.json` | `9dc88cd62bda22791f4a7038abd7794fe2a4c4afc8e4d943b199bdac50f52dcf` | AMAPSim symbol library, AMAP (CIRAD), through PlantGeom. Converted LineTree axes, winding and coordinates by docs/wasm/historical_meshes.jl. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). |
 | `docs/src/assets/calibration.csv` | `56d76d107b095974d70882d3785a4fd88d62064b86074295c16dab0b83eacc57` | Invented plant-level measurements for the guided calibration exercise. MIT. |
 | `docs/src/assets/tree-fitted.fpa` | `f658d459c7c4090f25518626575a2ea3e241c7c2475730f5ab8e739d61409607` | Third-order workshop model edited in calibrate.md to use a 1.4 cm internode and a 48 degree insertion. MIT. |
-| `docs/src/assets/branching/apex.mjs` | `4746869f1e884eb02ccf313aee274afee7dd3f126f320041717e8cbb3deab028` | Original illustrations of a continuing apex and successive lateral relays. MIT. |
-| `docs/src/assets/branching/reading.css` | `9ce2e02bebb7fe25521432de948a849c13594db9e9c2f23602b30f8760092656` | Responsive layout for the botanical observations. MIT. |
-| `docs/src/assets/branching/lesson.mjs` | `b0a60f1d7660018f65c069082ea3fa670258f409fcf06b4f4e611fe587bb53d7` | Shoot history controls, local field counts and Wasm comparison. MIT. |
-| `docs/src/assets/branching/reading.mjs` | `08362a0e1e6311758d2d701b078f1b1c9aae22a1f202073da7e1140e44910235` | Projection of woody axes and comparison of plant counts. MIT. |
+| `docs/src/assets/branching/apex.mjs` | `379e26d34316563dab073b29c06760719f58ed59f06e547ac3bb42ff924c6986` | Original illustrations of a continuing apex and successive lateral relays. MIT. |
+| `docs/src/assets/branching/reading.css` | `43bd95ec7e8d7cd3879d498703867839d734063e4c423f0f0a097940f5f4bfef` | Responsive layout for the botanical observations. MIT. |
+| `docs/src/assets/branching/lesson.mjs` | `5bb02aa18b5524c450c05c7ecbd9d9b3269d310c42994265bd50a9a80283c3a9` | Shoot history controls, local field counts and Wasm comparison. MIT. |
+| `docs/src/assets/branching/reading.mjs` | `4c9106daad0f96afc5ad4fd73eb3d6994da7a4830a736325c023a28b1a5ac20f` | Projection of woody axes and comparison of plant counts. MIT. |
 | `docs/src/assets/branching/trace-sheet.csv` | `db48f7e9349ae26c259f8777d62128fb48fb6c89c252479447070392a8af067c` | Fictional practice records for reading botanical marks. MIT. |
 | `docs/src/assets/branching/coffee-skeletons.mjs` | `d58ca398f55cb6b2db20cf2d4e4ca91672659ffda524a773ee0c6bee29b86b1e` | Woody axis attachments and event times exported by docs/coffee_skeletons.jl from the Julia coffee example for seeds 2026 to 2045. MIT. |
 | `docs/src/assets/branching/calibration.mjs` | `f297b62a2388cf44e27dd57ac611242eb0d50d9f4b49976286373d5850e9c9e6` | Field sheet, live measurement and controls for the guided calibration exercise. MIT. |
@@ -261,10 +261,10 @@ The gallery serves one 3D plant at a time. Historical organ drawings are credite
 | `docs/src/assets/branching/geometry.mjs` | `ae48844fd6a867159b3d4a17ea4654eece25cd72bec74dafc8ccd9f55b729d42` | Local placement of PlantGeom organ templates on the simulated field tree. MIT. |
 | `docs/src/assets/motion/surface.js` | `eb95d2674bb5d3bb949c0857dd602462c96c785dd7034fca2fd4a6a62b069e62` | Shared WebGL renderer for the AMAPSim gallery and branching lab. MIT. |
 | `docs/src/assets/motion/timeline.js` | `ad149c9a99fb3e0a88c4c9d1f349dc64b0f8fc20549de24932c7e1a2e2860b88` | Shared stage limits and playback controls for the AMAPSim gallery and branching lab. MIT. |
-| `docs/src/assets/branching/lab.css` | `f4e0875a33d6396cde934dde1c4cdbc7cac7955b950f91971d51b3fa34f27f94` | Original styling for the interactive branching lab. MIT. |
-| `docs/src/assets/branching/lab.js` | `25632e82f00a13088018ff9f134df8ac581b7f06c6b308685b5f7d792c7213cd` | Original controls and 3D projection of simulated internodes. MIT. |
-| `docs/src/assets/branching/model.mjs` | `2743d6718c243e79c1b6269824ce0886438d676b125ab6d4f0633561b09d92ae` | Original JavaScript interface to the Julia field tree kernel. MIT. |
-| `docs/src/assets/branching/tree.wasm` | `c60b1876eef1ad1f6047f3e1ba5633e8dd394b38f5c625452dcc61816900ea75` | Compiled from docs/wasm/field_tree.jl and AMAPSim.jl using WasmTarget 0.5.3. See docs/wasm/README.md. MIT. |
+| `docs/src/assets/branching/lab.css` | `f82efc1b94d2f7eb0cb1e05ed5b32667861088e05d0ac9c8eec3b5189993fa03` | Original styling for the interactive branching lab. MIT. |
+| `docs/src/assets/branching/lab.js` | `16e89a794a3a0d0da359e356787759f2bbf0db98774661dd631cfb0e55275acc` | Original controls and 3D projection of simulated internodes. MIT. |
+| `docs/src/assets/branching/model.mjs` | `37c4c53052c3a3cb29f92f10156aa10c667c47c40ec3c171de78ec737fc1f9f4` | Original JavaScript interface to the Julia field tree kernel. MIT. |
+| `docs/src/assets/branching/tree.wasm` | `b82fd974f04ae5599de171f6e141210bde7e21ec039b47de70518123b56aabbb` | Compiled from docs/wasm/field_tree.jl and AMAPSim.jl using WasmTarget 0.5.3. See docs/wasm/README.md. MIT. |
 | `docs/src/assets/motion/CheryTree.js` | `722d01dfe0e0150a01446035ff5dada86797a47acb8ba75b65687ed458647b2e` | Stages 1–6 exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). |
 | `docs/src/assets/motion/Coco.js` | `8c05f6c0a15c11407bb5cf4e748409f64e6cf11835d8a3857c717846d5b8a09d` | Stages 1–4 exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). |
 | `docs/src/assets/motion/coffee.js` | `245d1c2efef04d8525cf1aca0cd8c28306a44759a196593ec89a8d45d0d03160` | Stages 1–6 exported by docs/plant_motion.jl. Sampled coffee blades from the teaching model. Included under the repository MIT license. |

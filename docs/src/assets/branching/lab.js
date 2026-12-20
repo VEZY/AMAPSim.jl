@@ -18,9 +18,11 @@ const examples = {
   C: [3, 1, 1, 1, 60, 180, 10000],
   D: [3, 2, 0, 1, 60, 180, 10000],
   E: initialControls,
+  G: [1, 1, 1, 1, 60, 180, 10000],
 };
 
 let plant, playbackFrame, timeline, drag;
+let oneBud = false;
 let azimuth, elevation;
 let gl, uniforms, renderPlant, scene, finalScene, species;
 let view = "plant", wind = false, animation = 0, visible = true;
@@ -215,7 +217,16 @@ function start(simulate) {
       probability === 100 ? "Only flowering varies with the seed. Try 60%." :
       "Change the seed to sample another branching pattern.";
   }
-  function reportFieldTree([, order, , length, angle, phase, stiffness]) {
+  function reportFieldTree([stage, order, immediate, length, angle, phase, stiffness]) {
+    if (oneBud) {
+      for (const btn of lab.querySelectorAll("[data-timing]")) {
+        btn.setAttribute("aria-pressed", Number(btn.dataset.timing) === immediate);
+      }
+      const count = plant.rows.filter(r=>r.order && r.rank).length;
+      const growth = count ? count+" lateral internode"+(count===1?"":"s") :
+        immediate ? "the bud starts developing" : stage===1 ? "the bud rests" : "rest ends, no internode yet";
+      field("bud-note").textContent = "Main node "+stage+" · At node 1, "+growth+".";
+    }
     for (const key of ["time", "angle"]) field(key).disabled = order === 0;
     for (const [key, value] of Object.entries({
       length: length.toFixed(1) + " cm", angle: angle + "°", phase: phase + "°", stiffness
@@ -228,10 +239,12 @@ function start(simulate) {
   }
   function update(playing = false) {
     const values = controls.map(input => Number(input.value));
+    const run = stage => oneBud ? species.followBud(simulate,stage,values[2]) :
+      simulate(stage, ...values.slice(1));
     try {
       if (!playing) finalScene = playbackFrame = null;
-      if (playing && !playbackFrame) playbackFrame = simulate(+field("stage").max, ...values.slice(1));
-      plant = simulate(...values);
+      if (playing && !playbackFrame) playbackFrame = run(+field("stage").max);
+      plant = run(values[0]);
     } catch (error) {
       unavailable(error);
       return;
@@ -248,14 +261,21 @@ function start(simulate) {
   }
   timeline = createGrowthTimeline(field("stage"), field("max"), field("run"), update);
   if (!historical) examples.F = species.fittedTree;
-  const fromGuide = new URLSearchParams(location.search).get("example") === "fit";
-  const opening = historical ? null : fromGuide ? "F" : "E";
+  const example = new URLSearchParams(location.search).get("example");
+  const opening = historical ? null : example === "fit" ? "F" : example === "bud" ? "G" : "E";
   function apply(name = opening) {
     wind = false;
     view = !name || name === "E" ? "plant" : name === "F" ? "wood" : "skeleton";
-    if (!historical) field("example").value = name;
+    if (!historical) {
+      oneBud = name === "G";
+      field("example").value = name;
+      field("bud").hidden = !oneBud;
+      field("settings").hidden = oneBud;
+      field("stage").min = oneBud ? 1 : 0;
+      field("max").parentElement.hidden = oneBud;
+    }
     const defaults = name ? examples[name] : initialControls;
-    timeline.configure(defaults[0], limit);
+    timeline.configure(defaults[0], oneBud ? 3 : limit);
     controls.forEach((input, i) => { input.value = defaults[i]; });
     leaves.forEach((input, i) => { input.value = initialLeaves[i]; });
     resetView();
@@ -269,6 +289,11 @@ function start(simulate) {
       update();
     };
   } else field("example").onchange = e => apply(e.target.value);
+  for (const btn of lab.querySelectorAll("[data-timing]")) btn.onclick = () => {
+    timeline.stop();
+    field("time").value = btn.dataset.timing;
+    update();
+  };
   for (const btn of lab.querySelectorAll("[data-view]")) btn.onclick = () => show(btn.dataset.view);
   field("wind").onclick = () => { wind = !wind; show(view); };
   for (const input of leaves.slice(0, 3)) input.oninput = () => {

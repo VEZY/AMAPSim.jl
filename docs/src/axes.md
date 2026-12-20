@@ -20,8 +20,15 @@ checkpoint_views(("axis" => "A · Main axis", "delayed" => "B · Delayed", "imme
 
 These views use the same scale at stage 3. Brown marks the founding axis,
 green the first laterals and orange the new order on the lower left of D.
-Each dot marks the end of one segment. Compare B with C for **timing**,
-then B with D for **order**.
+Each dot marks the end of one segment (an **internode**). Compare B with C
+for **timing**, then B with D for **branching order**, the number of
+successive lateral branches from the founding axis.
+
+Here a stage spans a whole flush. In [Timing](read-coffee.md) and example
+**G** of the [branching lab](branching-lab.md) a stage spans just one
+of the two internodes in a flush. Follow the same bud at node 1 in each
+case. A bud can start developing within a frame and still have time to
+produce an internode before that frame ends.
 
 ## A. Keep just the main axis
 
@@ -41,7 +48,9 @@ In **Lateral productions** choose **Add a lateral production**, enter
 *Side shoots* and confirm. Simulate first. The new production starts with zero
 axillary probability. In **Across the production**, set **Axillary probability**
 at bearer age 1 to **1** and **Apply value**. Leave the other defaults in place.
-Simulate again. Now one delayed shoot starts at each of ranks 1, 2 and 3.
+Simulate again. Each lateral waits until the end of its bearing growth
+unit (**delayed branching**, or **prolepsis**). At stage 3, shoots at ranks
+1 and 2 have extended. The third axis still has only a bud.
 [Download the delayed model](assets/tree-delayed.fpa).
 
 For real data, count eligible sites first. If 12 of 20 comparable sites
@@ -54,7 +63,8 @@ Otherwise separate bud availability, activation and subsequent survival.
 
 Start from B. Under **Preformed zone → Immediate**, set **Initial branching
 probability** at bearer age 1 and position 1 to **1**. Apply and simulate.
-Both models have four axes. The earlier starts allow more extension before
+With **immediate branching** (**syllepsis**), a lateral starts developing
+as its supporting node appears. Both models have four axes. The earlier starts allow more extension before
 stage 3. [Download the immediate model](assets/tree-immediate.fpa).
 
 ## D. Let a lateral branch in turn

@@ -111,13 +111,19 @@ function record!(out, row, id, axis, rank, base, tip, radial, diameter, ornament
 end
 
 function grow(stage::Int32, order::Int32, immediate::Int32, length_cm::Float64,
-              angle::Float64, divergence::Float64, young::Float64)
+              angle::Float64, divergence::Float64, young::Float64, nodes_per_unit::Int32)
     0 <= stage <= MAX_STAGE && 0 <= order <= 2 && 0 <= immediate <= 1 &&
+        (nodes_per_unit == 1 || (nodes_per_unit == 2 && order == 1 && stage <= 3)) &&
         0.5 <= length_cm <= 2.0 && 20 <= angle <= 80 && 90 <= divergence <= 180 &&
         100 <= young <= 10000 || return Float64[]
 
-    growth = A.ParameterGroup((local_growth_rhythm=Fixed(RHYTHM), maximum_test_count=Fixed(TESTS)))
+    # In the node-by-node lesson both tests of a two-step unit succeed.
+    # The workshop files realize only the first test of each unit.
+    paired = nodes_per_unit == 2
+    growth = A.ParameterGroup((local_growth_rhythm=Fixed(paired ? 0.5 : RHYTHM),
+                               maximum_test_count=Fixed(paired ? 2.0 : TESTS)))
     timing = A.growth_unit_timing(growth, 0.0)
+    interval = paired ? timing.time_per_test : timing.duration
     topology = (; maximum_branching_order_nature_zero=Fixed(Float64(order)),
                  maximum_immediate_branching_order=Fixed(IMMEDIATE_LIMIT))
     parameters = (; axis=(; topology))
@@ -130,14 +136,13 @@ function grow(stage::Int32, order::Int32, immediate::Int32, length_cm::Float64,
     rows = segments = 0
     while id <= total
         axis = axes[id]
-        # Exactly one realized internode at the first test of every growth
-        # unit. In these profiles all the remaining tests consume time only.
+        # A new lateral waits for its own first apical test in both profiles.
         state = (; immediate_branching_order=immediate == 1 ? axis.order : 0,
                   growth_unit_index=0, initial_dormancy=nothing, vigor=(; reference_age=0.0))
         n = 0
         first_test = axis.birth + timing.time_per_test
         if !A._immediate_branching_limit(state, parameters, 0).exceeded
-            while first_test + n * timing.duration <= stage
+            while first_test + n * interval <= stage
                 n += 1
             end
         end
@@ -155,8 +160,11 @@ function grow(stage::Int32, order::Int32, immediate::Int32, length_cm::Float64,
             end
             profile = A.initialize_axis_bending(young, f.main[3], n, 0.0)
             for rank in 1:n
+                unit = paired ? ((rank + 1) >> 1) : rank
                 if rank > 1
-                    step = A.axis_bending_increment(profile, f.main[3], young, rank-1, 1, n, 1.0)
+                    # The last unit can still be incomplete at this observation.
+                    in_unit = paired ? min(2, n - 2*(unit-1)) : 1
+                    step = A.axis_bending_increment(profile, f.main[3], young, rank-1, in_unit, n, 1.0)
                     f = bend(f.main, -step)
                 end
                 tip = base .+ size.length .* f.main
@@ -171,8 +179,9 @@ function grow(stage::Int32, order::Int32, immediate::Int32, length_cm::Float64,
                 ornament = axis.order > 0 && rank == 2 ? (n == 2 ? 1 : 2) : 0
                 record!(out, rows, id, axis, rank, base, tip, radial, size.diameter, ornament)
                 if axis.order < limit
-                    birth = immediate == 1 ? first_test + (rank-1) * timing.duration :
-                            axis.birth + rank * timing.duration
+                    # Immediate at emission, delayed at the end of the bearing unit.
+                    birth = immediate == 1 ? first_test + (rank-1) * interval :
+                            axis.birth + unit * timing.duration
                     if birth <= stage
                         total += 1
                         axes[total] = Axis(id, rank, axis.order+1, birth, tip, f)

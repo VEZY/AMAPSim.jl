@@ -30,7 +30,7 @@ Switch between Skeleton, Branches and Plant, then try Wind. The stage and
 measurements should stay fixed. Without WebGL 2, the skeleton is still
 interactive. Compare B and C at stage 3 and check that four axes give six
 and nine segments. Set `ENV["AMAPSIM_CHECK_WASM"] = "true"`
-before the test include to compare the two shipped modules with 126 native
+before the test include to compare the two shipped modules with 134 native
 field trees, 700 wild cherries and 800 Rauh simulations, as in CI (Node 24). On the
 [wild cherry page](http://127.0.0.1:8000/cherry.html) compare seeds 1
 and 2 at stage 6, then return to seed 1 at stage 2 and count 25 leaves.
@@ -50,7 +50,9 @@ the modules and their PlantGeom drawings.
 
 Open [Read a coffee tree](http://127.0.0.1:8000/read-coffee.html). In **Tip**,
 replay each history and check the scale scars and dead tips. In **Timing**,
-compare the live field tree at flush 3. In **Axes**, reveal the two orders
+watch the first bud develop over three steps. Count lateral internodes
+at node 1, with 0, 1, 2 for syllepsis and 0, 0, 1 for prolepsis.
+Check the same sequence in **G · Follow one bud**. In **Axes**, reveal the two orders
 and check their overhead view. **Rank** shows one primary with 17 metamers
 at rank 8 and two with 6 each at rank 18. **Spread** shows 5 to 22 extended
 secondary axes. Run `node docs/test/reading.mjs` to check the event records,

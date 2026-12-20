@@ -18,22 +18,21 @@ botany-in-amapsim).
 *Figure 1. The elementary shoot building blocks. Original vector artwork
 generated for this manual.*
 
-A **node** is the short region of a stem where one or more leaves are attached.
-An axillary meristem or bud is normally associated with each leaf axil. A
-botanical node is therefore a region carrying organs, not merely a mathematical
-point.
+Find the place where a leaf joins the stem. This short region of the stem
+is a **node**. Look in the angle above the leaf base (the **leaf axil**)
+for an **axillary bud**. If two leaves sit opposite each other at the
+same level on a coffee stem, count one node with two leaf axils.
 
 An **internode** is the portion of stem between two successive nodes. Its
 length and orientation contribute directly to the visible geometry of an axis.
-Short internodes make leaves or branches appear clustered; long internodes
+Short internodes make leaves or branches appear clustered. Long internodes
 spread them apart.
 
-A **metamer**, often called a **phytomer**, is the repeated shoot unit built
-around a node: an internode, its node, one or more leaves, and their axillary
-meristems. Exact boundary conventions differ between authors—for example,
-whether the internode is assigned below or above its node—so a data model must
-state its convention explicitly. The biological idea is stable: shoot axes are
-constructed by repeating homologous units.
+A **metamer** (or **phytomer**) is one repeating unit of a shoot.
+In the [coffee example](coffee.md), group the node with the internode
+below it, the two leaves and their axillary structures. When comparing
+field records, check which end of the internode each author assigned
+to the node.
 
 !!! warning "A node has two meanings in this manual"
     In botany, a *node* is the stem region where leaves and axillary buds are
@@ -41,17 +40,16 @@ constructed by repeating homologous units.
     any entity: a plant, axis, growth unit, internode, or bud. When the meaning
     could be ambiguous, this manual says **botanical node** or **MTG node**.
 
-## Meristems make organs; buds package meristems
+## What is inside a bud?
 
 A **meristem** is a population of dividing, incompletely differentiated cells.
-At a shoot apex, the apical meristem initiates successive organs and stem
-tissues. An **axillary meristem** forms in a leaf axil and may remain dormant or
-develop into a lateral axis.
+The **shoot apical meristem** at the growing tip initiates new organs and
+stem tissues. An **axillary meristem** forms in a leaf axil and can give
+rise to a lateral shoot.
 
-A **bud** is the meristem together with its young, often preformed organs and
-protective tissues. The distinction matters in a simulation: a meristem is a
-biological tissue, whereas a bud is a practical architectural entity whose
-future can be scheduled—grow, branch, remain dormant, flower, or die.
+A **bud** contains a meristem and young organs, often enclosed in
+protective scales. The first leaves may already be present in miniature
+inside a closed bud. As it opens (**bud break**), these leaves expand.
 
 - The **terminal** or **apical bud** occupies the end of a shoot and normally
   continues its extension.
@@ -60,17 +58,17 @@ future can be scheduled—grow, branch, remain dormant, flower, or die.
 - A **latent bud** remains externally inactive, sometimes for years, but may
   reactivate after a change in resources or damage.
 
-AMAPSim adopts the bud as its active developmental unit: plant architecture
-emerges from the changing state and activity of many virtual buds. This is a
-model abstraction, not a claim that all meristem biology is represented.
+AMAPSim schedules the activity of individual virtual buds. In the
+[branching exercise](read-coffee.md), look for the interval between a
+new lateral bud starting to develop and its first visible internode.
 
 ## From metamers to axes
 
-An **axis** is a succession of shoot units produced by the same apical meristem,
-or by a succession of meristems that collectively continues the same apparent
-axis in sympodial growth. A trunk, branch, twig, stolon, or rhizome can each be
-an axis. “Axis” describes botanical continuity and role; “stem” often refers
-more narrowly to the material organ.
+Follow an **axis** from its base towards its tip. If one apical meristem
+produced the entire sequence, the growth is **monopodial**. If successive
+lateral meristems took over each time the previous tip stopped permanently,
+the apparent axis is a **sympodium**. Each stretch produced by one tip in
+this **sympodial** system is a **module**.
 
 Repeated metamers are grouped into larger observable units:
 
@@ -83,11 +81,12 @@ Repeated metamers are grouped into larger observable units:
 | Branched system | A bearer axis together with its lateral axes | Topological attachment plus branching order |
 | Whole plant | The integrated hierarchy of axes and organs | The architecture observed through ontogeny, not one isolated snapshot |
 
-An annual shoot and a growth unit are not synonyms. In a temperate species
-with one flush per year they may coincide. In a polycyclic species, one annual
-shoot contains several growth units. In continuously growing plants, a yearly
-boundary may be convenient for measurement without corresponding to a visible
-growth-unit boundary.
+A shoot that extends in bursts separated by rests shows **rhythmic growth**.
+An annual shoot with one growth unit is **monocyclic**. With several,
+it is **polycyclic**. A single tip can resume growth several times, so
+a monopodial axis can be polycyclic. With **continuous growth**, a year
+may leave no visible boundary on the shoot. See [CIRAD's illustrated
+botany course, pp. 7–12](https://greenlab.cirad.fr/GLUVED/html/P1_Prelim/Bota/Bota_PrelimCourse.pdf#page=7).
 
 ## Architecture is multiscale
 

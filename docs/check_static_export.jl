@@ -828,6 +828,7 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
     lab = read(joinpath(build_dir, "branching-lab.html"), String)
     for field in ("id=\"tree-max\"", "assets/motion/timeline.js", "id=\"branching-lab\"", "assets/branching/lab.js", "assets/branching/lab.css",
                   "assets/motion/surface.js", "id=\"tree-wind\"", "value=\"E\"", "data-view=\"plant\"",
+                  "value=\"G\"", "tree-bud-note", "read-coffee.html?step=timing#reading-lab",
                   "data-view=\"skeleton\"", "data-view=\"wood\"")
         occursin(field, lab) || error("Missing branching lab element: $field")
     end
@@ -856,7 +857,8 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
     end
     reading = read(joinpath(build_dir, "read-coffee.html"), String)
     for field in ("reading-lab", "read-stage", "read-file", "lesson.mjs", "reading.css",
-                  "trace-sheet.csv", "calibrate.html", "52-coffee-parameterization.html")
+                  "trace-sheet.csv", "calibrate.html", "52-coffee-parameterization.html",
+                  "branching-lab.html?example=bud#branching-lab","syllepsis","prolepsis")
         occursin(field, reading) || error("Missing coffee lesson element: $field")
     end
     for name in ("apex.mjs", "reading.mjs", "lesson.mjs", "coffee-skeletons.mjs",

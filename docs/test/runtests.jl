@@ -25,7 +25,7 @@ if get(ENV, "AMAPSIM_CHECK_WASM", "") == "true"
     @testset "Browser field trees match native AMAPSim" begin
         mktempdir() do directory
             reference = joinpath(directory, "reference.json")
-            @test BranchingReference.generate(reference) == 126
+            @test BranchingReference.generate(reference) == 134
             binary = joinpath(DOCS_ROOT, "build", "assets", "branching", "tree.wasm")
             check = joinpath(DOCS_ROOT, "wasm", "check.mjs")
             meshes = joinpath(dirname(binary), "organs.json")

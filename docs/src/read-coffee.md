@@ -29,6 +29,7 @@ Arabica coffee tree to reconstruct the sequence of branching events.
       <strong id="read-result"></strong>
       <div id="read-note"></div>
     </div>
+    <a id="read-bud-link" href="branching-lab.html?example=bud#branching-lab" hidden>Follow this bud in 3D</a>
     <div id="read-import" hidden>
       <label for="read-file">Optional · Compare a local S3 count table. The file stays in this browser.</label>
       <input id="read-file" type="file" accept=".csv,text/csv">
@@ -49,13 +50,15 @@ Hide the last three columns and read the fictional twig A from its tip
 towards its base. Which junction suggests a relay? Where did growth probably
 resume? Which mark would you leave unresolved?
 
-## 1. Follow the growing tip
+## 1. Follow the growing tip — monopodial or sympodial?
 
-On a shoot with scaly buds, a band of bud-scale scars beside several short
-internodes can mark a previous restart. Trace the axis through the band.
-If the same apex resumed extension, the system is **monopodial**. A pause
-is compatible with that diagnosis. When the tip stops permanently and a
-lateral repeatedly takes over, the succession of shoots is **sympodial**.
+The **shoot apical meristem** is the growing tissue at the tip. On a shoot
+with scaly buds, a band of bud-scale scars beside several short internodes
+can mark a previous restart. Trace the axis through the band.
+
+**Monopodial growth** means that the same tip keeps building the axis,
+even if it pauses. In **sympodial growth**, each tip stops and a lateral
+shoot takes over. Each stretch built by one tip is a **module**.
 An isolated relay after injury can occur on a normally monopodial tree.
 
 Try the two illustrated histories above, then select **Faint mark**.
@@ -66,40 +69,67 @@ established rhythm supports them. See [Barthélémy and Caraglio (2007),
 figures 4–5 and 9–10](https://doi.org/10.1093/aob/mcl260) and
 [Caraglio (2015), pp. 47–48](https://amapstudio.cirad.fr/_media/formation/caraglio_architecturevegetale-2015.pdf#page=47).
 
-## 2. Read the base of a lateral shoot
+## 2. Follow one axillary bud — syllepsis or prolepsis?
 
-Look closely where the lateral joins its parent. A long first internode
-without scale scars often suggests **immediate** development. A tight cluster
-of scars and short basal internodes may indicate a bud that rested before
-extending, or **delayed** development. Compare several intact junctions of
-the same kind. Where bark has obscured the evidence, record **unknown**.
+A **node** is where a leaf attaches to the stem. An **internode** is the
+stretch between two nodes. Look in the angle between a leaf and the stem
+(the **leaf axil**) to find the **axillary bud** that can form a side shoot.
 
-The **Timing** panel runs the simple [branching model](branching-lab.md)
-in WebAssembly. Both histories give the leader three nodes. Immediate
-branching produces one, two and three visible laterals over successive
-flushes. Delayed branching gives zero, one and two. You can also
-[compare the Julia diagrams](axes.md). This exercise assumes one possible
-lateral per node. Coffee adds a second position.
+Select **Timing** above and press **Replay**. Both drawings follow the bud
+at node 1. Watch the numbered nodes on the main stem and count only the
+green internodes on that one side shoot.
+
+| Main stem | Immediate branching (syllepsis) | Delayed branching (prolepsis) |
+|---|---|---|
+| Node 1 | The lateral starts developing. No internode yet. | The bud rests. |
+| Node 2 | The lateral produces its first internode. | The bud finishes its rest. No internode yet. |
+| Node 3 | The lateral adds its second internode. | The lateral produces its first internode. |
+
+With **syllepsis**, the lateral meristem develops without a rest. It still
+takes time to produce an internode. With **prolepsis**, it rests first.
+Look for a long first internode (a **hypopodium**) in the first case, or
+scale scars and short basal internodes in the second. Check several intact
+junctions. If the marks are ambiguous, record **unknown**.
+
+The [AMAPSim model](https://amapstudio.cirad.fr/_media/soft/amapsim/ann_bot_2007.pdf#page=4)
+schedules a new axis and its first growth test separately. Here the two
+axes have the same rhythm. Each produces one internode per active step.
+A **growth unit** spans two steps, so waiting until the end of the first
+unit costs the bud at node 1 one step. The delay can be longer or shorter
+in a real plant.
+
+Choose **G · Follow one bud** in the [3D branching lab](branching-lab.md).
+The [workshop examples](axes.md) instead show one whole flush per frame.
+Several events can then appear in the same picture.
 
 ## 3. Describe the architectural unit
 
 For an unpruned young Arabica tree, start with **Roux’s model**. The upright
-trunk keeps its apex, extends continuously and bears plagiotropic branches.
+(**orthotropic**) trunk keeps its apex, extends continuously and bears
+sideways-growing (**plagiotropic**) branches.
 Flowering is lateral on the branches. Seasonal changes in extension rate
 can still occur. The scaly twig in step 1 illustrates a different growth
 rhythm. Its marks cannot be used to assign years to a coffee stem.
 See [CIRAD’s description of Roux’s model](https://greenlab.cirad.fr/GLUVED/html/P2_GLab/App/GLapp_study_001v0.pdf#page=2).
 
-In **Axes**, reveal each category in turn. Use **Top view** to check how
-successive pairs alternate. The architectural unit describes which kinds
+In **Axes**, reveal each category in turn. Use **Top view** to see how
+successive opposite pairs turn through a quarter turn (**decussate
+phyllotaxy**). The architectural unit describes which kinds
 of axes recur and what each can produce. For the vegetative example we use
 three [physiological ages](37-axis-categories.md) for wood.
 
 | What to trace | Rule retained in the coffee example | Check on the skeleton |
 |---|---|---|
 | Orthotropic trunk (PA1) | One continuing apex, opposite leaves, successive pairs rotated by 90° | Count trunk metamers from the base, starting at 1 |
-| Primary branch (PA2) | A lateral can start immediately in either of two positions at an eligible node | Record zero, one or two realized axes at each rank |
-| Secondary branch (PA3) | A lateral on a primary can extend after a delay | Record its parent and its rank on that parent |
+| Primary branch (PA2) | A lateral can start without rest (syllepsis) at either of two positions | Record zero, one or two realized axes at each rank |
+| Secondary branch (PA3) | A lateral on a primary can extend after a rest (prolepsis) | Record its parent and its rank on that parent |
+
+The coffee panels replay a separate simulation. In **Axes**, stop at node 8
+and reveal the primaries. The new primary at that rank is a dot. At node 9
+its first internode is visible. The two axes grow at slightly different
+rates, so events in one frame need not be simultaneous.
+[Dauzat et al. (2013), figure 2](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/979008/1/buildingfoundations.pdf#page=2)
+compare young primary branches with the stem above their insertion.
 
 A vertical replacement shoot may have the same developmental role as the
 original trunk even though it has a different branching order. Record its

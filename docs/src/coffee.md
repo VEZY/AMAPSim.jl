@@ -5,12 +5,17 @@
 <p style="text-align:center"><a href="gallery.html?plant=coffee#plant-motion">Follow the coffee tree to stage 6 in 3D</a></p>
 ```
 
-Try the [interactive coffee skeleton](read-coffee.md) to trace a single branch.
-Start near stage 1. Find the first spreading branches on the upright trunk.
-By stage 3 the basal branches have had longer to extend. Look for opposite
-pairs, then for the shorter laterals on them. The file uses Roux's
-architectural model and differentiates trunk, primary branch, secondary
-branch and leaf production.
+Start near stage 1. Find the spreading branches (**plagiotropic axes**)
+on the upright trunk (**orthotropic axis**). The same tip keeps
+extending the trunk (**monopodial growth**). This combination is a feature
+of [Roux's architectural model](origins.md).
+
+By stage 3 the lower branches have had longer to extend. Pick one and
+trace it back to the trunk in the [interactive coffee skeleton](read-coffee.md).
+A **primary branch** grows directly from the trunk. It starts developing
+without an intervening rest (**syllepsis**). A **secondary branch** grows
+on a primary after a rest (**prolepsis**). Compare the two orders in
+[Dauzat et al. (2013, Fig. 2)](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/979008/1/buildingfoundations.pdf#page=2).
 
 The example uses the Julia architecture engine, seed 2026 and a curved
 PlantGeom reference mesh for each blade. The sequence samples 25 horizons

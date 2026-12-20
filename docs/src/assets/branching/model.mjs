@@ -8,13 +8,15 @@ export async function initialize(bytes) {
   const { exports: kernel } = await WebAssembly.instantiate(module);
   if (!kernel.grow || !kernel.read_value) throw Error("Missing field-tree entry point");
 
-  return function simulate(stage, order, immediate, length, angle, divergence, stiffness) {
+  return function simulate(stage, order, immediate, length, angle, divergence, stiffness, nodesPerUnit = 1) {
+    if (nodesPerUnit !== 1 && !(nodesPerUnit === 2 && order === 1 && stage <= 3))
+      throw RangeError("The two-node exercise covers orders 0–1 through step 3");
     const values = [stage, order, immediate, length, angle, divergence, stiffness];
     const limits = [[0, 12], [0, 2], [0, 1], [.5, 2], [20, 80], [90, 180], [100, 10000]];
     if (values.some((x, i) => !Number.isFinite(x) || (i < 3 && !Number.isInteger(x)) ||
         x < limits[i][0] || x > limits[i][1])) throw RangeError("Invalid field-tree controls");
 
-    const data = kernel.grow(...values);
+    const data = kernel.grow(...values, nodesPerUnit);
     const read = index => kernel.read_value(data, index);
     const count = read(0);
     const axes = read(1);
@@ -31,4 +33,12 @@ export async function initialize(bytes) {
     }
     return {axes, segments, rows};
   };
+}
+
+// Keep the leader and the shoot at node 1. Other sites are simulated but
+// excluded from both the picture and its counts in the two teaching views.
+export function followBud(simulate, stage, immediate) {
+  const tree = simulate(stage, 1, immediate, 1, 60, 180, 10000, 2);
+  const rows = tree.rows.filter(r => r.order === 0 || r.bearer === 1);
+  return {rows, axes:new Set(rows.map(r => r.id)).size, segments:rows.filter(r=>r.rank).length};
 }

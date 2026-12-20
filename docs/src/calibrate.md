@@ -29,8 +29,8 @@ at a time or choose **Use estimate** to follow the worked solution.
         <fieldset hidden>
           <legend>When does a bud open?</legend>
           The first node appears in flush 1. Its side shoot appears in flush 2.
-          <label><input type="radio" name="fit-timing" value="1" checked>In the same flush</label>
-          <label><input type="radio" name="fit-timing" value="0" id="fit-delayed">After a rest</label>
+          <label><input type="radio" name="fit-timing" value="1" checked>Without resting (syllepsis)</label>
+          <label><input type="radio" name="fit-timing" value="0" id="fit-delayed">After a rest (prolepsis)</label>
         </fieldset>
         <fieldset hidden>
           <legend>Follow the lower branch</legend>
@@ -95,10 +95,12 @@ choose **Julia architecture (PlantSimEngine)**, seed 1 and stage 3. Use
 
 ## 1. Mark the main axis and its pauses
 
-Trace one growing tip through three periods of extension, called *flushes*.
+Trace one growing tip through three periods of extension, called **flushes**.
+Each stretch produced in a single flush is a **growth unit**.
 Mark its resting buds and count the internodes between successive rests.
-Check that the same tip resumes growth. If another shoot takes over, record
-the relay before choosing a model. Here each flush adds one internode to the
+Check that the same tip resumes growth (**monopodial growth**). If a
+lateral takes over repeatedly, investigate **sympodial growth** and
+record the relays. Here each flush adds one internode to the
 leader. We use **one stage per flush** for these plants.
 
 | Plant | Leader length | First visible lateral | Order 1 shoots | Order 2 shoots | First insertion |
@@ -128,10 +130,15 @@ before changing length.
 
 ## 2. Compare two dates of bud break
 
-Follow the bud at the first node. It rests during flush 1, then produces
-a shoot in flush 2. Try [immediate](assets/tree-immediate.fpa) and
-[delayed](assets/tree-delayed.fpa) branching at the same three stages.
+Follow the axillary bud at node 1. In this example it rests during
+flush 1 and produces its first internode in flush 2.
+Try [immediate branching](assets/tree-immediate.fpa) (**syllepsis**) and
+[delayed branching](assets/tree-delayed.fpa) (**prolepsis**) at the same three stages.
 Count an axis as a visible shoot only when it has at least one internode.
+
+Here each frame covers an entire flush. In the [node-by-node comparison](read-coffee.md)
+two steps make up one flush. The step when a side shoot first becomes
+visible depends on both the rest period and the observation interval.
 
 ```@example fit
 function measure(tree)

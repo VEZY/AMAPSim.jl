@@ -45,20 +45,28 @@ The example retains six observations:
 - an ontogenetic primary-branch gradient: older basal axes have completed more
   growth units than younger apical axes.
 
-Primary taper is entirely chronological. If trunk metamer `i` is emitted at
-`t_emit,i`, then its PA2 branch is born in that same event:
+Why are the lower primaries longer? In this example the branch starts
+when the trunk produces metamer `i` (**syllepsis**). The first metamer
+on the branch appears one PA2 interval later.
 
 ```math
 t_{birth,i}=t_{emit,i}, \qquad
-N_{GU,i}(T)=\left\lfloor\frac{T-t_{birth,i}}{\Delta t_{B1}}\right\rfloor .
+t_{\mathrm{first\ metamer},i}=t_{birth,i}+\Delta t_{B1}.
 ```
 
-All PA2 axes share `Δt_B1`, the three-metamers-per-growth-unit law, and the
-same internode dimensions. The thesis polynomial is consequently used only as
-an output validation relationship. It never stretches, truncates, or changes
-the growth rate of an individual primary branch. This interpretation is also
-supported by the thesis: B1 axes are sylleptic, usually share the main-stem
-phyllochron, and their metamer production is synchronized with the main stem.
+All PA2 axes share the same interval between metamer emissions (`Δt_B1`)
+and the same internode dimensions. With three successful tests per growth
+unit and no pause, a full unit takes three intervals. See the [counting
+rule](50-coffee-architecture-review.md) for partially extended units.
+The thesis polynomial checks the resulting profile across insertion ranks.
+
+The [**phyllochron**](https://doi.org/10.1093/aob/mcy042) is the interval
+between successive leaves becoming visible on a shoot. For coffee, record
+each new pair as one event. To measure the **plastochron**, observe when
+the apex initiates successive leaves, before they emerge. [Dauzat et al.
+(2013, Fig. 2)](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/979008/1/buildingfoundations.pdf#page=2)
+observed similar rates of metamer production in young primary branches
+and the trunk. The model uses slightly different intervals for the two.
 
 The first side-shoot candidate at trunk rank 7 is a transparent tuned boundary,
 not a measurement extracted from the thesis. Branch inclination remains within

@@ -133,28 +133,36 @@ origins. The rank origin must be declared with the value.
 
 ### Sylleptic primary branches
 
-A primary plagiotropic branch is normally sylleptic. It starts when its
-supporting trunk metamer is formed rather than waiting for a later dormancy
-release. For the branch inserted at trunk metamer `i`, the clean developmental
-rule is
+A primary plagiotropic branch usually develops without a rest after
+initiation (**syllepsis**). In the coffee model, trunk metamer `i` and
+the primary axis it bears appear in the same event. The new axis still
+needs time to produce its first metamer.
 
 ```math
 t_{birth,i}=t_{emission\ of\ trunk\ metamer\ i}.
 ```
 
-If all primary branches share one metamer-emission interval
-`\Delta t_{B1}`, their number of completed growth units at observation time
-`T` is
+In this example every active primary axis produces one metamer per
+interval `Δt_B1`, with no missed tests or pauses. At time `T` on or
+after its birth, count the **metamers** first.
 
 ```math
-N_{GU,i}(T)=\left\lfloor
+N_{\mathrm{met},i}(T)=\left\lfloor
 \frac{T-t_{birth,i}}{\Delta t_{B1}}
 \right\rfloor .
 ```
 
-Basal branches are longer because they were initiated earlier and have emitted
-more growth units. They should not receive longer growth units, longer
-internodes, or a special basal growth rate. The near-linear relationship
+Each complete model **growth unit** contains three metamers.
+
+```math
+N_{\mathrm{GU,complete},i}(T)=
+\left\lfloor\frac{N_{\mathrm{met},i}(T)}{3}\right\rfloor .
+```
+
+In the [Rank panel](read-coffee.md), the branch at rank 8 has 17 metamers.
+Five units are complete and two metamers belong to the sixth. Basal
+branches have had more time to grow, even with the same internode length
+and emission rhythm as branches near the tip. The near-linear relationship
 between primary-branch metamers and trunk metamers formed above the insertion
 point is the expected signature of this synchronization. In four planting
 designs, first-production-year slopes ranged from `0.871` to `1.124`; by the
@@ -169,12 +177,12 @@ rank-dependent mechanism.
 
 ### Proleptic secondary and higher-order branches
 
-Higher-order plagiotropic axes cannot begin before their bearer metamer exists,
-and their buds may then remain dormant for an additional duration `D`:
-
-```math
-t_{birth,B2}=t_{emission\ of\ bearer\ metamer}+D.
-```
+In **prolepsis**, the lateral meristem rests before the branch extends.
+Distinguish the appearance of the supporting node, the time the model
+creates a secondary axis and the emergence of its first metamer. In the
+[coffee parameterization](52-coffee-parameterization.md), AMAPSim checks
+potential sites when the primary growth unit ends. A new secondary axis
+can then wait additional intervals before its first growth test.
 
 Snoeck's Arabica study formalized branch length as `N-X-z`, where `N-X` is the
 developmental opportunity already created by topology and `z` is proleptic

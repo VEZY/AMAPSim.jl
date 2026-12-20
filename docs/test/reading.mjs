@@ -2,9 +2,9 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { apexDiagram, wornTwig } from "../src/assets/branching/apex.mjs";
-import { initialize } from "../src/assets/branching/model.mjs";
+import { initialize, followBud } from "../src/assets/branching/model.mjs";
 import { skeletons } from "../src/assets/branching/coffee-skeletons.mjs";
-import { coffeeDiagram, counts, distribution, fieldCounts, flushDiagram,
+import { coffeeDiagram, counts, distribution, fieldCounts, timingDiagram,
          population, readTree, stats } from "../src/assets/branching/reading.mjs";
 
 function checkPlate(svg) {
@@ -22,15 +22,25 @@ assert.match(apexDiagram("relay",3),/Second stub/);
 
 const wasm = await readFile(new URL("../src/assets/branching/tree.wasm",import.meta.url));
 const simulate = await initialize(wasm);
-for (let flush=1;flush<=3;flush++) {
-  for (const immediate of [0,1]) {
-    const tree = simulate(flush,1,immediate,1,60,180,10000);
-    const plate = flushDiagram(tree,flush);
-    checkPlate(plate);
-    assert.ok(plate.includes(`${flush+immediate-1} visible lateral`));
-    assert.equal(plate.includes("Waiting bud"),!immediate);
+for (const [step, left, right] of [[1,0,0],[2,1,0],[3,2,1]]) {
+  const early = followBud(simulate,step,1), late = followBud(simulate,step,0);
+  for (const [tree,length,birth] of [[early,left,1],[late,right,2]]) {
+    const side = tree.rows.filter(r=>r.order===1);
+    assert.ok(side.every(r=>r.bearer===1 && r.birth===birth));
+    assert.equal(side.filter(r=>r.rank>0).length,length);
+    assert.equal(tree.axes,1+Number(step>=birth));
+    assert.equal(tree.segments,step+length);
+    assert.deepEqual(side.map(r=>r.rank),step<birth?[]:length===0?[0]:length===1?[1]:[1,2]);
   }
+  const plate=timingDiagram(early,late);
+  checkPlate(plate);
+  assert.ok(plate.includes(`Immediate ${left}, delayed ${right}`));
+  assert.match(plate,/Syllepsis/);
+  assert.match(plate,/Prolepsis/);
 }
+assert.throws(()=>followBud(simulate,4,0),RangeError);
+assert.throws(()=>simulate(3,2,0,1,60,180,10000,2),RangeError);
+assert.throws(()=>simulate(3,1,1,1,60,180,10000,0),RangeError);
 
 assert.equal(population.length,20);
 assert.deepEqual(population.map(p=>+p.seed), Array.from({length:20},(_,i)=>2026+i));
@@ -57,6 +67,10 @@ for (let rank=1;rank<=24;rank++) {
   checkPlate(coffeeDiagram(readTree(2026),1,rank));
 }
 const at = r=>readTree(2026).filter(a=>a.parent===1 && a.rank===r).map(a=>a.count);
+const atEight = rank=>readTree(2026,rank*1250).find(a=>a.parent===1 && a.rank===8);
+assert.equal(atEight(8).born,true);
+assert.equal(atEight(8).count,0);
+assert.equal(atEight(9).count,1);
 assert.deepEqual([at(8),at(18),at(22),at(24)],[[17],[6,6],[],[0,0]]);
 
 // Only synthetic rows in the repository. Never bundle the local field file.
@@ -71,4 +85,4 @@ for (const bad of [csv.replace("tree1","tree0"),csv.replace("tree0;0","tree0;"),
 for (const k of [0,1,2]) {
   for (const table of [null,field]) checkPlate(distribution(k,2026,table,[22.8,27.8,16.7][k]));
 }
-console.log("Passed shoot histories, live flushes, 20 coffee trees, 24 ranks and local S3 comparisons.");
+console.log("Passed shoot histories, six node-by-node projections, 20 coffee trees, 24 ranks and local S3 comparisons.");

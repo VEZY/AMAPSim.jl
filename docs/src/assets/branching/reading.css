@@ -72,3 +72,11 @@
   #read-steps button, #read-choices button {font-size:.76rem;padding-left:.18rem;padding-right:.18rem;}
 }
 .dark #read-activity, [data-theme="dark"] #read-activity {background:#16241f}
+
+#read-bud-link { display:block; margin:0 1.12rem 1rem; font-size:.94rem; font-weight:600; }
+@media (prefers-reduced-motion:no-preference) {
+  #read-plot .read-extension { stroke-dasharray:1; animation:read-elongate .48s ease-out; }
+  #read-plot .read-tip { animation:read-appear .18s .36s backwards; }
+}
+@keyframes read-elongate { from {stroke-dashoffset:1} to {stroke-dashoffset:0} }
+@keyframes read-appear { from {opacity:0} to {opacity:1} }

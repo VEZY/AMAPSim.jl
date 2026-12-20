@@ -25,7 +25,7 @@ function leaf(x, y, scale) {
   </g>`;
 }
 
-function bud(x, y, scale = 1, angle = 0, resting = false) {
+export function bud(x, y, scale = 1, angle = 0, resting = false) {
   return `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})"
           stroke="${resting ? "#7a4c24" : green}" stroke-width="1.3">
     <path d="M-1 0 Q-16 -9 0 -26 Q13 -9 2 0Z" fill="${resting ? "#c39755" : "#afc965"}"/>

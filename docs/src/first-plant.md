@@ -1,7 +1,10 @@
 # Grow your first plant
 
 [Grow a wild cherry](cherry.md) in the browser. Choose stage 2, turn
-the tree and switch to **Branches**. Then [reconstruct the history of a shoot](read-coffee.md) or follow the steps below to run AMAPSim in Julia.
+the tree and switch to **Branches**. Follow one side branch (a **lateral axis**)
+back to the stem that supports it (its **bearer**). Then
+[reconstruct the history of a shoot](read-coffee.md) or follow the steps
+below to run AMAPSim in Julia.
 
 ## Set up the project once
 
@@ -38,9 +41,11 @@ s = only(summary_table(tree))
 (axes=s.axis_count, phytomers=s.developed_phytomer_count, organs=length(geometry_table(tree)))
 ```
 
-Look for **22 developed phytomers**. Each has a product. The initial collar
-helps place the plant and does not count towards this total. The FPA alone
-labels products as internodes, even when a drawing represents a leaf.
+Look for **22 developed phytomers**. A [phytomer](20-botanical-concepts.md)
+is a repeating unit of a shoot built around a node. In this example each
+`Phytomer` record carries one product. The FPA alone labels products as
+internodes, even when a drawing represents a leaf. The initial collar helps
+place the plant and does not count towards this total.
 
 ```@example first
 advance_to!(tree.simulation, 2)

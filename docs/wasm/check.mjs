@@ -140,7 +140,7 @@ function check(test) {
 
 if (process.argv[3]) {
   const references = JSON.parse(await readFile(process.argv[3], "utf8"));
-  assert.equal(references.length, 126);
+  assert.equal(references.length, 134);
   assert.deepEqual(references.find(test => test.name === "fitted").input, fittedTree);
   let largest = 0, segments = 0;
   for (const test of references) {

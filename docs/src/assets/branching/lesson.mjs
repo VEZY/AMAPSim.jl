@@ -134,7 +134,7 @@ export function mount(root, simulate) {
       position=`Node ${frame} / 24`;
       headline=["PA1 · orthotropic trunk",`PA2 · ${p} primary axes initiated`,`PA3 · ${s} secondary axes extended`][k];
       note=["One apex keeps building the trunk. Select + Primaries to reveal the lateral buds that developed.",
-        "Green primaries grow out immediately. Each eligible node has two possible positions. Dots at the tip include new axes still waiting for their first internode.",
+        "Each eligible node has two possible positions. Open green circles mark new primary axes. They start immediately but take time to grow their first internode.",
         "Orange secondary shoots arise on primaries after a delay. A shoot counts here once its first internode has extended."][k];
     } else if (step===3) {
       const axes = readTree(2026);

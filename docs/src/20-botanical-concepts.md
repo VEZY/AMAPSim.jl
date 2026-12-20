@@ -15,8 +15,8 @@ botany-in-amapsim).
 
 ![A stem segment labelled with its apical meristem, terminal bud, nodes, internodes, leaves, and axillary buds.](assets/botanical-building-blocks.svg)
 
-*Figure 1. The elementary shoot building blocks. Original vector artwork
-generated for this manual.*
+*Figure 1. Follow the three leaves up this shoot. Each orange bud sits
+above the base of its own leaf. The bracket marks one metamer.*
 
 Find the place where a leaf joins the stem. This short region of the stem
 is a **node**. Look in the angle above the leaf base (the **leaf axil**)

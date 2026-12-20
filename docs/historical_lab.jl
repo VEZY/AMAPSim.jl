@@ -1,6 +1,6 @@
 # One set of controls for the reviewed historical profiles.
 function historical_lab(species, label, opening, limit; show_flowers=false)
-    flowers = show_flowers ? """<span><b id="tree-flowers"></b> flowers</span>""" : ""
+    flowers = show_flowers ? """<span><b id="tree-flowers"></b> inflorescences</span>""" : ""
     settings = species == "rauh" ? """
     <div class="rauh-settings" role="group" aria-label="Rauh growth and geometry">
       <div>

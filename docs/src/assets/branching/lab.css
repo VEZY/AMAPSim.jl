@@ -78,7 +78,8 @@
 .tree-play { border-top: 1px solid var(--hair); }
 .tree-play input { flex: 1; }
 .tree-play label { white-space: nowrap; }
-.tree-summary { padding: 0 16px 10px; font-size: 13px; }
+.tree-summary { flex-wrap: wrap; padding: 0 16px 10px; font-size: 13px; }
+#tree-reset { margin-left: auto; }
 #tree-counts { gap: clamp(14px, 4cqw, 32px); }
 #tree-counts b { font-size: 16px; margin-right: 2px; }
 .rauh-settings {

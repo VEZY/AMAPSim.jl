@@ -1,8 +1,9 @@
 # What can you learn from a virtual plant?
 
-A coffee tree has fewer leaves near its base. Did fewer branches form there,
-did they grow more slowly, or did older leaves fall? AMAPSim lets you change
-one rule at a time and inspect the history of the individual organs.
+Why is the base of this coffee tree so open? At stage 3 the first six
+nodes still carry two leaves each. The first pair of branches starts at
+node 7. AMAPSim lets you trace the history of the individual organs.
+
 The coffee tree above grew from seed number `2026` in the
 [worked coffee example](coffee.md). Move the slider to compare stages
 at a fixed scale. A stage is a virtual growth coordinate.

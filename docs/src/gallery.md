@@ -69,8 +69,9 @@ These visual effects leave growth unchanged and do not predict wind loads.
 
 Watch the timing of the first laterals, the spacing between successive
 tiers and the appearance of the leaves. Each sequence uses a fixed camera.
-Scale and virtual time differ between sequences. Use **Play** or drag
-the stage control. Each frame comes from a simulation.
+Scale and virtual time differ between sequences. Open a plant below
+and use **Play** or drag the slider under its recorded sequence. The
+recording keeps the original parameters even if you change the live model.
 
 Rauh, wild cherry and the [historical collection](collection.md) use the
 original organ drawings from the [PlantGeom reference mesh library](meshes.md)

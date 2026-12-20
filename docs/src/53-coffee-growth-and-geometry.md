@@ -13,14 +13,11 @@ plausible.
 
 !!! note "Numerical provenance"
 
-    The values below now reflect the native-organ implementation accepted in
-    [`67d8671`](https://github.com/VEZY/AMAPSim.jl/commit/67d8671), using the
-    same coffee parameters and fixed seeds. An independent full generation
-    from the pre-migration source and its declared dependency revisions
-    produced identical topology, ensemble rows, and all 13 SVGs. Derived
-    geometry values differ only within the existing `1e-12` geometry-test
-    precision. The [release checklist](92-release-checklist.md) records the
-    original strict comparison failure, supplemental audit, and provenance.
+    The values for seed `2026` come from the run with PlantGeom 0.21
+    that generated the figures below. The [release checklist](92-release-checklist.md)
+    documents the change from an earlier 601-leaf scenario to the current
+    613-leaf plant. It also explains why matching SVGs alone cannot establish
+    exact numerical agreement between environments.
 
 ## Deterministic replay and the fixed ensemble
 
@@ -51,8 +48,12 @@ filtered to select an attractive plant.
 | primary metamers | 242.4 (10.1) | 244.70 |
 | developed secondary axes | 16.7 (3.3) | 12.70 |
 | secondary metamers | 53.8 (5.6) | 44.10 |
-| leaves | 638.0 (34.4) | 605.4 |
-| leaf area | 1.56 m² (0.10) | 1.38 m² |
+| leaves | 638.0 (34.4) | 614.5 |
+| leaf area | 1.56 m² (0.10) | 1.57 m² |
+
+The figures below show one of these plants, seed `2026`. Its 613 leaves
+cover an estimated 1.59 m². Across the 20 seeds, leaf counts range from 422
+to 752 and leaf area ranges from 1.00 to 1.94 m².
 
 All ensemble means fall inside the corresponding two-sided 95% confidence
 envelope computed from the thesis SE and `n = 10`. These are population-level
@@ -130,11 +131,11 @@ It is constructed once from control points with:
 - blade width along local `y`; and
 - the upper surface toward local `+z`.
 
-Every one of the 601 developed leaves in the canonical final plant references
+Every one of the 613 developed leaves in the canonical final plant references
 the same `RefMesh` object. Each leaf owns only its affine transformation and
 therefore differs by position,
 orientation, length, width, curvature depth, and maturity scale. This is both
-simpler and more efficient than tessellating 601 nearly identical meshes.
+simpler and more efficient than tessellating 613 nearly identical meshes.
 
 ## Variability belongs to AMAPSim
 
@@ -275,20 +276,23 @@ AMAPSim and PlantGeom use centimetres in this example. The mesh itself is
 normalized; its affine transform restores organ dimensions. A downstream
 functional model must convert centimetres explicitly if it expects metres.
 
-The final canonical geometry has:
+At horizon 3 the [gallery](coffee.md) displays 924 organs for seed `2026`.
+The geometry used to generate the views below has the following dimensions.
 
 | Metric | Reviewed value |
 |---|---:|
 | woody organs | 311 |
-| leaf organs | 601 |
-| merged vertices | 197,317 |
-| merged triangles | 346,512 |
-| height | 96.0 cm |
-| crown width X / Y | 83.0 / 103.5 cm |
-| merged surface area | 16,715.2 cm² |
+| leaf organs | 613 |
+| merged vertices | 201,145 |
+| merged triangles | 353,232 |
+| height | 96.46 cm |
+| crown width X / Y | 84.75 / 105.31 cm |
+| merged surface area | 18,351.4 cm² |
 
-The merged counts describe expanded scene geometry for validation and export;
-they do not mean the canonical leaf was tessellated again during construction.
+The merged counts describe the expanded scene used for validation and export.
+Each leaf instance still uses the shared mesh. The merged surface includes
+both wood and foliage. The separate leaf-area estimate of 1.59 m² uses the
+Rubi length allometry.
 
 ## Visual review
 
@@ -298,25 +302,28 @@ they do not mean the canonical leaf was tessellated again during construction.
 
 | Top | Perspective |
 |:--:|:--:|
-| ![Top orthographic review](coffee-assets/coffee-final-top.svg) | ![Perspective review](coffee-assets/coffee-final-perspective.png) |
+| ![Top orthographic review](coffee-assets/coffee-final-top.svg) | ![Perspective review](coffee-assets/coffee-final-perspective.svg) |
 
 These original SVGs are dependency-free projections of the realized organ
 transforms. Leaf outlines use the canonical mesh boundary; wood uses the
 validated base and tip coordinates. The OPF export retains the complete mesh
-geometry for downstream inspection. The PNGs embedded on this page are direct
-raster previews of those repository-owned SVGs, not externally sourced images.
+geometry for downstream inspection. Open any figure in a new tab to zoom
+in on a branch or inspect the base of the trunk.
 
 ### Comparison with the shipped PlantGeom Rubi specimen
 
 The comparison uses horizon 5, where both structures contain 40 trunk
 metamers. This avoids confusing developmental continuation with a change in
-scale. The two PNGs in each row are raster previews; the corresponding SVGs
-and the measured comparison CSV are generated by the example.
+scale. The example generates both sets of SVGs and the measured comparison
+CSV. Each view is framed to fit its own tree. Use the table to compare sizes.
 
 | View | AMAPSim horizon 5 | PlantGeom Rubi specimen |
 |---|:--:|:--:|
-| Front | ![AMAPSim coffee at horizon 5, front](coffee-assets/coffee-comparison-front.png) | ![PlantGeom Rubi coffee, front](coffee-assets/coffee-plantgeom-reference-front.png) |
-| Perspective | ![AMAPSim coffee at horizon 5, perspective](coffee-assets/coffee-comparison-perspective.png) | ![PlantGeom Rubi coffee, perspective](coffee-assets/coffee-plantgeom-reference-perspective.png) |
+| Front | ![AMAPSim coffee at horizon 5, front](coffee-assets/coffee-comparison-front.svg) | ![PlantGeom Rubi coffee, front](coffee-assets/coffee-plantgeom-reference-front.svg) |
+| Perspective | ![AMAPSim coffee at horizon 5, perspective](coffee-assets/coffee-comparison-perspective.svg) | ![PlantGeom Rubi coffee, perspective](coffee-assets/coffee-plantgeom-reference-perspective.svg) |
+
+Differences use unrounded values, with the PlantGeom specimen as the
+reference for percentages.
 
 | Metric | AMAPSim | PlantGeom | Difference |
 |---|---:|---:|---:|
@@ -326,23 +333,23 @@ and the measured comparison CSV are generated by the example.
 | median primary metamers per axis | 17 | 18 | -5.6% |
 | median primary length | 56.1 cm | 56.0 cm | +0.2% |
 | maximum primary length | 115.5 cm | 119.9 cm | -3.7% |
-| median primary basal diameter | 0.83 cm | 0.67 cm | +23.8% |
+| median primary basal diameter | 0.85 cm | 0.67 cm | +26.2% |
 | median PA2 insertion | 51.44° | 50.00° | +1.44° |
 | median PA2 upturn | 7.15° | 6.61° | +0.53° |
 | secondary axes | 52 | 91 | -42.9% |
 | secondary metamers | 380 | 631 | -39.8% |
-| median secondary basal diameter | 0.52 cm | 0.39 cm | +33.3% |
-| median PA3 insertion | 60.07° | 60.00° | +0.07° |
+| median secondary basal diameter | 0.55 cm | 0.39 cm | +41.5% |
+| median PA3 insertion | 60.01° | 60.00° | +0.01° |
 | median PA3 upturn | 1.77° | 1.08° | +0.69° |
-| developed leaf organs | 2,599 | 2,179 | +19.3% |
-| total leaf area | 7.97 m² | 7.80 m² | +2.3% |
-| median leaf length | 11.24 cm | 15.35 cm | -26.8% |
-| median leaf width | 4.74 cm | 8.82 cm | -46.3% |
-| median leaf elevation | -11.91° | -10.67° | -1.25° |
-| trunk basal diameter | 4.26 cm | 4.18 cm | +1.9% |
-| trunk apical diameter | 0.90 cm | 0.50 cm | +80.0% |
-| height | 160.0 cm | 160.5 cm | -0.3% |
-| crown width X / Y | 168.6 / 199.0 cm | 168.7 / 208.2 cm | -0.1% / -4.4% |
+| active leaf organs | 2,598 | 2,179 | +19.2% |
+| total leaf area | 8.53 m² | 7.80 m² | +9.4% |
+| median leaf length | 11.45 cm | 15.35 cm | -25.4% |
+| median leaf width | 4.80 cm | 8.82 cm | -45.6% |
+| median leaf elevation | -11.97° | -10.67° | -1.30° |
+| trunk basal diameter | 4.39 cm | 4.18 cm | +5.0% |
+| trunk apical diameter | 0.91 cm | 0.50 cm | +81.5% |
+| height | 160.56 cm | 160.47 cm | +0.1% |
+| crown width X / Y | 174.18 / 202.54 cm | 168.67 / 208.21 cm | +3.3% / -2.7% |
 
 The strongest result is the primary-axis chronology. Median and maximum
 primary lengths are already close without assigning longer growth units to
@@ -350,7 +357,7 @@ basal branches. Their size emerges from earlier birth and more completed
 three-metamer units. The visual reconstruction is nevertheless not yet
 field-realistic. Its conical crown, youngest trunk portion, and primary axes
 remain somewhat too thick, while its leaves are too numerous but markedly
-too small and narrow. Total leaf area is only `2.3%` above the reference,
+too small and narrow. Total leaf area is `9.4%` above the reference,
 but there are `42.9%` fewer secondary axes and `39.8%` fewer secondary
 metamers to fill the PlantGeom crown. Sampled insertion and a modest
 upward turn now break the formerly rigid horizontal tiers, but they do not
@@ -359,14 +366,14 @@ replace load-dependent bending, torsion, or collision response.
 The next changes should be made in this order:
 
 1. **Calibrate distal diameter while retaining the current height.** The
-   current PA1 internode law gives a height within `0.3%` of the reference;
-   retain it and calibrate the primary-growth tip diameter. The
-   supported-leaf-area allometry already brings basal trunk diameter within
-   `1.9%` of PlantGeom and should be retained.
+   horizon-5 height is within `0.1%` of the reference. Keep the PA1
+   internode law and calibrate the primary-growth tip diameter. The basal
+   trunk diameter is `5.0%` above the reference. Check it again after
+   adjusting the leaf area that drives radial growth.
 2. **Calibrate leaf size and survival together.** Broaden and lengthen the
    shared leaf mesh through AMAPSim-owned size distributions, while increasing
    abscission or reducing realization so total leaf number and area remain
-   coherent. Scaling the existing 2,599 leaves alone would strongly overshoot
+   coherent. Scaling the existing 2,598 leaves alone would strongly overshoot
    leaf area.
 3. **Add later secondary activation.** Preserve the S3 branching probability,
    which is validated against the S3 population means, but test an ontogenetic
@@ -400,7 +407,8 @@ The example and package tests check:
   non-fatal initial dormancy and separate initiated/developed counts;
 - `180° ± 5°` separation within complete primary pairs, with a shared residual
   and preserved pair centre; exact opposition within complete leaf pairs;
-- `90°` rotation between successive primary branch pairs;
+- `90°` rotation of the paired positions at consecutive trunk nodes,
+  including nodes where one or both branches are missing;
 - PA2 and PA3 insertion and post-insertion upturn within the envelopes measured
   from the shipped PlantGeom specimen;
 - one native `Leaf` emitted by each realized profile-3 developmental event,

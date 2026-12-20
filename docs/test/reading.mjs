@@ -47,6 +47,18 @@ assert.deepEqual(population.map(p=>+p.seed), Array.from({length:20},(_,i)=>2026+
 for (const seed of Object.keys(skeletons)) {
   const rows=skeletons[seed];
   assert.deepEqual(rows[0].slice(4),Array.from({length:24},(_,i)=>(i+1)*1250));
+  // Count what the reader actually sees, including an initiated shoot
+  // with no internode yet. Each emitted woody metamer draws one line.
+  for (const tick of rows[0].slice(4)) {
+    const tree = readTree(seed,tick);
+    const segments = tree.reduce((sum,a)=>sum+a.count,0);
+    const waiting = tree.filter(a=>a.order===1 && a.born && !a.count);
+    for (const top of [false,true]) {
+      const plate = coffeeDiagram(tree,2,null,top);
+      assert.equal((plate.match(/<path /g) || []).length,segments);
+      assert.equal((plate.match(/class="primary-bud"/g) || []).length,waiting.length);
+    }
+  }
   rows.forEach(([parent,rank,phase,birth,...ticks],i)=>{
     assert.ok(Number.isInteger(phase));
     assert.ok([birth,...ticks].every((v,k,a)=>v<=30000 && (!k || v>=a[k-1])));
@@ -72,6 +84,18 @@ assert.equal(atEight(8).born,true);
 assert.equal(atEight(8).count,0);
 assert.equal(atEight(9).count,1);
 assert.deepEqual([at(8),at(18),at(22),at(24)],[[17],[6,6],[],[0,0]]);
+// The two buds at rank 24 must straddle the trunk in top view and
+// remain visible beyond the selected node in the rank exercise.
+for (const top of [true,false]) {
+  const plate=coffeeDiagram(readTree(2026),1,top ? null : 24,top);
+  const buds=[...plate.matchAll(/class="primary-bud" cx="([\d.]+)" cy="([\d.]+)"/g)];
+  assert.equal(buds.length,2);
+  const dx=buds.map(m=>Number(m[1])-(top?240:212));
+  const dy=buds.map(m=>Number(m[2])-145);
+  assert.ok(dx[0]*dx[1]<0);
+  if(top) assert.ok(dy[0]*dy[1]<0);
+  else assert.ok(dx.every(x=>Math.abs(x)>11));
+}
 
 // Only synthetic rows in the repository. Never bundle the local field file.
 const csv = ["\uFEFFid;axes_secondaires;groupe;axes_primaires;metameres_tronc",

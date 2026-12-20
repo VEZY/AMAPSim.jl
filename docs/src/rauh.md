@@ -35,7 +35,7 @@ is measured from the supporting stem before the model bends the blade.
 The final tilt also depends on the stem's orientation. The branch count
 and the sites bearing leaves stay fixed.
 
-## Which buds become flowers?
+## Which buds produce inflorescences?
 
 **Reset all** restores the historical settings of 100% branching and 45°
 leaf insertion. At these settings all 100 seeds produce the same woody
@@ -58,7 +58,8 @@ without changing the counts.
 ## Follow the first flush more closely
 
 This recording uses the original parameters and seed 1 regardless of
-the sliders above. Move its slider from 1 to 1.167 to see the first five flowers.
+the sliders above. Move its slider from 1 to 1.167 to see the first five
+inflorescences. Each is drawn as a single flower.
 
 ```@raw html
 <div id="growth-rauh" data-growth="Rauh" data-end="4" data-rows="5"><img alt="Rauh at stage 4" src="assets/rauh-final.webp"></div>

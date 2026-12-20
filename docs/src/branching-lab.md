@@ -2,7 +2,8 @@
 
 Press **Grow** to watch the tree develop. Switch between **Skeleton**,
 **Branches** and **Plant** to see how the same shoots carry leaves.
-Drag to turn the tree. Move **Stage** to inspect any stage up to 12.
+Drag to turn the tree. Use **Stage** to inspect stages 0–12 in A–F
+or the first three nodes in G.
 Choose **Max** to jump to a stage and end playback there.
 To watch the first internode emerge, select **G · Follow one bud**.
 
@@ -116,6 +117,8 @@ and switch between the two kinds of branching.
 - **Syllepsis** (immediate branching). The bud starts developing at node 1.
   Its first internode extends as node 2 appears on the main stem.
 - **Prolepsis** (delayed branching). The bud rests for one extra step here.
+  At step 1 a dashed ring in **Skeleton** marks the resting site. At
+  step 2 the ring turns solid and the new axis enters the count.
   Its first internode extends as node 3 appears.
 
 The two axes have the same rhythm in G. Each **growth unit** contains

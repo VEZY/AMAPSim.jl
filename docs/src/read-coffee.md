@@ -125,7 +125,7 @@ three [physiological ages](37-axis-categories.md) for wood.
 | Secondary branch (PA3) | A lateral on a primary can extend after a rest (prolepsis) | Record its parent and its rank on that parent |
 
 The coffee panels replay a separate simulation. In **Axes**, stop at node 8
-and reveal the primaries. The new primary at that rank is a dot. At node 9
+and reveal the primaries. An open circle marks the new primary at that rank. At node 9
 its first internode is visible. The two axes grow at slightly different
 rates, so events in one frame need not be simultaneous.
 [Dauzat et al. (2013), figure 2](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/979008/1/buildingfoundations.pdf#page=2)

@@ -80,10 +80,9 @@ and [World Flora Online](https://www.worldfloraonline.org/taxon/wfo-0000910097).
 The `3.3 cm` PA2 internode is inside the genotype-specific range reported by
 [Rodrigues et al. (2016)](https://pubmed.ncbi.nlm.nih.gov/26909972/); it is not
 treated as a universal coffee constant.
-The PA1 value is `4.0 cm`: with 40 trunk metamers it gives a `160.0 cm`
-simulated height, compared with `160.47 cm` for the shipped PlantGeom Rubi
-specimen. Reducing only PA1 leaves primary-axis lengths and crown width
-unchanged while removing the previous `200 cm` vertical overshoot.
+At horizon 5 the 40 PA1 internodes of `4.0 cm` give a `160.0 cm` trunk.
+Include the foliage and the simulated plant reaches `160.56 cm`, compared
+with `160.47 cm` for the shipped PlantGeom Rubi specimen.
 
 ## Axis and lateral-production mapping
 
@@ -108,6 +107,11 @@ unchanged while removing the previous `200 cm` vertical overshoot.
 | woody radial growth | distal historical leaf-area demand | `A=A0+2.40004 L^0.82505` | derived two-point allometry |
 
 ![Principal finite targets by physiological age](coffee-assets/coffee-parameter-curves.svg)
+
+The chart shows the settings in the FPA file. The coffee profile then
+samples PA2 and PA3 insertion angles from the distributions above. A
+`50°` setting in the chart can therefore give a `51.44°` median PA2
+insertion in the horizon-5 rendering.
 
 The third program retains its raw nature-2 and PA4 fields as import and
 developmental provenance. Before simulation, `coffee_parameters` maps only its

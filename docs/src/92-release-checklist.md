@@ -251,8 +251,8 @@ The gallery serves one 3D plant at a time. Historical organ drawings are credite
 | `docs/src/assets/tree-fitted.fpa` | `f658d459c7c4090f25518626575a2ea3e241c7c2475730f5ab8e739d61409607` | Third-order workshop model edited in calibrate.md to use a 1.4 cm internode and a 48 degree insertion. MIT. |
 | `docs/src/assets/branching/apex.mjs` | `379e26d34316563dab073b29c06760719f58ed59f06e547ac3bb42ff924c6986` | Original illustrations of a continuing apex and successive lateral relays. MIT. |
 | `docs/src/assets/branching/reading.css` | `43bd95ec7e8d7cd3879d498703867839d734063e4c423f0f0a097940f5f4bfef` | Responsive layout for the botanical observations. MIT. |
-| `docs/src/assets/branching/lesson.mjs` | `5bb02aa18b5524c450c05c7ecbd9d9b3269d310c42994265bd50a9a80283c3a9` | Shoot history controls, local field counts and Wasm comparison. MIT. |
-| `docs/src/assets/branching/reading.mjs` | `4c9106daad0f96afc5ad4fd73eb3d6994da7a4830a736325c023a28b1a5ac20f` | Projection of woody axes and comparison of plant counts. MIT. |
+| `docs/src/assets/branching/lesson.mjs` | `068f8c53087818b83a36a240a50235461242a444d99f336f7ea35231515bbd2c` | Shoot history controls, local field counts and Wasm comparison. MIT. |
+| `docs/src/assets/branching/reading.mjs` | `e4dac129f7b7b7be876b180541732d14102c348b477488628b9718c5c73e4042` | Projection of woody axes and comparison of plant counts. MIT. |
 | `docs/src/assets/branching/trace-sheet.csv` | `db48f7e9349ae26c259f8777d62128fb48fb6c89c252479447070392a8af067c` | Fictional practice records for reading botanical marks. MIT. |
 | `docs/src/assets/branching/coffee-skeletons.mjs` | `d58ca398f55cb6b2db20cf2d4e4ca91672659ffda524a773ee0c6bee29b86b1e` | Woody axis attachments and event times exported by docs/coffee_skeletons.jl from the Julia coffee example for seeds 2026 to 2045. MIT. |
 | `docs/src/assets/branching/calibration.mjs` | `f297b62a2388cf44e27dd57ac611242eb0d50d9f4b49976286373d5850e9c9e6` | Field sheet, live measurement and controls for the guided calibration exercise. MIT. |
@@ -261,8 +261,8 @@ The gallery serves one 3D plant at a time. Historical organ drawings are credite
 | `docs/src/assets/branching/geometry.mjs` | `ae48844fd6a867159b3d4a17ea4654eece25cd72bec74dafc8ccd9f55b729d42` | Local placement of PlantGeom organ templates on the simulated field tree. MIT. |
 | `docs/src/assets/motion/surface.js` | `eb95d2674bb5d3bb949c0857dd602462c96c785dd7034fca2fd4a6a62b069e62` | Shared WebGL renderer for the AMAPSim gallery and branching lab. MIT. |
 | `docs/src/assets/motion/timeline.js` | `ad149c9a99fb3e0a88c4c9d1f349dc64b0f8fc20549de24932c7e1a2e2860b88` | Shared stage limits and playback controls for the AMAPSim gallery and branching lab. MIT. |
-| `docs/src/assets/branching/lab.css` | `f82efc1b94d2f7eb0cb1e05ed5b32667861088e05d0ac9c8eec3b5189993fa03` | Original styling for the interactive branching lab. MIT. |
-| `docs/src/assets/branching/lab.js` | `16e89a794a3a0d0da359e356787759f2bbf0db98774661dd631cfb0e55275acc` | Original controls and 3D projection of simulated internodes. MIT. |
+| `docs/src/assets/branching/lab.css` | `8821a4a4b11c107ed16aecc9975171f4287b2eddd3920ccba2d86153441fa9f3` | Original styling for the interactive branching lab. MIT. |
+| `docs/src/assets/branching/lab.js` | `bafb02b7e2e8165a82ec31e99ebcbda480b03ced408e599e27c9ab8f29ed647d` | Original controls and 3D projection of simulated internodes. MIT. |
 | `docs/src/assets/branching/model.mjs` | `37c4c53052c3a3cb29f92f10156aa10c667c47c40ec3c171de78ec737fc1f9f4` | Original JavaScript interface to the Julia field tree kernel. MIT. |
 | `docs/src/assets/branching/tree.wasm` | `b82fd974f04ae5599de171f6e141210bde7e21ec039b47de70518123b56aabbb` | Compiled from docs/wasm/field_tree.jl and AMAPSim.jl using WasmTarget 0.5.3. See docs/wasm/README.md. MIT. |
 | `docs/src/assets/motion/CheryTree.js` | `722d01dfe0e0150a01446035ff5dada86797a47acb8ba75b65687ed458647b2e` | Stages 1–6 exported by docs/plant_motion.jl. AMAPSim scales and places PlantGeom drawings from the AMAPSim symbol library, AMAP (CIRAD). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). |
@@ -302,8 +302,8 @@ The gallery serves one 3D plant at a time. Historical organ drawings are credite
 | `docs/src/assets/tree-immediate.fpa` | `24fc0e582683f6c72ff5571096c7a77407030a3c5dcc1ef7c2e725643d3b59e5` | Teaching model from the reference-axis workshop. See the steps in axes.md. |
 | `docs/src/assets/tree-tertiary.fpa` | `b760bf68787b613eb1887c6353e55fbb9f760833f393a60e5d75a5722d47cd1d` | Teaching model from the reference-axis workshop. See the steps in axes.md. |
 | `docs/src/assets/amapsim-architecture.svg` | `73d7b37c4a59402a51d0fcb7c368838f5476562ca7a61fc7fe6e6da4dae5fd05` | Original vector artwork created for AMAPSim.jl in commit `474220f`; included under the repository MIT license |
-| `docs/src/assets/botanical-building-blocks.svg` | `9e52a31a2011590cf1736740830bbb7a783b0563783d743aa024812370b15b0e` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
-| `docs/src/assets/growth-and-branching.svg` | `540582f48510c6bbc54a7975caf61b212335d2286895f12684f4eb97e5c0623d` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
+| `docs/src/assets/botanical-building-blocks.svg` | `fe95ca17d22594d4996cc14333ab4096bfd4e3504bb0a876ccc3837cd066767c` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
+| `docs/src/assets/growth-and-branching.svg` | `0045cf04f9b28c8492bdd6dfc27488e44156a22e061c733c90d09f376a1560a2` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
 | `docs/src/assets/architecture-ontogeny.svg` | `7cfa71896a5c3b3165316ddc04ecb7ddcebab9f9a0006b4c75367e1137425412` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
 | `docs/src/assets/amapsim-botany-map.svg` | `3475be21081c7b83272e9646f1196a6158fd74b1a18900498744e5ec966fbf3a` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
 | `docs/src/assets/amapsim-archimedlight-year-daily.csv` | `7c7e2d4b68e088f4f8a78487ae5236262fd2083fed7940a110cfb42824f84fcc` | Original 365-day synthetic coupling output generated by the reviewed example; included under the repository MIT license |
@@ -436,7 +436,7 @@ explanatory diagrams remain authored artwork. Their ledger status is
 | `docs/src/coffee-assets/coffee-plantgeom-reference-front.svg` | `3f15b802ed75110c15e30752992f0673b01c65b4e6c3f335b1917bab5f01dcc4` | Generated PlantGeom reference vector |
 | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.svg` | `b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969` | Generated PlantGeom reference vector |
 | `docs/src/coffee-assets/coffee-observation-to-geometry.svg` | `36c97c93992cee06ba45c21fceb075280a1247eebc0a44adb136dffa4f2912e2` | Authored vector |
-| `docs/src/coffee-assets/coffee-parameter-curves.svg` | `2b23c5b8539d720802134a4b4e0b6e6270385979251df761bc6945420e36599f` | Authored vector |
+| `docs/src/coffee-assets/coffee-parameter-curves.svg` | `d5775e153b2ab329f4271ab5662853832864ab825886b9f15a023c460e380212` | Authored vector |
 | `docs/src/coffee-assets/coffee-example-record.toml` | `65f0ba086ec9d26c5deb86a25f03c31e1966cf99c757b78a6c4c4ec30fd71418` | Schema-3 generation record |
 
 The generation-record gate verifies the exact 13-SVG artifact set, 820 × 900

@@ -103,12 +103,22 @@ function draw() {
     for (const {b, order, rank} of segments.sort((a,b) => b.rank - a.rank)) {
       if (historical && rank) continue;
       ctx.beginPath();
-      ctx.arc(x(b), y(b), historical ? 2 : rank ? [3.8, 3, 2.4][order] : 4.6, 0, 2*Math.PI);
+      ctx.arc(x(b), y(b), historical ? 2 : rank ? [3.8, 3, 2.4][order] : 6, 0, 2*Math.PI);
       ctx.fillStyle = rank ? palette[order] : colour("paper");
-      ctx.fill();
+      if (rank || historical || plant.segments===0) ctx.fill();
       ctx.strokeStyle = rank ? colour("paper") : colour("bud");
       ctx.lineWidth = 1.6;
       ctx.stroke();
+    }
+    // At step 1 a delayed bud has a site, but no lateral axis yet.
+    if (oneBud && plant.axes===1) {
+      const {b} = segments[0];
+      ctx.beginPath();
+      ctx.setLineDash([3,2]);
+      ctx.arc(x(b), y(b), 7, 0, 2*Math.PI);
+      ctx.strokeStyle = colour("bud");
+      ctx.stroke();
+      ctx.setLineDash([]);
     }
   } else {
     gl.viewport(0, 0, surface.width, surface.height);
@@ -132,9 +142,9 @@ function rotate(horizontal, vertical) {
   draw();
 }
 function resetView() {
-  // Match the camera in docs/growth.jl for the historical gallery.
-  azimuth = historical ? -.65 : +field("phase").value === 180 ? .24 : 1;
-  elevation = historical ? .23 : .2;
+  // Match the historical plates and show G from the same side as Timing.
+  azimuth = historical ? -.65 : oneBud ? Math.PI : +field("phase").value === 180 ? .24 : 1;
+  elevation = historical ? .36 : oneBud ? 0 : .2;
 }
 canvas.addEventListener("pointerdown", event => {
   canvas.setPointerCapture(event.pointerId);
@@ -212,7 +222,7 @@ function start(simulate) {
     field("branching").setAttribute("aria-valuetext", probability + " percent");
     field("insertion").setAttribute("aria-valuetext", angle + " degrees");
     field("branches").textContent = plant.branches + (plant.branches === 1 ? " branch." : " branches.");
-    field("seed-hint").textContent = probability === 0 ? "The trunk can still bear leaves and flowers." :
+    field("seed-hint").textContent = probability === 0 ? "The trunk can still bear leaves and inflorescences." :
       stage === 1 ? "Side shoots start extending at stage 2." :
       probability === 100 ? "Only flowering varies with the seed. Try 60%." :
       "Change the seed to sample another branching pattern.";

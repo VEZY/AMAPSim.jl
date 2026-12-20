@@ -1,6 +1,7 @@
 using Test
 using Base64
 import JSON
+import TOML
 
 const DOCS_ROOT = normpath(joinpath(@__DIR__, ".."))
 include(joinpath(DOCS_ROOT, "make.jl"))
@@ -46,7 +47,17 @@ end
     end
     @testset "Gallery growth series and offline fallbacks" begin
         assets = joinpath(DOCS_ROOT, "build", "assets", "motion")
-        for (name,opening,count,limit,lastcount) in (
+        # A coffee blade gets a coarser mesh in the late 3D replay, but it
+        # still corresponds to exactly one leaf in the original projection.
+        coffee = joinpath(DOCS_ROOT, "src", "coffee-assets")
+        record = TOML.parsefile(joinpath(coffee, "coffee-example-record.toml"))["final_geometry"]
+        # The retained square previews crop the base of the portrait SVGs.
+        for page in ("51-coffee-example", "53-coffee-growth-and-geometry")
+            html = read(joinpath(DOCS_ROOT, "build", "$page.html"), String)
+            @test occursin("coffee-assets/coffee-final-perspective.svg", html)
+            @test !occursin(r"coffee-assets/coffee-[\w-]+\.png", html)
+        end
+        for (name,opening,opening_count,limit,lastcount) in (
                 ("coffee",3,924,6,6337), ("rauh",4,2129,4,2129), ("merisier",6,2334,6,2334),
                 ("CheryTree",4,354,6,1903), ("Coco",2,1319,4,3940), ("fagus",6,245,10,1220),
                 ("eucapf2",16,215,40,2218), ("pinmar",4,560,4,560), ("pinoir",3,153,8,2893))
@@ -57,7 +68,7 @@ end
             @test [f["stage"] for f in series["frames"]] == collect(firststage:limit)
             for frame in series["frames"]
                 @test isfinite(frame["scale"]) && frame["scale"] > 0
-                total = 0
+                total = leaves = 0
                 guides = Set{NTuple{12,UInt8}}()
                 for group in frame["groups"]
                     @test length(group["faces"]) % 3 == 0
@@ -71,14 +82,27 @@ end
                     @test length(bytes) % stride == 0
                     total += length(bytes) ÷ stride
                     if group["kind"] == "leaf"
+                        leaves += length(bytes) ÷ stride
                         for i in 1:stride:length(bytes)
                             push!(guides, Tuple(bytes[i:i+11]))
                         end
                     end
                 end
                 @test total > 0
+                if name == "coffee"
+                    t = frame["stage"]
+                    if t == record["horizon"]
+                        @test (total, leaves) == (record["organ_count"], record["leaf_count"])
+                    end
+                    if t in (1, 2, 3, 5)
+                        file = t == 5 ? "coffee-comparison-front.svg" : "coffee-horizon-$t.svg"
+                        image = read(joinpath(coffee, file), String)
+                        @test count("<line ", image) == total - leaves
+                        @test count("<polygon ", image) == leaves
+                    end
+                end
                 if frame["stage"] == opening
-                    @test total == count
+                    @test total == opening_count
                     @test !isempty(guides)
                     if name == "Coco"
                         @test length(guides) == 233 # 1,165 sections move in groups of five

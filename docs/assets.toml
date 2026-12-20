@@ -13,7 +13,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/botanical-building-blocks.svg"
-sha256 = "9e52a31a2011590cf1736740830bbb7a783b0563783d743aa024812370b15b0e"
+sha256 = "fe95ca17d22594d4996cc14333ab4096bfd4e3504bb0a876ccc3837cd066767c"
 media_type = "image/svg+xml"
 license = "MIT"
 provenance_kind = "authored_vector"
@@ -23,7 +23,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/growth-and-branching.svg"
-sha256 = "540582f48510c6bbc54a7975caf61b212335d2286895f12684f4eb97e5c0623d"
+sha256 = "0045cf04f9b28c8492bdd6dfc27488e44156a22e061c733c90d09f376a1560a2"
 media_type = "image/svg+xml"
 license = "MIT"
 provenance_kind = "authored_vector"
@@ -289,7 +289,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/coffee-assets/coffee-parameter-curves.svg"
-sha256 = "2b23c5b8539d720802134a4b4e0b6e6270385979251df761bc6945420e36599f"
+sha256 = "d5775e153b2ab329f4271ab5662853832864ab825886b9f15a023c460e380212"
 media_type = "image/svg+xml"
 license = "MIT"
 provenance_kind = "authored_vector"
@@ -717,7 +717,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/branching/lab.css"
-sha256 = "f82efc1b94d2f7eb0cb1e05ed5b32667861088e05d0ac9c8eec3b5189993fa03"
+sha256 = "8821a4a4b11c107ed16aecc9975171f4287b2eddd3920ccba2d86153441fa9f3"
 media_type = "text/css"
 license = "MIT"
 provenance_kind = "stylesheet"
@@ -727,7 +727,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/branching/lab.js"
-sha256 = "16e89a794a3a0d0da359e356787759f2bbf0db98774661dd631cfb0e55275acc"
+sha256 = "bafb02b7e2e8165a82ec31e99ebcbda480b03ced408e599e27c9ab8f29ed647d"
 media_type = "text/javascript"
 license = "MIT"
 provenance_kind = "script"
@@ -927,7 +927,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/branching/lesson.mjs"
-sha256 = "5bb02aa18b5524c450c05c7ecbd9d9b3269d310c42994265bd50a9a80283c3a9"
+sha256 = "068f8c53087818b83a36a240a50235461242a444d99f336f7ea35231515bbd2c"
 media_type = "text/javascript"
 license = "MIT"
 provenance_kind = "script"
@@ -937,7 +937,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/branching/reading.mjs"
-sha256 = "4c9106daad0f96afc5ad4fd73eb3d6994da7a4830a736325c023a28b1a5ac20f"
+sha256 = "e4dac129f7b7b7be876b180541732d14102c348b477488628b9718c5c73e4042"
 media_type = "text/javascript"
 license = "MIT"
 provenance_kind = "script"

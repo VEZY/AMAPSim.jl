@@ -20,42 +20,46 @@
   <rect x="28" y="28" width="944" height="544" rx="20" fill="#ffffff" stroke="#dbeafe" stroke-width="2"/>
 
   <path d="M492 520 C488 434 504 360 495 279 C489 216 499 149 500 93" fill="none" stroke="url(#stem)" stroke-width="24" stroke-linecap="round"/>
-  <line class="node" x1="445" y1="414" x2="540" y2="414"/>
-  <line class="node" x1="444" y1="283" x2="540" y2="283"/>
-  <line class="node" x1="448" y1="163" x2="536" y2="163"/>
-
-  <path d="M464 408 C405 372 348 364 296 388 C350 435 410 442 464 408Z" fill="#86efac" stroke="#15803d" stroke-width="4"/>
-  <path d="M525 277 C585 240 646 238 704 270 C647 316 583 319 525 277Z" fill="#86efac" stroke="#15803d" stroke-width="4"/>
-  <path d="M467 157 C418 119 369 111 326 129 C365 173 415 187 467 157Z" fill="#86efac" stroke="#15803d" stroke-width="4"/>
-
-  <path d="M525 400 C552 373 568 349 569 325 C543 330 523 353 525 400Z" fill="#fbbf24" stroke="#92400e" stroke-width="4"/>
-  <path d="M464 271 C439 247 426 223 429 202 C452 208 469 229 464 271Z" fill="#fbbf24" stroke="#92400e" stroke-width="4"/>
+  <!-- Each axillary bud sits between its own petiole and the main stem. -->
+  <path class="node" fill="none" d="M506 414 H484 L451 404 M484 283 H507 L539 274 M508 163 H485 L455 154"/>
+  <g fill="#86efac" stroke="#15803d" stroke-width="4">
+    <path d="M452 404 C393 368 336 360 284 384 C338 431 398 438 452 404Z"/>
+    <path d="M538 274 C598 237 659 235 717 267 C660 313 596 316 538 274Z"/>
+    <path d="M456 154 C407 116 358 108 315 126 C354 170 404 184 456 154Z"/>
+  </g>
+  <g fill="#fbbf24" stroke="#92400e" stroke-width="3">
+    <path d="M482 411 Q454 393 465 366 Q488 379 482 411Z"/>
+    <path d="M507 281 Q535 263 524 236 Q501 249 507 281Z"/>
+    <path d="M484 161 Q456 143 467 116 Q490 129 484 161Z"/>
+  </g>
   <path d="M502 94 C469 79 466 50 501 34 C537 51 536 79 502 94Z" fill="#4ade80" stroke="#166534" stroke-width="5"/>
   <ellipse cx="502" cy="58" rx="13" ry="19" fill="#fb7185" stroke="#9f1239" stroke-width="3"/>
 
-  <path class="call" d="M210 446 L441 416"/>
-  <text class="label" x="80" y="452">Botanical node</text>
-  <text class="small" x="80" y="478">leaf and bud insertion region</text>
+  <path class="call" d="M293 451 H387 L477 419"/>
+  <text class="label" x="66" y="457">Botanical node</text>
+  <text class="small" x="66" y="483">leaf and bud insertion</text>
 
-  <path class="call" d="M210 298 L468 341"/>
-  <text class="label" x="72" y="291">Internode</text>
-  <text class="small" x="72" y="316">stem portion between nodes</text>
+  <path class="call" d="M268 305 L478 338"/>
+  <text class="label" x="66" y="297">Internode</text>
+  <text class="small" x="66" y="323">between two nodes</text>
 
-  <path class="call" d="M781 356 L574 350"/>
-  <text class="label" x="790" y="352">Axillary bud</text>
-  <text class="small" x="790" y="378">potential lateral axis</text>
+  <path class="call" d="M753 193 H610 L528 244"/>
+  <text class="label" x="763" y="190">Axillary bud</text>
+  <text class="small" x="763" y="216">above the leaf base</text>
 
-  <path class="call" d="M780 232 L694 269"/>
-  <text class="label" x="790" y="226">Leaf</text>
+  <path class="call" d="M753 265 L711 268"/>
+  <text class="label" x="763" y="270">Leaf</text>
 
-  <path class="call" d="M771 91 L535 73"/>
-  <text class="label" x="780" y="86">Terminal bud</text>
-  <path class="call" d="M770 132 L520 61"/>
-  <text class="small" x="780" y="136">apical meristem inside</text>
+  <path class="call" d="M753 84 L537 76"/>
+  <text class="label" x="763" y="89">Terminal bud</text>
+  <path class="call" d="M341 67 L484 58"/>
+  <text class="label" x="66" y="75">Apical meristem</text>
 
-  <path d="M745 280 h28 v134 h-28" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
-  <text class="label" x="790" y="428">One metamer</text>
-  <text class="small" x="790" y="454">repeated shoot unit</text>
+  <path d="M727 283 h17 v131 h-17" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+  <text class="label" x="763" y="340">One metamer</text>
+  <text class="small" x="763" y="367">node with its leaf,</text>
+  <text class="small" x="763" y="390">bud and internode</text>
+  <text class="small" x="763" y="413">below</text>
 
   <g transform="translate(82 522)">
     <circle cx="9" cy="0" r="8" fill="#fbbf24" stroke="#92400e" stroke-width="2"/>

@@ -114,7 +114,7 @@ export function coffeeDiagram(tree, order, selected = null, overhead = false) {
     (selected ? 212 : 240) + (x*Math.cos(turn) - y*Math.sin(turn))*10,
     (overhead ? 145 : 262) - 10*(z*Math.cos(tilt)+(x*Math.sin(turn)+y*Math.cos(turn))*Math.sin(tilt))
   ];
-  const paths = new Map(), layers = [[],[],[]];
+  const paths = new Map(), layers = [[],[],[]], buds = [];
   for (const a of tree) {
     if (!a.born || a.order > order) continue;
     const bearer = paths.get(a.parent);
@@ -137,7 +137,12 @@ export function coffeeDiagram(tree, order, selected = null, overhead = false) {
     paths.set(a.id,{points,theta});
     if (a.order === 1 && !a.count) {
       const [x,y] = project(origin);
-      art += dot(x+6*Math.cos(theta+turn),y-3,3.8,col);
+      // Separate newly initiated axes from the trunk and the rank marker.
+      // Project their actual azimuth in plan view. A ring has no internode.
+      const u = x + 12*Math.cos(theta+turn);
+      const v = y - (overhead ? 12*Math.sin(theta+turn) : 4);
+      buds.push(`<circle class="primary-bud" cx="${pos(u)}" cy="${pos(v)}" r="3.6"
+        fill="#fbfaef" stroke="${col}" stroke-width="2"${selected && !marked ? ' opacity=".18"' : ''}/>`);
     }
     layers[marked?2:a.order ? 0 : 1].push(
       selected && a.order && !marked ? `<g opacity=".18">${art}</g>` : art);
@@ -153,6 +158,7 @@ export function coffeeDiagram(tree, order, selected = null, overhead = false) {
   } else if (order === 0) {
     drawing += label(350,140,"Trunk · PA1")+label(350,166,`${size} metamers`,trunk);
   }
+  drawing += buds.join("");
   const [,p,s] = counts(tree);
   return svg(`${size} trunk metamers. ${order ? p : 0} primary axes shown. ${order===2?s:0} extended secondary axes shown.${selected?` Rank ${selected} selected.`:""}`,drawing);
 }

@@ -127,8 +127,8 @@ end
 ```
 
 The example imports `LightGeometry` from `examples/ecophysiology/light_geometry.jl`.
-Its helper uses `copy_subtree` when available. With earlier MTG releases it
-copies the tree and then detaches the selected plant. The full run checks
+The helper copies the selected plant with `deepcopy(plant)`. On older
+MTG versions it also detaches the copy from its parent. The full run checks
 that the resulting scene remains below a two-metre sanity bound.
 
 The final reviewed architecture spans approximately 0.24 m horizontally and

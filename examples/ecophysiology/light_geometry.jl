@@ -7,13 +7,10 @@ import PlantGeom
 # A plant can be one branch of a shared scene. Keep all radiative edits off
 # the live topology, including the temporary seed collar and expanded sizes.
 function detached_plant(plant)
-    if isdefined(MTG, :copy_subtree)
-        return MTG.copy_subtree(plant)
-    end
-    # Compatibility with MultiScaleTreeGraph 0.16.0 and 0.16.1.
-    copy = deepcopy(plant)
-    MTG.reparent!(copy, nothing)
-    return copy
+    copied = deepcopy(plant)
+    # Older MTG versions include the parent of an attached plant.
+    MTG.isroot(copied) || MTG.reparent!(copied, nothing)
+    return copied
 end
 
 function tag_components!(plant)

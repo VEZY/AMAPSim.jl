@@ -73,6 +73,10 @@ NativeAMAP.observations(tree)["counts"]
 ```
 
 For the public Julia model use [generate_plant](first-plant.md).
+Pass `product_symbols=joinpath(pkgdir(AMAPSim), "examples", "organs", "merisier.toml")`
+to label the `feuilles` program. At stage 2 with seed 1 this gives 25
+`:Leaf` nodes. The mixed program `rameaux_courts_et_fleurs` keeps its
+default symbol. See [how to declare mixed programs](@ref product-symbols).
 Its Xoshiro stream can give a different tree at the same seed. Compare
 treatments within one engine.
 

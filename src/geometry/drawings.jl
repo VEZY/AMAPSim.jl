@@ -99,9 +99,16 @@ function _drawing_prototype(name)
 end
 
 const _DRAWING_NAMES = Dict(Symbol(s.name) => s for table in _DRAWINGS for (_,s) in table)
-const _DRAWABLE_PRODUCTS = (:Internode, :Leaf, :Flower, :Fruit)
+const _PRODUCT_KINDS = (
+    Internode=:wood, Leaf=:leaf, Flower=:flower, Inflorescence=:inflorescence, Fruit=:fruit,
+)
+const _DRAWABLE_PRODUCTS = keys(_PRODUCT_KINDS)
 const _SHAPE_KEYS = (internode=:Internode, leaf=:Leaf, flower=:Flower, fruit=:Fruit, bud=:Bud)
-const _PRODUCT_KINDS = (Internode=:wood, Leaf=:leaf, Flower=:flower, Fruit=:fruit)
+const _DEFAULT_SHAPES = (Leaf=:broadleaf, Flower=:blossom, Fruit=:berry)
+
+# An inflorescence can use a single floral drawing (e.g. fleu101). Its
+# botanical identity and its own prototype override remain distinct.
+_drawing_role(product::Symbol) = product === :Inflorescence ? :Flower : product
 
 function _product_drawing(parameters, unit)
     symbol(unit) === :GrowthUnit || return nothing

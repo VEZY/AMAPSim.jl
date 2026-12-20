@@ -10,8 +10,9 @@ The PAR-3 controls distinguish realized organs from developmental tests before
 comparing whole-plant distributions. Archived exports from a forced cycle-tail
 case contain two `E` rows; the separate source oracle records two realized
 internodes and five tests on the same authored input. A second, prospectively
-declared mixed-preformation matrix exercises active axes. Julia's legacy
-summary now counts realized own Internodes and excludes empty own containers.
+declared mixed-preformation matrix exercises active axes. Julia counts each
+realized product on a visible axis as one historical `E`, independently of
+its botanical symbol, and excludes containers with no products of their own.
 Native developmental-site counters retain the attempted tests separately.
 
 The archived writer can suppress a globally unique decomposition level, so
@@ -336,8 +337,9 @@ The comparison uses these explicit mappings:
 | --- | --- |
 | `P` | one selected plant |
 | `B` | `legacy_mtg_axis_count` |
-| `U` | `legacy_mtg_developed_growth_unit_count` |
-| `Z` | `legacy_mtg_developed_zone_count` |
+| `U` | `legacy_mtg_export_growth_unit_count` |
+| `C` | `legacy_mtg_export_growth_cycle_count` |
+| `Z` | `legacy_mtg_export_zone_count` |
 | `E` | `legacy_mtg_element_count` |
 | `DEATH = 0` | `legacy_mtg_active_axis_count` |
 | `DEATH = 1` | `legacy_mtg_ended_axis_count` |
@@ -345,20 +347,24 @@ The comparison uses these explicit mappings:
 | missing or unknown `DEATH` | `legacy_mtg_pruned_axis_count + legacy_mtg_other_axis_state_count` |
 
 The historical MTG writer skips nature-2 axes and their subtrees, as well as
-borne axes without a developed test position. The `legacy_mtg_*` fields
-reproduce that export scope while leaving the complete Julia hierarchy
-available under the ordinary summary fields. The comparator falls back to
-developed or total counts only for older manifests that predate the
-export-scope fields.
+axes without a realized product of their own. Current manifests project
+the global level mask of an unsimplified tree for `U`, `C` and `Z`. A level
+with at most one child per parent is omitted throughout the tree. The
+corresponding native Julia containers remain in the graph. The comparator
+also reads older manifests that predate the export projection.
+The `DEATH` rows describe the historical assumption behind the default
+comparison. Pass `--axis-state-contract raw_only` to retain the observed
+histograms and skip the unverified state mapping.
 
 For a multi-plant Julia manifest, select one plant explicitly with
 `--plant-index`. The report gives each signed difference and returns success
 only when all common metrics match.
 
 Summary-schema-2-or-newer files and current Julia manifests additionally compare each
-global branching order. The Julia `legacy_mtg_branch_orders` rows use the same
-historical export scope, and their totals are validated against the global
-`legacy_mtg_*` counts before comparison. Older schema-1 summaries and manifests
+global branching order. The Julia `legacy_mtg_export_branch_orders` totals
+are validated against the global `legacy_mtg_*` counts before comparison.
+The archived summaries retain `C` counts only at the whole-plant level.
+Older schema-1 summaries and manifests
 remain readable for global metrics and report that the stratification is
 unavailable.
 
@@ -393,11 +399,10 @@ For Merisier age 20, 3 of 28 directly observed age categories match and 25
 differ, with a maximum absolute count difference of 85. This refines the
 existing stochastic-topology residual without changing its acceptance status.
 
-By default the comparator deliberately excludes public stage, development
-time, legacy `STEP` interpretation, exact random draws, Julia-only annual-
-shoot, growth-cycle, canonical phytomer and bud levels, the private
-developmental-site ledger, and geometry. Those omissions
-are named in every report rather than hidden behind a single pass/fail flag.
+The default comparison excludes public stage, development time, legacy
+`STEP` interpretation, exact random draws, Julia's annual shoots,
+phytomers and buds, the private developmental-site ledger and geometry.
+Each report lists the comparisons it omits.
 
 After calling [`build_geometry!`](@ref), write the Julia manifest with
 `include_geometry=true` and pass an explicitly reviewed tolerance:
@@ -410,11 +415,13 @@ python3 reference/legacy/docker/compare_structures.py \
   --geometry-absolute-tolerance 0.01
 ```
 
-This opt-in layer compares complete and incomplete internode-row counts and
-the extrema of the legacy `E`-row fields. Inspection of the historical writer
-establishes the exact mapping: `XX`, `YY`, and `ZZ` are internode tip
-coordinates, while `Dia` is the top diameter. The tolerance uses the model's
-coordinate and diameter units; the tool intentionally provides no default.
+This opt-in layer compares complete and incomplete `E`-row counts and the
+extrema of the tip coordinates (`XX`, `YY`, `ZZ`) and top diameter (`Dia`).
+The comparator reads `geometry.legacy_mtg` in current manifests so the
+geometry envelope covers exactly the elements in the historical counts.
+Older manifests supply a whole-plant envelope under `geometry`. The report
+identifies the selected block in `julia.geometry_basis`. Choose a tolerance
+in the model's coordinate and diameter units.
 To compare every developed primary-axis internode instead of only extrema, pass
 a separately reviewed tolerance:
 
@@ -466,11 +473,12 @@ numbers have not been replaced by the later short-stage qualification.
 Summary schema 4 assigns each axis a recursive botanical path. Each path adds
 two integers at every branching step: the bearer axis's one-based legacy `E`
 index and the source-order rank of the child among legacy-visible axes attached
-at that position. The Julia manifest reconstructs the same path from
-the bearer phytomere's `LegacyAxisTestIndex` and the MTG child order among
-siblings. `BearerAxisInternodeIndex` remains the separate contiguous botanical
-rank and is validated against that phytomere. Neither side uses a process-local
-node ID or the legacy writer's whole-plant `B` number.
+at that position. Julia retains the instrumented C++ source convention for
+geometry paths. It uses the bearer phytomere's `LegacyAxisTestIndex` and the
+MTG child order among siblings. A failed test before the attachment can
+make this index larger than the contiguous `BearerAxisInternodeIndex`
+used in the structural summary. Check the path sets before comparing
+coordinates.
 
 Because all-axis manifests are much larger than primary-axis summaries, the
 Julia side requires a second explicit opt-in:
@@ -739,7 +747,7 @@ missing `shapeBDD`, configurable coordinate scaling, and index round-trips.
 Both authentic captured OPFs parse through PlantGeom at scale one; this proves
 format readability, not scientific equivalence to a Julia simulation.
 
-[`geometry_table`](@ref) supplies deterministic `Internode` and `Leaf` owner,
+[`geometry_table`](@ref) supplies deterministic organ owner,
 placement, base, tip, direction, and length rows underlying the manifest
 summary. The current test suite validates its schema, stable ordering,
 multi-plant identity, native-Leaf ownership, missing-geometry policy,

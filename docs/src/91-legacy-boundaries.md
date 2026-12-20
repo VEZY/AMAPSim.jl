@@ -132,6 +132,12 @@ package and its tests do not require that tree to exist.
 | some outputs treat the production as foliage | `src/VitisPlugins/OutputForestry/OutputForestry.cpp` counts `SimpleImmediateOrgan` geometry as leaf number and surface | Output convention, not a canonical topology definition. |
 | legacy MTG is lossy for this identity | `src/VitisPlugins/OutputMtgAmapsim/MtgAmapsimFormat.cpp` skips `SimpleImmediateOrgan` axes | An MTG/OPF pair can support geometry and physiological-age audits, but cannot by itself prove a one-to-one leaf mapping for skipped axes. |
 
+Use a [botanical profile](@ref product-symbols) to document a known
+production. In [Rauh](@ref inspecting-products) five inflorescences remain
+visible to the historical writer after their MTG symbol changes. The
+writer's visibility rule depends on the axis and its ancestors. The
+botanical label and the drawing do not enter that decision.
+
 The coffee example is an explicitly narrower profile. Its third FPA lateral
 production selects nature 2 for bearers PA1–PA3, routes the child to PA4, and
 sets PA4 to at most one test per growth unit. When the raw file is exercised

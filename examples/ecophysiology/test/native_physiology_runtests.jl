@@ -121,6 +121,32 @@ function expected_leaf_area(profile, plant, organ, width)
     end
 end
 
+function check_inflorescence_drawing()
+    @testset "Rauh inflorescences retain their radiative geometry" begin
+        declaration = Adapter.NativePlant(:tree, input(:rauh);
+            product_symbols=Dict("inflo" => :Inflorescence))
+        native = Native.NativeModel(declaration.parameters; seed=1)
+        Native.advance_to!(native, 2)
+        state = (; native, declaration.product_symbols)
+        plant = native.plant
+        organs = filter(plant.organs) do organ
+            organ.active && Adapter._product_symbol(state, organ) === :Inflorescence
+        end
+        @test length(organs) == 5
+        surface = Physiology.NativeSurfaceGeometry(metres_per_native_unit=0.0001,
+            domain=(-0.1,-0.1,0.35,0.2), plant_positions_m=Dict(:tree=>(0,0,0)))
+        light = Physiology.NativeRadiation(surface, nothing, nothing; par_energy_to_photon=4.57)
+        for organ in organs
+            raw = Physiology._organ_drawing(light, plant, organ, :Internode, :rauh)
+            typed = Physiology._organ_drawing(light, plant, organ, :Inflorescence, :rauh)
+            @test first(raw).name == "fleu101"
+            @test typed === raw
+        end
+        fallback = Physiology._organ_drawing(light, plant, first(organs), :Inflorescence, nothing)
+        @test first(fallback).name == "blossom"
+    end
+end
+
 function check_profile(profile; reserve=32.0, width=nothing)
     @testset "Real native light/photosynthesis/growth: $profile reserve=$reserve" begin
         result = setup(profile;reserve,width)
@@ -410,6 +436,7 @@ end
 
 function run_checks()
     check_surface_units_and_signed_integration()
+    check_inflorescence_drawing()
     check_profile(:merisier)
     check_profile(:rauh)
     check_profile(:merisier;reserve=1.0e-8,width=2.0)

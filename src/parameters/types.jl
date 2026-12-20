@@ -149,7 +149,24 @@ function _normalized_organ_symbol(value)
     ))
     spelling = strip(String(value))
     isempty(spelling) && throw(ArgumentError("organ_symbol cannot be empty"))
-    return Symbol(spelling)
+    role = Symbol(spelling)
+    Base.isidentifier(spelling) || throw(ArgumentError("Invalid product symbol $spelling"))
+    role in (:Scene, :Plant, :Axis, :AnnualShoot, :GrowthUnit, :GrowthCycle, :Zone,
+             :Phytomer, :Bud) && throw(ArgumentError("Reserved structural symbol $role"))
+    return role
+end
+
+function _product_age_rules(rules)
+    entries = Pair{Int,Symbol}[]
+    for (key, value) in rules
+        age = key isa AbstractString ? tryparse(Int, key) : key
+        age isa Integer && !(age isa Bool) && 1 <= age <= typemax(Int) ||
+            throw(ArgumentError("Invalid initial physiological age $(repr(key))"))
+        any(p -> first(p) == age, entries) &&
+            throw(ArgumentError("Duplicate initial physiological age $age"))
+        push!(entries, Int(age) => _normalized_organ_symbol(value))
+    end
+    return Tuple(sort!(entries; by=first))
 end
 
 """
@@ -158,7 +175,8 @@ One named lateral-production definition and its two production zones.
 `organ_symbol` declares only the botanical identity of the product realized by
 the child developmental program. Existing and legacy programs default to
 `:Internode`; the declaration does not select geometry, lifecycle, physiology,
-arrangement, or multiplicity.
+arrangement, or multiplicity. For a mixed program, `by_initial_age` overrides
+the default at specific one-based physiological ages of the new axis at birth.
 """
 mutable struct LateralProductionParameters{G<:ParameterGroup,Z<:Tuple}
     const name::String
@@ -166,6 +184,7 @@ mutable struct LateralProductionParameters{G<:ParameterGroup,Z<:Tuple}
     const branching_models::NTuple{4,BranchingModelKind}
     const zones::Z
     const organ_symbol::Symbol
+    const by_initial_age::Tuple{Vararg{Pair{Int,Symbol}}}
 
     function LateralProductionParameters{G,Z}(
         name::String,
@@ -173,6 +192,7 @@ mutable struct LateralProductionParameters{G<:ParameterGroup,Z<:Tuple}
         branching_models::NTuple{4,BranchingModelKind},
         zones::Z,
         organ_symbol::Symbol=:Internode,
+        by_initial_age=(),
     ) where {G<:ParameterGroup,Z<:Tuple}
         return new{G,Z}(
             name,
@@ -180,6 +200,7 @@ mutable struct LateralProductionParameters{G<:ParameterGroup,Z<:Tuple}
             branching_models,
             zones,
             _normalized_organ_symbol(organ_symbol),
+            _product_age_rules(by_initial_age),
         )
     end
 end
@@ -190,6 +211,7 @@ function LateralProductionParameters(
     branching_models::NTuple{4,BranchingModelKind},
     zones::Z;
     organ_symbol=:Internode,
+    by_initial_age=(),
 ) where {G<:ParameterGroup,Z<:Tuple}
     return LateralProductionParameters{G,Z}(
         String(name),
@@ -197,7 +219,15 @@ function LateralProductionParameters(
         branching_models,
         zones,
         _normalized_organ_symbol(organ_symbol),
+        by_initial_age,
     )
+end
+
+@inline function _product_at_birth(production::LateralProductionParameters, age)
+    for (initial_age, role) in production.by_initial_age
+        initial_age == age && return role
+    end
+    return production.organ_symbol
 end
 
 function LateralProductionParameters(

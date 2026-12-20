@@ -502,32 +502,105 @@ function _decode_legacy_text(bytes::Vector{UInt8})
     return join(Char.(bytes))
 end
 
+function _product_declarations(path::AbstractString)
+    data = TOML.parsefile(path)
+    roles = get(data, "productions", nothing)
+    length(data) == 1 && roles isa AbstractDict && !isempty(roles) ||
+        throw(ArgumentError("Expected a non-empty [productions] table in $path"))
+    return roles
+end
+
+function _production_index(productions, key)
+    if key isa Integer && !(key isa Bool)
+        1 <= key <= length(productions) && return Int(key)
+    elseif key isa Union{Symbol,AbstractString}
+        name = String(key)
+        matches = findall(p -> p.name == name, productions)
+        length(matches) == 1 && return only(matches)
+        isempty(matches) || throw(ArgumentError(
+            "Ambiguous lateral production $(repr(name)). Use its one-based index.",
+        ))
+    end
+    throw(ArgumentError("Unknown lateral production $(repr(key))"))
+end
+
+function _declare_product(p, spec)
+    role, ages = p.organ_symbol, p.by_initial_age
+    if spec isa AbstractDict
+        isempty(spec) && throw(ArgumentError("Empty product declaration for $(p.name)"))
+        for key in keys(spec)
+            key in ("organ_symbol", "by_initial_age") ||
+                throw(ArgumentError("Unknown product setting $(repr(key)) for $(p.name)"))
+        end
+        role = get(spec, "organ_symbol", role)
+        if haskey(spec, "by_initial_age")
+            ages = spec["by_initial_age"]
+            ages isa AbstractDict && !isempty(ages) || throw(ArgumentError(
+                "by_initial_age must be a non-empty table for $(p.name)",
+            ))
+        end
+    else
+        role = spec
+    end
+    return LateralProductionParameters(
+        p.name, p.global_parameters, p.branching_models, p.zones;
+        organ_symbol=role, by_initial_age=ages,
+    )
+end
+
+# Resolve declarations once, before PlantSimEngine prepares its scales.
+# The original parameters and all positional C++ records remain untouched.
+function _with_product_symbols(parameters, product_symbols)
+    isnothing(product_symbols) && return parameters
+    roles = product_symbols isa AbstractString ?
+        _product_declarations(product_symbols) : product_symbols
+    roles isa AbstractDict || throw(ArgumentError(
+        "product_symbols must be a dictionary or a path to a TOML file",
+    ))
+    isempty(roles) && return parameters
+    productions = copy(parameters.lateral_productions)
+    seen = Set{Int}()
+    for (key, spec) in roles
+        i = _production_index(productions, key)
+        i in seen && throw(ArgumentError("Duplicate declaration for production $i"))
+        push!(seen, i)
+        productions[i] = _declare_product(productions[i], spec)
+    end
+    return AMAPSimParameters(
+        parameters.source, parameters.initialization, parameters.axis,
+        productions, parameters.legacy,
+    )
+end
+
 """
-    read_parameters(path)
-    read_parameters(io; source="<io>")
+    read_parameters(path; product_symbols=nothing)
+    read_parameters(io; source="<io>", product_symbols=nothing)
 
 Read and fully validate an AMAPSim version-2 `.fpa` parameter file. Source
 coordinates, raw values, legacy indices, units, and conversion factors are
 retained alongside the normalized named representation.
+
+Optionally supply a dictionary such as `Dict("feuille" => :Leaf)`, the
+one-based `product_symbols` dictionary from a reference-axis project, or a
+TOML path with `[productions.feuille]` and `organ_symbol = "Leaf"`.
+For mixed programs, `[productions.name.by_initial_age]` assigns symbols by
+the new axis's initial physiological age. Unspecified products retain their
+default symbol. No companion file is loaded implicitly.
 """
-function read_parameters(path::AbstractString)
+function read_parameters(path::AbstractString; product_symbols=nothing)
     absolute_path = abspath(path)
     isfile(absolute_path) || throw(ArgumentError("parameter file does not exist: $absolute_path"))
-    bytes = read(absolute_path)
-    return _parse_parameters(
-        _decode_legacy_text(bytes),
-        absolute_path,
-        bytes2hex(SHA.sha256(bytes)),
-    )
+    return open(io -> read_parameters(io; source=absolute_path, product_symbols), absolute_path)
 end
 
-function read_parameters(io::IO; source::AbstractString="<io>")
+function read_parameters(io::IO; source::AbstractString="<io>", product_symbols=nothing)
     bytes = read(io)
-    return _parse_parameters(
+    parameters = _parse_parameters(
         _decode_legacy_text(bytes),
         String(source),
         bytes2hex(SHA.sha256(bytes)),
     )
+    return _with_product_symbols(parameters, product_symbols)
 end
 
 function _write_number(io, value::Real)

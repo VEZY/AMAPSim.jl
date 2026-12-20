@@ -8,9 +8,7 @@ end
 function _workshop_role(value)
     value isa AbstractString && Base.isidentifier(value) ||
         throw(ArgumentError("A botanical role must be a Julia identifier."))
-    role = Symbol(value)
-    role in (:Axis, :GrowthUnit) && throw(ArgumentError("Reserved structural role $role."))
-    return role
+    return _normalized_organ_symbol(value)
 end
 
 function _workshop_reference_columns(indices)
@@ -74,7 +72,8 @@ end
 Read a version 2 workshop `.axis.toml` file for a Julia simulation. Returns a named tuple
 with the FPA `parameters`, `age_labels`, and `product_symbols`, a dictionary
 mapping one-based lateral-production indices to explicit botanical roles.
-Pass the latter to the native PlantSimEngine adapter with
+Use `generate_plant(project.parameters; stage=2, project.product_symbols)`
+for a typed MTG or pass the dictionary to the native PlantSimEngine adapter with
 `NativePlant(id, project.parameters; project.product_symbols)`. Projects
 without role assignments return an empty dictionary. Reading a project only
 requires AMAPSim.

@@ -1,0 +1,6 @@
+# Lateral programs of mod_Rauh.fpa. One inflorescence uses one floral drawing.
+[productions.feuille]
+organ_symbol = "Leaf"
+
+[productions.inflo]
+organ_symbol = "Inflorescence"

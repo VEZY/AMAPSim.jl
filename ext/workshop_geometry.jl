@@ -75,7 +75,7 @@ end
 function _workshop_kind(library, roles, frame, i)
     id = frame.placements[i].symbol_id
     role = get(roles, frame.production[i], frame.sources[i].symbol)
-    kind = get(AMAPSim._PRODUCT_KINDS, role, :wood)
+    kind = get(AMAPSim._PRODUCT_KINDS, AMAPSim._drawing_role(role), :wood)
     # As in reconstruction, an explicit botanical role can override the
     # default drawing. A library supplied with the project stays authoritative.
     !library.complete && kind !== :wood && return kind

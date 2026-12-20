@@ -3,6 +3,20 @@ function _manifest_version(package_module)
     return isnothing(version) ? "unknown" : string(version)
 end
 
+function _manifest_production(index, production)
+    record = Dict{String,Any}(
+        "lateral_production_index" => index,
+        "name" => production.name,
+        "organ_symbol" => string(production.organ_symbol),
+    )
+    if !isempty(production.by_initial_age)
+        record["by_initial_age"] = Dict(
+            string(age) => string(role) for (age, role) in production.by_initial_age
+        )
+    end
+    return record
+end
+
 function _manifest_parameter_source(parameters::AMAPSimParameters)
     source = parameters.source
     return Dict{String,Any}(
@@ -12,12 +26,7 @@ function _manifest_parameter_source(parameters::AMAPSimParameters)
         "version" => source.version,
         "plant_name" => source.plant_name,
         "effective_lateral_productions" => [
-            Dict{String,Any}(
-                "lateral_production_index" => lateral_production_index,
-                "name" => production.name,
-                "organ_symbol" => string(production.organ_symbol),
-            ) for (lateral_production_index, production) in
-            enumerate(parameters.lateral_productions)
+            _manifest_production(i, p) for (i, p) in enumerate(parameters.lateral_productions)
         ],
     )
 end
@@ -53,6 +62,15 @@ function _manifest_geometry_range(rows, field::Symbol)
         "minimum" => minimum(values),
         "maximum" => maximum(values),
     )
+end
+
+function _manifest_geometry_ranges(rows)
+    ranges = Dict{String,Any}()
+    isempty(rows) && return ranges
+    for (name, field) in _MANIFEST_GEOMETRY_FIELDS
+        ranges[name] = _manifest_geometry_range(rows, field)
+    end
+    return ranges
 end
 
 function _manifest_mesh_summary(plant_node)
@@ -267,10 +285,9 @@ function _manifest_axis_internodes(plant_node, rows)
             "lateral axis $(node_id(axis)) requires an integer BearerInternodeID",
         ))
         any(MultiScaleTreeGraph.children(phytomer)) do child
-            symbol(child) == AMAPSIM_MTG_SYMBOLS.internode &&
-                node_id(child) == bearer_internode_id
+            _legacy_mtg_element(child) && node_id(child) == bearer_internode_id
         end || throw(ArgumentError(
-            "lateral axis $(node_id(axis)) bearer Internode is not a child of its Phytomer",
+            "lateral axis $(node_id(axis)) bearer element is not a child of its Phytomer",
         ))
         push!(
             get!(child_groups, (bearer_axis_id, bearer_index), Node[]),
@@ -347,11 +364,14 @@ function _manifest_axis_internodes(plant_node, rows)
 end
 
 function _manifest_geometry(
-    plant_node;
+    plant_node,
+    legacy_element_ids;
     include_lateral_geometry::Bool=false,
     include_mesh_summary::Bool=false,
 )
-    rows = geometry_table(plant_node)
+    # The historical axis paths include one position per visible E, even
+    # when the native MTG gives that product a more precise botanical name.
+    rows = _geometry_table(plant_node; legacy_element_ranks=include_lateral_geometry)
     internode_rows = filter(
         row -> row.organ_symbol == AMAPSIM_MTG_SYMBOLS.internode,
         rows,
@@ -360,12 +380,7 @@ function _manifest_geometry(
         row -> row.organ_symbol == AMAPSIM_MTG_SYMBOLS.leaf,
         rows,
     )
-    ranges = Dict{String,Any}()
-    if !isempty(rows)
-        for (legacy_name, field) in _MANIFEST_GEOMETRY_FIELDS
-            ranges[legacy_name] = _manifest_geometry_range(rows, field)
-        end
-    end
+    legacy_rows = filter(row -> row.organ_id in legacy_element_ids, rows)
     geometry = Dict{String,Any}(
         "complete_internode_rows" => length(internode_rows),
         "incomplete_internode_rows" => 0,
@@ -373,13 +388,18 @@ function _manifest_geometry(
         "incomplete_leaf_rows" => 0,
         "primary_axis_internodes" =>
             _manifest_primary_axis_internodes(plant_node, internode_rows),
-        "ranges" => ranges,
+        "ranges" => _manifest_geometry_ranges(rows),
+        "legacy_mtg" => Dict{String,Any}(
+            "complete_internode_rows" => length(legacy_rows),
+            "incomplete_internode_rows" => length(legacy_element_ids) - length(legacy_rows),
+            "ranges" => _manifest_geometry_ranges(legacy_rows),
+        ),
     )
     if include_lateral_geometry
         geometry["axis_path_contract"] = "historical_test_rank_geometry_view"
         geometry["axis_internodes"] = _manifest_axis_internodes(
             plant_node,
-            internode_rows,
+            rows,
         )
     end
     if include_mesh_summary
@@ -439,7 +459,8 @@ function _manifest_plant(
     end
     if include_geometry
         data["geometry"] = _manifest_geometry(
-            plant_node;
+            plant_node,
+            export_projection.element_ids;
             include_lateral_geometry,
             include_mesh_summary,
         )
@@ -486,16 +507,18 @@ physiological age, recorded branching type, and immediate bearer-axis
 realized internode rank, and optional hashes of already-written outputs.
 The unique order-0 axis is classified as `primary`; a lateral axis without
 branching metadata is retained as `unclassified`. Bearer rank is the one-based local
-realized-internode ordinal on each lateral axis's immediate bearer, not a test
-counter, geometric height, or whole-plant primary-axis rank. Growth-unit and
+ordinal of the realized element on each lateral axis's immediate bearer.
+The historical writer calls this element an internode (`E`) regardless of
+the botanical symbol of the product on that Phytomer. Growth-unit and
 zone candidates precede the archived writer's global level compression; their
 counts are not guaranteed raw `U`/`Z` row counts. The manifest records this
 observation contract explicitly.
 Set `include_geometry=true` to additionally summarize complete native
 `Internode` and `Leaf` geometry rows, their shared tip-coordinate and
 top-width ranges, and developed primary-axis internodes in contiguous
-`AxisInternodeIndex` order. Native leaves contribute to the whole-organ ranges
-and mesh summary but never enter the internode sequence. The initialized
+`AxisInternodeIndex` order. All drawable products contribute to the whole-organ
+ranges and mesh summary. The nested `geometry.legacy_mtg` block reports
+geometry counts and ranges only for the historical `E` elements. The initialized
 scaffold internode has no such index and is excluded from that correspondence.
 Geometry must already have been reconstructed for every developed geometric
 organ in that case. Set
@@ -505,7 +528,8 @@ every axis in the historical geometry view. This view explicitly retains its
 for source-oracle comparisons; it is separate from the realized-ordinal
 `legacy_mtg_bearer_ranks` stratum and does not establish archived-writer path
 equivalence. The manifest declares this geometry contract separately. Each axis
-contains its contiguous developed internode rows. This deliberately excludes
+contains its contiguous developed elements in historical order, including
+typed products on visible axes. This deliberately excludes
 process-local MTG node IDs from cross-implementation identity. Set
 `include_mesh_summary=true` together
 with `include_geometry=true` to materialize each geometry-bearing node and

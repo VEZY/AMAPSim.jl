@@ -353,7 +353,8 @@ function _lateral_panel(session, draft, error, age_field, selected_production)
     context = Observable{Any}(nothing)
     notice = Observable("")
     roles = ["" => "Default role (Internode)", "Leaf" => "Leaf",
-        "Internode" => "Internode", "Flower" => "Flower", "Fruit" => "Fruit"]
+        "Internode" => "Internode", "Flower" => "Flower",
+        "Inflorescence" => "Inflorescence", "Fruit" => "Fruit"]
     role = Dropdown(roles; option_to_string=last, ariaLabel="Botanical role for PlantSimEngine")
     function sync_role!(p)
         name = string(get(draft[].product_symbols, p, ""))

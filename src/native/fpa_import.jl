@@ -135,7 +135,7 @@ function _fpa_template_initialization(parameters, initialization)
 end
 
 """
-    import_fpa(parameters; id, category_mapping=nothing, applications=(),
+    import_fpa(parameters; id, category_mapping=nothing, product_symbols=nothing, applications=(),
                species=nothing, initialization=NamedTuple(),
                warn_on_neutral_categories=true)
     import_fpa(path; id, kwargs...)
@@ -154,6 +154,9 @@ Legacy `Order`, `Nature`, bearer rank, and branching mechanism remain explicit
 per-axis runtime attributes; the adapter does not reinterpret them as
 botanical category names.
 
+Use `product_symbols` as in [`read_parameters`](@ref) to declare the botanical
+products of lateral programs independently of axis categories.
+
 The returned template contains an `ArchitectureDevelopment{Float64}`
 application and is directly usable in a [`SceneDefinition`](@ref). This is a
 one-way import boundary: it does not promise FPA round-trip compatibility.
@@ -162,11 +165,13 @@ function import_fpa(
     parameters::AMAPSimParameters;
     id,
     category_mapping=nothing,
+    product_symbols=nothing,
     applications=(),
     species=nothing,
     initialization=NamedTuple(),
     warn_on_neutral_categories::Bool=true,
 )
+    parameters = _with_product_symbols(parameters, product_symbols)
     categories = _mapped_fpa_categories(parameters, category_mapping)
     initial_age = parameters.initialization.initial_physiological_age
     initial_category = only(

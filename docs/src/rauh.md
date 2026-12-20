@@ -82,6 +82,17 @@ Its width scales the entire flower. The stalk spans just 7.5% of that width.
 PlantGeom supplies the green blade `feulit2` (symbol 6). It spans 0.30
 across the drawing, so a diameter parameter of 30 cm gives a 9 cm blade.
 
+## Find the leaves in the graph
+
+The [botanical profile](@ref product-symbols) names the products of
+`feuille` and `inflo` in the Julia MTG. At stage 2, the public generator
+gives 54 leaves and five inflorescences with seed 1. Follow the
+[worked example](@ref inspecting-products) to count them before drawing
+the plant and compare with the historical MTG view. Julia uses Xoshiro
+by default, so the same seed can produce a different tree in the browser.
+
+## Reproduce the browser simulation
+
 The interactive model uses the same WebAssembly module as the
 [wild cherry](cherry.md). Its growth laws come from `mod_Rauh.fpa`.
 The eight whole stages and seeds 1–100 illustrate an architectural model.

@@ -18,7 +18,11 @@ from those observations to AMAPSim rules.
 
 ## Part 1 — Observe and specify the plant
 
-Start with the [coffee architecture review](50-coffee-architecture-review.md).
+Start with [five interactive observations](read-coffee.md). Reconstruct
+a bud's history from scars, follow the branch back to its insertion, and
+test how much of its relative age you can recover on a single visit.
+
+Continue with the [coffee architecture review](50-coffee-architecture-review.md).
 It explains how to:
 
 1. identify persistent axis categories rather than classifying axes only by

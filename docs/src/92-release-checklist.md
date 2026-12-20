@@ -230,7 +230,7 @@ pull request and link it from the candidate evidence table.
 ## Metadata, licenses, and publication
 
 The schema-2 documentation-asset ledger governs the exact union of
-`docs/src/assets` and `docs/src/coffee-assets`: 85 files, with no unregistered
+`docs/src/assets` and `docs/src/coffee-assets`: 91 files, with no unregistered
 file permitted in either root. Every row records its SHA-256, media type,
 redistribution basis, provenance kind, and publication status. The static gate
 also rejects absolute or escaping paths and follows resolved paths to prevent a
@@ -249,6 +249,12 @@ The gallery serves one 3D plant at a time. Historical organ drawings are credite
 | `docs/src/assets/historical/fleu101.json` | `9dc88cd62bda22791f4a7038abd7794fe2a4c4afc8e4d943b199bdac50f52dcf` | AMAPSim symbol library, AMAP (CIRAD), through PlantGeom. Converted LineTree axes, winding and coordinates by docs/wasm/historical_meshes.jl. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). |
 | `docs/src/assets/calibration.csv` | `56d76d107b095974d70882d3785a4fd88d62064b86074295c16dab0b83eacc57` | Invented plant-level measurements for the guided calibration exercise. MIT. |
 | `docs/src/assets/tree-fitted.fpa` | `f658d459c7c4090f25518626575a2ea3e241c7c2475730f5ab8e739d61409607` | Third-order workshop model edited in calibrate.md to use a 1.4 cm internode and a 48 degree insertion. MIT. |
+| `docs/src/assets/branching/apex.mjs` | `4746869f1e884eb02ccf313aee274afee7dd3f126f320041717e8cbb3deab028` | Original illustrations of a continuing apex and successive lateral relays. MIT. |
+| `docs/src/assets/branching/reading.css` | `9ce2e02bebb7fe25521432de948a849c13594db9e9c2f23602b30f8760092656` | Responsive layout for the botanical observations. MIT. |
+| `docs/src/assets/branching/lesson.mjs` | `b0a60f1d7660018f65c069082ea3fa670258f409fcf06b4f4e611fe587bb53d7` | Shoot history controls, local field counts and Wasm comparison. MIT. |
+| `docs/src/assets/branching/reading.mjs` | `08362a0e1e6311758d2d701b078f1b1c9aae22a1f202073da7e1140e44910235` | Projection of woody axes and comparison of plant counts. MIT. |
+| `docs/src/assets/branching/trace-sheet.csv` | `db48f7e9349ae26c259f8777d62128fb48fb6c89c252479447070392a8af067c` | Fictional practice records for reading botanical marks. MIT. |
+| `docs/src/assets/branching/coffee-skeletons.mjs` | `d58ca398f55cb6b2db20cf2d4e4ca91672659ffda524a773ee0c6bee29b86b1e` | Woody axis attachments and event times exported by docs/coffee_skeletons.jl from the Julia coffee example for seeds 2026 to 2045. MIT. |
 | `docs/src/assets/branching/calibration.mjs` | `f297b62a2388cf44e27dd57ac611242eb0d50d9f4b49976286373d5850e9c9e6` | Field sheet, live measurement and controls for the guided calibration exercise. MIT. |
 | `docs/src/assets/branching/calibration.css` | `4535bf840a19df675bde32d507a66ef3bd87b099eda02c57fd80a4bb275baa2f` | Layout and colors for the guided calibration exercise. MIT. |
 | `docs/src/assets/branching/organs.json` | `62fa459ff16081438bc679f2251d0fc957658019959217035ae38eac2342c9a5` | Unit meshes from PlantGeom 0.21.0 built by docs/wasm/meshes.jl. PlantGeom attribution and license are embedded in the file. MIT. |
@@ -281,7 +287,7 @@ The gallery serves one 3D plant at a time. Historical organ drawings are credite
 | `docs/src/assets/fagus-final.webp` | `b96f21c24f6174db7c14f4dd26eb557ae8312da54d6458043d71a9fcea208a36` | Rendered with docs/archived_growth.jl, docs/growth.jl and docs/encode_growth.py. AMAPSim positions, scales and shades the organ drawings from the AMAPSim symbol library, AMAP (CIRAD), via PlantGeom ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). |
 | `docs/src/assets/fagus.webp` | `66dafac73a817b253eda22a5821147aba822a804060ef6721137a54647081c36` | Rendered with docs/archived_growth.jl, docs/growth.jl and docs/encode_growth.py. AMAPSim positions, scales and shades the organ drawings from the AMAPSim symbol library, AMAP (CIRAD), via PlantGeom ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). |
 | `docs/src/assets/field.csv` | `68b97a450269c4cb913b3f621cbaf8bc26aca0576e25ada300047d4655d883fc` | Illustrative field observations invented for the calibration exercise. |
-| `docs/src/assets/guide.css` | `3c17299fd5a6f33727234c6d4cb1d71d26b96a245466f666365cd3f471fe2cc6` | Original styles for the botanical guide. |
+| `docs/src/assets/guide.css` | `e893fc2d6a301e047423817d6ee07638532a447149b0c9dfc15d00f1e6c799aa` | Original styles for the botanical guide. |
 | `docs/src/assets/guide.js` | `89d96e89fc4b6430ba37ee217eb735e1ec3c80a87a9047daabb8a605d703197d` | Original controls for growth plates, parameter lookup and the PlantGeom gallery frame. |
 | `docs/src/assets/merisier-final.webp` | `b822bac1b34b0bcabd2ce9d5151f3d2d5d78c4197914094df6110b5677a18103` | Rendered with docs/growth.jl and docs/encode_growth.py. AMAPSim positions, scales and shades the organ drawings from the AMAPSim symbol library, AMAP (CIRAD), via PlantGeom ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). |
 | `docs/src/assets/merisier.webp` | `18d011519cda226558d99135d9fdd0ace49e818f1a152ff1810d198161621366` | Rendered with docs/growth.jl and docs/encode_growth.py. AMAPSim positions, scales and shades the organ drawings from the AMAPSim symbol library, AMAP (CIRAD), via PlantGeom ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). |

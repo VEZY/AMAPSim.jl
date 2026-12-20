@@ -1,0 +1,74 @@
+#reading-lab {
+  container-type:inline-size;
+  scroll-margin-top:85px;
+  color:var(--ink);
+  font: 1rem/1.45 system-ui,sans-serif;
+  margin: 1.25rem 0;
+  font-variant-numeric: tabular-nums;
+}
+#reading-lab [hidden] {display:none!important}
+#read-activity { border:1px solid var(--hair); border-radius:14px; overflow:hidden; }
+#reading-lab button, #reading-lab input::file-selector-button {
+  background:transparent;
+  font:600 .91rem/1.3 system-ui,sans-serif;
+  color:var(--ink);
+  padding:.55rem .78rem;
+  min-height:42px;
+  border:1px solid transparent;
+  border-radius:8px;
+  cursor:pointer;
+}
+#reading-lab button:enabled:hover { text-decoration:underline; text-underline-offset:3px; }
+#reading-lab button:disabled {opacity:.45;cursor:default}
+#reading-lab :focus-visible { outline:2px solid var(--vp-c-brand-1);outline-offset:-3px; }
+#read-steps { display:grid;grid-template-columns:repeat(5,1fr);background:var(--paper); }
+#read-steps button { border-radius:0; border-bottom:3px solid transparent; padding:.7rem 0; white-space:pre; }
+#read-steps button::before { content:attr(data-number) "  "; }
+#read-steps button[aria-current] { border-color:var(--vp-c-brand-1);color:var(--vp-c-brand-1);background:var(--vp-c-brand-soft); }
+#read-question { padding:1.05rem 1.15rem .65rem; }
+#read-heading { display:block;font:500 1.55rem/1.14 Georgia,serif;letter-spacing:-.02em; }
+#read-prompt { margin-top:.4rem;font-size:.96rem; }
+#read-choices { padding:0 1.12rem .95rem;display:flex;gap:.45rem; flex-wrap:wrap; }
+#read-choices button, #reading-lab input::file-selector-button, #read-timeline button { border-color:var(--hair);min-height:38px; }
+#reading-lab #read-choices [aria-pressed=true], #reading-lab #read-next { background:#176749;color:#fff; }
+#read-plate {
+  background:radial-gradient(#53774917 .8px,transparent 1px) 0 0/14px 14px,#f8f8ef;
+  color:#184d41;
+  position:relative;
+  border-block:1px solid var(--hair);
+  padding:.5rem;
+}
+#read-plot {display:grid;place-items:center;max-width:500px;aspect-ratio:480/290;margin:auto;text-align:center;}
+#read-plot svg { width:100%;height:auto;overflow:visible;display:block; }
+#read-source {display:block;text-align:center;font-size:.79rem;letter-spacing:.04em;color:#446155;}
+#read-timeline, #read-controls, #read-import {display:flex;align-items:center;gap:.6rem;padding:.7rem 1.12rem;}
+#read-timeline {background:var(--paper);}
+#read-stage {flex:1;min-width:40px;height:30px;appearance:auto;accent-color:var(--vp-c-brand-1);cursor:pointer;}
+#read-position {font-size:.92rem;font-weight:600;white-space:nowrap;min-width:6em;text-align:right;}
+#read-answer { padding:1rem 1.12rem; }
+#read-result { font-size:1.04rem;display:block;color:var(--vp-c-brand-1); }
+#read-note { margin-top:.25rem;font-size:.95rem; }
+#read-import { flex-wrap:wrap; padding-top:0;font-size:.86rem; }
+#read-file { width:100%; max-width:18rem; font-size:.86rem; }
+#reading-lab input::file-selector-button { color:var(--vp-c-brand-1); margin-right:.6rem; }
+#read-controls { border-top:1px solid var(--hair);justify-content:space-between; }
+@container (max-width:510px) {
+  #reading-lab #read-steps button { font-size:.8rem; padding:.4rem 0; white-space:nowrap; }
+  #read-steps button::before { display:none; }
+  #read-question, #read-answer { padding:.85rem; }
+  #read-heading {font-size:1.35rem}
+  #read-prompt,#read-note {font-size:.92rem}
+  #read-choices {padding:0 .7rem .75rem;gap:.3rem;}
+  #reading-lab button { font-size:.84rem; padding:.48rem .58rem; }
+  #read-choices button { flex:auto; padding:.42rem .25rem; }
+  #read-plate {padding:.25rem 0;}
+  #read-timeline, #read-controls, #read-import {gap:.4rem;padding:.52rem .68rem}
+  #read-position {min-width:0;font-size:.8rem;}
+  #read-source {font-size:.76rem}
+}
+@container(max-width:350px) {
+  #read-top {order:4;flex:1 0 100%}
+  #read-timeline {flex-wrap:wrap}
+  #read-steps button, #read-choices button {font-size:.76rem;padding-left:.18rem;padding-right:.18rem;}
+}
+.dark #read-activity, [data-theme="dark"] #read-activity {background:#16241f}

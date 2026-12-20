@@ -6,6 +6,10 @@ const DOCS_ROOT = normpath(joinpath(@__DIR__, ".."))
 include(joinpath(DOCS_ROOT, "make.jl"))
 
 if get(ENV, "AMAPSIM_CHECK_WASM", "") == "true"
+    @testset "Read a coffee tree" begin
+        check = joinpath(@__DIR__, "reading.mjs")
+        @test success(`node $check`)
+    end
     include(joinpath(DOCS_ROOT, "wasm", "reference.jl"))
     include(joinpath(DOCS_ROOT, "wasm", "historical_reference.jl"))
     @testset "Browser growth matches LP64 for $(spec.name)" for spec in HistoricalReference.PROFILES

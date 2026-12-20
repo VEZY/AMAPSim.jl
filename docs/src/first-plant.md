@@ -1,8 +1,7 @@
 # Grow your first plant
 
 [Grow a wild cherry](cherry.md) in the browser. Choose stage 2, turn
-the tree and switch to **Branches**. Then [fit a small plant from
-measurements](calibrate.md) or follow the steps below to run AMAPSim in Julia.
+the tree and switch to **Branches**. Then [reconstruct the history of a shoot](read-coffee.md) or follow the steps below to run AMAPSim in Julia.
 
 ## Set up the project once
 

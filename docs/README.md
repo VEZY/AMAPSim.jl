@@ -46,6 +46,36 @@ a combined length of 9.8 cm at stage 3.
 See the [compiler and validation notes](wasm/README.md) to regenerate
 the modules and their PlantGeom drawings.
 
+## Verify the field reading exercise
+
+Open [Read a coffee tree](http://127.0.0.1:8000/read-coffee.html). In **Tip**,
+replay each history and check the scale scars and dead tips. In **Timing**,
+compare the live field tree at flush 3. In **Axes**, reveal the two orders
+and check their overhead view. **Rank** shows one primary with 17 metamers
+at rank 8 and two with 6 each at rank 18. **Spread** shows 5 to 22 extended
+secondary axes. Run `node docs/test/reading.mjs` to check the event records,
+diagrams and local CSV reader. CI also runs it with the Wasm tests.
+
+The woody axis records come from the root Julia project. To refresh them in
+a Kaimon session, use a temporary directory and compare the candidate to the
+version under `docs/src/assets/branching`.
+
+```julia
+include("docs/coffee_skeletons.jl")
+scratch = mktempdir(; prefix="coffee-skeletons-")
+candidate = joinpath(scratch, "coffee-skeletons.mjs")
+CoffeeSkeletons.generate(candidate)
+read(candidate) == read(joinpath("docs", "src", "assets", "branching", basename(candidate)))
+```
+
+The example keeps the 20 declared seeds and the final horizon. Each row
+holds the one-based parent row (0 for the trunk), attachment rank, rounded
+azimuth in degrees, initiation tick and each internode emission tick.
+There are 10,000 ticks per stage. The slider replays the trunk events and
+all concurrent or earlier lateral events. Confirm the rank examples and
+population statistics after any change. Update the asset ledger and release
+checklist together. Keep field files out of the web assets.
+
 ## Publish a version
 
 The Docs workflow updates `dev` on documentation builds from `main`. A push

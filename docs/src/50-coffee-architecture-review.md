@@ -438,7 +438,8 @@ A robust species workflow is:
 
 1. define axis identities, metamers, potential lateral slots, and rank origins;
 2. implement sylleptic and proleptic chronology without geometry;
-3. fit shared emission rhythms and waiting-time laws to longitudinal counts;
+3. recover relative time from insertion ranks and readable markers, then
+   use dated evidence to fit emission rates and waiting times;
 4. fit organ dimensions and taper, keeping cultivar and age effects separate;
 5. add branch curvature and leaf frames while preserving topology;
 6. fit retention, apex mortality, fruit load, and environmental responses;
@@ -643,20 +644,24 @@ operate on the corrected vegetative architecture.
 
 ## Minimum validation dataset for a credible coffee reconstruction
 
-For each plant and observation date, record at least:
+Start with a [retrospective reading](read-coffee.md) of intact axes. A single
+visit may reveal the order of growth units and branch relays. Record which
+events were observed directly, inferred from marks or left unresolved.
+For each plant, collect the variables relevant to the prediction.
 
 - trunk height, basal diameter, and diameter along height;
 - trunk metamer count and the rank origin used;
 - potential and realized primary slots at each trunk metamer;
-- birth date, metamer count, total length, apical state, insertion angle, and
-  curvature of each primary axis;
+- attachment rank, best available age estimate, metamer count, total length,
+  apical state, insertion angle and curvature of each primary axis,
 - the same variables for higher-order axes, plus dormancy or first-observation
   interval;
 - leaf presence, length, width, area, inclination, azimuth, and bearer rank;
 - flowers and berries per node where reproductive architecture is modelled;
 - cultivar, plant age, phenological stage, spacing, pruning history, water
   treatment, fruit load, and crown stratum; and
-- repeated observations or destructive snapshots across several stages.
+- dated markers, repeated observations or independent destructive samples
+  across stages when validating rates or change over calendar time.
 
 Validation should then proceed at four scales:
 

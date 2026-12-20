@@ -1,5 +1,9 @@
 # Calibrate your first plant
 
+Start by [reading the marks on a shoot](read-coffee.md). In this exercise
+we have already established that the same apex resumes after each pause,
+the leader has one potential lateral per node and a flush defines a stage.
+
 Use three fictional plants to fit the [branching model](branching-lab.md).
 Predict a fourth plant after three flushes of growth. Adjust one rule
 at a time or choose **Use estimate** to follow the worked solution.

@@ -1,6 +1,7 @@
 # 1. Record a plant before fitting it
 
-For a first pass, [calibrate a small tree in five steps](calibrate.md).
+For a first pass, [read a shoot backwards](read-coffee.md) and
+[calibrate a small tree in five steps](calibrate.md).
 This page shows how to design a survey for your own species.
 
 Aim to predict something you can count, for example how many leafy branches
@@ -11,17 +12,25 @@ for evaluation before using the others to set the rules.
 ## Identify what repeats
 
 Sketch a young plant and an older one. Trace the main growing tip and mark
-interruptions, replacement shoots, lateral buds and flowers. Look for scars
-that delimit a growth unit and revisit marked tips to verify the boundaries.
-A yearly shoot may include several flushes. Use dissection or repeated
+interruptions, replacement shoots, lateral buds and flowers. Read each shoot
+backwards from its tip. Mark bands of bud-scale scars, clusters of short
+internodes and the stubs beside possible relays. Compare junctions on
+several shoots. Persistent marks can preserve a sequence of growth units
+on one visit. A yearly shoot may include several flushes.
+
+On the [practice field sheet](assets/branching/trace-sheet.csv), keep the
+observed mark separate from its interpretation. Where bark or pruning has
+removed a marker, enter **unknown**. A dated scar or a locally verified
+rhythm may anchor the sequence. Revisit selected tips when the order or
+duration of events remains uncertain. Use dissection or repeated
 observations to distinguish organs already present in the bud from organs
 initiated during extension.
 
 | Ask this on each kind of shoot | Record | First modelling choice |
 |---|---|---|
-| Does the same tip continue? | Terminal death, flowering, relay identity | Continuous axis or sympodial relay |
+| Does the same tip continue? | Terminal death, flowering, relay identity | Monopodial continuation or sympodial relay |
 | Is the shoot erect or spreading throughout development? | Insertion, later curvature, leaf arrangement, function | Candidate axis categories |
-| When does a lateral grow? | Dates of parent node appearance, rest and bud break | Immediate or delayed production |
+| When does a lateral grow? | Basal internodes and scale scars, dates of rest and bud break if known | Immediate or delayed production |
 | Does the branch reproduce the whole architecture? | Descendant categories and flowering positions | Ordinary branch or reiteration |
 
 Use [the architectural model](origins.md) as a working hypothesis.

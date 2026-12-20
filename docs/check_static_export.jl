@@ -619,8 +619,8 @@ function check_documentation_asset_ledger(docs_root=@__DIR__)
         "Documentation asset roots must be exactly src/assets and src/coffee-assets",
     )
     rows = get(ledger, "assets", nothing)
-    rows isa Vector && length(rows) == 85 || error(
-        "Documentation asset ledger must contain exactly 85 assets",
+    rows isa Vector && length(rows) == 91 || error(
+        "Documentation asset ledger must contain exactly 91 assets",
     )
 
     resolved_roots = Dict{String,String}()
@@ -853,6 +853,17 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
         asset = joinpath("assets", "historical", name)
         read(joinpath(build_dir,asset)) == read(joinpath(@__DIR__, "src",asset)) ||
             error("Altered historical plant asset: $asset")
+    end
+    reading = read(joinpath(build_dir, "read-coffee.html"), String)
+    for field in ("reading-lab", "read-stage", "read-file", "lesson.mjs", "reading.css",
+                  "trace-sheet.csv", "calibrate.html", "52-coffee-parameterization.html")
+        occursin(field, reading) || error("Missing coffee lesson element: $field")
+    end
+    for name in ("apex.mjs", "reading.mjs", "lesson.mjs", "coffee-skeletons.mjs",
+                 "reading.css", "trace-sheet.csv")
+        asset = joinpath("assets", "branching", name)
+        read(joinpath(build_dir, asset)) == read(joinpath(@__DIR__, "src", asset)) ||
+            error("Altered coffee lesson asset: $asset")
     end
     tutorial = read(joinpath(build_dir,"calibrate.html"),String)
     for field in ("calibration.mjs", "calibration.csv", "tree-fitted.fpa", "calibration-lab",

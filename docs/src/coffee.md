@@ -5,6 +5,7 @@
 <p style="text-align:center"><a href="gallery.html?plant=coffee#plant-motion">Follow the coffee tree to stage 6 in 3D</a></p>
 ```
 
+Try the [interactive coffee skeleton](read-coffee.md) to trace a single branch.
 Start near stage 1. Find the first spreading branches on the upright trunk.
 By stage 3 the basal branches have had longer to extend. Look for opposite
 pairs, then for the shorter laterals on them. The file uses Roux's

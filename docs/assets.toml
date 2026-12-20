@@ -467,7 +467,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/guide.css"
-sha256 = "3c17299fd5a6f33727234c6d4cb1d71d26b96a245466f666365cd3f471fe2cc6"
+sha256 = "e893fc2d6a301e047423817d6ee07638532a447149b0c9dfc15d00f1e6c799aa"
 media_type = "text/css"
 license = "MIT"
 provenance_kind = "stylesheet"
@@ -903,4 +903,64 @@ license = "MIT"
 provenance_kind = "stylesheet"
 publication_status = "reviewed"
 provenance = "Layout and colors for the guided calibration exercise."
+redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/branching/apex.mjs"
+sha256 = "4746869f1e884eb02ccf313aee274afee7dd3f126f320041717e8cbb3deab028"
+media_type = "text/javascript"
+license = "MIT"
+provenance_kind = "script"
+publication_status = "reviewed"
+provenance = "Original illustrations of a continuing apex and successive lateral relays."
+redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/branching/reading.css"
+sha256 = "9ce2e02bebb7fe25521432de948a849c13594db9e9c2f23602b30f8760092656"
+media_type = "text/css"
+license = "MIT"
+provenance_kind = "stylesheet"
+publication_status = "reviewed"
+provenance = "Responsive layout for the botanical observations."
+redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/branching/lesson.mjs"
+sha256 = "b0a60f1d7660018f65c069082ea3fa670258f409fcf06b4f4e611fe587bb53d7"
+media_type = "text/javascript"
+license = "MIT"
+provenance_kind = "script"
+publication_status = "reviewed"
+provenance = "Shoot history controls, local field counts and Wasm comparison."
+redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/branching/reading.mjs"
+sha256 = "08362a0e1e6311758d2d701b078f1b1c9aae22a1f202073da7e1140e44910235"
+media_type = "text/javascript"
+license = "MIT"
+provenance_kind = "script"
+publication_status = "reviewed"
+provenance = "Projection of woody axes and comparison of plant counts."
+redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/branching/trace-sheet.csv"
+sha256 = "db48f7e9349ae26c259f8777d62128fb48fb6c89c252479447070392a8af067c"
+media_type = "text/csv"
+license = "MIT"
+provenance_kind = "teaching_data"
+publication_status = "reviewed"
+provenance = "Fictional practice records for reading botanical marks."
+redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/branching/coffee-skeletons.mjs"
+sha256 = "d58ca398f55cb6b2db20cf2d4e4ca91672659ffda524a773ee0c6bee29b86b1e"
+media_type = "text/javascript"
+license = "MIT"
+provenance_kind = "simulation"
+publication_status = "reviewed"
+provenance = "Woody axis attachments and event times exported by docs/coffee_skeletons.jl from the Julia coffee example for seeds 2026 to 2045."
 redistribution = "Included under the repository MIT license."

@@ -1,9 +1,14 @@
 # [Axis categories and physiological age](@id axis-categories)
 
-An [`AxisCategory`](@ref) is the stable, user-defined identity assigned to an
-axis when that axis is emitted. Every category declares an
-`initial_physiological_age`, and both values remain fixed throughout the life
-of the axis.
+On a [coffee tree](coffee.md), compare the upright trunk with a spreading
+branch. Which buds can produce a new trunk? Which can flower? Botanists
+group axes with similar form and developmental roles into an **axis category**.
+**Physiological age** describes the state of differentiation
+of a growing tip. Two tips of the same calendar age can already have
+different roles.
+
+In AMAPSim you give each [`AxisCategory`](@ref) a name and an
+`initial_physiological_age`. The axis keeps both values throughout its life.
 
 ```@example axis-category-definition
 using AMAPSim

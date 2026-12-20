@@ -42,6 +42,18 @@ To embed the workshop in a Bonito application, use
 [`reference_axis_editor`](@ref). Close the local server with `close(server)`
 when finished.
 
+To grow the same project in Julia with the roles you selected, pass the
+workshop dictionary to the generator.
+
+```julia
+using AMAPSim
+project = read_reference_axis_project("my_plant.axis.toml")
+tree = generate_plant(project.parameters; stage=2, product_symbols=project.product_symbols)
+```
+
+The resulting [MTG nodes](@ref inspecting-products) have their own botanical
+symbols. The original FPA inside the project stays unchanged.
+
 ## Which window did what?
 
 | Historical interface | User action | Source in the archived application |

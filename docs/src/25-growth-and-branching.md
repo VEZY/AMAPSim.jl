@@ -14,10 +14,19 @@ AMAPSim currently focuses on the primary architectural sequence and describes
 internode diameters geometrically; it is not a mechanistic cambial-growth
 model.
 
-![Contrasting shoot growth modes: continuous and rhythmic extension, preformation and neoformation, and one versus several growth units per annual shoot.](assets/growth-and-branching.svg)
+The **plastochron** is the interval between the initiation of successive
+leaf primordia at a growing tip. The **phyllochron** measures the time
+between successive visible leaf appearances. Keep these observations
+separate from the simulation step. A step can cover several events.
+In [Follow one axillary bud](read-coffee.md), look for the first
+visible internode and compare it with the time when the axis starts.
 
-*Figure 2. Growth and branching concepts that can be combined within one
-species. Original vector artwork generated for this manual.*
+![Continuous and rhythmic growth, preformation and neoformation, monopodial and sympodial growth, and three steps of immediate and delayed branching.](assets/growth-and-branching.svg)
+
+*Figure 2. At bottom left, each red bar marks a tip that stopped growing.
+At bottom right, follow the lowest bud from left to right in each series.
+The first green internode appears at step 2 or 3. This example uses a
+one-step rest, as in [the branching lab](branching-lab.md).*
 
 ### Continuous and rhythmic growth
 

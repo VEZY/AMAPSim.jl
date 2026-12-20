@@ -37,8 +37,9 @@ dense serialization IDs:
 projection does not copy or mutate the live graph, but raw node IDs are not a
 round-trip identity for sparse graphs.
 
-OPF output requires reconstructed geometry on every active, developed native
-`Internode` and `Leaf`, and reports the missing node IDs otherwise. Inactive
+OPF output requires reconstructed geometry on every active drawable organ,
+including internodes, leaves, flowers, inflorescences and fruits. The writer
+reports the IDs of any nodes missing geometry. Inactive
 organs remain in the botanical topology without a mesh; writing refuses stale
 geometry on them so an abscised Leaf cannot reappear visually. A native Leaf
 owns its reconstructed mesh directly; its developmental axis and bearer IDs
@@ -89,7 +90,8 @@ mixed apical-growth and pruning trace retains one concrete table schema.
 For an apical event, `phytomer_id` identifies the realized botanical result or
 is `nothing` when no phytomere was produced. Use `organ_id` and `organ_symbol`
 to find the product created below that phytomere. For example, select
-`row.organ_symbol === :Internode` to inspect internode creation.
+`row.organ_symbol === :Leaf` to inspect leaf creation. The matching
+`snapshot_table` row has `node_id == row.organ_id` and `symbol === :Leaf`.
 
 ## Structural snapshots
 
@@ -122,7 +124,7 @@ so AMAPSim does not impose DataFrames, CSV, Arrow, or database dependencies.
 
 [`geometry_table`](@ref) provides a compact numeric view after
 [`build_geometry!`](@ref). It emits one stable node-ID-ordered row per
-geometric `Internode` or `Leaf`, with plant, owning-axis, product identity and
+drawable organ, with plant, owning-axis, product identity and
 symbol, the owning axis's bearer-internode rank, model length and top and base
 widths, and reconstructed base, tip, unit direction, and geometric length:
 
@@ -133,7 +135,7 @@ coordinates = geometry_table(topology)
 
 The table deliberately excludes the in-memory PlantGeom object, every
 parameter-derived runtime scaffold, and every non-geometric developmental
-node. Use `organ_id` for both leaves and internodes. A leaf row has
+node. Use `organ_id` to locate any of these organs. A leaf row has
 `organ_symbol === :Leaf` and `axis_internode_index === nothing`. This
 makes the table suitable for CSV, Arrow, database, statistical, or
 legacy-coordinate comparison workflows chosen downstream. By default every
@@ -165,11 +167,23 @@ The parameter-derived hierarchy includes the initialized root growth unit,
 zone, and internode scaffold, but no false root phytomere. The corresponding
 `developed_*_count` fields exclude nodes below a growth unit without a
 physiological age. `phytomer_count` counts realized botanical units.
-For C++ comparisons, `legacy_mtg_element_count` counts realized internodes
-in the historical export scope. That scope excludes nature-2 subtrees,
-runtime scaffolds and axes with no developed internodes of their own.
-Use `DevelopmentSiteCount` on a scope to include failed and cycle-tail
-attempts.
+
+### Why do the C++ and botanical counts differ?
+
+The historical MTG writer calls the product of a successful growth event
+an element (`E`). AMAPSim computes `legacy_mtg_element_count` from the same
+graph you inspect in Julia. It counts the product under each developed
+`Phytomer` on a visible axis, regardless of the product's botanical symbol.
+It skips runtime scaffolds, axes without their own developed products and
+the entire subtree of any axis with `Nature = 2`.
+
+For example, in the Rauh model the `inflo` program produces inflorescences
+on visible axes. Declaring them as `:Inflorescence` reduces the botanical
+internode count and leaves the historical `E` count unchanged. The `feuille`
+program produces leaves on nature-2 axes. You can count those `:Leaf` nodes
+in Julia even though the historical writer skips their axes.
+
+Use `DevelopmentSiteCount` to include failed and cycle-tail attempts.
 
 Canonical imports may omit every legacy modular container. In that case the
 ordinary botanical counts remain valid, while growth-unit/zone-dependent
@@ -182,17 +196,18 @@ PlantSimEngine model: Julia and package versions, plant IDs, seeds, RNG types,
 parameter source hashes, internal development values, event counts, and the
 fixed structural summary. The parameter-source entry also records ordered
 `effective_lateral_productions` rows containing each production's one-based
-index, name, and effective `organ_symbol`. This keeps the raw FPA hash stable
+index, name, default `organ_symbol` and any `by_initial_age` overrides.
+This keeps the raw FPA hash stable
 while making a species-scoped mapping such as the coffee profile's third
 program to `Leaf` explicit. Each plant also carries
 `legacy_mtg_branch_orders`, whose ordered rows stratify the export-compatible
-axis, growth-unit, zone, test-position, and state counts by global topological
+axis, growth-unit, zone, realized-element, and state counts by global topological
 branch depth. Their totals reproduce the corresponding global `legacy_mtg_*`
-fields. `legacy_mtg_bearer_ranks` counts every lateral axis by the positive
-one-based local test-position index on its immediate bearer axis. It includes
-lateral axes at every branching order, excludes the unique primary axis, and
-therefore sums to `legacy_mtg_axis_count - 1`; it is not geometric height or a
-whole-plant primary-axis rank. `legacy_mtg_physiological_ages` counts the same
+fields. `legacy_mtg_bearer_ranks` counts each visible lateral axis by the
+one-based rank of its attachment among realized elements on the immediate
+bearer axis. Failed attempts do not increase that rank. For a plant with a
+visible primary axis, the counts sum to `legacy_mtg_axis_count - 1`.
+`legacy_mtg_physiological_ages` counts the same
 visible axes by their one-based initialization age, and
 `legacy_mtg_branch_types` counts them by the recorded ramification mechanism.
 The unique order-0 axis uses the explicit
@@ -229,13 +244,12 @@ write_run_manifest(
 )
 ```
 
-Each plant then records complete and incomplete row counts separately for
-native Internodes and Leaves, plus the minima and maxima of
-legacy-compatible `XX`, `YY`, `ZZ`, and `Dia` fields over all geometric organ
-owners. Those fields are respectively reconstructed tip coordinates and top
-width. Internode-only primary and lateral sequences remain separate, so a
-native Leaf cannot be mistaken for a historical `E` position. No tolerance or
-parity claim is embedded in the manifest itself.
+Each plant records separate counts for native internodes and leaves.
+`geometry.ranges` gives the minimum and maximum tip coordinates (`XX`, `YY`,
+`ZZ`) and top width (`Dia`) across all reconstructed organs. To compare with
+an archived MTG, use `geometry.legacy_mtg`. Its counts and ranges cover only
+the visible `E` elements. The complete and incomplete row counts in this
+block add up to `legacy_mtg_element_count`.
 
 The compact default also includes the developed primary-axis rows. Reference
 work that needs lateral-axis correspondence can opt into the larger recursive
@@ -250,13 +264,13 @@ write_run_manifest(
 )
 ```
 
-Each axis is identified by a path of bearer-phytomere
-`LegacyAxisTestIndex` values and local child ranks in the historical
-MTG-visible scope. The canonical contiguous bearer-internode rank is validated
-separately and is not substituted for the historical `E` position.
-For C++ comparisons, the manifest key `bearer_axis_internode_index` holds
-the historical test-position rank. Use `BearerAxisInternodeIndex` on the
-MTG for the contiguous internode rank.
+In `geometry.axis_internodes`, each visible axis contains the ordered
+positions of its developed products, including typed organs such as
+inflorescences. For comparisons with the instrumented C++ source, each
+step along the axis path uses the bearer's `LegacyAxisTestIndex` and
+the child's local rank. The `bearer_axis_internode_index` field in this
+geometry table therefore includes failed attempts preceding the attachment.
+Use `BearerAxisInternodeIndex` on the MTG for the contiguous realized rank.
 Process-local node IDs are not part of that identity. The manifest records
 geometry and provenance only; reviewed tolerances and comparison outcomes
 belong in a separate reference report.

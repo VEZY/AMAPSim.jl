@@ -120,7 +120,7 @@ function compile_parameters(parameters)
     lp = only(parameters.lateral_productions)
     all(==(AMAPSim.MarkovModel), lp.branching_models) ||
         throw(ArgumentError("prototype supports Markov branching models only"))
-    lp.organ_symbol === :Internode || throw(ArgumentError("prototype supports Internode products only"))
+    lp.organ_symbol === :Internode && isempty(lp.by_initial_age) || throw(ArgumentError("prototype supports Internode products only"))
     # Lateral-global legacy indices are 127 + field index; zone 1 follows ten globals.
     L = 127
     Z = L + 10

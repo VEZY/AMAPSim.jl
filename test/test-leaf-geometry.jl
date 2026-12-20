@@ -197,7 +197,7 @@
     @test nature_two.internode[:geometry] isa PlantGeom.ExtrudedTubeGeometry
 end
 
-@testitem "Explicit Flower and Fruit products use replaceable PlantGeom defaults" setup=[
+@testitem "Explicit Flower, Inflorescence and Fruit products use replaceable PlantGeom defaults" setup=[
     BotanicalArchitectureFixtures,
 ] begin
     using MultiScaleTreeGraph
@@ -214,6 +214,7 @@ end
     @test isnothing(AMAPSim._drawing_profile(parsed))
     for (role, kind, name, replacement) in (
         (:Flower, :flower, "blossom", "fleumeri"),
+        (:Inflorescence, :inflorescence, "blossom", "fleumeri"),
         (:Fruit, :fruit, "berry", "frumeri"),
     )
         parameters = BotanicalArchitectureFixtures.with_organ_symbol(parsed, role)

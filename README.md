@@ -4,6 +4,8 @@ AMAPSim.jl is a Julia implementation of the AMAPSim plant architecture model,
 built around PlantSimEngine, MultiScaleTreeGraph, and PlantGeom.
 
 Start with [your first plant](https://vezy.github.io/AMAPSim.jl/first-plant.html), then
+[read a coffee tree](https://vezy.github.io/AMAPSim.jl/read-coffee.html),
+[calibrate a model from a field sheet](https://vezy.github.io/AMAPSim.jl/calibrate.html),
 [record a plant in the field](https://vezy.github.io/AMAPSim.jl/field.html) and
 [build its branching orders](https://vezy.github.io/AMAPSim.jl/axes.html).
 The [AMAPSim guide](https://vezy.github.io/AMAPSim.jl/) includes
@@ -16,6 +18,21 @@ or [build the guide locally](docs/README.md).
 The [project roadmap](ROADMAP.md) distinguishes implemented features from the
 remaining legacy-parity, performance, interface, and coupling work. It replaces
 the superseded temporary plans, which have been removed from the repository.
+
+To select actual leaves or inflorescences in the MTG, give the lateral
+programs botanical names when generating the plant.
+
+```julia
+using AMAPSim
+file = joinpath(pkgdir(AMAPSim), "test", "fixtures", "native_originals", "mod_Rauh.fpa")
+profile = joinpath(pkgdir(AMAPSim), "examples", "organs", "rauh.toml")
+tree = generate_plant(file; stage=2, seed=1, product_symbols=profile)
+only(summary_table(tree)).leaf_count # 54
+```
+
+The [worked example](https://vezy.github.io/AMAPSim.jl/50-topology.html#inspecting-products)
+shows how the same tree retains its historical C++ element counts.
+Omit `product_symbols` to read the raw FPA alone.
 
 An experimental [native arena engine](dev/native/README.md) reaches 0.22–1.16×
 the C++ CPU time on four original Rauh/Merisier workloads, with equivalent

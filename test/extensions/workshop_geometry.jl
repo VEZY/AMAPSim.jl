@@ -42,7 +42,7 @@
     expected = [makie.Point3f(2+10x, 3+8y, 5+8z) for (x,y,z) in gb.coordinates(generic)]
     @test gb.coordinates(hinted.mesh)[hinted.owners .== 2] ≈ expected
     @test ext._organ_surfaces(frame, custom, leaf_draft.product_symbols).missing_ids == Set([77])
-    for (role, name) in ((:Flower, :blossom), (:Fruit, :berry))
+    for (role, name) in ((:Flower, :blossom), (:Inflorescence, :blossom), (:Fruit, :berry))
         declared = ext._axis_set_role(draft, 1, role)
         surface = ext._organ_surfaces(frame, library, declared.product_symbols; show_leaves=false)
         @test !any(surface.leaves)
@@ -127,6 +127,10 @@
         @test !any(surface.lines)
         flowers = findall(p -> p.symbol_id == 5, snapshot.placements)
         @test length(flowers) == 5
+        classified = ext._axis_set_role(rauh, 2, :Inflorescence)
+        typed = ext._organ_surfaces(snapshot, profile, classified.product_symbols)
+        @test gb.coordinates(typed.mesh) == gb.coordinates(surface.mesh)
+        @test typed.base_colors == surface.base_colors
         hidden = ext._organ_surfaces(snapshot, profile, rauh.product_symbols; show_leaves=false)
         for i in flowers
             @test surface.base_colors[i] == makie.to_color("#f5c6cb")

@@ -50,7 +50,9 @@
             path == "test/Manifest-v1.13.toml" && continue
             receipt["file_sha256"][path] = Preparation.file_sha256(joinpath(root, path))
         end
-        for row in value["prior_observations"]["files"]
+        # The synthetic mirror includes the current E comparator. Its original
+        # digest belongs to the retired protocol, just like the source pins.
+        for row in Iterators.flatten((value["prior_observations"]["files"], value["tool_pins"]))
             row["sha256"] = Preparation.file_sha256(joinpath(root, row["path"]))
         end
         for path in projection["source_paths"]
@@ -138,23 +140,25 @@ end
             cp(joinpath(pkgdir(AMAPSim), path), destination)
         end
         @test Preparation.prepare_plan(mirror.protocol; root=mirror.root)["status"] == "valid_proposal_execution_blocked"
-        # Re-pinning a synthetic metadata copy must not relax its integrity check.
-        metadata_path = first(proposal()["prior_observations"]["files"])["path"]
-        metadata = joinpath(mirror.root, metadata_path)
-        original_metadata = read(metadata)
-        try
-            open(metadata, "a") do io
-                write(io, "\n# Deliberate synthetic metadata mutation.\n")
+        # Re-pinning synthetic copies must not relax their integrity checks.
+        for path in (first(proposal()["prior_observations"]["files"])["path"],
+                     "reference/legacy/docker/compare_structures.py")
+            copy_path = joinpath(mirror.root, path)
+            original = read(copy_path)
+            try
+                open(copy_path, "a") do io
+                    write(io, "\n# Deliberate synthetic fixture mutation.\n")
+                end
+                error = try
+                    Preparation.prepare_plan(mirror.protocol; root=mirror.root)
+                catch exception
+                    exception
+                end
+                @test error isa ArgumentError
+                @test error.msg == "SHA256 mismatch: $path"
+            finally
+                write(copy_path, original)
             end
-            error = try
-                Preparation.prepare_plan(mirror.protocol; root=mirror.root)
-            catch exception
-                exception
-            end
-            @test error isa ArgumentError
-            @test error.msg == "SHA256 mismatch: $metadata_path"
-        finally
-            write(metadata, original_metadata)
         end
         # A new source mutation without re-pinning must still be rejected.
         open(joinpath(mirror.root, "src", "generation.jl"), "a") do io
@@ -183,7 +187,7 @@ end
     historical_pins = copy(receipt["file_sha256"])
     pop!(historical_pins, "test/Manifest-v1.13.toml", nothing)
     merge!(historical_pins, original["projection"]["source_file_sha256"])
-    for row in original["prior_observations"]["files"]
+    for row in Iterators.flatten((original["prior_observations"]["files"], original["tool_pins"]))
         historical_pins[row["path"]] = row["sha256"]
     end
     removed = [path for path in keys(historical_pins) if !isfile(joinpath(pkgdir(AMAPSim), path))]

@@ -222,9 +222,10 @@ This path initializes the main bud's legacy vigor residence state, derives its
 growth-unit timing, and schedules the first `:apical_growth` event. Each due
 event creates hierarchy nodes through PlantSimEngine, records its numerical
 developmental attempt privately, and creates a `Phytomer` plus one product only
-for a realized outcome. The product symbol comes from the active developmental
-program's `organ_symbol` and defaults compatibly to `:Internode`; it is created
-and registered through PlantSimEngine in the same event transaction. The same
+for a realized outcome. At child-axis initiation the model resolves
+the [declared product](@ref product-symbols) using its initial physiological
+age and the program's default `organ_symbol`. The growth event creates the
+product and registers it with PlantSimEngine in one transaction. The same
 stable bud is then reparented to that phytomere. The initial seed hierarchy
 remains the collar/truncation container; the first event creates the first
 simulated growth unit.

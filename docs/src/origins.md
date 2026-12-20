@@ -1,27 +1,35 @@
 # From architectural botany to a simulation
 
-Stand under a tree and trace a single branch back to the trunk. Does its tip
-keep extending the same stem? Does another bud take over after flowering?
-Does that lateral repeat the construction of the trunk? Each answer rules
-out some growth rules even before you measure a length.
+Stand under a tree and trace a single branch back to the trunk. Which
+growing tip built each stretch of stem? Try the two histories in
+[Read a coffee tree](read-coffee.md).
+
+In **monopodial** growth the same tip continues the axis, even if it
+pauses between flushes. In **sympodial** growth the tip stops, for example
+when it flowers, and a lateral shoot takes over. Repeated relays can
+produce a surprisingly straight stem. Look for the same pattern on several
+undamaged shoots before deciding which rule to use.
 
 ## From the field sketch to an architectural model
 
 An **architectural model** describes the combination of growth rhythm,
 branching, axis differentiation and flowering position that organizes a plant.
 The **architectural unit** describes how a particular species expresses that
-strategy through a finite set of axis categories. A reiterated complex
-reproduces all or part of that organization. Count the orders of branching,
-then compare axes of the same order at different positions and ages.
+strategy through a finite set of axis categories. When a shoot reproduces
+all or part of that organization, botanists call it **reiteration**.
+Compare axes of the same branching order at different positions and ages.
 A vigorous replacement shoot and a short flowering shoot can share an order.
 
 [Barthélémy & Caraglio (2007)](https://doi.org/10.1093/aob/mcl260)
 explain how to combine observations at several organizational levels across
 ontogeny. Compare their concepts with the [illustrated building blocks](20-botanical-concepts.md)
 and [whole-plant development](30-architecture-and-ontogeny.md).
-Coffee provides a practical example of Roux's model. Its upright and spreading
-axes play different roles. Bending a trunk sideways changes its direction
-without making it a plagiotropic branch.
+
+Coffee illustrates [Roux's model](https://greenlab.cirad.fr/GLUVED/html/P2_GLab/App/GLapp_study_001v0.pdf#page=2).
+The upright trunk (**orthotropic axis**) bears spreading branches
+(**plagiotropic axes**). Check their symmetry and what their buds can
+produce. Bending a trunk sideways changes its direction without making
+it a plagiotropic branch.
 
 ## How a bud acquires a future
 

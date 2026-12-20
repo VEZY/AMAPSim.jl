@@ -58,3 +58,10 @@ figure.growth, .vp-doc figure.growth {
   .VPHome .VPHero .actions { justify-content:center; }
   .VPHome .VPFeatures { padding:0 20px; gap:8px; }
 }
+/* Fit search, package version and navigation on compact phones. */
+@media (max-width: 370px) {
+  .VPNav .container { padding-inline: 8px; }
+  .VPNav .container .title { font-size: 15px; min-width: 0; }
+  .VPNav .container .content { gap: 2px; }
+  .VPNav .container .VPVersion .trigger { padding-inline: 6px; }
+}

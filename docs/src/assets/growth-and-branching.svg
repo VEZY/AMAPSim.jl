@@ -12,6 +12,13 @@
       .bud{fill:#fbbf24;stroke:#92400e;stroke-width:3}
       .rest{fill:none;stroke:#2563eb;stroke-width:4;stroke-dasharray:8 6}
     </style>
+    <!-- A line between two circles is one internode. Each column adds one main node. -->
+    <g id="first"><path d="M0 0 V-34"/><circle cy="-34" r="4.5"/></g>
+    <g id="second"><use href="#first"/><path d="M0 -34 V-68"/><circle cy="-68" r="4.5"/></g>
+    <g id="third"><use href="#second"/><path d="M0 -68 V-102"/><circle cy="-102" r="4.5"/></g>
+    <g id="bud-site"><path d="M2 -36 Q2 -52 14 -50 Q15 -39 2 -36Z" fill="#eaba52" stroke="#955513" stroke-width="2"/></g>
+    <g id="branch"><path d="M0 -34 L29 -51"/><circle cx="29" cy="-51" r="4.5"/></g>
+    <g id="longer"><use href="#branch"/><path d="M29 -51 L58 -68"/><circle cx="58" cy="-68" r="4.5"/></g>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker>
   </defs>
   <rect width="1120" height="650" rx="24" fill="#f8fafc"/>
@@ -19,17 +26,17 @@
   <g transform="translate(25 25)">
     <rect width="520" height="280" rx="18" fill="#fff" stroke="#dbeafe" stroke-width="2"/>
     <text class="head" x="24" y="38">Extension rhythm</text>
-    <text class="label" x="82" y="78">Continuous</text>
+    <text class="label" x="82" y="70">Continuous</text>
     <path class="stem" d="M130 244 C126 190 135 137 132 90"/>
     <g class="node"><circle cx="130" cy="218" r="8"/><circle cx="130" cy="188" r="8"/><circle cx="132" cy="158" r="8"/><circle cx="132" cy="128" r="8"/><circle cx="132" cy="98" r="8"/></g>
-    <path class="young" d="M132 90 L132 79"/>
-    <text class="small" x="64" y="267">no expressed rest boundary</text>
+    <path class="young" d="M132 90 L132 85"/>
+    <text class="small" x="40" y="267">no rest between nodes</text>
 
-    <text class="label" x="335" y="78">Rhythmic</text>
+    <text class="label" x="335" y="70">Rhythmic</text>
     <path class="stem" d="M387 244 C383 191 394 139 389 91"/>
     <g class="node"><circle cx="386" cy="220" r="8"/><circle cx="386" cy="194" r="8"/><circle cx="389" cy="143" r="8"/><circle cx="389" cy="117" r="8"/></g>
     <path class="rest" d="M350 169 L425 169"/>
-    <text class="small" x="300" y="267">units separated by rest</text>
+    <text class="small" x="290" y="267">units separated by rest</text>
   </g>
 
   <g transform="translate(575 25)">
@@ -41,7 +48,7 @@
     <text class="label" x="78" y="118">Preformed</text>
     <rect x="235" y="92" width="220" height="38" rx="12" fill="#ecfccb" stroke="#65a30d" stroke-width="2"/>
     <text class="label" x="286" y="118">Neoformed</text>
-    <path d="M145 136 V151 M345 136 V151" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <path d="M145 136 V151" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/><path d="M345 136 V151" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
     <text class="small" x="69" y="210">initiated before the flush</text>
     <text class="small" x="282" y="210">initiated during it</text>
     <text class="small" x="75" y="253">A growth unit may contain one or both zones.</text>
@@ -50,33 +57,41 @@
   <g transform="translate(25 335)">
     <rect width="520" height="290" rx="18" fill="#fff" stroke="#dbeafe" stroke-width="2"/>
     <text class="head" x="24" y="38">Who continues the axis?</text>
-    <text class="label" x="70" y="78">Monopodial</text>
+    <text class="label" x="70" y="70">Monopodial</text>
     <path class="stem" d="M135 250 L135 95 M135 176 L83 128 M135 150 L184 111"/>
-    <circle class="bud" cx="135" cy="87" r="11"/>
+    <circle class="bud" cx="135" cy="94" r="10"/>
     <text class="small" x="49" y="274">same apex continues</text>
 
-    <text class="label" x="336" y="78">Sympodial</text>
-    <path class="stem" d="M383 250 L383 178 M383 178 L421 136 M421 136 L453 93"/>
-    <path d="M373 180 L394 180 M411 139 L430 146" stroke="#be123c" stroke-width="6"/>
-    <circle cx="383" cy="171" r="10" fill="#fff1f2" stroke="#be123c" stroke-width="3"/>
-    <circle class="bud" cx="455" cy="86" r="11"/>
-    <text class="small" x="310" y="274">a lateral bud relays the apex</text>
+    <text class="label" x="336" y="70">Sympodial</text>
+    <path class="stem" d="M373 246 V170"/>
+    <path class="young" d="M373 197 Q420 172 420 125"/>
+    <path class="stem" d="M415 150 Q370 131 370 95"/>
+    <path d="M363 170 H383 M410 125 H430" stroke="#be123c" stroke-width="6" stroke-linecap="round"/>
+    <circle class="bud" cx="370" cy="94" r="10"/>
+    <text class="small" x="287" y="274">a side shoot takes over</text>
   </g>
 
   <g transform="translate(575 335)">
     <rect width="520" height="290" rx="18" fill="#fff" stroke="#dbeafe" stroke-width="2"/>
     <text class="head" x="24" y="38">When does a lateral bud grow?</text>
-    <text class="label" x="68" y="78">Immediate</text>
-    <path class="stem" d="M134 247 L134 105 M134 168 L80 123"/>
-    <circle class="node" cx="134" cy="168" r="9"/>
-    <path d="M153 153 C184 131 204 112 219 86" fill="none" stroke="#65a30d" stroke-width="9" stroke-linecap="round"/>
-    <text class="small" x="58" y="273">same growth episode</text>
-
-    <text class="label" x="345" y="78">Delayed</text>
-    <path class="stem" d="M392 247 L392 105 M392 168 L338 123"/>
-    <circle class="node" cx="392" cy="168" r="9"/>
-    <circle class="bud" cx="411" cy="155" r="10"/>
-    <path d="M420 146 C443 129 461 108 471 86" fill="none" stroke="#65a30d" stroke-width="9" stroke-linecap="round" stroke-dasharray="5 8"/>
-    <text class="small" x="332" y="273">after rest / dormancy</text>
+    <text class="label" x="128" y="76" text-anchor="middle">Immediate</text>
+    <text class="label" x="389" y="76" text-anchor="middle">Delayed</text>
+    <line x1="260" y1="58" x2="260" y2="265" stroke="#dbeafe" stroke-width="2"/>
+    <g transform="translate(0 203)" stroke-width="5" stroke-linecap="round" fill="white">
+      <g stroke="#834d2d">
+        <use href="#first" x="39"/><use href="#second" x="115"/><use href="#third" x="191"/>
+        <use href="#first" x="299"/><use href="#second" x="375"/><use href="#third" x="451"/>
+      </g>
+      <g stroke="#12654a">
+        <use href="#bud-site" x="39"/><use href="#branch" x="115"/><use href="#longer" x="191"/>
+        <use href="#bud-site" x="299"/><use href="#bud-site" x="375"/><use href="#branch" x="451"/>
+      </g>
+    </g>
+    <g class="label" text-anchor="middle">
+      <text x="39" y="229">1</text><text x="115" y="229">2</text><text x="191" y="229">3</text>
+      <text x="299" y="229">1</text><text x="375" y="229">2</text><text x="451" y="229">3</text>
+    </g>
+    <text class="small" x="130" y="267" text-anchor="middle">first internode at step 2</text>
+    <text class="small" x="390" y="267" text-anchor="middle">first internode at step 3</text>
   </g>
 </svg>

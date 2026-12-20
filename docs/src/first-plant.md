@@ -1,19 +1,36 @@
 # Grow your first plant
 
-To try branching rules without installing Julia, [grow a small tree in
-your browser](branching-lab.md).
+[Grow a wild cherry](cherry.md) in the browser. Choose stage 2, turn
+the tree and switch to **Branches**. Follow one side branch (a **lateral axis**)
+back to the stem that supports it (its **bearer**). Then
+[reconstruct the history of a shoot](read-coffee.md) or follow the steps
+below to run AMAPSim in Julia.
 
-Start with a wild cherry (*merisier*). You can [watch the simulation](cherry.md)
-without installing anything. To change it, use a local checkout of AMAPSim.jl
-and Julia 1.12 or later. These examples use the development version and
-its pinned PlantSimEngine dependency.
+## Set up the project once
+
+The examples use the development checkout and its pinned PlantSimEngine
+revision. With Git and Julia 1.12 or later installed, run these commands
+in a terminal. If you already have this checkout, start in its root folder
+and use only the last command.
+
+```sh
+git clone https://github.com/VEZY/AMAPSim.jl.git
+cd AMAPSim.jl
+julia --project=.
+```
+
+At the Julia prompt, install the project dependencies.
+
+```julia
+import Pkg
+Pkg.instantiate()
+```
 
 ## Run one individual
 
-Open Julia in the repository root with the root project active
-(`julia --project=.` in a terminal). In a fresh checkout run
-`import Pkg; Pkg.instantiate()` once. If you have an older manifest, check
-that PlantSimEngine resolves to the revision in the root `Project.toml`.
+The version 2 FPA file contains growth rules. For this first run, leave
+them unchanged. Set the stage to 1 and use a fixed seed so you can repeat
+the run. Ask for geometry after growth finishes.
 
 ```@example first
 using AMAPSim
@@ -24,9 +41,11 @@ s = only(summary_table(tree))
 (axes=s.axis_count, phytomers=s.developed_phytomer_count, organs=length(geometry_table(tree)))
 ```
 
-Look for **22 developed phytomers**. Each has a product. The initial collar
-helps place the plant and does not count towards this total. The FPA alone
-labels products as internodes, even when a drawing represents a leaf.
+Look for **22 developed phytomers**. A [phytomer](20-botanical-concepts.md)
+is a repeating unit of a shoot built around a node. In this example each
+`Phytomer` record carries one product. The FPA alone labels products as
+internodes, even when a drawing represents a leaf. The initial collar helps
+place the plant and does not count towards this total.
 
 ```@example first
 advance_to!(tree.simulation, 2)
@@ -42,8 +61,15 @@ engine to rerun development.
 
 ## Draw and change a plant
 
-Open a second Julia session in `examples/reference_axis` with that directory
-as the active project. This environment includes Bonito and WGLMakie.
+Keep your first session open. From the repository root in a second
+terminal, start the workshop environment. It includes Bonito and WGLMakie.
+
+```sh
+cd examples/reference_axis
+julia --project=.
+```
+
+Run the following at the new Julia prompt.
 
 ```julia
 import Pkg
@@ -59,7 +85,8 @@ The workshop starts with historical LP64 sampling. Select **Julia architecture
 (PlantSimEngine)** to use the same generator as the code above. Use
 `close(server)` to stop the workshop.
 
-For your own species choose **New plant → Single axis**. Follow
+Try [the step-by-step exercise](calibrate.md) to turn measurements into a
+model you can save and reopen. For your own species choose **New plant → Single axis**. Follow
 [the field protocol](field.md) or go straight to
 [three branching experiments](axes.md). The [scene editor](66-native-editor.md)
 is for putting several templates and processes together.

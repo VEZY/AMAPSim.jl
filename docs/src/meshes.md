@@ -83,7 +83,8 @@ of the cross section becomes smoother as you increase `internode_sides`.
 The botanical dimensions stay the same.
 
 When your model creates a `:Leaf`, `:Flower` or `:Fruit`, `build_geometry!`
-uses PlantGeom's `:broadleaf`, `:blossom` or `:berry` by default. The bundled
+uses PlantGeom's `:broadleaf`, `:blossom` or `:berry` by default. An
+`:Inflorescence` can also use a single schematic blossom. The bundled
 Rauh and wild cherry models supply more specific drawings. The historical
 [collection](collection.md) also has mappings for the coconut palm, beech,
 two pines and a second cherry profile. An explicit
@@ -183,22 +184,24 @@ diameter varies linearly from base to tip. For instance, `feulit2` spans
 If you explicitly supply `organ_prototype("feulit2")`, PlantGeom instead
 fits the blade's full span to the node's `Width`.
 
-Try replacing just the flowers on the same simulated tree. The first OPF
+Try replacing just the drawing of the inflorescences. The first OPF
 uses `fleu101` and the second uses PlantGeom's generic blossom. The leaves
 keep their `feulit2` drawing.
 
 ```julia
 using AMAPSim, PlantGeom
 path = joinpath(pkgdir(AMAPSim), "test", "fixtures", "native_originals", "mod_Rauh.fpa")
-tree = generate_plant(path; stage=2, seed=1, outputs=:none)
+profile = joinpath(pkgdir(AMAPSim), "examples", "organs", "rauh.toml")
+tree = generate_plant(path; stage=2, seed=1, product_symbols=profile)
 build_geometry!(tree)
 write_plant("rauh.opf", tree)
-build_geometry!(tree; organ_prototypes=Dict(:Flower => organ_prototype(:blossom)))
+build_geometry!(tree; organ_prototypes=Dict(:Inflorescence => organ_prototype(:blossom)))
 write_plant("rauh-blossom.opf", tree)
 ```
 
-The historical product still appears as an `:Internode` in the graph.
-Changing its drawing leaves the branching rules and physiological role
-intact. For a new species, [identify the leaf-producing rules](53-coffee-growth-and-geometry.md)
+Both files keep the same [`:Inflorescence` nodes](@ref inspecting-products).
+If you omit the profile, the raw FPA keeps the historical `:Internode`
+symbol and you can target the floral drawing with `:Flower` instead.
+For a new species, [identify the leaf-producing rules](53-coffee-growth-and-geometry.md)
 and [measure the organs](shape.md). The **Reference mesh library** section
 of `docs/README.md` explains how to compare drawings with the C++ reader.

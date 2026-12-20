@@ -133,28 +133,36 @@ origins. The rank origin must be declared with the value.
 
 ### Sylleptic primary branches
 
-A primary plagiotropic branch is normally sylleptic. It starts when its
-supporting trunk metamer is formed rather than waiting for a later dormancy
-release. For the branch inserted at trunk metamer `i`, the clean developmental
-rule is
+A primary plagiotropic branch usually develops without a rest after
+initiation (**syllepsis**). In the coffee model, trunk metamer `i` and
+the primary axis it bears appear in the same event. The new axis still
+needs time to produce its first metamer.
 
 ```math
 t_{birth,i}=t_{emission\ of\ trunk\ metamer\ i}.
 ```
 
-If all primary branches share one metamer-emission interval
-`\Delta t_{B1}`, their number of completed growth units at observation time
-`T` is
+In this example every active primary axis produces one metamer per
+interval `Δt_B1`, with no missed tests or pauses. At time `T` on or
+after its birth, count the **metamers** first.
 
 ```math
-N_{GU,i}(T)=\left\lfloor
+N_{\mathrm{met},i}(T)=\left\lfloor
 \frac{T-t_{birth,i}}{\Delta t_{B1}}
 \right\rfloor .
 ```
 
-Basal branches are longer because they were initiated earlier and have emitted
-more growth units. They should not receive longer growth units, longer
-internodes, or a special basal growth rate. The near-linear relationship
+Each complete model **growth unit** contains three metamers.
+
+```math
+N_{\mathrm{GU,complete},i}(T)=
+\left\lfloor\frac{N_{\mathrm{met},i}(T)}{3}\right\rfloor .
+```
+
+In the [Rank panel](read-coffee.md), the branch at rank 8 has 17 metamers.
+Five units are complete and two metamers belong to the sixth. Basal
+branches have had more time to grow, even with the same internode length
+and emission rhythm as branches near the tip. The near-linear relationship
 between primary-branch metamers and trunk metamers formed above the insertion
 point is the expected signature of this synchronization. In four planting
 designs, first-production-year slopes ranged from `0.871` to `1.124`; by the
@@ -169,12 +177,12 @@ rank-dependent mechanism.
 
 ### Proleptic secondary and higher-order branches
 
-Higher-order plagiotropic axes cannot begin before their bearer metamer exists,
-and their buds may then remain dormant for an additional duration `D`:
-
-```math
-t_{birth,B2}=t_{emission\ of\ bearer\ metamer}+D.
-```
+In **prolepsis**, the lateral meristem rests before the branch extends.
+Distinguish the appearance of the supporting node, the time the model
+creates a secondary axis and the emergence of its first metamer. In the
+[coffee parameterization](52-coffee-parameterization.md), AMAPSim checks
+potential sites when the primary growth unit ends. A new secondary axis
+can then wait additional intervals before its first growth test.
 
 Snoeck's Arabica study formalized branch length as `N-X-z`, where `N-X` is the
 developmental opportunity already created by topology and `z` is proleptic
@@ -438,7 +446,8 @@ A robust species workflow is:
 
 1. define axis identities, metamers, potential lateral slots, and rank origins;
 2. implement sylleptic and proleptic chronology without geometry;
-3. fit shared emission rhythms and waiting-time laws to longitudinal counts;
+3. recover relative time from insertion ranks and readable markers, then
+   use dated evidence to fit emission rates and waiting times;
 4. fit organ dimensions and taper, keeping cultivar and age effects separate;
 5. add branch curvature and leaf frames while preserving topology;
 6. fit retention, apex mortality, fruit load, and environmental responses;
@@ -489,18 +498,18 @@ The quantitative geometry audit is less favourable:
 
 | Quantity | Current seed 2026 | Rubi irrigated S3 | Assessment |
 |---|---:|---:|---|
-| height | `0.96 m` | `0.75 ± 0.023 m` | about `28%` above the S3 mean; calendar-age calibration remains unresolved |
-| trunk basal diameter | `2.20 cm` after supported-leaf-area allometry | about `2.29 cm`, derived from `4.1 ± 0.35 cm²` basal area | close; realized basal area is `3.81 cm²` |
+| height | `0.965 m` | `0.75 ± 0.023 m` | about `29%` above the S3 mean. The calendar age is still uncertain. |
+| trunk basal diameter | `2.30 cm` after supported-leaf-area allometry | about `2.29 cm`, derived from `4.1 ± 0.35 cm²` basal area | realized basal area is `4.15 cm²` |
 | summed primary length | about `8.42 m` (`255 × 3.3 cm`) | `7.60 ± 0.38 m` | somewhat high in the canonical seed |
 | summed secondary length | about `0.70 m` (`32 × 2.2 cm`) | `1.37 ± 0.29 m` | low in this realization; acceptance uses the fixed ensemble |
-| leaf area | about `1.40 m²` | `1.56 ± 0.10 m²` | close in aggregate |
+| leaf area | about `1.59 m²` | `1.56 ± 0.10 m²` | close in aggregate |
 
 The model can therefore have the right amount of branch and leaf material but
 the wrong silhouette. In the revised render:
 
 - at comparison horizon 5, PA2 insertion has a `51.44°` median for seed
   2026, against `50.00°` in the shipped Rubi specimen, and PA3 insertion is
-  `60.07°` against `60.00°`;
+  `60.01°` against `60.00°`;
 - at the same horizon, the direction rises after insertion by `7.15°` in
   median on PA2 and `1.77°` on PA3, compared with specimen medians of `6.61°`
   and `1.08°`;
@@ -512,7 +521,7 @@ the wrong silhouette. In the revised render:
   thicker than the `0.50 cm` tip of the shipped PlantGeom specimen;
 - the young S3 plant remains fully foliated, while sampled lifespan removes
   leaves from old zones during continued growth;
-- leaf pitch gives a median elevation of `-11.91°` at horizon 5, compared
+- leaf pitch gives a median elevation of `-11.97°` at horizon 5, compared
   with `-10.67°` in the specimen, but is not yet conditioned on axis order,
   stratum, age, or light;
 - torsion, collision response, asymmetric light response, and mechanical load
@@ -531,22 +540,20 @@ growth-unit size plus chronological accumulation is the right minimal rule.
 
 The remaining differences explain the visual mismatch. AMAPSim has 52
 secondary axes and 380 secondary metamers versus 91 and 631; it therefore
-lacks inner crown fill. Conversely it has 2,599 developed leaf organs versus
-2,179, but their median dimensions are only `11.24 × 4.74 cm` versus
-`15.35 × 8.82 cm`. Total leaf area is consequently much closer (`7.97` versus
-`7.80 m²`) than either leaf count or individual size. The existing `4.0 cm`
-PA1 internode target gives a simulated height of `160.0 cm`, versus `160.5 cm`
-in the reference, without changing primary-axis lengths. Its X/Y crown widths
-are `168.6/199.0 cm`, close to
-the reference `168.7/208.2 cm`, although this bounding-box agreement does not
-prove that the internal crown volume and gap distribution are realistic.
+lacks inner crown fill. It has 2,598 active leaves versus 2,179, with median
+dimensions of `11.45 × 4.80 cm` versus `15.35 × 8.82 cm`. Despite the smaller
+leaves, total leaf area reaches `8.53 m²`, about `9.4%` above the specimen's
+`7.80 m²`. With `4.0 cm` PA1 internodes, the complete plant reaches
+`160.56 cm` versus `160.47 cm` in the reference. Its X/Y crown widths are
+`174.18/202.54 cm` versus `168.67/208.21 cm`. Similar outer dimensions can
+hide large differences in the distribution of gaps within the crown.
 
-Radial growth is no longer missing. At horizon `5`, AMAPSim's basal trunk
-diameter is `4.26 cm`, only `1.9%` above the PlantGeom value of `4.18 cm`.
-Median basal diameters are `0.83 cm` versus `0.67 cm` on primary axes and
-`0.52 cm` versus `0.39 cm` on secondary axes. The remaining radial mismatch is
-therefore chiefly the overly large `0.90 cm` trunk tip and somewhat thick
-primary branches, not the absence of cambial growth.
+At horizon 5 the simulated trunk measures `4.39 cm` at its base, about
+`5.0%` above the PlantGeom value of `4.18 cm`. The largest relative
+difference occurs near the tip (`0.91 cm` versus `0.50 cm`). Primary and
+secondary branches are also too thick at their bases. Their median diameters
+reach `0.85 cm` and `0.55 cm`, respectively, compared with `0.67 cm` and
+`0.39 cm` in the specimen.
 
 Horizon `8` is now a continuation test rather than a visual target. The same
 seed reaches 64 trunk metamers, 91 primaries, 200 developed secondaries, and 5,207 woody
@@ -618,12 +625,12 @@ The first revision deliberately adds seven reusable mechanisms:
 
 The next evidence-driven priorities are:
 
-1. **Calibrate distal diameter and resolve the S3 age mapping.** Retain the
-   current PA1 internode law at comparison horizon 5: its `160.0 cm` height
-   is within `0.3%` of the specimen. Calibrate primary-growth tip diameter
-   while retaining the supported-load allometry. The horizon-3 height is
-   `28%` above the S3 mean; resolve its calendar-age correspondence before
-   inferring that the PA1 length law needs changing across stages.
+1. **Calibrate distal diameter and resolve the S3 age mapping.** The
+   horizon-5 plant reaches `160.56 cm`, within `0.1%` of the specimen.
+   Keep the PA1 internode law and the supported-load allometry while
+   calibrating the primary-growth tip diameter. The horizon-3 plant is
+   about `29%` taller than the S3 mean. Resolve its calendar age before
+   adjusting the PA1 length law across stages.
 2. **Calibrate leaf size and survival jointly.** The comparison needs fewer
    but substantially broader and longer leaves. Preserve opposite pairs, then
    condition size, lifespan, inclination, and petiole torsion on PA, organ age,
@@ -643,20 +650,24 @@ operate on the corrected vegetative architecture.
 
 ## Minimum validation dataset for a credible coffee reconstruction
 
-For each plant and observation date, record at least:
+Start with a [retrospective reading](read-coffee.md) of intact axes. A single
+visit may reveal the order of growth units and branch relays. Record which
+events were observed directly, inferred from marks or left unresolved.
+For each plant, collect the variables relevant to the prediction.
 
 - trunk height, basal diameter, and diameter along height;
 - trunk metamer count and the rank origin used;
 - potential and realized primary slots at each trunk metamer;
-- birth date, metamer count, total length, apical state, insertion angle, and
-  curvature of each primary axis;
+- attachment rank, best available age estimate, metamer count, total length,
+  apical state, insertion angle and curvature of each primary axis,
 - the same variables for higher-order axes, plus dormancy or first-observation
   interval;
 - leaf presence, length, width, area, inclination, azimuth, and bearer rank;
 - flowers and berries per node where reproductive architecture is modelled;
 - cultivar, plant age, phenological stage, spacing, pruning history, water
   treatment, fruit load, and crown stratum; and
-- repeated observations or destructive snapshots across several stages.
+- dated markers, repeated observations or independent destructive samples
+  across stages when validating rates or change over calendar time.
 
 Validation should then proceed at four scales:
 

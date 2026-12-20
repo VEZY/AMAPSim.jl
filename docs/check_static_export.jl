@@ -619,8 +619,8 @@ function check_documentation_asset_ledger(docs_root=@__DIR__)
         "Documentation asset roots must be exactly src/assets and src/coffee-assets",
     )
     rows = get(ledger, "assets", nothing)
-    rows isa Vector && length(rows) == 73 || error(
-        "Documentation asset ledger must contain exactly 73 assets",
+    rows isa Vector && length(rows) == 91 || error(
+        "Documentation asset ledger must contain exactly 91 assets",
     )
 
     resolved_roots = Dict{String,String}()
@@ -672,7 +672,13 @@ function check_documentation_asset_ledger(docs_root=@__DIR__)
         occursin(expected_hash, release_source) || error(
             "Release checklist does not record current documentation asset hash $expected_hash",
         )
-        expected_license = get(row, "provenance_kind", "") == "organ_meshes" ? "CC-BY-4.0" : "MIT"
+        expected_license = if normalized == "src/assets/historical/growth.wasm"
+            "GPL-3.0-or-later"
+        elseif get(row, "provenance_kind", "") == "organ_meshes"
+            "CC-BY-4.0"
+        else
+            "MIT"
+        end
         get(row, "license", nothing) == expected_license || error(
             "$context.license must record $expected_license",
         )
@@ -820,8 +826,9 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
         occursin(string(field.legacy_name), catalogue) || error("Missing $(field.name)")
     end
     lab = read(joinpath(build_dir, "branching-lab.html"), String)
-    for field in ("id=\"branching-lab\"", "assets/branching/lab.js", "assets/branching/lab.css",
+    for field in ("id=\"tree-max\"", "assets/motion/timeline.js", "id=\"branching-lab\"", "assets/branching/lab.js", "assets/branching/lab.css",
                   "assets/motion/surface.js", "id=\"tree-wind\"", "value=\"E\"", "data-view=\"plant\"",
+                  "value=\"G\"", "tree-bud-note", "read-coffee.html?step=timing#reading-lab",
                   "data-view=\"skeleton\"", "data-view=\"wood\"")
         occursin(field, lab) || error("Missing branching lab element: $field")
     end
@@ -831,8 +838,44 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
             error("Altered branching lab asset: $asset")
     end
 
+    for (page, species) in (("cherry","merisier"),("rauh","rauh"))
+        content = read(joinpath(build_dir, page*".html"), String)
+        for field in ("data-species=\"$species\"", "id=\"tree-seed\"", "id=\"tree-max\"", "assets/motion/timeline.js", "id=\"growth-$species\"",
+                      "assets/branching/lab.js", "assets/motion/surface.js")
+            occursin(field,content) || error("Missing $species element: $field")
+        end
+        for id in ("tree-branching", "tree-insertion", "tree-branches")
+            occursin("id=\"$id\"",content) == (species == "rauh") ||
+                error("Unexpected $id control state on $page")
+        end
+    end
+    for name in ("growth.wasm", "model.mjs", "merisier.json", "rauh.json",
+                 "feumeri2.json", "feulit2.json", "fleu101.json")
+        asset = joinpath("assets", "historical", name)
+        read(joinpath(build_dir,asset)) == read(joinpath(@__DIR__, "src",asset)) ||
+            error("Altered historical plant asset: $asset")
+    end
+    reading = read(joinpath(build_dir, "read-coffee.html"), String)
+    for field in ("reading-lab", "read-stage", "read-file", "lesson.mjs", "reading.css",
+                  "trace-sheet.csv", "calibrate.html", "52-coffee-parameterization.html",
+                  "branching-lab.html?example=bud#branching-lab","syllepsis","prolepsis")
+        occursin(field, reading) || error("Missing coffee lesson element: $field")
+    end
+    for name in ("apex.mjs", "reading.mjs", "lesson.mjs", "coffee-skeletons.mjs",
+                 "reading.css", "trace-sheet.csv")
+        asset = joinpath("assets", "branching", name)
+        read(joinpath(build_dir, asset)) == read(joinpath(@__DIR__, "src", asset)) ||
+            error("Altered coffee lesson asset: $asset")
+    end
+    tutorial = read(joinpath(build_dir,"calibrate.html"),String)
+    for field in ("calibration.mjs", "calibration.csv", "tree-fitted.fpa", "calibration-lab",
+                  "branching-lab.html?example=fit#branching-lab")
+        occursin(field,tutorial) || error("Missing calibration exercise element: $field")
+    end
+
     gallery = read(joinpath(build_dir, "gallery.html"), String)
-    for field in ("plant-motion", "stem-bend", "leaf-bend", "wind-toggle",
+    for field in ("motion-stage", "motion-grow", "motion-max", "assets/motion/timeline.js",
+                  "plant-motion", "stem-bend", "leaf-bend", "wind-toggle",
                   "assets/motion/surface.js", "assets/motion/viewer.js")
         occursin(field, gallery) || error("Missing 3D gallery control or script: $field")
     end

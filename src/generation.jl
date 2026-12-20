@@ -161,7 +161,7 @@ function _generation_stage(stage)
 end
 
 """
-    generate_plant(parameters; stage, seed=1, rng_factory=nothing, position=(0, 0, 0), kwargs...)
+    generate_plant(parameters; stage, seed=1, product_symbols=nothing, kwargs...)
     generate_plant(parameter_path; kwargs...)
 
 Generate one AMAPSim plant at a requested legacy developmental horizon. The
@@ -176,11 +176,14 @@ and `performance` retain their PlantSimEngine meanings. Pass `constants` to
 override the PlantSimEngine run constants.
 The optional `rng_factory(seed)` is forwarded to [`build_model`](@ref) before
 botanical initialization; omitting it preserves the standard `Xoshiro` stream.
+The optional `product_symbols` declarations use the same format as
+[`read_parameters`](@ref) and apply only to the generated plant.
 """
 function generate_plant(
     parameters::AMAPSimParameters;
     stage,
     seed = 1,
+    product_symbols = nothing,
     rng_factory = nothing,
     position = (0.0, 0.0, 0.0),
     plant_index::Integer = 1,
@@ -192,6 +195,7 @@ function generate_plant(
     constants = nothing,
 ) where {T<:Real}
     requested_stage = _generation_stage(stage)
+    parameters = _with_product_symbols(parameters, product_symbols)
     normalized_seed = _validate_seed(seed, "random seed")
     topology = build_initial_topology(parameters; plant_index, stage = 0, position)
     model = build_model(

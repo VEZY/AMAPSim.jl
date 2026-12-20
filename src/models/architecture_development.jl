@@ -1628,7 +1628,7 @@ function _plan_immediate_branches!(
                 parameters,
                 T,
                 resolved.initialization,
-                lateral.organ_symbol,
+                _product_at_birth(lateral, resolved.initialization.physiological_age),
                 Base.Checked.checked_add(state.immediate_branching_order, 1),
             )
             push!(plans, (;
@@ -2942,7 +2942,10 @@ function _update_lateral_insertion_angles!(bearer_axis, parameters)
             )
             1 <= lateral_index <= length(parameters.lateral_productions) ||
                 throw(BoundsError(parameters.lateral_productions, lateral_index))
-            parameters.lateral_productions[lateral_index].organ_symbol
+            _product_at_birth(
+                parameters.lateral_productions[lateral_index],
+                _axis_initial_physiological_age(child_axis),
+            )
         end
         first_product = _first_axis_product(child_axis, product_symbol)
         if first_product !== nothing
@@ -4092,7 +4095,7 @@ function _plan_delayed_branches!(
                         parameters,
                         T,
                         resolved.initialization,
-                        lateral.organ_symbol,
+                        _product_at_birth(lateral, resolved.initialization.physiological_age),
                     ),
                 ))
                 return nothing
@@ -4364,7 +4367,7 @@ function _plan_cycle_delayed_branches!(
                         parameters,
                         T,
                         resolved.initialization,
-                        lateral.organ_symbol,
+                        _product_at_birth(lateral, resolved.initialization.physiological_age),
                         Base.Checked.checked_add(
                             state.immediate_branching_order,
                             1,
@@ -4678,7 +4681,7 @@ function _plan_traumatic_branches!(
                         parameters,
                         T,
                         resolved.initialization,
-                        lateral.organ_symbol,
+                        _product_at_birth(lateral, resolved.initialization.physiological_age),
                     ),
                 ))
                 return nothing
@@ -5946,7 +5949,10 @@ function _organ_applications(::Type{T}, sets) where {T}
     for parameters in sets
         isnothing(parameters) && continue
         push!(scales, AMAPSIM_MTG_SYMBOLS.internode)
-        append!(scales, (lp.organ_symbol for lp in parameters.lateral_productions))
+        for lp in parameters.lateral_productions
+            push!(scales, lp.organ_symbol)
+            append!(scales, last(rule) for rule in lp.by_initial_age)
+        end
     end
     isempty(scales) && return ()
     return (PlantSimEngine.ModelSpec(_OrganBirth{T}();
@@ -5958,7 +5964,8 @@ function _organ_initial_status(attributes, ::Type{T}, product, parameters) where
     # product retain the MTG data and let the botanical planner validate the
     # bearer. PSE has no prepared inputs for that symbol.
     if product !== AMAPSIM_MTG_SYMBOLS.internode &&
-       !any(lp -> lp.organ_symbol === product, parameters.lateral_productions)
+       !any(lp -> lp.organ_symbol === product || any(r -> last(r) === product, lp.by_initial_age),
+            parameters.lateral_productions)
         return NamedTuple()
     end
     data = Dict{Symbol,Any}()

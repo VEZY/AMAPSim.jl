@@ -1711,6 +1711,31 @@ class StructureComparisonTests(unittest.TestCase):
         )
         self.assertFalse(x_minimum["equal"])
 
+    def test_geometry_uses_visible_elements_even_with_typed_native_organs(self):
+        legacy, manifest = self.projected_export_inputs()
+        plant = manifest["plants"][0]
+        geometry = self.julia_manifest(internodes=11, geometry=True)["plants"][0]["geometry"]
+        plant["geometry"] = geometry
+        geometry["legacy_mtg"] = json.loads(json.dumps(legacy["structure"]["geometry"]))
+
+        def compare():
+            return compare_structures.compare_structures(
+                legacy, manifest, geometry_absolute_tolerance=0.0,
+            )
+
+        result = compare()
+        self.assertTrue(result["all_equal"])
+        self.assertEqual(result["julia"]["geometry_basis"], "geometry.legacy_mtg")
+        geometry["legacy_mtg"]["ranges"]["XX"]["maximum"] += 0.1
+        self.assertFalse(compare()["all_equal"])
+        geometry["legacy_mtg"]["complete_internode_rows"] -= 1
+        with self.assertRaisesRegex(compare_structures.ComparisonError, "row total"):
+            compare()
+        for invalid in (None, {}, {"complete_internode_rows": True}):
+            geometry["legacy_mtg"] = invalid
+            with self.assertRaisesRegex(compare_structures.ComparisonError, "legacy_mtg"):
+                compare()
+
     def test_geometry_comparison_requires_opt_in_manifest_data(self):
         with self.assertRaisesRegex(
             compare_structures.ComparisonError,

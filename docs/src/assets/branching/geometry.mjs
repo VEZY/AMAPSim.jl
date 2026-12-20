@@ -8,8 +8,8 @@ const up = [0, 0, 1];
 const shoot = r => unit(r.tip.map((v, i) => v - r.base[i]));
 const tilt = (r, angle) => plus(times(shoot(r), Math.cos(angle)), times(r.radial, Math.sin(angle)));
 
-export function unpack(shapes) {
-  for (const name of ["stem", "broadleaf", "lobed", "bud", "berry", "blossom"]) {
+export function unpack(shapes, names = ["stem", "broadleaf", "lobed", "bud", "berry", "blossom"]) {
+  for (const name of names) {
     const mesh = shapes[name];
     if (!mesh.points.length || mesh.points.length % 3 || !mesh.faces.length || mesh.faces.length % 3 ||
         !mesh.points.every(Number.isFinite) ||
@@ -63,8 +63,14 @@ export function surfaces(plant, shapes, {shape, length, angle}) {
   }
 
   // Group wood first. The three views share one frame and one set of buffers.
-  const parts = stems.concat(crown);
   const height = Math.max(2, ...plant.rows.map(r => Math.hypot(...r.tip)));
+  return buffers(stems, crown, height, .14);
+}
+
+// Historical drawings already encode their relief. Only the teaching
+// blades above add a transverse fold.
+export function buffers(stems, crown, height, fold = 0) {
+  const parts = stems.concat(crown);
   const vertices = new Float32Array(parts.reduce((n, p) => n + p.mesh.points.length*4, 0));
   const indices = new Uint32Array(parts.reduce((n, p) => n + p.mesh.faces.length, 0));
   let offset = 0, index = 0, wood = 0;
@@ -75,7 +81,7 @@ export function surfaces(plant, shapes, {shape, length, angle}) {
     for (let j = 0; j < points.length; j += 3) {
       const x = points[j], y = points[j+1], z = points[j+2];
       const width = p.bottom + x*(p.top-p.bottom);
-      const relief = p.leaf ? .14*Math.abs(y) : 0;
+      const relief = p.leaf ? fold*Math.abs(y) : 0;
       for (let k=0; k<3; ++k) {
         const pos = p.base[k] + x*p.along[k] + width*(y*p.across[k] + (z+relief)*p.normal[k]);
         vertices[offset+k] = pos/height;

@@ -4,21 +4,22 @@ CurrentModule = AMAPSim
 
 # From a real plant to an AMAPSim model
 
-This tutorial follows one question from observation to simulation: **what do
-we need to know about a plant before we can describe its architecture, and how
-do we turn that description into an AMAPSim model?** The worked species is
-*Coffea arabica*, but the method is intended to be reused for another plant.
+What do we need to know about a plant before we can simulate it? Follow
+one *Coffea arabica* tree from a field sketch to a set of AMAPSim rules.
+You can use the same questions on your own species.
 
 ![Observation to AMAPSim geometry workflow](coffee-assets/coffee-observation-to-geometry.svg)
 
-The tutorial has two parts. Do not start by tuning a parameter file: first
-write down the botanical identities, events, measurements, and evidence that
-the model must preserve. The implementation then becomes a traceable mapping
-from those observations to AMAPSim rules.
-
 ## Part 1 — Observe and specify the plant
 
-Start with the [coffee architecture review](50-coffee-architecture-review.md).
+Try [five interactive observations](read-coffee.md). On the illustrated
+twig, decide whether the same tip continues (**monopodial growth**) or
+successive side shoots take over (**sympodial growth**). Then switch to
+coffee. Count the trunk nodes above a primary branch. What can this count
+tell you about its age if the branch began developing as soon as its
+supporting node appeared (**sylleptic branching**)?
+
+Continue with the [coffee architecture review](50-coffee-architecture-review.md).
 It explains how to:
 
 1. identify persistent axis categories rather than classifying axes only by

@@ -33,6 +33,59 @@ containers: an imported canonical phytomere may skip levels that have no
 botanical meaning for that species while retaining its stable symbol and
 scale.
 
+## [Inspect the products in a simulated tree](@id inspecting-products)
+
+Run the [Rauh profile](@ref product-symbols) and count the actual MTG nodes.
+The initial scaffold carries an internode symbol for initialization. We
+exclude it by counting products attached to a phytomere.
+
+```@example rauh-nodes
+using AMAPSim
+using MultiScaleTreeGraph: symbol, traverse
+root = pkgdir(AMAPSim)
+file = joinpath(root, "test", "fixtures", "native_originals", "mod_Rauh.fpa")
+profile = joinpath(root, "examples", "organs", "rauh.toml")
+tree = generate_plant(file; product_symbols=profile, stage=2, seed=1)
+nodes = traverse(tree.topology.plant, identity)
+products = [n for n in nodes if symbol(n) in (:Internode, :Leaf, :Inflorescence)
+            && symbol(parent(n)) === :Phytomer]
+counts = [(s, count(n -> symbol(n) === s, products)) for s in (:Internode, :Leaf, :Inflorescence)]
+@assert last.(counts) == [136, 54, 5] # hide
+counts
+```
+
+Pick one of the five inflorescences. The node already exists when we ask
+PlantGeom to place its drawing.
+
+```@example rauh-nodes
+organ = first(n for n in products if symbol(n) === :Inflorescence)
+build_geometry!(tree)
+(symbol(organ), organ[:OrganKind], organ[:GeometryPrototype])
+```
+
+Here `:Inflorescence` is the MTG symbol used by PlantSimEngine.
+`:inflorescence` describes the geometry owner and `:fleu101` selects
+the drawing. In the historical MTG view the 136 stem elements and five
+inflorescences contribute **141 elements**. The C++ writer skips the
+54 leaves because their axes have `Nature = 2`. All 195 products are
+present in the Julia tree.
+
+```@example rauh-nodes
+(length(geometry_table(tree)), only(summary_table(tree)).legacy_mtg_element_count)
+```
+
+The event history answers a different question. Here 66 leaves have
+appeared since the start of the run and 54 are still on the plant.
+
+```@example rauh-nodes
+born = count(e -> e.organ_symbol === :Leaf, event_table(tree))
+remaining = count(n -> symbol(n) === :Leaf, nodes)
+(; born, remaining)
+```
+
+See [plant input and output](@ref plant-input-output) for the historical
+counts and the native MTG and OPF files.
+
 ## Initial graph
 
 [`build_initial_topology`](@ref) creates the smallest complete teaching seed,

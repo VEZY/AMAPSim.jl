@@ -12,7 +12,7 @@ adapt_collector!()
 function build(directory)
     mkpath(directory)
     entries = [
-        (FieldTree.grow, (Int32, Int32, Int32, Float64, Float64, Float64, Float64), "grow"),
+        (FieldTree.grow, (Int32, Int32, Int32, Float64, Float64, Float64, Float64, Int32), "grow"),
         (FieldTree.read_value, (Vector{Float64}, Int32), "read_value"),
     ]
     wasm = WasmTarget.compile_module(entries)

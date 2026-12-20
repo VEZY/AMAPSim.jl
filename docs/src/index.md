@@ -1,22 +1,26 @@
 # What can you learn from a virtual plant?
 
-A coffee tree has fewer leaves near its base. Did fewer branches form there,
-did they grow more slowly, or did older leaves fall? AMAPSim lets you change
-one rule at a time and inspect the history of the individual organs.
+Why is the base of this coffee tree so open? At stage 3 the first six
+nodes still carry two leaves each. The first pair of branches starts at
+node 7. AMAPSim lets you trace the history of the individual organs.
+
 The coffee tree above grew from seed number `2026` in the
 [worked coffee example](coffee.md). Move the slider to compare stages
 at a fixed scale. A stage is a virtual growth coordinate.
 
 ## Follow one branch
 
-A bud can extend its axis, pause or stop. Other buds can start lateral
-axes. The graph records the attachment of each shoot to its parent.
+Find the bud at the tip of a shoot (the **apical bud**). It can extend
+the shoot, pause or stop. Look where a leaf joins the stem. A bud tucked
+into that angle (an **axillary bud**) can give rise to a side branch.
+The [plant graph](origins.md) records where each branch joins its parent.
 Geometry gives the shoot a direction and the organs their dimensions.
 PlantSimEngine can then connect processes such as growth and
 [light interception](58-yearly-light-coupling.md).
 
 **New to AMAPSim?** [Grow a branching plant in your browser](branching-lab.md)
-or [grow a merisier and edit a first axis in Julia](first-plant.md).
+or [grow a merisier in Julia](first-plant.md). Then [read the history of a coffee tree](read-coffee.md),
+[fit a small plant from measurements](calibrate.md) and check it on a new individual.
 If you already use Julia, the [native API quickstart](12-native-quickstart.md)
 shows how to combine different plant templates in one scene.
 

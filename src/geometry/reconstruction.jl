@@ -373,12 +373,13 @@ function _geometry_owner_contract(geometry_owner, organ_prototypes, prototypes, 
     end
     owner_symbol = symbol(geometry_owner)
     organ_kind = _PRODUCT_KINDS[owner_symbol]
+    drawing_role = _drawing_role(owner_symbol)
     drawing = _product_drawing(parameters, unit)
     geometry_symbol = owner_symbol
     # A legacy Internode can carry any drawing. Explicit botanical roles
     # take priority when the FPA drawing describes a different organ.
-    if drawing !== nothing && (owner_symbol === :Internode || organ_kind === drawing.kind)
-        role = _SHAPE_KEYS[drawing.kind]
+    if drawing !== nothing && (owner_symbol === :Internode || drawing_role === _SHAPE_KEYS[drawing.kind])
+        role = owner_symbol === :Internode ? _SHAPE_KEYS[drawing.kind] : owner_symbol
         if organ_prototypes !== nothing && haskey(organ_prototypes, role)
             geometry_symbol = role
         else
@@ -388,8 +389,7 @@ function _geometry_owner_contract(geometry_owner, organ_prototypes, prototypes, 
             end
         end
     elseif !haskey(prototypes, owner_symbol)
-        shape = owner_symbol === :Leaf ? :broadleaf : owner_symbol === :Flower ? :blossom : :berry
-        prototypes[owner_symbol] = PlantGeom.organ_prototype(shape)
+        prototypes[owner_symbol] = PlantGeom.organ_prototype(_DEFAULT_SHAPES[drawing_role])
     end
     return (; organ_kind, geometry_symbol)
 end
@@ -409,7 +409,7 @@ function _geometry_prototypes(
             "organ prototype keys must be symbols",
         ))
         organ_symbol in (_DRAWABLE_PRODUCTS..., :Bud) || throw(ArgumentError(
-            "unsupported prototype $organ_symbol. Use :Internode, :Leaf, :Flower, :Fruit or :Bud",
+            "unsupported prototype $organ_symbol. Use :Internode, :Leaf, :Flower, :Inflorescence, :Fruit or :Bud",
         ))
         prototype isa PlantGeom.AbstractMeshPrototype || throw(ArgumentError(
             "prototype for $organ_symbol must be a PlantGeom.AbstractMeshPrototype",
@@ -2540,8 +2540,8 @@ end
                     rng=Xoshiro(0), policy=StandardSampling(), parameters=nothing,
                     light_direction=nothing, organ_prototypes=nothing)
 
-Build PlantGeom geometry for the active internodes, leaves, flowers and fruits
-below `plant`. The simulation's multiscale botanical hierarchy is left
+Build PlantGeom geometry for the active internodes, leaves, flowers,
+inflorescences and fruits below `plant`. The botanical hierarchy is left
 unchanged. AMAPSim creates a temporary organ-only MTG view, delegates placement
 and mesh construction to PlantGeom, then copies each resulting geometry object
 to its botanical owner. A native `Leaf` owns its dimensions, lifecycle state,
@@ -2553,13 +2553,14 @@ and truncated-node attributes but are excluded because the legacy AMAPSim seed
 contains no developed internode geometry.
 
 PlantGeom supplies a tube for wood, a broadleaf for a Leaf, a blossom for a
-Flower and a berry for a Fruit. Recognized Rauh, cherry, beech, coconut and
-pine files select the original drawing for each growth unit. Their botanical
-owners and PlantSimEngine scales stay unchanged.
+Flower and a berry for a Fruit. An Inflorescence uses a single schematic
+blossom by default. Recognized Rauh, cherry, beech, coconut and pine files
+select the original drawing for each growth unit. Their botanical owners
+and PlantSimEngine scales stay unchanged.
 
 Pass `organ_prototypes` to replace individual shapes by role (`:Internode`,
-`:Leaf`, `:Flower`, `:Fruit`, or a drawing of a `:Bud`). For example, use
-`Dict(:Leaf => PlantGeom.organ_prototype(:broadleaf; bend=15))` to give
+`:Leaf`, `:Flower`, `:Inflorescence`, `:Fruit`, or a drawing of a `:Bud`).
+For example, use `Dict(:Leaf => PlantGeom.organ_prototype(:broadleaf; bend=15))` to give
 each leaf a blade that bends 15 degrees along its midrib. The other
 organs keep their defaults. Developmental buds remain structural nodes.
 

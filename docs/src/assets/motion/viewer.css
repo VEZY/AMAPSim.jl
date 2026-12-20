@@ -9,7 +9,7 @@
   font: 500 14px/1.45 system-ui, sans-serif;
   container-type: inline-size;
 }
-#plant-motion [hidden] { display: none; }
+#plant-motion [hidden] { display: none !important; }
 #plant-motion .motion-head, #plant-motion .motion-controls {
   display: flex;
   align-items: center;
@@ -17,6 +17,19 @@
   gap: 12px;
 }
 #plant-motion .motion-head { justify-content: space-between; }
+#plant-motion .motion-growth {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 6px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#plant-motion .motion-growth input { flex: 1; min-width: 0; height: 32px; margin: 0; }
+#plant-motion .motion-growth output { float: none; font: inherit; }
+#plant-motion #motion-grow { background: var(--motion-brand); color: white; min-width: 76px; }
+#plant-motion #motion-grow:disabled { opacity: .52; cursor: default; }
+#plant-motion .motion-summary { padding: 8px 0 12px; color: var(--vp-c-brand-1); }
 #plant-motion select, #plant-motion button {
   background: var(--vp-c-bg);
   border: 1px solid var(--hair);
@@ -84,4 +97,11 @@
   #plant-motion .viewport:has(canvas:not([hidden])) { margin-bottom: 50px; }
   #plant-motion .camera { bottom: -36px; }
   #plant-motion .motion-head { gap: 8px; }
+  #plant-motion .motion-growth { gap: 7px; }
+  #plant-motion #motion-grow { min-width: 64px; padding: 0 5px; }
+  #plant-motion #motion-max { padding: 0 4px; }
+}
+@container (max-width: 310px) {
+  #plant-motion .motion-growth { flex-wrap: wrap; justify-content: space-between; }
+  #plant-motion .motion-growth input { order: 1; flex-basis: 100%; }
 }

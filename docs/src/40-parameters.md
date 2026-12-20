@@ -15,7 +15,79 @@ using AMAPSim
 parameters = read_parameters("my_species.fpa")
 ```
 
-The common named paths are:
+## [Name the products of a lateral program](@id product-symbols)
+
+Start with the names in the FPA. In Rauh, three programs describe branches,
+inflorescences and leaves. Reading the file alone keeps the historical
+`:Internode` default for each one.
+
+```@example product-names
+using AMAPSim
+file = joinpath(pkgdir(AMAPSim), "test", "fixtures", "native_originals", "mod_Rauh.fpa")
+raw = read_parameters(file)
+[(p.name, p.organ_symbol) for p in raw.lateral_productions]
+```
+
+Once you know what each program produces, give it a botanical identity.
+The keys are exact, unique production names. A one-based production index
+also works, for example `Dict(3 => :Leaf)` for this file.
+
+```@example product-names
+roles = Dict("feuille" => :Leaf, "inflo" => :Inflorescence)
+typed = read_parameters(file; product_symbols=roles)
+@assert raw.source.sha256 == typed.source.sha256 # hide
+[(p.name, p.organ_symbol) for p in typed.lateral_productions]
+```
+
+You can keep those decisions in a separate TOML file. Here is the full
+profile supplied in `examples/organs/rauh.toml`.
+
+```toml
+[productions.feuille]
+organ_symbol = "Leaf"
+
+[productions.inflo]
+organ_symbol = "Inflorescence"
+```
+
+```@example product-names
+profile = joinpath(pkgdir(AMAPSim), "examples", "organs", "rauh.toml")
+tree = generate_plant(file; stage=2, seed=1, product_symbols=profile)
+only(summary_table(tree)).leaf_count
+```
+
+Pass the same `product_symbols` argument to `import_fpa` when building a
+template. Loading a profile is always explicit. Unknown names and ambiguous
+matches raise an error. The source hash identifies the original FPA and
+the [run manifest](@ref plant-input-output) records the effective declarations.
+The historical `Nature` code describes development. Drawing numbers refer to
+a local library. Neither uniquely identifies an organ.
+
+### When a program has several outcomes
+
+If observations distinguish products by **initial physiological age of the
+child axis**, specify just those ages. This alternative for Rauh labels
+only the `inflo` axes that start at physiological age 78.
+
+```toml
+[productions.inflo.by_initial_age]
+78 = "Inflorescence"
+```
+
+The model resolves this one-based age once at branch initiation. It is
+independent of the simulation horizon. Other ages use the program's
+`organ_symbol`, which defaults to `Internode`. An axis that bears branches
+needs internodes. Leave an uncertain program such as the wild cherry's
+`rameaux_courts_et_fleurs` at its default until you can distinguish the
+outcomes. The example in `examples/organs/merisier.toml` assigns only
+`feuilles`.
+
+Next, [inspect the nodes](@ref inspecting-products) or
+[replace their shapes](meshes.md).
+
+## Find a parameter
+
+The common named paths are
 
 ```julia
 parameters.initialization

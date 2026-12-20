@@ -5,6 +5,8 @@ species parameterization. It complements [Botanical concepts](@ref
 botanical-concepts), which defines the modeled entities, and [Parameters and
 legacy files](@ref parameters), which documents the parser and file contract.
 
+For an executable introduction, [calibrate a plant step by step](calibrate.md).
+
 ## Keep the source file as evidence
 
 Treat the version-2 `.fpa` file as a scientific input. Keep it under version

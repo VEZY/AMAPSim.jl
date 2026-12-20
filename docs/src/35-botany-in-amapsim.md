@@ -150,12 +150,20 @@ This separation supports three distinct kinds of question:
 - **developmental:** Which bud event, physiological-age state, and stochastic
   draw produced the structure?
 
-## Identity is not a biological model
+## Is a leaf a node?
 
-The public development workflow can emit a declared product symbol such as
-`:Internode`, `:Leaf`, or `:Flower` through the same event and lifecycle
-transaction. `organ_symbol` declares botanical identity. During reconstruction,
-`build_geometry!` uses that identity to choose a [default shape](meshes.md).
+Yes, when the program declares `organ_symbol = :Leaf`. A successful growth
+event creates a phytomere and a child node whose MTG symbol is `:Leaf`.
+You can select that node with `symbol(node) === :Leaf` before building any
+geometry. The same rule applies to `:Flower`, `:Inflorescence` and `:Fruit`.
+
+An inflorescence is a flowering shoot or group of flowers. In the
+[Rauh example](rauh.md), **one inflorescence** has **one node**, even
+though a single flower illustrates it. Changing the drawing leaves the
+number of inflorescences unchanged. The original FPA alone does not
+declare these botanical identities. See [how to name the products](@ref product-symbols)
+and [inspect their MTG nodes](@ref inspecting-products).
+
 Lifecycle, physiology, arrangement, multiplicity and growth laws each need
 their own definitions and calibration. Roots, cambial tissues, and cellular meristems also
 remain outside the current aerial architecture. Some legacy plugins addressed

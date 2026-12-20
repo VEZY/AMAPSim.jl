@@ -120,7 +120,7 @@ end
 function compile_lateral(lp)
     zones = map(z -> AMAPSim.LateralProductionZone(z.index,compile_group(z.branching)),lp.zones)
     return AMAPSim.LateralProductionParameters(lp.name,compile_group(lp.global_parameters),
-        lp.branching_models,zones;organ_symbol=lp.organ_symbol)
+        lp.branching_models,zones;organ_symbol=lp.organ_symbol,by_initial_age=lp.by_initial_age)
 end
 function compile_parameters(parameters)
     Science.ensure_supported_initial_dormancy(parameters)

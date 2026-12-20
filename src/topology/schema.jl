@@ -30,6 +30,9 @@ const AMAPSIM_MTG_SYMBOLS = (
     internode=:Internode,
     bud=:Bud,
     leaf=:Leaf,
+    flower=:Flower,
+    inflorescence=:Inflorescence,
+    fruit=:Fruit,
 )
 
 const _AMAPSIM_MTG_SCHEMA_VERSION = "0.3"

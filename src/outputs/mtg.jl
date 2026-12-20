@@ -322,9 +322,8 @@ function _validate_opf_geometry(root::Node)
     listed_ids = join(first(missing_geometry, min(length(missing_geometry), 8)), ", ")
     suffix = length(missing_geometry) > 8 ? ", ..." : ""
     throw(ArgumentError(
-        "OPF output requires reconstructed geometry for every developed native " *
-        "Internode and Leaf; " *
-        "call build_geometry! before write_plant (missing node ids: $listed_ids$suffix)",
+        "OPF output requires reconstructed geometry for every active drawable organ. " *
+        "Call build_geometry! before write_plant (missing node ids: $listed_ids$suffix)",
     ))
 end
 

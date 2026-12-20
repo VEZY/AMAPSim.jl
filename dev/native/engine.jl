@@ -238,7 +238,7 @@ function initialize(parameters,rng::AbstractRNG=Xoshiro(1);compiled=false)
     p=compiled ? parameters : Science.compile_parameters(parameters)
     length(p.lateral_productions)<=3 || throw(ArgumentError("native plant supports up to three LPs"))
     for lp in p.lateral_productions
-        lp.organ_symbol===:Internode || throw(ArgumentError("native plant currently requires Internode LP products"))
+        lp.organ_symbol === :Internode && isempty(lp.by_initial_age) || throw(ArgumentError("native plant currently requires Internode LP products"))
     end
     if isdefined(Science,:ensure_supported_initial_dormancy)
         Science.ensure_supported_initial_dormancy(p)

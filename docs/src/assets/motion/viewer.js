@@ -1,4 +1,4 @@
-// Final stages from docs/plant_motion.jl. Keep a single scene on the GPU.
+// Live Wasm growth and Julia recordings. Keep one scene on the GPU.
 // These bends are display controls, independent of the growth simulation.
 (() => {
   "use strict";
@@ -17,18 +17,23 @@
     stem: [.52,.36,.21], flower: [1,.93,.77], fruit: [.81,.2,.17],
     internode: [.46,.62,.2], bud: [.56,.66,.23]
   };
-  function upload(groups) {
-    let count = 0, size = 0;
-    for (const group of groups) {
-      group.data = new DataView(Uint8Array.from(atob(group.xyz), c => c.charCodeAt(0)).buffer);
-      const n = group.data.byteLength / (6*(group.size+2));
+  // Guides and vertices use the same normalized frame. Stems and PF1
+  // blades only store endpoints and widths. The others carry placed vertices.
+  function decode({groups, scale}, templates) {
+    let count = 0, size = 0, organs = 0;
+    const batches = groups.map(group => {
+      const points = templates[group.kind];
+      const data = new DataView(Uint8Array.from(atob(group.xyz), c => c.charCodeAt(0)).buffer);
+      const n = data.byteLength / (points ? 16 : 6*(group.size+2));
       if (!Number.isInteger(n)) throw Error("Incomplete organ data");
       count += n*group.size;
       size += n*group.faces.length;
-    }
+      organs += n;
+      return {...group, data, points};
+    });
     const vertices = new Float32Array(count*12), indices = new Uint32Array(size);
     let offset = 0, index = 0;
-    for (const {kind, size, faces, data} of groups) {
+    for (const {kind, size, faces, data, points} of batches) {
       let pos = 0;
       function read() {
         const value = data.getInt16(pos, true)/30000;
@@ -37,23 +42,57 @@
       }
       while (pos < data.byteLength) {
         const base = [read(),read(),read()];
-        const blade = base.map(x => read()-x);
-        if (kind !== "leaf") blade.fill(0);
+        const along = base.map(x => read()-x);
+        let side, normal, bottom, top;
+        if (points) {
+          bottom = read();
+          top = read();
+          const [x,y,z] = along;
+          const horizontal = Math.hypot(x,y), length = Math.hypot(x,y,z);
+          side = horizontal ? [y/horizontal,-x/horizontal,0] : [1,0,0];
+          normal = length ? [-z*side[1]/length,z*side[0]/length,-horizontal/length] : [0,1,0];
+        }
         const t = .5+.5*Math.sin(17.31*pos);
         const color = colors[kind] || [.095+.23*t,.42+.18*t,.28-.14*t];
         for (const i of faces) indices[index++] = offset+i;
         for (let i=0; i<size; i++,offset++) {
           const start = 12*offset;
-          for (let k=0; k<3; k++) vertices[start+k] = read();
+          if (points) {
+            const x = points[3*i], width = bottom+x*(top-bottom);
+            for (let k=0; k<3; k++) vertices[start+k] = base[k]+x*along[k]+
+              width*(side[k]*points[3*i+1]+normal[k]*points[3*i+2]);
+          } else {
+            for (let k=0; k<3; k++) vertices[start+k] = read();
+          }
           vertices.set(base, start+3);
-          vertices.set(blade, start+6);
+          if (kind === "leaf") vertices.set(along, start+6);
           vertices.set(color, start+9);
         }
       }
     }
-    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
-    return {vertices, size};
+    return {vertices, indices, height: scale, organs};
+  }
+
+  const growth = root.querySelector(".motion-growth");
+  const stage = root.querySelector("#motion-stage");
+  const summary = root.querySelector(".motion-summary");
+  const timeline = createGrowthTimeline(stage, root.querySelector("#motion-max"),
+    root.querySelector("#motion-grow"), showStage);
+  let profile, finalScene;
+  function showStage(playback = false) {
+    try {
+      if (!playback) finalScene = null;
+      if (playback && !finalScene) finalScene = profile.frame(+stage.max);
+      scene = playback && stage.value === stage.max ? finalScene : profile.frame(+stage.value);
+      gl.bufferData(gl.ARRAY_BUFFER, scene.vertices, gl.DYNAMIC_DRAW);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, scene.indices, gl.DYNAMIC_DRAW);
+      summary.textContent = profile.label + " · " + scene.organs.toLocaleString("en") +
+        (scene.organs === 1 ? " organ" : " organs");
+      fit();
+    } catch (error) {
+      console.warn(error);
+      fallback("3D unavailable at this stage. You can still watch growth.");
+    }
   }
 
   let uniforms, scene, azimuth, elevation, zoom;
@@ -72,14 +111,18 @@
     gl.uniform3f(uniforms.up, -s*se,c*se,ce);
     // Fit only on camera changes. A moving crown must never move the camera.
     let x0=0, x1=0, y0=0, y1=0;
-    const p = scene.vertices;
+    const bounds = finalScene || scene;
+    const p = bounds.vertices;
     for (let i=0; i<p.length; i+=12) {
       const x = c*p[i]+s*p[i+1], y = se*(-s*p[i]+c*p[i+1])+ce*p[i+2];
       x0=Math.min(x,x0); x1=Math.max(x,x1);
       y0=Math.min(y,y0); y1=Math.max(y,y1);
     }
     const scale = 1.76*zoom*Math.min(canvas.width/(x1-x0),canvas.height/(y1-y0));
-    gl.uniform4f(uniforms.frame,(x0+x1)/2,(y0+y1)/2,scale/canvas.width,scale/canvas.height);
+    // Keep the root and scale fixed while the tree grows.
+    const ratio = scene.height / bounds.height;
+    gl.uniform4f(uniforms.frame,(x0+x1)/(2*ratio),(y0+y1)/(2*ratio),
+                 ratio*scale/canvas.width,ratio*scale/canvas.height);
     schedule();
   }
 
@@ -93,7 +136,7 @@
     last=playing ? now : 0;
     gl.uniform4f(uniforms.motion, stem.value*radians,leaf.value*radians,seconds,wind.value/100);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.drawElements(gl.TRIANGLES,scene.size,gl.UNSIGNED_INT,0);
+    gl.drawElements(gl.TRIANGLES,scene.indices.length,gl.UNSIGNED_INT,0);
     if (playing) schedule();
   }
 
@@ -133,7 +176,9 @@
     stem.value=leaf.value=wind.value=seconds=0;
     playing=false;
     controls();
+    timeline.configure(profile.opening, profile.limit);
     resetView();
+    showStage();
   };
   const keys = {ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.12],ArrowDown:[0,-.12],
                 "+":[0,0,1.2],"-":[0,0,1/1.2]};
@@ -166,37 +211,80 @@
   document.addEventListener("visibilitychange",()=>{last=0; schedule();});
 
   function fallback(message) {
-    scene=null;
-    canvas.hidden=camera.hidden=panel.hidden=true;
+    timeline.stop();
+    scene=finalScene=profile=null;
+    canvas.hidden=camera.hidden=panel.hidden=growth.hidden=summary.hidden=true;
     poster.hidden=false;
     status.textContent=message;
   }
+
+  // Script-local data also work when opening the exported site from disk.
+  function recorded(name) {
+    return new Promise((resolve,reject) => {
+      const script=document.createElement("script");
+      script.src="assets/motion/"+name+".js";
+      script.onload=script.onerror=()=>{
+        script.remove();
+        if (!script.plant) return reject(Error("Missing gallery data"));
+        const {opening, templates, frames} = script.plant;
+        for (const key of Object.keys(templates)) templates[key]=templates[key].map(x=>x/10000);
+        const limit = frames.at(-1).stage;
+        resolve({opening, limit, single: frames.length===1,
+          label: frames.length===1 ? "Recorded stage "+opening : "Julia replay",
+          frame: n => decode(frames.find(f=>f.stage===n), templates)});
+      };
+      document.head.append(script);
+    });
+  }
+
+  async function source(name) {
+    if (location.protocol!=="file:" && (name==="merisier" || name==="rauh")) {
+      try {
+        const {loadProfile} = await import("../historical/model.mjs");
+        const {simulate, renderer, limit} = await loadProfile(name);
+        const render = await renderer();
+        return {opening:name==="merisier" ? 6 : 4, limit, label:"Live · Seed 1",
+          frame(n) {
+            const plant = simulate(n, 1);
+            return {...render(plant), organs:plant.segments};
+          }};
+      } catch (error) {
+        console.warn("Live growth unavailable. Using the recorded stage.",error);
+      }
+    }
+    return recorded(name);
+  }
+
   let generation=0;
-  function load() {
+  async function load() {
     const id=++generation, name=select.value;
-    root.querySelector(".motion-head a").href=select.selectedOptions[0].dataset.page;
+    const option=select.selectedOptions[0];
+    const link=root.querySelector(".motion-head a");
+    link.href=option.dataset.page;
+    link.textContent=(name==="merisier" || name==="rauh") ? "Try other seeds" : "Growth notes";
     poster.src="assets/"+name+"-final.webp";
-    poster.alt=select.selectedOptions[0].textContent;
+    poster.alt=option.textContent;
     fallback("Loading 3D plant…");
     if (!uniforms) return fallback("3D requires WebGL 2. You can still watch growth.");
-    const script=document.createElement("script");
-    script.src="assets/motion/"+name+".js";
-    script.onload=script.onerror=()=>{
-      script.remove();
+    try {
+      const next = await source(name);
       if (id!==generation) return;
-      try {
-        scene=upload(script.plant);
-        canvas.hidden=camera.hidden=panel.hidden=false;
-        poster.hidden=true;
-        status.textContent="";
-        controls();
-        resetView();
-      } catch (error) {
-        console.warn(error);
-        fallback("3D unavailable for this plant. You can still watch growth.");
-      }
-    };
-    document.head.append(script);
+      profile=next;
+      canvas.hidden=camera.hidden=panel.hidden=summary.hidden=false;
+      growth.hidden=profile.single;
+      poster.hidden=true;
+      status.textContent="";
+      const requestedStage=Number(new URL(location.href).searchParams.get("stage"));
+      const valid=!profile.single && Number.isInteger(requestedStage) && requestedStage>=1 && requestedStage<=profile.limit;
+      timeline.configure(valid ? requestedStage : profile.opening, profile.limit);
+      controls();
+      resetView();
+      showStage();
+    } catch (error) {
+      if (id!==generation) return;
+      console.warn(error);
+      fallback("3D unavailable for this plant. You can still watch growth.");
+    }
   }
   function initialize() {
     try { uniforms=gl && createPlantRenderer(gl); }
@@ -215,6 +303,7 @@
   select.onchange=()=>{
     const url=new URL(location.href);
     url.searchParams.set("plant",select.value);
+    url.searchParams.delete("stage");
     if (location.protocol!=="file:") history.replaceState(history.state,"",url);
     load();
   };

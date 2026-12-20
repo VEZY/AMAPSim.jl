@@ -38,11 +38,11 @@ relative position, morphology, and function of each category. Complex crowns
 can often be understood from a surprisingly small architectural unit repeated
 through development.
 
-![A plant developing through establishment, differentiated axis categories, and reiteration, with a separate gradient of meristem physiological age.](assets/architecture-ontogeny.svg)
+![Establishment, axis differentiation and reiteration, followed by a comparison of calendar, ontogenetic and physiological age.](assets/architecture-ontogeny.svg)
 
-*Figure 3. From the establishment of an architectural unit to its repetition
-and differentiation. Original vector artwork generated for this manual. The
-colors are categories of differentiation, not elapsed years.*
+*Figure 3. Follow the green axis and its blue and orange branches. In the
+third drawing, a new upright green axis repeats this pattern on a blue
+branch. The colors identify axis categories.*
 
 ## Modules and reiteration
 

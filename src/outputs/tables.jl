@@ -273,7 +273,7 @@ end
 
 Return one deterministic Tables.jl-compatible row per developed geometric
 AMAPSim organ. Each row gives the plant, owning axis, organ owner, bearer,
-botanical kind (`:wood`, `:leaf`, `:flower` or `:fruit`), model length and
+botanical kind (`:wood`, `:leaf`, `:flower`, `:inflorescence` or `:fruit`), model length and
 diameters, reconstructed base, tip, direction and geometric length. Rows are ordered by
 stable MTG node ID and never contain the in-memory geometry object itself.
 Parameter-derived runtime scaffolds are internal initialization nodes and are
@@ -294,6 +294,15 @@ function geometry_table(
     source::Union{AMAPSimTopology,Node};
     require_geometry::Bool=true,
     include_inactive::Bool=false,
+)
+    return _geometry_table(source; require_geometry, include_inactive)
+end
+
+function _geometry_table(
+    source;
+    require_geometry::Bool=true,
+    include_inactive::Bool=false,
+    legacy_element_ranks::Bool=false,
 )
     scope = _snapshot_scope(source)
     scope_nodes = collect(traverse(scope, identity))
@@ -323,7 +332,9 @@ function geometry_table(
         attributes = MultiScaleTreeGraph.node_attributes(node)
         organ_id = node_id(node)
         organ_symbol = symbol(node)
-        axis_internode_index = organ_symbol === :Internode ? _internode_axis_index_value(node) : nothing
+        # Only the historical axis comparison indexes non-wood products as E.
+        indexed = organ_symbol === :Internode || (legacy_element_ranks && _legacy_mtg_element(node))
+        axis_internode_index = indexed ? _internode_axis_index_value(node) : nothing
         bearer_axis_internode_index = _geometry_axis_bearer_internode_index(axis)
         model_length = _geometry_measure(attributes, :Length, organ_id)
         top_width = _geometry_measure(attributes, :Width, organ_id)
@@ -423,6 +434,17 @@ function _zone_development_site_count(zone)
     )
 end
 
+# A realized event puts one product below its Phytomer. The C++ writer calls
+# that product E regardless of its botanical symbol or drawing. Buds track
+# meristems and are never E. Empty sites and runtime scaffolds contribute none.
+function _legacy_mtg_element(node)
+    scale(node) == AMAPSIM_MTG_SCALES.organ || return false
+    symbol(node) == AMAPSIM_MTG_SYMBOLS.bud && return false
+    phytomer = parent(node)
+    return !isnothing(phytomer) && symbol(phytomer) == AMAPSIM_MTG_SYMBOLS.phytomer &&
+           !_is_runtime_scaffold(node)
+end
+
 function _legacy_mtg_scope(nodes, axes, growth_units; require_realized::Bool=true)
     developed_growth_unit_ids = Set(
         node_id(node) for node in growth_units if
@@ -440,29 +462,27 @@ function _legacy_mtg_scope(nodes, axes, growth_units; require_realized::Bool=tru
         symbol(growth_unit) == AMAPSIM_MTG_SYMBOLS.growth_unit &&
             node_id(growth_unit) in developed_growth_unit_ids
     end
-    realized_internodes = filter(nodes) do node
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.internode &&
-            !_is_runtime_scaffold(node) && is_developed_descendant(node)
+    realized_elements = filter(nodes) do node
+        _legacy_mtg_element(node) && is_developed_descendant(node)
     end
-    realized_internode_ids = Set(node_id.(realized_internodes))
     realized_axis_ids = Set(
         node_id(_ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis))
-        for node in realized_internodes
+        for node in realized_elements
     )
     realized_growth_unit_ids = Set(
         node_id(_ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.growth_unit))
-        for node in realized_internodes
+        for node in realized_elements
     )
     realized_cycle_ids = Set(
         node_id(_ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.growth_cycle))
-        for node in realized_internodes
+        for node in realized_elements
     )
     realized_zone_ids = Set(
         node_id(_ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.zone))
-        for node in realized_internodes
+        for node in realized_elements
     )
     # The historical geometry comparison keeps its pre-existing test-rank view.
-    # Archived MTG counts instead require an own realized internode, not a test.
+    # Archived MTG counts require a realized element on the axis itself.
     developed_axis_ids = if require_realized
         realized_axis_ids
     else
@@ -496,9 +516,12 @@ function _legacy_mtg_scope(nodes, axes, growth_units; require_realized::Bool=tru
         axis = _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis)
         !isnothing(axis) && node_id(axis) in legacy_mtg_axis_ids
     end
+    legacy_mtg_element_ids = Set(
+        node_id(node) for node in realized_elements if is_legacy_mtg_descendant(node)
+    )
     return (;
         developed_growth_unit_ids,
-        realized_internode_ids,
+        legacy_mtg_element_ids,
         realized_growth_unit_ids,
         realized_cycle_ids,
         realized_zone_ids,
@@ -606,11 +629,11 @@ function _legacy_mtg_branch_order_summary(plant; export_levels=nothing)
     end
     for node in nodes
         node_symbol = symbol(node)
-        node_symbol in (
+        element = node_id(node) in scope.legacy_mtg_element_ids
+        element || node_symbol in (
             AMAPSIM_MTG_SYMBOLS.growth_unit,
             AMAPSIM_MTG_SYMBOLS.growth_cycle,
             AMAPSIM_MTG_SYMBOLS.zone,
-            AMAPSIM_MTG_SYMBOLS.internode,
         ) || continue
         node_symbol == AMAPSIM_MTG_SYMBOLS.growth_cycle && isnothing(export_levels) && continue
         scope.is_developed_descendant(node) || continue
@@ -627,7 +650,7 @@ function _legacy_mtg_branch_order_summary(plant; export_levels=nothing)
         elseif node_symbol == AMAPSIM_MTG_SYMBOLS.zone
             enabled = isnothing(export_levels) || export_levels.zone.exported
             enabled && node_id(node) in scope.realized_zone_ids && (row["zone_count"] += 1)
-        elseif node_id(node) in scope.realized_internode_ids
+        elseif element
             row["element_count"] += 1
         end
     end
@@ -638,8 +661,13 @@ function _legacy_mtg_export_projection(plant)
     nodes = collect(traverse(plant, identity))
     axes = filter(node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.axis, nodes)
     units = filter(node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.growth_unit, nodes)
-    levels = _legacy_mtg_export_levels(units, _legacy_mtg_scope(nodes, axes, units))
-    return (; levels, branch_orders=_legacy_mtg_branch_order_summary(plant; export_levels=levels))
+    scope = _legacy_mtg_scope(nodes, axes, units)
+    levels = _legacy_mtg_export_levels(units, scope)
+    return (;
+        levels,
+        branch_orders=_legacy_mtg_branch_order_summary(plant; export_levels=levels),
+        element_ids=scope.legacy_mtg_element_ids,
+    )
 end
 
 function _legacy_bearer_test_rank(axis)
@@ -673,22 +701,20 @@ function _legacy_bearer_realized_rank(axis)
     rank isa Integer && !(rank isa Bool) && rank > 0 || throw(ArgumentError(
         "bearer Phytomer AxisInternodeIndex must be a positive integer",
     ))
-    internodes = filter(MultiScaleTreeGraph.children(phytomer)) do child
-        symbol(child) == AMAPSIM_MTG_SYMBOLS.internode && !_is_runtime_scaffold(child)
-    end
-    length(internodes) == 1 || throw(ArgumentError(
-        "legacy bearer Phytomer must own exactly one realized Internode",
+    elements = filter(_legacy_mtg_element, MultiScaleTreeGraph.children(phytomer))
+    length(elements) == 1 || throw(ArgumentError(
+        "legacy bearer Phytomer must own exactly one realized element",
     ))
-    internode = only(internodes)
-    internode_rank = _internode_axis_index_value(internode)
-    internode_rank isa Integer && !(internode_rank isa Bool) && internode_rank == rank ||
-        throw(ArgumentError("bearer Phytomer and Internode realized ranks disagree"))
+    element = only(elements)
+    element_rank = _internode_axis_index_value(element)
+    element_rank isa Integer && !(element_rank isa Bool) && element_rank == rank ||
+        throw(ArgumentError("bearer Phytomer and element realized ranks disagree"))
     attributes = MultiScaleTreeGraph.node_attributes(axis)
     bearer_rank = get(attributes, :BearerAxisInternodeIndex, nothing)
     bearer_rank isa Integer && !(bearer_rank isa Bool) && bearer_rank == rank ||
         throw(ArgumentError("lateral axis bearer realized rank disagrees with its Phytomer"))
-    get(attributes, :BearerInternodeID, nothing) == node_id(internode) ||
-        throw(ArgumentError("lateral axis bearer Internode ID disagrees with its Phytomer"))
+    get(attributes, :BearerInternodeID, nothing) == node_id(element) ||
+        throw(ArgumentError("lateral axis BearerInternodeID disagrees with its Phytomer"))
     return Int(rank)
 end
 
@@ -791,11 +817,12 @@ botanical hierarchy counts, developed hierarchy counts that exclude the
 initialized root scaffold, axis-state counts, and the sum of realized internode
 `Length` attributes. Native leaf totals are reported separately from active
 and inactive lifecycle counts. The summary is structural and deliberately does not assign
-a public meaning to AMAPSim development time. The `legacy_mtg_*` counts match
-the realized-internode observation scope: nature-2 axes and their descendants,
-runtime scaffolds, and axes without an own developed Internode are excluded.
-`legacy_mtg_element_count` counts realized Internodes. The legacy growth-unit
-and zone counts are candidate containers with own realized internodes before
+a public meaning to AMAPSim development time. The `legacy_mtg_*` counts exclude
+nature-2 axes and their descendants, runtime scaffolds and axes with no
+developed element of their own. `legacy_mtg_element_count` counts each
+realized product of a developed Phytomer in this scope as a historical `E`,
+independently of its botanical symbol. The legacy growth-unit and zone
+counts are candidate containers with their own realized elements before
 the writer's global level compression; they are not guaranteed raw `U`/`Z`
 row counts. The separate `legacy_mtg_export_*_count` columns project raw `U`,
 `C`, and `Z` rows for an unsimplified historical tree. Their global level mask
@@ -938,11 +965,7 @@ function summary_table(source::Union{AMAPSimTopology,Node})
                         !organ_is_active(node),
                 nodes,
             ),
-            legacy_mtg_element_count=count(
-                node -> node_id(node) in scope.realized_internode_ids &&
-                        is_legacy_mtg_descendant(node),
-                nodes,
-            ),
+            legacy_mtg_element_count=length(scope.legacy_mtg_element_ids),
             bud_count=count(
                 node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.bud,
                 nodes,

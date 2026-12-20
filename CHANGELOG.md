@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning].
 
 ### Added
 
+- Optional `product_symbols` declarations for FPA input, plant generation
+  and template import, including child-axis age rules and examples for
+  Rauh and wild cherry. The MTG and PlantSimEngine can distinguish
+  inflorescences from individual flowers.
+- Historical MTG counts and geometry now follow realized elements
+  independently of their botanical symbols. The run manifest records
+  the visible geometry under `geometry.legacy_mtg`.
 - PlantGeom's `plantviz` accepts AMAPSim topologies and generated plants
   after loading a Makie backend.
 - Native `AxisCategory` definitions with user-owned stable identifiers and a

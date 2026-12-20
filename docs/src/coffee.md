@@ -2,18 +2,31 @@
 
 ```@raw html
 <div id="growth-coffee" data-growth="Coffea arabica" data-end="3" data-rows="5"><img alt="Coffea arabica at stage 3" src="assets/coffee-final.webp"></div>
-<p style="text-align:center"><a href="gallery.html?plant=coffee#plant-motion">Explore flexion and wind in 3D ↗</a></p>
+<p style="text-align:center"><a href="gallery.html?plant=coffee#plant-motion">Follow the coffee tree to stage 6 in 3D</a></p>
 ```
 
-Start near stage 1. Find the first spreading branches on the upright trunk.
-By stage 3 the basal branches have had longer to extend. Look for opposite
-pairs, then for the shorter laterals on them. The file uses Roux's
-architectural model and differentiates trunk, primary branch, secondary
-branch and leaf production.
+Stop at stage 1. The trunk has eight nodes. Its first pair of branches,
+at node 7, has one internode on each side. Find these spreading branches (**plagiotropic axes**)
+on the upright trunk (**orthotropic axis**). The same tip keeps
+extending the trunk (**monopodial growth**). This combination is a feature
+of [Roux's architectural model](origins.md).
+
+By stage 3 the lower branches have had longer to extend. Pick one and
+trace it back to the trunk in the [interactive coffee skeleton](read-coffee.md).
+A **primary branch** grows directly from the trunk. It starts developing
+without an intervening rest (**syllepsis**). A **secondary branch** grows
+on a primary after a rest (**prolepsis**). Compare the two orders in
+[Dauzat et al. (2013, Fig. 2)](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/979008/1/buildingfoundations.pdf#page=2).
 
 The example uses the Julia architecture engine, seed 2026 and a curved
 PlantGeom reference mesh for each blade. The sequence samples 25 horizons
-between 0 and 3. At stage 3 it contains 924 geometric records.
+between 0 and 3. At stage 3 it contains 311 stem segments and 613 leaves
+(924 organs). Look below the first pair of branches. Each of the six
+lowest trunk nodes still carries its two leaves.
+In the [3D gallery](gallery.md), move **Stage** to 6. The same seed gives
+6,337 organs, including 4,091 leaves. The leaves at those six nodes
+have now fallen. Later stages extend the teaching
+example beyond the observations used to illustrate the model.
 The crown shape reflects the chosen traits and the example's post-processing.
 
 ## Reproduce the final view's geometry

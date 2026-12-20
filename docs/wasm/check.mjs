@@ -1,7 +1,8 @@
 // Usage: node check.mjs [candidate.wasm [reference.json [organs.json]]]
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
-import { initialize } from "../src/assets/branching/model.mjs";
+import { measure, readSheet } from "../src/assets/branching/calibration.mjs";
+import { fittedTree, initialize } from "../src/assets/branching/model.mjs";
 import { unpack, surfaces } from "../src/assets/branching/geometry.mjs";
 
 const source = process.argv[2] || new URL("../src/assets/branching/tree.wasm", import.meta.url);
@@ -13,18 +14,39 @@ for (const [order, immediate, axes, segments] of [[0,0,1,3], [1,0,4,6], [1,1,4,9
   const result = simulate(3, order, immediate, ...defaults);
   assert.deepEqual([result.axes, result.segments], [axes, segments]);
 }
+// Use the very same observations and measurement code as the live tutorial.
+// Altering the held-out plant must never change the fitted values.
+const sample = await readFile(new URL("../src/assets/calibration.csv", import.meta.url), "utf8");
+const {check: held, ...fit} = readSheet(sample);
+const {check: other, ...changed} = readSheet(sample.replace("4.0,2,2,0,6,51","5.5,2,2,0,6,27"));
+assert.notEqual(held.leader_cm,other.leader_cm);
+assert.deepEqual(fit,changed);
+assert.equal(fit.first,2);
+assert.equal(fit.angle,48);
+assert.ok(Math.abs(fit.length-1.4) < 1e-10);
+const exercise = (stage,order,timing) => measure(simulate(stage,order,timing,fit.length,fit.angle,180,10000));
+assert.deepEqual([1,2,3].map(s=>exercise(s,1,0).laterals),[0,1,2]);
+assert.deepEqual([1,2,3].map(s=>exercise(s,1,1).laterals),[1,2,3]);
+const prediction = exercise(3,2,0);
+assert.deepEqual(fittedTree, [3,2,0,Number(fit.length.toFixed(1)),fit.angle,180,10000]);
+assert.deepEqual(measure(simulate(...fittedTree)), prediction);
+assert.ok(Math.abs(prediction.leader - fit.leader) < 1e-6);
+assert.ok(Math.abs(prediction.leader - held.leader_cm - .2) < 1e-6);
+assert.equal(prediction.secondaries, fit.secondaries);
+assert.equal(prediction.segments - held.segments,1);
+
 const initial = simulate(0, 2, 0, ...defaults);
 assert.deepEqual([initial.axes, initial.segments, initial.rows[0].rank], [1, 0, 0]);
-for (const [index, bad] of [[0,9], [0,-1], [1,3], [1,1.1], [2,2], [3,0], [4,NaN], [5,360], [6,Infinity]]) {
+for (const [index, bad] of [[0,13], [0,-1], [1,3], [1,1.1], [2,2], [3,0], [4,NaN], [5,360], [6,Infinity]]) {
   const args = [3, 1, 0, ...defaults];
   args[index] = bad;
   assert.throws(() => simulate(...args), RangeError);
 }
 
 // Exercise all corners of the sliders for each allowed topology and stage.
-// In particular, stage 8 with two immediate orders fills the axis queue.
+// In particular, stage 12 with two immediate orders fills the axis queue.
 let largestQueue = 0;
-for (let stage = 0; stage <= 8; ++stage) {
+for (let stage = 0; stage <= 12; ++stage) {
   for (const order of [0, 1, 2]) for (const time of [0, 1]) {
     for (const length of [.5, 2]) for (const angle of [20, 80]) {
       for (const phase of [90, 180]) for (const stiffness of [100, 10000]) {
@@ -36,11 +58,11 @@ for (let stage = 0; stage <= 8; ++stage) {
     }
   }
 }
-assert.equal(largestQueue, 45);
+assert.equal(largestQueue, 91);
 
 // E adds surfaces to an existing plant. Verify the mesh ranges separately
 // from the native FPA comparison, which only describes shoot architecture.
-for (const stage of [0, 1, 3, 6, 8]) {
+for (const stage of [0, 1, 3, 6, 8, 12]) {
   const tree = simulate(stage, 2, 0, 1, 33, 137.5, 1000);
   const before = structuredClone(tree);
   const buds = tree.rows.filter(r => !r.rank).length;
@@ -118,7 +140,8 @@ function check(test) {
 
 if (process.argv[3]) {
   const references = JSON.parse(await readFile(process.argv[3], "utf8"));
-  assert.equal(references.length, 85);
+  assert.equal(references.length, 134);
+  assert.deepEqual(references.find(test => test.name === "fitted").input, fittedTree);
   let largest = 0, segments = 0;
   for (const test of references) {
     try {
@@ -131,4 +154,4 @@ if (process.argv[3]) {
   console.log(`Matched ${references.length} plants, ${segments} segments. Maximum coordinate error ${largest} cm.`);
 }
 assert.deepEqual(simulate(0, 2, 0, ...defaults), initial);
-console.log("Passed four checkpoints, 864 boundary cases, input validation and replay.");
+console.log("Passed four checkpoints, 1248 boundary cases, input validation and replay.");

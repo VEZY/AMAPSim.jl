@@ -43,8 +43,8 @@ end
     NativeSurfaceGeometry(; metres_per_native_unit,
         leaf_width_per_native_diameter=nothing, domain, plant_positions_m, internode_sides=6)
 
-Use the PlantGeom drawings associated with a reviewed FPA. Other leaf,
-flower and fruit products use the corresponding generic PlantGeom shapes.
+Use the PlantGeom drawings associated with a reviewed FPA. Other leaf, flower,
+inflorescence and fruit products use the corresponding generic PlantGeom shapes.
 Set `leaf_width_per_native_diameter` to rescale the profile's main leaf
 width while retaining the proportions between its different leaf drawings.
 The actual triangulated surface is the area basis for light and FvCB.
@@ -90,7 +90,8 @@ _scale(a, x) = ntuple(i -> Float64(a[i]) * x, 3)
 function _organ_drawing(model, plant, organ, product, profile)
     age = plant.growth_units[plant.sites[organ.site].gu].reference_age
     drawing = AMAPSim._drawing_at_age(plant.parameters, age, profile)
-    if drawing !== nothing && (product === :Internode || product === AMAPSim._SHAPE_KEYS[drawing.kind])
+    role = AMAPSim._drawing_role(product)
+    if drawing !== nothing && (role === :Internode || role === AMAPSim._SHAPE_KEYS[drawing.kind])
         return get!(model.drawings, drawing.name) do
             ref = AMAPSim._linetree_reference(PG.reference_mesh(drawing.name))
             width = model.surface.leaf_width_per_native_diameter
@@ -99,8 +100,8 @@ function _organ_drawing(model, plant, organ, product, profile)
             (ref, factor)
         end
     end
-    product in (:Leaf, :Flower, :Fruit) || return nothing
-    shape = product === :Leaf ? :broadleaf : product === :Flower ? :blossom : :berry
+    shape = get(AMAPSim._DEFAULT_SHAPES, role, nothing)
+    isnothing(shape) && return nothing
     return get!(model.drawings, String(shape)) do
         if product === :Leaf
             width = something(model.surface.leaf_width_per_native_diameter, 1.0)

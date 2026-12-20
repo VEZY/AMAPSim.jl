@@ -339,6 +339,21 @@ def geometry_metrics(
             "selected Julia plant has no geometry summary; generate the manifest "
             "with include_geometry=true"
         )
+    # summarize_mtg.py measures only emitted E rows. Native mesh envelopes
+    # include organs on hidden axes, and native Internode counts omit other
+    # botanical products. A supplied E projection must be complete.
+    if "legacy_mtg" in julia_geometry:
+        julia_geometry = julia_geometry["legacy_mtg"]
+        if not isinstance(julia_geometry, dict):
+            raise ComparisonError("Julia geometry.legacy_mtg must be an object")
+        observed = sum(
+            integer_field(julia_geometry, key, "Julia geometry.legacy_mtg")
+            for key in ("complete_internode_rows", "incomplete_internode_rows")
+        )
+        if observed != integer_field(
+            julia_plant["summary"], "legacy_mtg_element_count", "Julia summary"
+        ):
+            raise ComparisonError("Julia geometry.legacy_mtg row total disagrees with E count")
 
     metrics = [
         metric(
@@ -1513,6 +1528,9 @@ def compare_structures(
         result["legacy_branch_type_capture"] = structure["branch_type_capture"]
     if geometry_absolute_tolerance is not None:
         result["geometry_absolute_tolerance"] = geometry_absolute_tolerance
+        result["julia"]["geometry_basis"] = (
+            "geometry.legacy_mtg" if "legacy_mtg" in plant["geometry"] else "geometry"
+        )
     if primary_axis_geometry is not None:
         result["primary_axis_geometry"] = primary_axis_geometry
     if lateral_axis_geometry is not None:

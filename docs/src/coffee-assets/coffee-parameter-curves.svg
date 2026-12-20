@@ -18,13 +18,13 @@
     <text x="160" y="30" text-anchor="middle" class="label">Tests per growth unit</text>
     <line x1="45" y1="260" x2="285" y2="260" class="axis"/>
     <rect x="50" y="68" width="40" height="192" rx="4" class="pa1"/>
-    <rect x="110" y="236" width="40" height="24" rx="4" class="pa2"/>
-    <rect x="170" y="236" width="40" height="24" rx="4" class="pa3"/>
-    <rect x="230" y="252" width="40" height="8" rx="4" class="pa4"/>
+    <rect x="110" y="256.4" width="40" height="3.6" class="pa2"/>
+    <rect x="170" y="256.4" width="40" height="3.6" class="pa3"/>
+    <rect x="230" y="258.8" width="40" height="1.2" class="pa4"/>
     <text x="70" y="61" text-anchor="middle" class="label">160</text>
-    <text x="130" y="229" text-anchor="middle" class="label">3</text>
-    <text x="190" y="229" text-anchor="middle" class="label">3</text>
-    <text x="250" y="245" text-anchor="middle" class="label">1</text>
+    <text x="130" y="249" text-anchor="middle" class="label">3</text>
+    <text x="190" y="249" text-anchor="middle" class="label">3</text>
+    <text x="250" y="251" text-anchor="middle" class="label">1</text>
     <text x="70" y="285" text-anchor="middle" class="small">PA1</text>
     <text x="130" y="285" text-anchor="middle" class="small">PA2</text>
     <text x="190" y="285" text-anchor="middle" class="small">PA3</text>
@@ -51,7 +51,7 @@
     <rect width="320" height="310" rx="16" fill="#fff" stroke="#d8ddd3"/>
     <text x="160" y="30" text-anchor="middle" class="label">Initial insertion angle (degrees)</text>
     <line x1="45" y1="260" x2="285" y2="260" class="axis"/>
-    <rect x="50" y="256" width="40" height="4" rx="2" class="pa1"/>
+    <rect x="50" y="260" width="40" height="0" class="pa1"/>
     <rect x="110" y="93" width="40" height="167" rx="4" class="pa2"/>
     <rect x="170" y="60" width="40" height="200" rx="4" class="pa3"/>
     <rect x="230" y="77" width="40" height="183" rx="4" class="pa4"/>

@@ -204,7 +204,7 @@ end
     # end intentionally acquire radiative coverage on the following interval.
     cache = getproperty(result.light_kernel, :runtime_cache)
     @test cache !== nothing
-    @test Set(getproperty(cache, :target_ids)) == Set(last(result.frames).leaves_at_start)
+    @test Set(cache.mappings.target_ids) == Set(last(result.frames).leaves_at_start)
     owner_map = getproperty(cache, :owner_map)
     source_ids = Dict(leaf.object_id => leaf.source_node_id for leaf in last(result.frames).leaves)
     for (id, source_id) in source_ids

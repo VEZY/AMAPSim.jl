@@ -181,7 +181,7 @@ end
 
     cache = getproperty(result.light_kernel, :runtime_cache)
     @test cache !== nothing
-    @test Set(getproperty(cache, :target_ids)) == Set(last_frame.leaves_at_start)
+    @test Set(cache.mappings.target_ids) == Set(last_frame.leaves_at_start)
     owner_map = getproperty(cache, :owner_map)
     namespaces = Dict(object.id => Set{Int}() for object in check.objects)
     for leaf in last_frame.leaves

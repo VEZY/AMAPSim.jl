@@ -200,7 +200,7 @@ end
     @test changed_area
     truth = physical_owner_expectations(result)
     cache = getproperty(result.light_kernel, :runtime_cache)
-    @test Set(getproperty(cache, :target_ids)) == Set(last(result.frames).leaves_at_start)
+    @test Set(cache.mappings.target_ids) == Set(last(result.frames).leaves_at_start)
     @test Dict(getproperty(cache, :owner_map)) == truth.expected
 end
 

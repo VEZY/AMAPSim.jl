@@ -155,7 +155,7 @@ include("native_history_runtests.jl")
         result.light.simulation.scene,
         model,
     )
-    @test Set(getproperty(runtime_cache, :target_ids)) == leaf_object_ids
+    @test Set(runtime_cache.mappings.target_ids) == leaf_object_ids
     @test length(owner_map) >= length(topology_leaf_ids)
     @test all(key.source_instance_id > 0 for key in keys(owner_map))
     @test any(
@@ -271,5 +271,8 @@ end
 
 include("dynamic_runtests.jl")
 include("two_plant_runtests.jl")
+include("phototropism.jl")
+include("coffee_phototropism.jl")
+include("coffee_light_model.jl")
 include("fpa_runtests.jl")
 FpaCouplingValidation.run_tests()

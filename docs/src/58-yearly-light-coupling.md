@@ -112,33 +112,24 @@ and an explicit soil or canopy domain for a scientific application.
 
 ## Convert geometry units explicitly
 
-AMAPSim's legacy geometry convention is centimetres; ArchimedLight scene
-geometry is expressed in metres. The driver materializes each procedural
-internode mesh and attaches a `0.01` transformation before assembling the light
-scene. The full run checks that the resulting scene remains below a two-metre
-sanity bound.
+AMAPSim generates geometry in centimetres. The radiative scene uses metres.
+Declare the source unit at insertion so PlantGeom composes the conversion
+with each existing transformation and keeps the original procedural geometry
+until scene assembly. The live botanical tree stays in centimetres.
 
 ```julia
-function materialize_metres!(root)
-    centimetres_to_metres = PlantGeom.scale3(0.01)
-    pending = Any[root]
-    while !isempty(pending)
-        node = pop!(pending)
-        if PlantGeom.has_geometry(node)
-            mesh_cm = PlantGeom.refmesh_to_mesh(node)
-            node[:geometry] = PlantGeom.Geometry(
-                ref_mesh=PlantGeom.RefMesh(
-                    "amapsim_internode_$(node_id(node))",
-                    mesh_cm,
-                ),
-                transformation=centimetres_to_metres,
-            )
-        end
-        append!(pending, children(node))
-    end
-    root
+using Unitful
+
+plant = LightGeometry.detached_plant(topology.plant)
+scene = make_scene(domain=(-1.0, -1.0, 1.0, 1.0)) do builder
+    add_plant!(builder, plant; group="amapsim", id=1, geometry_length_unit=u"cm")
 end
 ```
+
+The example imports `LightGeometry` from `examples/ecophysiology/light_geometry.jl`.
+The helper copies the selected plant with `deepcopy(plant)`. On older
+MTG versions it also detaches the copy from its parent. The full run checks
+that the resulting scene remains below a two-metre sanity bound.
 
 The final reviewed architecture spans approximately 0.24 m horizontally and
 0.73 m vertically, with about 0.0376 m² of modeled woody surface.

@@ -1214,6 +1214,95 @@ end
     )
 end
 
+@testitem "Primary modes 2, 4, 5, 7 and 8 reproduce oblique frames and replay" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
+    using LinearAlgebra: I, det
+    using MultiScaleTreeGraph
+    using StableRNGs: StableRNG
+
+    # GeomBrancAMAP.cpp, determine_plagio and axeInsertionOn with the native
+    # Vector3/Matrix4 arithmetic and two identity input frames. Order 0, angle
+    # 30 * 0.0174533, phase 0, ratio 0.4, draw 0.25, light (1, 2, 3).
+    # Normalize main, orthogonalize secondary, then take their cross product
+    # for the proper-frame boundary used by PlantGeom.
+    frames = (
+        2 => [-0.16820361  0.25902817  0.95111090
+               0.51798775 -0.79768455  0.30884955
+               0.83868721  0.54461341  0.00000001],
+        4 => [ 0.51798278  0.30901699  0.79762293
+               0.16830281 -0.95105652  0.25916340
+               0.83867038  0.00000000 -0.54463933],
+        5 => [-0.16820361  0.95107334 -0.25916607
+               0.51798775  0.30896521  0.79763976
+               0.83868721 -0.00007896 -0.54461340],
+        7 => [-0.00000003  0.70710678  0.70710678
+               1.00000000  0.00000004  0.00000000
+              -0.00000003  0.70710678 -0.70710678],
+        8 => [ 0.22360689 -0.38729825  0.89442720
+               0.44721380 -0.77459657 -0.44721357
+               0.86602527  0.50000022  0.00000000],
+    )
+    tip(node) = node[:geometry].transformation(last(node[:geometry].path))
+    for (mode, expected) in frames
+        parameters = BotanicalArchitectureFixtures.parameters(
+            insertion_type=Float64(mode), initial_organ_insertion_angle=30.0,
+            geometric_randomness_ratio=0.4,
+        )
+        topology = build_initial_topology(parameters; runtime_scaffold=false)
+        node = topology.internode
+        topology.axis[:GeometryRandomDraw] = 0.25
+        light_direction = mode == 8 ? (1.0, 2.0, 3.0) : nothing
+        if mode == 8
+            @test_throws ArgumentError build_geometry!(topology; parameters)
+        end
+        build_geometry!(topology; parameters, light_direction)
+        frame = AMAPSim._geometry_frame_from_attributes(node_attributes(node))
+        @test frame ≈ expected atol=3e-7 rtol=0
+        @test frame' * frame ≈ I atol=1e-12
+        @test det(frame) ≈ 1.0 atol=1e-12
+        @test node[:GeometryInsertionMode] == mode
+        @test node[:GeometryPlagiotropy] == (mode == 2)
+        original_tip = tip(node)
+        @test original_tip ≈ expected[:, 1] .* node[:Length] atol=3e-7 rtol=0
+        build_geometry!(topology)
+        @test tip(node) == original_tip
+        build_geometry!(topology; parameters, light_direction, rng=StableRNG(222))
+        @test tip(node) == original_tip
+        if mode == 8
+            @test node[:GeometryLightDirectionY] == 2.0
+            build_geometry!(topology; parameters, light_direction=(-1.0, -2.0, 3.0))
+            @test tip(node)[1:2] ≈ -original_tip[1:2]
+            @test tip(node)[3] ≈ original_tip[3]
+        end
+    end
+
+    # A primary random insertion is still stochastic at zero geometric
+    # randomness. Its draw must leave the caller's lateral RNG untouched.
+    parameters = BotanicalArchitectureFixtures.parameters(
+        insertion_type=7.0, geometric_randomness_ratio=0.0,
+    )
+    topology = build_initial_topology(parameters; runtime_scaffold=false)
+    rng = StableRNG(734)
+    build_geometry!(topology; parameters, rng)
+    @test topology.axis[:GeometryRandomDraw] == last(rand(StableRNG(734), 4))
+    @test rand(rng) == rand(StableRNG(734))
+
+    # Mode 4 protects its vertical pole. Switching from mode 8 must also
+    # clear the previous light vector before the new geometry is persisted.
+    vertical = BotanicalArchitectureFixtures.parameters(
+        insertion_type=8.0, initial_organ_insertion_angle=0.0,
+    )
+    build_geometry!(topology; parameters=vertical, light_direction=(-1.0, 0.0, 1.0))
+    @test topology.internode[:GeometryLightDirectionX] == -1.0
+    @test tip(topology.internode)[1:2] ≈ [0.0, 0.0] atol=1e-12
+    gravity = BotanicalArchitectureFixtures.parameters(
+        insertion_type=4.0, initial_organ_insertion_angle=0.0,
+    )
+    build_geometry!(topology; parameters=gravity)
+    @test topology.internode[:GeometryInsertionAngle] == 1.0e-5
+    @test isnothing(get(node_attributes(topology.internode), :GeometryLightDirectionX, nothing))
+end
+
 @testitem "Insertion mode eight uses and persists an explicit light direction" setup=[BotanicalArchitectureFixtures] begin
     using AMAPSim.Modeling
     using LinearAlgebra: norm

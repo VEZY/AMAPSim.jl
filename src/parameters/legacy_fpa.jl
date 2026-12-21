@@ -573,8 +573,8 @@ function _with_product_symbols(parameters, product_symbols)
 end
 
 """
-    read_parameters(path; product_symbols=nothing)
-    read_parameters(io; source="<io>", product_symbols=nothing)
+    read_parameters(path; product_symbols=nothing, drawings=:auto)
+    read_parameters(io; source="<io>", product_symbols=nothing, drawings=nothing)
 
 Read and fully validate an AMAPSim version-2 `.fpa` parameter file. Source
 coordinates, raw values, legacy indices, units, and conversion factors are
@@ -585,22 +585,33 @@ one-based `product_symbols` dictionary from a reference-axis project, or a
 TOML path with `[productions.feuille]` and `organ_symbol = "Leaf"`.
 For mixed programs, `[productions.name.by_initial_age]` assigns symbols by
 the new axis's initial physiological age. Unspecified products retain their
-default symbol. No companion file is loaded implicitly.
+default symbol. Product declarations are always explicit.
+
+For a local FPA path, `drawings=:auto` looks for the same stem with a
+`.dta` or `.DTA` extension. A valid table takes precedence over bundled
+drawing profiles. Use `drawings=nothing` to skip discovery or pass a DTA
+path to select a table explicitly. An IO source label is never used for
+discovery. Drawings only affect geometry. Inspect `parameters.source.drawings`
+for the table digest, resolved symbols, procedural internodes, unresolved
+names and undeclared IDs at the knots of the FPA symbol curve. An interpolated
+ID with no drawing also uses the organ's default geometry.
 """
-function read_parameters(path::AbstractString; product_symbols=nothing)
+function read_parameters(path::AbstractString; product_symbols=nothing, drawings=:auto)
     absolute_path = abspath(path)
     isfile(absolute_path) || throw(ArgumentError("parameter file does not exist: $absolute_path"))
-    return open(io -> read_parameters(io; source=absolute_path, product_symbols), absolute_path)
+    parameters = open(io -> read_parameters(io; source=absolute_path, product_symbols), absolute_path)
+    return _with_drawings(parameters, drawings)
 end
 
-function read_parameters(io::IO; source::AbstractString="<io>", product_symbols=nothing)
+function read_parameters(io::IO; source::AbstractString="<io>", product_symbols=nothing, drawings=nothing)
+    drawings === :auto && throw(ArgumentError("pass a DTA path when reading an IO stream"))
     bytes = read(io)
     parameters = _parse_parameters(
         _decode_legacy_text(bytes),
         String(source),
         bytes2hex(SHA.sha256(bytes)),
     )
-    return _with_product_symbols(parameters, product_symbols)
+    return _with_drawings(_with_product_symbols(parameters, product_symbols), drawings)
 end
 
 function _write_number(io, value::Real)

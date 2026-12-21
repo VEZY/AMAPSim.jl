@@ -44,9 +44,9 @@ end
     @test template.initialization.internode_width ==
           parameters.initialization.initial_truncated_internode_diameter
     @test getfield.(template.axis_categories, :id) ==
-          Tuple(Symbol.("fpa_pa_" .* string.(1:11)))
+          Symbol.("fpa_pa_" .* string.(1:11))
     @test getfield.(template.axis_categories, :initial_physiological_age) ==
-          Tuple(1:11)
+          collect(1:11)
 
     named_mapping = Dict(
         age => AxisCategory(Symbol("known_age_", age); initial_physiological_age=age)
@@ -67,7 +67,7 @@ end
     @test_throws ArgumentError import_fpa(
         parameters;
         id=:missing,
-        category_mapping=Dict(age => named_mapping[age] for age in 1:10),
+        category_mapping=Dict(age => named_mapping[age] for age in 2:11),
     )
     @test_throws ArgumentError import_fpa(
         parameters;
@@ -76,6 +76,12 @@ end
             named_mapping,
             Dict(2 => AxisCategory(:wrong; initial_physiological_age=3)),
         ),
+    )
+    sparse = import_fpa(parameters; id=:sparse, category_mapping=Dict(1 => named_mapping[1]))
+    @test sparse.axis_categories == (named_mapping[1],)
+    @test_throws ArgumentError advance_to!(
+        compile_scene(SceneDefinition(plants=(PlantInstance(:plant, sparse; seed=1),))),
+        1; outputs=:none,
     )
     @test :legacy_match ∉ fieldnames(AxisCategory)
     @test :legacy_match ∉ fieldnames(PlantTemplate)
@@ -131,5 +137,43 @@ end
             attributes[:InitialPhysiologicalAge] ==
                 category.initial_physiological_age
         end
+    end
+end
+
+@testitem "FPA interpolation bounds do not allocate botanical categories" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
+    using PlantSimEngine
+    # Zero in file coordinates becomes -1 in lookup coordinates.
+    p = BotanicalArchitectureFixtures.parameters(
+        maximum_reference_age="0 2 0 9999 1 9999",
+        lateral_nature=0.0, axillary_probability=1.0,
+        immediate_minimum_jump=-2002.0, maximum_branching_order=1.0,
+    )
+    template = import_fpa(p; id=:wide, warn_on_neutral_categories=false)
+    ages = template.axis_categories
+    @test sizeof(ages) == sizeof(Int)
+    @test length(ages) >= 10_000
+    @test ages[2002].id === :fpa_pa_2002
+    @test_throws BoundsError ages[0]
+    @test AMAPSim._category_by_id(ages, :fpa_pa_02002) === nothing
+    @test AMAPSim._category_by_id(ages, :other) === nothing
+    @test AMAPSim._category_by_id(ages, :fpa_pa_0) === nothing
+    # Delayed and traumatic jumps may use 99_999 to signal inhibition.
+    context = AxisInitiationContext(;
+        bearer_axis_id=1, bearer_category=:fpa_pa_1,
+        bearer_current_physiological_age=1, growth_unit_physiological_age=1,
+        position=0, zone=1, branching_type=:traumatic, lateral_production=1,
+        slot=1, time=1.0, environment=nothing, proposed_initial_physiological_age=99_999,
+    )
+    late = select_axis_category(template.initiation, context, ages, nothing)
+    @test late.id === :fpa_pa_99999
+    @test AMAPSim._resolved_selected_axis_category(late, ages) == late
+    @test AMAPSim._category_by_id(ages, :fpa_pa_2002) == ages[2002]
+    tree = generate_plant(p; stage=1, seed=3)
+    model = compile_scene(SceneDefinition(plants=(PlantInstance(:plant, template; seed=3),)))
+    advance_to!(model, 1; outputs=:none)
+    @test isequal(event_table(model), event_table(tree))
+    @test any(model_objects(model; scale=:Axis)) do obj
+        source_node(model, obj)[:AxisCategory] == :fpa_pa_2002
     end
 end

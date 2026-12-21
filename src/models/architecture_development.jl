@@ -1022,12 +1022,9 @@ function _theoretical_cycle_test_count(cycle::CycleInitialization)
     raw_count = cycle.preformed_test_count +
                 cycle.neoformed_test_lag +
                 cycle.neoformed_maximum_test_count
-    count = _truncate_parameter_integer(raw_count, "theoretical cycle test count")
-    count >= 0 || throw(DomainError(
-        count,
-        "theoretical cycle test count cannot be negative",
-    ))
-    return count
+    # GrowthEngineAMAP compares the *signed* truncated bound with the
+    # completed tests. A nonpositive bound contributes no tail tests.
+    return max(0, _truncate_parameter_integer(raw_count, "theoretical cycle test count"))
 end
 
 function _current_basal_position(state, parameters, reference_age)
@@ -2689,10 +2686,20 @@ function _update_axis_dimensions!(
             topology_position,
             index_from_end,
         )
+        # A coupled model may limit extension once at emission. Reapply the
+        # stored fraction to the fresh maturation curve, never to the last length.
+        organ_attributes = MultiScaleTreeGraph.node_attributes(organ)
+        factor = get(organ_attributes, :ElongationFactor, nothing)
+        realized_length = dimensions.length
+        if !isnothing(factor) && !ismissing(factor)
+            factor isa Real && !(factor isa Bool) && isfinite(factor) && factor > 0 ||
+                throw(DomainError(factor, "ElongationFactor must be finite and positive"))
+            realized_length *= Float64(factor)
+        end
         PlantGeom.set_growth_attributes!(
             organ,
             (
-                Length=dimensions.length,
+                Length=realized_length,
                 Width=dimensions.diameter,
                 Thickness=dimensions.diameter,
                 GeometryPosition=topology_position,
@@ -2700,7 +2707,6 @@ function _update_axis_dimensions!(
             );
             bump_scene=false,
         )
-        organ_attributes = MultiScaleTreeGraph.node_attributes(organ)
         stored_primary_diameter = get(
             organ_attributes,
             :PrimaryGrowthDiameter,
@@ -3370,17 +3376,22 @@ function _branching_position_for_phytomer(
         counting_unit_override,
         "overridden topology counting unit",
     )
+    # Delayed/traumatic scans revisit every cycle of a growth unit. The
+    # active bud only knows the final cycle. Use each site's owning cycle,
+    # including for apical ranks that would silently fall inside both counts.
+    if counting_unit == 1
+        return _branching_position_for_existing_phytomer(
+            phytomer, parameters, reference_age, direction;
+            counting_unit_override=counting_unit,
+        )
+    end
     attribute, total = if iszero(counting_base)
         iszero(counting_unit) ?
         (:LegacyGrowthUnitTestIndex, state.test_index_within_growth_unit) :
-        counting_unit == 1 ?
-        (:LegacyCycleTestIndex, state.test_index_within_cycle) :
         (:LegacyAxisTestIndex, state.test_count_on_axis)
     else
         iszero(counting_unit) ?
         (:GrowthUnitInternodeIndex, state.internode_count_within_growth_unit) :
-        counting_unit == 1 ?
-        (:CycleInternodeIndex, state.internode_count_within_cycle) :
         (:AxisInternodeIndex, state.internode_count_on_axis)
     end
     haskey(phytomer, attribute) || throw(ArgumentError(
@@ -4813,7 +4824,14 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
     bearer_axis = _ancestor_with_symbol(bearer_internode, symbols.axis)
     materialized = NamedTuple[]
     for branch in plan.immediate_branches
-        birth_time = branch.birth_time
+        # A change in the bearer's rhythm can make the post-growth interval
+        # longer than the entire simulation so far. Restrict this Nature-2
+        # backdating to time already elapsed. Only in this case, a fast child
+        # runs at the bearer's dispatch at the earliest. Nonnegative births
+        # keep the historical schedule, including backdated Rauh dispatches.
+        child_state = branch.child_state
+        starts_before_origin = branch.nature == 2 && branch.birth_time < zero(event.time)
+        birth_time = starts_before_origin ? zero(event.time) : branch.birth_time
         age_attributes = _axis_meristem_initialization_attributes(
             branch.initialization.physiological_age,
             category=branch.category,
@@ -4889,9 +4907,9 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
                 BranchingType="immediate",
             ), age_attributes.meristem),
         )
-        child_state = branch.child_state
         child_state.bud_id = UInt64(node_id(bud))
         next_time = birth_time + child_state.time_per_test
+        starts_before_origin && (next_time = max(event.time, next_time))
         isfinite(next_time) || throw(ArgumentError(
             "first child apical event time must be finite",
         ))

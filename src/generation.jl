@@ -162,7 +162,7 @@ end
 
 """
     generate_plant(parameters; stage, seed=1, product_symbols=nothing, kwargs...)
-    generate_plant(parameter_path; kwargs...)
+    generate_plant(parameter_path; drawings=:auto, kwargs...)
 
 Generate one AMAPSim plant at a requested legacy developmental horizon. The
 initial topology is built at stage zero, an ordinary PlantSimEngine model is
@@ -178,6 +178,9 @@ The optional `rng_factory(seed)` is forwarded to [`build_model`](@ref) before
 botanical initialization; omitting it preserves the standard `Xoshiro` stream.
 The optional `product_symbols` declarations use the same format as
 [`read_parameters`](@ref) and apply only to the generated plant.
+When passing an FPA path, `drawings` selects its companion DTA as in
+[`read_parameters`](@ref). Use a path for a separate table or `nothing`
+to skip lookup.
 """
 function generate_plant(
     parameters::AMAPSimParameters;
@@ -224,8 +227,8 @@ function generate_plant(
     )
 end
 
-function generate_plant(path::AbstractString; kwargs...)
-    return generate_plant(read_parameters(path); kwargs...)
+function generate_plant(path::AbstractString; drawings=:auto, kwargs...)
+    return generate_plant(read_parameters(path; drawings); kwargs...)
 end
 
 """

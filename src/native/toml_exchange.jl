@@ -364,6 +364,7 @@ function _application_from_toml(table, registry, context)
 end
 
 function _template_to_toml(template::PlantTemplate, registry, context)
+    encoded_parameters = _toml_encode_value(template.parameters, "$context parameters")
     table = Dict{String,Any}(
         "id" => String(template.id),
         "initial_axis_category" => String(template.initial_axis_category),
@@ -377,7 +378,7 @@ function _template_to_toml(template::PlantTemplate, registry, context)
             template.initialization,
             "$context initialization",
         ),
-        "parameters" => _toml_encode_value(template.parameters, "$context parameters"),
+        "parameters" => encoded_parameters,
         "applications" => [
             _application_to_toml(
                 application,

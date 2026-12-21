@@ -56,12 +56,21 @@ end
 
 function _input_paths(root)
     paths = String[]
-    for (directory, directories, files) in walkdir(root; follow_symlinks=false)
-        filter!(name -> !(name in (".git", ".svn", ".hg")), directories)
-        for name in files
+    # Prune before visiting a directory. Mutating the directory names
+    # yielded by walkdir can desynchronize names and paths on Julia 1.13.
+    pending = [root]
+    while !isempty(pending)
+        directory = pop!(pending)
+        for name in readdir(directory)
+            name in (".git", ".svn", ".hg") && continue
+            path = joinpath(directory, name)
+            if !islink(path) && isdir(path)
+                push!(pending, path)
+                continue
+            end
             extension = _extension(name)
             (extension == ".fpa" || extension in RESOURCE_EXTENSIONS) || continue
-            push!(paths, _portable(relpath(joinpath(directory, name), root)))
+            push!(paths, _portable(relpath(path, root)))
         end
     end
     return sort!(paths)

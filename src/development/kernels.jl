@@ -302,14 +302,19 @@ function initialize_cycle(
             _cycle_parameter(growth, cycle_index, :_neoformed_maximum_test_count),
             reference_age,
         ))
-        neoformed_maximum_test_count >= 0 || throw(DomainError(
-            neoformed_maximum_test_count,
-            "neoformed maximum test count cannot be negative",
+        # In binodec the sign selects the law. Negative N is a (possibly
+        # fractional) negative-binomial shape, not a negative site count.
+        isfinite(neoformed_maximum_test_count) || throw(ArgumentError(
+            "neoformed trial parameter must be finite",
         ))
         neoformed_test_probability = Float64(_validate_probability(valueat(
             _cycle_parameter(growth, cycle_index, :_neoformed_test_probability),
             reference_age,
         )))
+        if neoformed_maximum_test_count < 0 && iszero(neoformed_test_probability)
+            throw(DomainError(neoformed_test_probability,
+                "negative-binomial neoformation requires a positive probability"))
+        end
         neoformed_elongation_probability = Float64(_validate_probability(valueat(
             _cycle_parameter(growth, cycle_index, :_neoformed_elongation_probability),
             reference_age,
@@ -520,7 +525,10 @@ function _sample_test_dormancy(
         successes = sample_binomial(rng, trials, probability; policy=policy)
         return Base.Checked.checked_add(integer_lag, successes), false
     elseif iszero(trial_count) && !iszero(probability)
-        probability == one(probability) && return 0, true
+        # initProlepticSleep temporarily sets death, but returns success with
+        # zero tests. The same dispatch creates a site and testBudDeath
+        # replaces that flag with the ordinary survival result.
+        probability == one(probability) && return 0, false
         consecutive_successes = _sample_geometric_successes(
             rng,
             policy,
@@ -552,7 +560,7 @@ Bernoulli successes up to the axis maximum growth-unit count. Test delay uses:
 - a binomial law with `ceil(trial_count)` trials when the count is positive;
 - a geometric run of successes when the count is zero and probability is
   strictly between zero and one;
-- immediate bud death when that zero-count probability is one;
+- no waiting before the normal site survival test for zero trials and probability one;
 - the legacy negative-binomial branch when the count is negative;
 - the configured lag alone when both count and probability are zero.
 
@@ -609,6 +617,10 @@ function sample_initial_dormancy(
         growth.dormancy_aging_mode,
         reference_age,
     ) == 1
+    # This boundary case also bypasses whole-unit sleep in the FPA engine.
+    if iszero(trial_count) && isone(test_probability)
+        growth_unit_delay = 0
+    end
     return InitialDormancy(
         growth_unit_delay,
         test_delay,

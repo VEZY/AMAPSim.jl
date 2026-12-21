@@ -658,7 +658,7 @@ function _axis_bending_spec(
         lateral,
         rng,
         insertion_mode == 7,
-        primary_insertion=insertion_mode in (1, 6, 9),
+        primary_insertion=insertion_mode in (1, 2, 4, 5, 6, 7, 9),
     )
     young_multiplier = _axis_bending_random_multiplier(
         randomness_ratio,
@@ -1046,7 +1046,7 @@ end
 
 function _legacy_relative_insertion_frame(frame, insertion::Real, phyllotaxy::Real,
     mode::Integer)
-    mode in (1, 6, 9) || throw(ArgumentError("legacy relative insertion requires mode 1, 6, or 9"))
+    mode in (1, 2, 5, 6, 9) || throw(ArgumentError("unsupported relative insertion mode"))
     all(isfinite, (insertion, phyllotaxy)) || throw(ArgumentError(
         "legacy relative insertion angles must be finite",
     ))
@@ -1055,16 +1055,41 @@ function _legacy_relative_insertion_frame(frame, insertion::Real, phyllotaxy::Re
     if abs(reference_main[1]) < 1.0e-4 && abs(reference_main[2]) < 1.0e-4
         reference_main[1] = Float32(1.0e-4)
     end
-    # Primary and lateral insertions use separate current/reference matrices:
-    # the guard changes rotation axes, not the initial current main itself.
-    reference_normal = current[:, 3]
-    inserted = hcat((_legacy_bending_rotate(
-        _legacy_bending_rotate(current[:, column], reference_normal, -Float32(insertion)),
+    # In axeInsertionOn the near-vertical guard changes only the reference
+    # matrix. Modes 2 and 5 then explicitly level the current matrix from it.
+    level = mode in (2, 5)
+    main = level ? reference_main : current[:, 1]
+    transverse = level ? _legacy_bending_secondary(main, 1.0f0) : current[:, 2]
+    hinge = mode == 2 ? current[:, 2] : mode == 5 ? transverse : current[:, 3]
+    rotate(v) = _legacy_bending_rotate(
+        _legacy_bending_rotate(v, hinge, -Float32(insertion)),
         reference_main, Float32(phyllotaxy),
-    ) for column in 1:3)...)
-    secondary = mode == 6 ? _legacy_bending_secondary(inserted[:, 1], 1.0f0) :
-                inserted[:, 2]
-    return _proper_legacy_geometry_frame(inserted[:, 1], secondary)
+    )
+    direction = rotate(main)
+    secondary = mode in (2, 6) ? _legacy_bending_secondary(direction, 1.0f0) :
+                rotate(transverse)
+    return _proper_legacy_geometry_frame(direction, secondary)
+end
+
+function _primary_absolute_insertion_frame(insertion, phyllotaxy, mode)
+    # GeomBrancAMAP::axeInsertionOn starts from gravity (Z, -Y, X in
+    # main/secondary/normal order). Mode 4 pre-multiplies by Rz(phy).
+    # Mode 7 instead post-multiplies by Ry(-phy). Keep the established
+    # lateral-axis convention in _absolute_insertion_frame separate.
+    si, ci = sincos(insertion)
+    sp, cp = sincos(phyllotaxy)
+    if mode == 4
+        return [
+            si*cp  sp   ci*cp
+            si*sp -cp   ci*sp
+            ci     0.0 -si
+        ]
+    end
+    return [
+        si*cp  si*sp  ci
+        sp    -cp     0.0
+        ci*cp  ci*sp -si
+    ]
 end
 
 function _bearer_deviation_random_draw(rng::AbstractRNG)
@@ -1593,7 +1618,9 @@ function _dynamic_frame_orientation_hook(node, _rotation, length_axis)
         _rotation
     end
     primary = get(attributes, :GeometryPrimaryInitialFrame, false) === true
-    frame, realized_phyllotaxy = if primary && mode in (1, 6, 9)
+    frame, realized_phyllotaxy = if primary && mode in (4, 7)
+        (_primary_absolute_insertion_frame(insertion, phyllotaxy, mode), nothing)
+    elseif primary && mode in (1, 2, 6, 9)
         (_legacy_relative_insertion_frame(bearer_frame, insertion, phyllotaxy, mode), nothing)
     elseif mode in (1, 9)
         (
@@ -1620,11 +1647,9 @@ function _dynamic_frame_orientation_hook(node, _rotation, length_axis)
                 clamp(Float64(bearer_frame[3, 1]), -1.0, 1.0),
         )
         (
-            pseudo_plagiotropic_insertion_frame(
-                bearer_frame,
-                insertion,
-                realized,
-            ),
+            primary ?
+                _legacy_relative_insertion_frame(bearer_frame, insertion, realized, 5) :
+                pseudo_plagiotropic_insertion_frame(bearer_frame, insertion, realized),
             realized,
         )
     elseif mode == 6
@@ -2013,6 +2038,61 @@ function _radial_bearer_direction(node, source_frame)
     return iszero(magnitude) ? source_frame[:, 1] : main / magnitude
 end
 
+function _prepare_insertion!(
+    attributes, source_organ, axis, branching_order, spec, insertion, phyllotaxy,
+    light_direction, frame_results, realized_insertion_results, light_direction_results,
+)
+    primary = iszero(branching_order)
+    mode = spec.insertion_type
+    draw = spec.geometry_random_draw
+    realized = if mode == 8
+        light_direction === nothing && throw(ArgumentError(
+            "insertion mode 8 requires build_geometry!'s light_direction keyword",
+        ))
+        for (name, component) in zip(_GEOMETRY_LIGHT_DIRECTION_ATTRIBUTES, light_direction)
+            attributes[name] = component
+        end
+        push!(light_direction_results, (source_organ, Tuple(light_direction)))
+        (insertion_angle=Float64(insertion), phyllotaxy=0.0)
+    elseif mode == 7
+        draw === nothing && throw(ArgumentError(
+            "insertion mode 7 requires a geometry random draw",
+        ))
+        random_absolute_insertion_angles(draw)
+    elseif draw === nothing
+        (insertion_angle=Float64(insertion), phyllotaxy=Float64(phyllotaxy))
+    else
+        randomized_insertion_angles(insertion, phyllotaxy, spec.randomness_ratio, draw)
+    end
+    angle = realized.insertion_angle
+    if primary && mode == 4 && abs(angle) < 1.0e-5
+        angle = 1.0e-5  # source gravity-mode guard
+    end
+    phase = if mode == 2 && !primary
+        plagiotropic_phyllotaxy(
+            phyllotaxy, branching_order, _axis_bearer_internode_index(axis) - 1,
+            spec.randomness_ratio, something(draw, 0.5),
+        )
+    else
+        realized.phyllotaxy
+    end
+    absolute = !primary && mode in (4, 7)
+    primary || (attributes[:YInsertionAngle] = absolute ? angle : 0.0)
+    attributes[:Phyllotaxy] = absolute ? phase : 0.0
+    attributes[:GeometryInsertionAngle] = angle
+    attributes[:GeometryPhyllotaxy] = phase
+    attributes[:GeometryInsertionMode] = mode
+    plagiotropy = mode in (2, 6)
+    attributes[:GeometryPlagiotropy] = plagiotropy
+    # The orientation hook handles leveling before bending.
+    attributes[:Plagiotropy] = false
+    frame_result = _FrameResultCell(nothing)
+    attributes[:FrameResultCell] = frame_result
+    push!(frame_results, (source_organ, frame_result))
+    push!(realized_insertion_results, (source_organ, angle, phase, mode, plagiotropy))
+    return nothing
+end
+
 function _build_geometry_view(
     scope,
     internode_sides::Int,
@@ -2130,15 +2210,14 @@ function _build_geometry_view(
                 end
                 if position == 1 && bearer_id === nothing &&
                    parameters !== nothing &&
-                   bending_specs[axis_id].insertion_type in (1, 6, 9)
+                   bending_specs[axis_id].insertion_type in (1, 2, 4, 5, 6, 7, 8, 9)
                     # GeomBrancAMAP::initGeomtry applies insertion to the
                     # primary axis as well as laterals. computeBranc
                     # counts empty and projected GUs (source lines 617-629),
                     # then computeInsertAngle subtracts the first organ's
                     # current GU index (line 541), not its realized rank.
                     # A hierarchy omitting GU containers keeps the existing
-                    # single-scope fallback. Nominal primary phyllotaxy is zero;
-                    # source modes 1, 6 and 9 still randomize its realized value.
+                    # single-scope fallback. Nominal primary phyllotaxy is zero.
                     insertion_position = if symbol(growth_unit_owner[source_organ]) ==
                                             AMAPSIM_MTG_SYMBOLS.growth_unit
                         _bearer_deviation_position_from_tip(axis, source_organ)
@@ -2150,23 +2229,10 @@ function _build_geometry_view(
                         _bending_axis_initial_reference_age(axis),
                         insertion_position,
                     )
-                    spec = bending_specs[axis_id]
-                    realized = spec.geometry_random_draw === nothing ?
-                        (insertion_angle=Float64(insertion_angle), phyllotaxy=0.0) :
-                        randomized_insertion_angles(insertion_angle, 0.0,
-                            spec.randomness_ratio, spec.geometry_random_draw)
-                    attributes[:Phyllotaxy] = 0.0
-                    attributes[:GeometryInsertionAngle] = realized.insertion_angle
-                    attributes[:GeometryPhyllotaxy] = realized.phyllotaxy
-                    attributes[:GeometryInsertionMode] = spec.insertion_type
-                    attributes[:GeometryPlagiotropy] = spec.insertion_type == 6
-                    frame_result = _FrameResultCell(nothing)
-                    attributes[:FrameResultCell] = frame_result
-                    push!(frame_results, (source_organ, frame_result))
-                    push!(
-                        realized_insertion_results,
-                        (source_organ, realized.insertion_angle, realized.phyllotaxy,
-                            spec.insertion_type, spec.insertion_type == 6),
+                    _prepare_insertion!(
+                        attributes, source_organ, axis, branching_order, bending_specs[axis_id],
+                        insertion_angle, 0.0, light_direction, frame_results,
+                        realized_insertion_results, light_direction_results,
                     )
                 end
                 if position == 1 && bearer_id !== nothing
@@ -2235,82 +2301,10 @@ function _build_geometry_view(
                                 isfinite(phyllotaxy) || throw(ArgumentError(
                                     "Phyllotaxy must be finite and real for insertion reconstruction",
                                 ))
-                            realized = if spec.insertion_type == 8
-                                (
-                                    insertion_angle=Float64(insertion_angle),
-                                    phyllotaxy=0.0,
-                                )
-                            elseif spec.insertion_type == 7
-                                draw = spec.geometry_random_draw
-                                draw === nothing && throw(ArgumentError(
-                                    "insertion mode 7 requires a geometry random draw",
-                                ))
-                                random_absolute_insertion_angles(draw)
-                            elseif spec.geometry_random_draw === nothing
-                                (
-                                    insertion_angle=Float64(insertion_angle),
-                                    phyllotaxy=Float64(phyllotaxy),
-                                )
-                            else
-                                randomized_insertion_angles(
-                                    insertion_angle,
-                                    phyllotaxy,
-                                    spec.randomness_ratio,
-                                    spec.geometry_random_draw,
-                                )
-                            end
-                            if spec.insertion_type == 2
-                                draw = something(spec.geometry_random_draw, 0.5)
-                                realized = (
-                                    insertion_angle=realized.insertion_angle,
-                                    phyllotaxy=plagiotropic_phyllotaxy(
-                                        phyllotaxy,
-                                        branching_order,
-                                        _axis_bearer_internode_index(axis) - 1,
-                                        spec.randomness_ratio,
-                                        draw,
-                                    ),
-                                )
-                            end
-                            plagiotropy = spec.insertion_type in (2, 6)
-                            absolute_angles = spec.insertion_type in (4, 7)
-                            attributes[:YInsertionAngle] = absolute_angles ? realized.insertion_angle : 0.0
-                            attributes[:Phyllotaxy] = absolute_angles ? realized.phyllotaxy : 0.0
-                            attributes[:GeometryInsertionAngle] =
-                                realized.insertion_angle
-                            attributes[:GeometryPhyllotaxy] = realized.phyllotaxy
-                            attributes[:GeometryInsertionMode] = spec.insertion_type
-                            attributes[:GeometryPlagiotropy] = plagiotropy
-                            # Modes 2 and 6 perform their source-specific final leveling
-                            # inside AMAPSim's frame hook before bending.
-                            attributes[:Plagiotropy] = false
-                            frame_result = _FrameResultCell(nothing)
-                            attributes[:FrameResultCell] = frame_result
-                            push!(frame_results, (source_organ, frame_result))
-                            if spec.insertion_type == 8
-                                light_direction === nothing && throw(ArgumentError(
-                                    "insertion mode 8 requires build_geometry!'s light_direction keyword",
-                                ))
-                                for (name, component) in zip(
-                                    _GEOMETRY_LIGHT_DIRECTION_ATTRIBUTES,
-                                    light_direction,
-                                )
-                                    attributes[name] = component
-                                end
-                                push!(
-                                    light_direction_results,
-                                    (source_organ, Tuple(light_direction)),
-                                )
-                            end
-                            push!(
-                                realized_insertion_results,
-                                (
-                                    source_organ,
-                                    realized.insertion_angle,
-                                    realized.phyllotaxy,
-                                    spec.insertion_type,
-                                    plagiotropy,
-                                ),
+                            _prepare_insertion!(
+                                attributes, source_organ, axis, branching_order, spec,
+                                insertion_angle, phyllotaxy, light_direction, frame_results,
+                                realized_insertion_results, light_direction_results,
                             )
                         end
                     end
@@ -2590,9 +2584,8 @@ persisted as `GravityBendingAngle`, so a later call without
 insertion modes 1 through 9,
 the source's shared geometry-and-bending draw is persisted as
 `GeometryRandomDraw`
-on each randomized axis. Primary modes 1, 6 and 9 use that persisted input too;
-when absent, it is drawn once from a dedicated RNG copy so the caller's lateral
-draw sequence stays unchanged. The realized `GeometryInsertionAngle` and
+on each randomized axis. Primary modes 1, 2, 4, 5, 6, 7 and 9 draw from a
+dedicated RNG copy when needed, preserving the caller's lateral draw sequence. The realized `GeometryInsertionAngle` and
 `GeometryPhyllotaxy`, the mode, and the post-insertion plagiotropy flag are
 stored on its first internode. Mode 9 uses the same rotation as mode 1 and applies the
 legacy radial offset for a nonzero nominal lateral insertion angle. Both parameter-free and later parameter-aware
@@ -2611,6 +2604,10 @@ Mode 4 applies randomized insertion relative to the absolute gravity frame.
 Mode 7 replaces configured insertion and phyllotaxy with the source's random
 absolute angles even when the geometric-randomness ratio is zero. Both absolute
 modes persist their complete pre-bending frame for parameter-free rebuilding.
+On the primary axis, modes 4 and 7 use the historical gravity frame with
+secondary axis toward world `-Y` at zero phase and zero insertion. Mode 7
+applies its phase in local coordinates. Lateral absolute insertion retains
+its established world-azimuth convention.
 Mode 8 requires an explicit three-component `light_direction`, applies the
 configured insertion angle in the plane selected by that vector, and then
 directs the secondary axis toward world `+Z`. Its input vector and complete

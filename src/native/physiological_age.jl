@@ -105,7 +105,7 @@ function _validate_physiological_age_state(
     category_index = if categories === nothing
         nothing
     else
-        Dict(category.id => category for category in _validated_axis_categories(categories))
+        _validated_axis_categories(categories)
     end
 
     for node in traverse(root, identity)
@@ -117,7 +117,7 @@ function _validate_physiological_age_state(
                 identifier === nothing && throw(ArgumentError(
                     "axis node $(node_id(node)) is missing AxisCategory",
                 ))
-                category = get(category_index, identifier, nothing)
+                category = _category_by_id(category_index, identifier)
                 category === nothing && throw(ArgumentError(
                     "axis node $(node_id(node)) references unknown category " *
                     repr(identifier),

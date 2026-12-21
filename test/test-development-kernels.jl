@@ -198,6 +198,24 @@ end
     )
     @test neoformed == CycleInitialization(true, 3, 3, 2, 4.5, 0.25, 0.75)
 
+    for (cycle_index, family) in enumerate((:first, :second, :later))
+        group = growth_group(; family => (;
+            two_zone=1.0, neoformed_maximum=-3.1, neoformed_probability=0.25,
+        ))
+        signed = initialize_cycle(StableRNG(1), group, 0.0, cycle_index, 10)
+        @test signed.neoformed_maximum_test_count == -3.1
+        @test sample_neoformed_test(StableRNG(1), signed).created_site
+        @test AMAPSim._theoretical_cycle_test_count(signed) == 1
+    end
+    @test AMAPSim._theoretical_cycle_test_count(
+        CycleInitialization(true, 0, 0, 0, -3.1, 0.25, 1.0),
+    ) == 0
+    @test_throws DomainError initialize_cycle(
+        StableRNG(1), growth_group(first=(;
+            two_zone=1.0, neoformed_maximum=-3.1, neoformed_probability=0.0,
+        )), 0.0, 1, 10,
+    )
+
     second = initialize_cycle(
         StableRNG(1),
         growth_group(second=(; preformed_count=4.0, preformed_shift=1.0)),
@@ -440,10 +458,10 @@ end
     )
     @test positive == InitialDormancy(5, 6, false, true)
 
-    fatal_geometric = sample_initial_dormancy(
+    no_wait = sample_initial_dormancy(
         StableRNG(1),
         growth(
-            growth_duration=0.0,
+            growth_duration=2.0,
             growth_probability=0.0,
             trials=0.0,
             test_probability=1.0,
@@ -451,7 +469,7 @@ end
         topology(),
         0.0,
     )
-    @test fatal_geometric == InitialDormancy(0, 0, true, true)
+    @test no_wait == InitialDormancy(0, 0, false, true)
 
     lag_only = sample_initial_dormancy(
         StableRNG(1),

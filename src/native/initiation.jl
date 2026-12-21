@@ -173,13 +173,12 @@ function _resolved_selected_axis_category(result, categories)
         "string identifier, got $(typeof(result))",
     ))
     identifier = result isa AxisCategory ? result.id : Symbol(result)
-    match = findfirst(category -> category.id == identifier, categories)
-    match === nothing && throw(ArgumentError(
+    category = _category_by_id(categories, identifier)
+    category === nothing && throw(ArgumentError(
         "axis-category initiation selected unknown category $(repr(identifier)); " *
         "available categories are " *
-        "$(Tuple(sort!(Symbol[category.id for category in categories]; by=string)))",
+        "$(_category_description(categories))",
     ))
-    category = categories[match]
     if result isa AxisCategory && result.initial_physiological_age !=
                                      category.initial_physiological_age
         throw(ArgumentError(

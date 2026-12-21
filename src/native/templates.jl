@@ -78,14 +78,13 @@ function _category_identifier_from_selector(selector)
 end
 
 function _validate_application_categories(applications, categories, context)
-    identifiers = Set(category.id for category in categories)
     for application in applications
         identifier = _category_identifier_from_selector(application.on)
         identifier === nothing && continue
-        identifier in identifiers || throw(ArgumentError(
+        _category_by_id(categories, identifier) === nothing && throw(ArgumentError(
             "application $(repr(application.name)) in $context selects unknown " *
             "axis category $(repr(identifier)); available categories are " *
-            "$(Tuple(sort!(collect(identifiers); by=string)))",
+            "$(_category_description(categories))",
         ))
     end
     return applications
@@ -129,16 +128,15 @@ function PlantTemplate(
 )
     identifier = _definition_identifier(id, "plant template identifier")
     categories = _validated_axis_categories(axis_categories)
-    category_ids = Set(category.id for category in categories)
     initial_identifier = if initial_axis_category === nothing
         first(categories).id
     else
         _selector_category_identifier(initial_axis_category)
     end
-    initial_identifier in category_ids || throw(ArgumentError(
+    _category_by_id(categories, initial_identifier) === nothing && throw(ArgumentError(
         "plant template $(repr(identifier)) initial axis category " *
         "$(repr(initial_identifier)) is not defined; available categories are " *
-        "$(Tuple(sort!(collect(category_ids); by=string)))",
+        "$(_category_description(categories))",
     ))
     initiation isa Union{Nothing,AbstractAxisCategoryInitiationModel} ||
         throw(ArgumentError(
@@ -170,11 +168,11 @@ function PlantTemplate(
 end
 
 function _template_category(template::PlantTemplate, identifier::Symbol)
-    category = findfirst(category -> category.id == identifier, template.axis_categories)
+    category = _category_by_id(template.axis_categories, identifier)
     category === nothing && throw(ArgumentError(
         "plant template $(repr(template.id)) has no axis category $(repr(identifier))",
     ))
-    return template.axis_categories[category]
+    return category
 end
 
 """

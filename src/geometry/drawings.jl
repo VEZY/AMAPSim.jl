@@ -52,7 +52,12 @@ const _DRAWINGS = (
     pine=(11 => (kind=:leaf, name="aigu101"),),
 )
 _drawing_symbols(profile) = isnothing(profile) ? () : get(_DRAWINGS, profile, ())
-_drawing_profile(parameters) = get(_DRAWING_PROFILES, parameters.source.sha256, nothing)
+_drawing_symbols(profile::_DrawingTable) = profile.symbols
+function _drawing_profile(parameters)
+    source = parameters.source
+    isnothing(source.drawings) || return source.drawings
+    return get(_DRAWING_PROFILES, source.sha256, nothing)
+end
 _drawing_references(profile) = Dict{Int,PlantGeom.RefMesh}(
     id => PlantGeom.reference_mesh(spec.name) for (id, spec) in _drawing_symbols(profile)
 )
@@ -66,6 +71,7 @@ end
 function _drawing_at_age(parameters, age, profile=_drawing_profile(parameters))
     isnothing(profile) && return nothing
     id = trunc(Int, valueat(parameters.axis.topology.symbol_number, age))
+    profile isa _DrawingTable && return get(profile.symbols, id, nothing)
     for (number, drawing) in _drawing_symbols(profile)
         id == number && return drawing
     end
@@ -98,7 +104,104 @@ function _drawing_prototype(name)
         intrinsic_shape=_drawing_taper)
 end
 
-const _DRAWING_NAMES = Dict(Symbol(s.name) => s for table in _DRAWINGS for (_,s) in table)
+# The DTA label is unreliable (even flowers are called "entre-noeud").
+# Use the catalogue's shape class for replacement by role. Keep the exact
+# alias, since aliases may differ in geometry. Never infer an MTG symbol here.
+const _DRAWING_NAMES = let names = Dict{Symbol,_DrawingSpec}()
+    for row in PlantGeom.mesh_catalogue()
+        row.source === :amapsim || continue
+        kind = if row.organ in (:leaf, :leaflet, :needle)
+            :leaf
+        elseif row.organ in (:flower, :inflorescence)
+            :flower
+        elseif row.organ in (:fruit, :bud)
+            row.organ
+        else
+            :internode
+        end
+        for name in (row.name, row.aliases...)
+            names[Symbol(name)] = (; kind, name)
+        end
+    end
+    names
+end
+
+function _read_drawing_table(path, symbol_numbers)
+    isfile(path) || throw(ArgumentError("drawing table does not exist: $path"))
+    bytes = read(path)
+    lines = split(_decode_legacy_text(bytes), '\n')
+    header = match(r"^\s*(\d+)\s+symbole(?:\(s\)|s)?\s*$"i, first(lines))
+    isnothing(header) && throw(ArgumentError("$path:1: expected a DTA symbol count"))
+    count = tryparse(Int, header[1])
+    (isnothing(count) || count >= length(lines)) &&
+        throw(ArgumentError("$path:1: incomplete DTA symbol table"))
+    symbols = Dict{Int,_DrawingSpec}()
+    procedural = Int[]
+    unresolved = Dict{Int,String}()
+    declared = Set{Int}()
+    for i in 2:count+1
+        fields = split(lines[i])
+        length(fields) >= 3 || throw(ArgumentError("$path:$i: incomplete DTA symbol"))
+        id = tryparse(Int, fields[2])
+        (isnothing(id) || id < 1) && throw(ArgumentError("$path:$i: invalid DTA symbol ID"))
+        id in declared && throw(ArgumentError("$path:$i: duplicate DTA symbol $id"))
+        push!(declared, id)
+        # A historical path can come from another machine. Only match the
+        # basename against PlantGeom, never open a file named in the table.
+        name = replace(basename(replace(fields[3], '\\' => '/')), r"\.smb$"i => "")
+        if occursin(r"^[nf]?entn\d+$"i, name)
+            push!(procedural, id)
+        elseif occursin(r"^[A-Za-z0-9._-]{1,255}$", name) && haskey(_DRAWING_NAMES, Symbol(name))
+            symbols[id] = _DRAWING_NAMES[Symbol(name)]
+        else
+            unresolved[id] = name
+        end
+    end
+    undeclared = sort!(setdiff(trunc.(Int, symbol_numbers), declared))
+    if !isempty(unresolved) || !isempty(undeclared)
+        @warn "Missing DTA drawings, using default organ geometry" path unresolved undeclared
+    end
+    return _DrawingTable(path, bytes2hex(SHA.sha256(bytes)), symbols, procedural,
+                         unresolved, undeclared)
+end
+
+function _companion_drawing_table(path, symbol_numbers)
+    stem, ext = splitext(path)
+    lowercase(ext) == ".fpa" || return nothing
+    lower, upper = stem * ".dta", stem * ".DTA"
+    if isfile(lower) && isfile(upper) && !samefile(lower, upper)
+        @warn "Ambiguous DTA files, select one with the drawings keyword" lower upper
+        return nothing
+    end
+    file = isfile(lower) ? lower : upper
+    isfile(file) || return nothing
+    try
+        return _read_drawing_table(file, symbol_numbers)
+    catch error
+        error isa Union{ArgumentError,SystemError,Base.IOError} || rethrow()
+        @warn "Ignoring unreadable DTA companion" file reason=sprint(showerror, error)
+        return nothing
+    end
+end
+
+function _with_drawings(parameters, drawings)
+    isnothing(drawings) && return parameters
+    source = parameters.source
+    numbers = parameters.axis.topology.symbol_number.values
+    table = if drawings === :auto
+        _companion_drawing_table(source.path, numbers)
+    elseif drawings isa AbstractString
+        _read_drawing_table(abspath(drawings), numbers)
+    else
+        throw(ArgumentError("drawings must be a DTA path, :auto or nothing"))
+    end
+    isnothing(table) && return parameters
+    metadata = ParameterSource(source.path, source.sha256, source.format, source.version,
+                               source.plant_name, table)
+    return AMAPSimParameters(metadata, parameters.initialization, parameters.axis,
+                             parameters.lateral_productions, parameters.legacy)
+end
+
 const _PRODUCT_KINDS = (
     Internode=:wood, Leaf=:leaf, Flower=:flower, Inflorescence=:inflorescence, Fruit=:fruit,
 )

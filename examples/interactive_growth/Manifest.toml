@@ -22,7 +22,7 @@ version = "1.24.0"
     EnzymeCore = "f151be2c-9106-41f4-ab19-57ee4f262869"
 
 [[deps.AMAPSim]]
-deps = ["DataStructures", "Distributions", "Interpolations", "LinearAlgebra", "MultiScaleTreeGraph", "PlantGeom", "PlantSimEngine", "Random", "SHA", "TOML", "Tables", "ZipArchives"]
+deps = ["DataStructures", "Distributions", "EzXML", "Interpolations", "LinearAlgebra", "MultiScaleTreeGraph", "PlantGeom", "PlantSimEngine", "Random", "SHA", "TOML", "Tables", "ZipArchives"]
 path = "../.."
 uuid = "976a412c-0a3f-5fcc-b76f-370f5516f661"
 version = "0.1.0"

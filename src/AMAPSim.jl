@@ -2,6 +2,7 @@ module AMAPSim
 
 import MultiScaleTreeGraph
 import PlantGeom
+import EzXML
 using PlantGeom: plantviz
 import PlantSimEngine
 import Tables
@@ -93,6 +94,7 @@ include("native/fpa_import.jl")
 include("geometry/drawings.jl")
 include("geometry/reconstruction.jl")
 include("outputs/mtg.jl")
+include("outputs/legacy_architecture.jl")
 include("outputs/tables.jl")
 include("outputs/manifest.jl")
 include("generation.jl")
@@ -145,6 +147,7 @@ export AMAPSimParameters,
     read_reference_axis_project,
     read_native_scene,
     read_plant,
+    read_legacy_plant,
     reference_axis_editor,
     register_model!,
     registered_models,

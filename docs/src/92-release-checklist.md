@@ -417,7 +417,14 @@ The full twenty-seed ensemble and horizons 1, 2, 3, 5 and 8 were retained. The
 unchanged strict report, complete changed-cell report, and repeatable
 supplemental comparator are retained in `dev/evidence/coffee-pse015/`.
 
-**Retained coffee assets and fingerprints (18 December 2026)**
+**Retained coffee assets and fingerprints (21 December 2026)**
+
+Regenerating the example with Julia 1.13.1 after declaring EzXML in
+AMAPSim reproduced all 13 SVGs byte for byte. The 20-seed ensemble passed.
+The final architecture and geometry summaries and the horizon-8 audit match
+the previous record. Five floating-point values in the horizon-5 comparison
+changed by at most `7.11e-15` in their respective units. The new record
+retains the actual output hashes and unrounded values.
 
 The 13 generated SVGs are byte-pinned by the schema-3 record. The two
 explanatory diagrams remain authored artwork. Their ledger status is
@@ -440,7 +447,7 @@ explanatory diagrams remain authored artwork. Their ledger status is
 | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.svg` | `b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969` | Generated PlantGeom reference vector |
 | `docs/src/coffee-assets/coffee-observation-to-geometry.svg` | `36c97c93992cee06ba45c21fceb075280a1247eebc0a44adb136dffa4f2912e2` | Authored vector |
 | `docs/src/coffee-assets/coffee-parameter-curves.svg` | `d5775e153b2ab329f4271ab5662853832864ab825886b9f15a023c460e380212` | Authored vector |
-| `docs/src/coffee-assets/coffee-example-record.toml` | `65f0ba086ec9d26c5deb86a25f03c31e1966cf99c757b78a6c4c4ec30fd71418` | Schema-3 generation record |
+| `docs/src/coffee-assets/coffee-example-record.toml` | `ac942f1d2815079352f08d31ec01d7653e8c6ec13e8f3fe2ab5a8ea9613d231e` | Schema-3 generation record |
 
 The generation-record gate verifies the exact 13-SVG artifact set, 820 × 900
 dimensions, renderer, seed, horizon, and named camera coordinates. It also
@@ -458,7 +465,7 @@ against its recorded content hash. Its live source evidence is:
 | `examples/coffee/coffee_validation.jl` | `a1fadcc4e53013556372c90ce9bba66b17516760f75497ed0774b4fefc722aee` |
 | `examples/coffee/coffee_report.jl` | `4bae982589b963f8c13841a10958e9c330a4ed81e96e1f4b14fad253d040b9c9` |
 | `examples/coffee/Project.toml` | `d5b92c5ca4532d9bd15614dcd4a9649c224e3fa34716a557dbd0f29d4e612f72` |
-| `examples/coffee/Manifest.toml` | `7c35577a81662c18903114b56350ec3bb5f26293b5968f3465f359b76001201b` |
+| `examples/coffee/Manifest.toml` | `0798f7154e97a00f344861a252bdf4bf3926f6088398931f92c1fde8785856a9` |
 | `examples/coffee/geometry/coffee_leaf_reference.jl` | `bfecbb6dff9d544e4fd78bdc71722dff24dd15e4ee0c44c9ad3d02ba7d858b80` |
 | PlantGeom `test/files/coffee.opf` | `fed3516a8292a605f6b3f7cf801ea1cd2df1d8422ad7cf42ab100ea483547694` |
 

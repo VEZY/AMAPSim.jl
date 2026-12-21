@@ -414,6 +414,18 @@ function check_external_clock_and_full_seed()
 end
 
 function check_restricted_selectors()
+    @testset "Explicit internode IDs limit projection and execution" begin
+        ids = ntuple(i -> Adapter.native_object_id(:p1, :Internode, i), 2)
+        for (requested, expected) in ((ids[1], (ids[1],)), (ids, ids))
+            application = ModelSpec(CountRuns(); name=:restricted,
+                on=Many(scale=:IN, id=requested))
+            model = build(MERISIER; applications=(application,))
+            run!(model; steps=4, outputs=:none)
+            @test object_ids_at(model, :IN) == Set(expected)
+            @test all(status.runs == 4 for status in values(statuses(model, :IN)))
+        end
+    end
+
     @testset "Explicit scopes, kinds and species constrain exposure" begin
         parameters = read_parameters(BRANCH46)
         plants = (

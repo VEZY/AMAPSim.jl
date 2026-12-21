@@ -59,7 +59,7 @@ end
 function _selector_ids(selector, plant_id, symbol)
     requested = _criterion(selector.criteria, :id)
     isnothing(requested) && return nothing
-    ids = requested isa Tuple ? requested : (requested,)
+    ids = requested isa PSE.ObjectId ? (requested,) : requested
     selected = Set{PSE.ObjectId}()
     for id in ids
         value = id.value

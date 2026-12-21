@@ -964,3 +964,33 @@ provenance_kind = "simulation"
 publication_status = "reviewed"
 provenance = "Woody axis attachments and event times exported by docs/coffee_skeletons.jl from the Julia coffee example for seeds 2026 to 2045."
 redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/coffee-light/data.js"
+sha256 = "a52c1dbbdbd225e2518ee59c326c37f5b4c86746826f4452b0d00eb70053bf96"
+media_type = "text/javascript"
+license = "MIT"
+provenance_kind = "simulation"
+publication_status = "published"
+provenance = "Twelve Rubi shoot growth scenarios from docs/coffee_light.jl using AMAPSim and ArchimedLight."
+redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/coffee-light/viewer.js"
+sha256 = "0906c3e0ab00b680e553fb95c6eedf797fc9c9456af1d972328410a7220e0d7a"
+media_type = "text/javascript"
+license = "MIT"
+provenance_kind = "script"
+publication_status = "published"
+provenance = "Interactive replay and projected coffee shoot geometry for the Rubi light experiment."
+redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/coffee-light/viewer.css"
+sha256 = "b8f9b3288cfbcfc7420809169d28c3a8e7df15f7e1c56c52542ac0d1c8056364"
+media_type = "text/css"
+license = "MIT"
+provenance_kind = "stylesheet"
+publication_status = "published"
+provenance = "Responsive layout for the Rubi light experiment."
+redistribution = "Included under the repository MIT license."

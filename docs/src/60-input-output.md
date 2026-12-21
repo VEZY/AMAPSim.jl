@@ -58,10 +58,9 @@ of live Julia runtime objects or an exact simulation checkpoint. A single native
 does not by itself require OPS or linked OPF files.
 
 Public `read_plant` accepts only files with AMAPSim's native `:Scene` hierarchy.
-Captured legacy OPFs whose root is `:plant` remain valuable reference artifacts
-and can be inspected directly with `PlantGeom.read_opf(path;
-coordinate_scale=1.0)`, but they are not silently presented as native AMAPSim
-state. OPS scene bundles and multiple linked OPF files remain deferred until a
+Use [`read_legacy_plant`](@ref) to [inspect an archived plant](@ref legacy-architecture)
+from a C++ FORM-A MTG or embedded OPF, including older OPFs without topology
+IDs. OPS scene bundles and multiple linked OPF files remain deferred until a
 concrete application requires them.
 
 ## Convert a native MTG to OPF

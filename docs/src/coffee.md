@@ -29,6 +29,13 @@ have now fallen. Later stages extend the teaching
 example beyond the observations used to illustrate the model.
 The crown shape reflects the chosen traits and the example's post-processing.
 
+## What changes in a neighbour's shade?
+
+[Move a taller coffee tree to the east or west](@ref coffee-phototropism).
+Follow four new internodes on the young tree. Switch phototropism and
+light-dependent elongation on and off separately to see what sets the
+direction of a shoot and what sets its length.
+
 ## Reproduce the final view's geometry
 
 From the checkout's root Julia environment run the example in a fresh session.

@@ -77,9 +77,36 @@ bending and terminal straightening. The historical Young parameter has
 unresolved units. A fitted curvature alone cannot determine a measured
 elastic modulus.
 
-For a **lateral** with insertion mode 8 the Julia reconstruction accepts
-`build_geometry!(tree; light_direction=(1.0, 0.0, 1.0))`. Compare two fresh
-runs with opposite horizontal components. This supplies a direction during
-placement. A time-dependent phototropic response would also require light
-measurements, a response law and independent tests. See [geometry kernels](49-geometry-kernels.md)
-for the supported modes and [test predictions](evaluate.md) for the next step.
+## Orient the first internode
+
+The primary axis and lateral branches both support insertion modes 1 to 9.
+For example, mode 2 levels the transverse axis after insertion
+(**plagiotropy**) and mode 5 retains the roll (**pseudo-plagiotropy**).
+Mode 4 orients the axis relative to gravity. Mode 7 chooses a random
+orientation even when the geometric randomness setting is zero.
+
+For **mode 8**, start with a nonzero insertion angle and place the same
+generated plant with light from opposite sides.
+
+```julia
+build_geometry!(tree; light_direction=(1.0, 0.0, 1.0))
+# Inspect the first internode, then change the light source.
+build_geometry!(tree; light_direction=(-1.0, 0.0, 1.0))
+```
+
+The light vector sets the plane of insertion. The angle comes from the
+plant parameters. A zero angle leaves a vertical stem upright in both
+cases. To replay the last placement from the saved frames, call
+`build_geometry!(tree.topology)` on a generated plant.
+
+To test a response to changing light, try the experiments described in
+`examples/environment/README.md` in your AMAPSim checkout.
+They compare the next shoot direction under mirrored light sources. An
+optional ArchimedLight exercise places an opaque screen beside a virtual
+apex. Both tests keep the scene fixed. In the
+[two-coffee-tree experiment](@ref coffee-phototropism), light at each
+woody tip changes the direction and length of its next internode.
+Switch the two responses on and off separately and compare the shadows
+at the following step. See
+[geometry kernels](49-geometry-kernels.md) for insertion rules and
+[test predictions](evaluate.md) for the next step.

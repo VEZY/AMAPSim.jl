@@ -230,7 +230,7 @@ pull request and link it from the candidate evidence table.
 ## Metadata, licenses, and publication
 
 The schema-2 documentation-asset ledger governs the exact union of
-`docs/src/assets` and `docs/src/coffee-assets`: 91 files, with no unregistered
+`docs/src/assets` and `docs/src/coffee-assets`: 94 files, with no unregistered
 file permitted in either root. Every row records its SHA-256, media type,
 redistribution basis, provenance kind, and publication status. The static gate
 also rejects absolute or escaping paths and follows resolved paths to prevent a
@@ -240,6 +240,9 @@ The gallery serves one 3D plant at a time. Historical organ drawings are credite
 
 | Asset | SHA-256 | Origin and redistribution |
 | --- | --- | --- |
+| `docs/src/assets/coffee-light/data.js` | `a52c1dbbdbd225e2518ee59c326c37f5b4c86746826f4452b0d00eb70053bf96` | Twelve Rubi shoot growth scenarios from docs/coffee_light.jl using AMAPSim and ArchimedLight. MIT. |
+| `docs/src/assets/coffee-light/viewer.js` | `0906c3e0ab00b680e553fb95c6eedf797fc9c9456af1d972328410a7220e0d7a` | Interactive replay and projected coffee shoot geometry for the Rubi light experiment. MIT. |
+| `docs/src/assets/coffee-light/viewer.css` | `b8f9b3288cfbcfc7420809169d28c3a8e7df15f7e1c56c52542ac0d1c8056364` | Responsive layout for the Rubi light experiment. MIT. |
 | `docs/src/assets/historical/growth.wasm` | `02d7a797e78de4d49ec4caa16c2ea397603ea21863591e8470eea24ceae3306d` | Compiled from docs/wasm/historical.jl and dev/native using WasmTarget 0.5.3. LP64 routines derive from Agner Fog and AMAPSim by Jean-François Barczi and contributors. GPL-3.0-or-later. |
 | `docs/src/assets/historical/merisier.json` | `bc9c41d2534f7e85e59c69860e42ba87a9ded31973a92e9127c5cea1d2ea2e0c` | Age and branching laws extracted from merisier.fpa by docs/wasm/historical_profile.jl. MIT. |
 | `docs/src/assets/historical/rauh.json` | `3d2c81be07694af92b3988bfecd2ba43a5eb82122be6adf0d8d1d1f42fbcf726` | Age and branching laws extracted from mod_Rauh.fpa by docs/wasm/historical_profile.jl. MIT. |

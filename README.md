@@ -170,7 +170,9 @@ Load a Makie backend such as CairoMakie and call `plantviz(topology)` or
 `plantviz(result)`. AMAPSim re-exports PlantGeom's function and adds both
 methods when Makie loads.
 
-All source insertion modes 1 through 8 now have live reconstruction paths.
+AMAPSim reconstructs insertion modes 1 through 9 on the primary axis and
+lateral branches. Mode 9 shares the rotation of mode 1 and adds a radial
+offset for laterals with a nonzero nominal insertion angle.
 Modes 2 and 5 were checked against reviewed synthetic legacy captures and
 persist complete frames for deterministic replay. The opt-in reference harness
 can compare whole-plant geometry envelopes and pair every developed primary-axis

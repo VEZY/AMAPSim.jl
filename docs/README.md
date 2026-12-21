@@ -46,6 +46,28 @@ a combined length of 9.8 cm at stage 3.
 See the [compiler and validation notes](wasm/README.md) to regenerate
 the modules and their PlantGeom drawings.
 
+## Replay the coffee light experiment
+
+On the Arabica coffee page, follow the link to the neighbour experiment.
+At age 1.5 with the older tree to the east, the four internodes should add
+up to about 13.81 cm. Turn off light-dependent elongation to recover 16 cm.
+Turn off phototropism too to bring the tip back to the vertical guide.
+
+The browser loads the twelve recorded scenarios only near the viewer.
+To regenerate them, open a fresh Kaimon session in `examples/ecophysiology`.
+Use an existing project environment or instantiate it first.
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "docs", "coffee_light.jl"))
+CoffeeLightReplay.generate()
+```
+
+This writes `docs/src/assets/coffee-light/data.js` from the same
+`run_example` as the tutorial. The exporter records the projected
+geometry at each of four leader emissions. Update the changed asset
+hashes in `docs/assets.toml` and `docs/src/92-release-checklist.md`.
+
 ## Verify the field reading exercise
 
 Open [Read a coffee tree](http://127.0.0.1:8000/read-coffee.html). In **Tip**,

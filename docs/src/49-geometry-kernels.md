@@ -81,7 +81,7 @@ nature-2 axis with one internode instead uses the signed `rgflexion` shortcut.
 The realized radian rotation is stored as `GravityBendingAngle` on the source
 internode. A later parameter-free reconstruction consumes that attribute and
 therefore reproduces the bent frames without needing the `.fpa` file. In
-insertion modes 1, 3, 4, 6, 7, and 8, randomized lateral axes also persist the
+insertion modes 1 through 9, randomized lateral axes also persist the
 shared `GeometryRandomDraw`. Mode 1 uses the draw for insertion angle, phyllotaxy, and
 the source Young-modulus multiplier. Straight mode 3 ignores the first two but
 still shares the draw with the Young-modulus law. Mode 6 uses mode 1's realized
@@ -159,6 +159,14 @@ axis and the realized `GeometryInsertionAngle` and `GeometryPhyllotaxy` on its
 first internode. Parameter-free and later parameter-aware reconstructions then
 reuse those values and the persisted complete frame exactly.
 
+Insertion mode 9 uses the rotation of mode 1. The difference is visible
+at the base of a lateral with a nonzero nominal insertion angle. In modes
+2 through 9, the bridge projects the child direction onto the plane
+perpendicular to the bearer. For a nondegenerate projection, the branch
+and its descendants shift along that radial direction by 0.4 times the
+bearer's top diameter. A 2 cm bearer therefore gives a 0.8 cm offset.
+The primary axis has no bearer and receives no offset.
+
 Insertion mode 3 is the source's straight mode. It ignores the configured
 insertion angle and phyllotaxy, preserves the bearer direction, and stores zero
 realized angles so parameter-free reconstruction retains that frame. A
@@ -190,9 +198,10 @@ than silently selecting an environment, and stores its three components plus
 the complete realized frame. Parameter-free reconstruction therefore needs
 neither the `.fpa` file nor a live environment. The untouched legacy
 `VitisConfig` default is `(0, 0, 100)`. Generated plants retain the same
-explicit keyword contract. A future light-interception model may compute this
-direction from illumination and scene geometry; PlantMeteo forcing alone is
-not the directional signal.
+explicit keyword contract. A light-interception model can calculate direction
+from the sky and scene geometry. The [Rubi experiment](@ref coffee-phototropism)
+uses a separate response law to turn each new shoot toward the light measured
+at its own bud. Mode 8 uses one direction for the whole plant.
 
 Insertion mode 2 combines [`plagiotropic_phyllotaxy`](@ref) with
 [`plagiotropic_insertion_frame`](@ref). It uses ordinary randomized phyllotaxy
@@ -278,10 +287,10 @@ topology.internode[:geometry]
 
 Each tube uses the AMAPSim `Length`, top `Width`, and the preceding internode's
 width as its basal diameter. Root axes start at their plant's `X`, `Y`, `Z`
-position; lateral axes start exactly at the top of their recorded bearer
-internode. Phyllotaxy and insertion are applied only to the first internode of
-the lateral axis, so later successor segments inherit the frame without
-compounding the angle.
+position. A lateral starts at the top of its bearer internode, with the
+radial offset described above when applicable. Insertion and phyllotaxy
+set the frame of the first internode of each axis. Successive internodes
+inherit the frame without compounding the angle.
 
 This reconstruction currently supports straight segments, branch insertion,
 planar sympodial direction, and positive-probability sympody in the current
@@ -291,7 +300,8 @@ bending, terminal straightening, the nature-2 one-internode shortcut, and the
 source geometry draw shared by the randomized insertion laws and lateral-axis
 Young modulus, plus mode 2's true plagiotropy, mode 5's
 pseudo-plagiotropy, mode 6's world-up secondary frame, the absolute frames of
-modes 4 and 7, and the explicit light-directed frame of mode 8. Broader direct
+modes 4 and 7, the explicit light-directed frame of mode 8, and the radial
+placement of mode 9. Broader direct
 coordinate-level reference comparisons are still pending. The generated
 geometry is already consumable by PlantGeom's optional Makie extension;
 neither AMAPSim nor this reconstruction function loads Makie.

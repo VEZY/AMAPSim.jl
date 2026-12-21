@@ -26,6 +26,64 @@ The status terms below are deliberate:
     custom-output loader are not reproduced. A plugin must be redesigned as a
     Julia model or ordinary output function and validated independently.
 
+## [Inspect an archived plant](@id legacy-architecture)
+
+Use [`read_legacy_plant`](@ref) to recover the architecture exported by the
+historical C++ simulator. Each file produces an independent
+MultiScaleTreeGraph tree. Start with one archived file and inspect the first
+few records.
+
+```julia
+using AMAPSim
+import MultiScaleTreeGraph as MTG
+
+tree = read_legacy_plant("plant.mtg")
+tree[:LegacySource], tree[:LegacySHA256], tree[:LegacyLengthUnit]
+axes = MTG.traverse(tree, identity; symbol=:B)
+[(MTG.index(axis), axis[:DEATH]) for axis in first(axes, 5)]
+```
+
+In a FORM-A MTG, `P` is the plant, `B` an axis and `E` an exported element.
+The writer can omit whole levels such as growth units (`U`), growth cycles
+(`C`) and zones (`Z`). The reader preserves those omissions. `XX`, `YY`, `ZZ`
+and `Dia` are historical coordinates and diameter in centimetres.
+`STEP` on a growth unit records its physiological age. The MTG header
+describes `DEATH` as growing (0), ended (1) or dead (2). In the
+[reference captures](@ref validation), both ordinary termination and
+mortality could yield 1. Keep this value as a raw code when comparing
+simulations. When present,
+`#file`, `#age` and `#seed` are available on the root as `:LegacyParameterFile`,
+`:LegacyAge` and `:LegacySeed`. These files contain no meshes.
+
+An embedded OPF 2.0 provides the actual shapes, materials and transforms
+written by the simulator. Load it independently, even if its MTG is missing.
+
+```julia
+tree = read_legacy_plant("plant.opf")
+drawn = MTG.traverse(tree, identity; filter_fun=n -> !isnothing(n[:geometry]))
+[(MTG.symbol(n), n[:LegacyShapeIndex]) for n in first(drawn, 5)]
+```
+
+The OPF reader preserves the XML hierarchy and links in PlantGeom's
+representation, trims padding around class labels, and keeps geometry in
+centimetres. `:LegacyAxisCount` is the header's declared axis count.
+The original topology ID (`:source_topology_id`), optional simulator
+`:topoId`, geometry record number (`:LegacyGeometryIndex`) and drawing
+number (`:LegacyShapeIndex`) belong to different numbering systems.
+The in-memory node IDs follow file traversal order.
+
+When `tree[:LegacySyntheticTopology]` is true the early OPF writer omitted
+topology IDs and scales. The reader assigns IDs in traversal order, including
+the values of `:source_topology_id`, and uses the later writer's scale
+convention of plant 1, branch 2, growth unit 3, cycle 4 and drawn symbol 7.
+Linked libraries and shared substructures are outside this reader's scope.
+
+Use these trees to inspect **what was exported**. The C++ MTG writer could
+omit immediate organs visible in OPF. Pairing by row number or inferring
+botanical identity solely from a drawing name would be unreliable.
+Neither file restores pending events, private bud state or random generator
+state. [`read_plant`](@ref) remains the separate reader for native Julia files.
+
 ## Historical `gaspp` options
 
 The archived source advertises the options below. The current application uses
@@ -38,7 +96,7 @@ legacy spellings as silent aliases.
 | `age` and optional positional seed | **Supported replacement** | Use `STAGE` and `--seed`; stage is the same numeric legacy developmental horizon, not physical or physiological time. |
 | `-sGeomSimplification` | **Deferred** | There is no legacy geometry-simplification mode. OPF mesh controls such as `--internode-sides` change tessellation and are not compatibility aliases. |
 | `-STopoSimplification` and `-deltaDelta` | **Deferred** | AMAPSim retains the explicit native hierarchy. No legacy topology classes or birth-date threshold are applied. |
-| `-g[step]` LineTree output | **Reference only** | Raw `.lig`, `.dta`, and `.smb` captures may be hashed externally. AMAPSim neither writes nor promises to decode the binary triplet. |
+| `-g[step]` LineTree output | **Drawing table input only** | [DTA symbol tables](meshes.md) select PlantGeom catalogue meshes. AMAPSim does not read arbitrary `.lig` or `.smb` files or write the LineTree triplet. |
 | `-gl[step]` OPF output | **Supported replacement** | `--format opf` writes one final, standalone embedded OPF 2.0 through PlantGeom. It is not the linked legacy package and does not copy a `.headeropf` resource. |
 | `-a[step]` MTG output | **Supported replacement** | `--format mtg` writes one final native `Scene/Plant/Axis/...` MTG. It is not the historical `P/B/U/Z/E` dialect. |
 | `-n[step]` NatFX output | **Unsupported** | No NatFX writer is provided. |
@@ -47,7 +105,7 @@ legacy spellings as silent aliases.
 | `-foCustomOutputFormat` and `-fsstep` | **Unsupported** | There is no dynamic output-plugin loader. Use [`write_plant`](@ref), the Tables-compatible views, or an ordinary downstream Julia serializer. |
 | `-swap` | **Unsupported** | Byte-order switching belonged to legacy binary output; the supported MTG and OPF writers expose no equivalent flag. |
 | `-posx`, `-posy`, and `-posz` | **Supported replacement** | Use `--position X Y Z` or `position=(x, y, z)` in centimetres. |
-| `-begin` | **Unsupported** | The application has no legacy hot-start or serialized-scheduler mode. Library workflows must construct and advance explicit Julia state. |
+| `-begin` | **Unsupported** | The old option delayed planting on a shared clock. The Julia application has no such option. The cohort experiment advances independent simulations by time since planting. |
 | `-h` | **Supported replacement** | Use `--help` or `-h`; the current help documents only accepted application arguments. |
 | one positional scene file | **Deferred in the application** | The CLI currently generates one plant. The Julia API supports native multi-plant scenes and [`ArchitectureCoordinator`](@ref) for cross-plant chronological ordering. |
 | `MIRScript` scene commands | **Unsupported** | The application does not launch an external MIR workflow or interpret AMAPStudio scene scripts. |
@@ -119,6 +177,13 @@ all three developmental outcomes and branching mechanisms; they characterize
 the Julia algorithm and are not biological calibrations or legacy-executable
 captures.
 
+The C++ scheduler lets an immediate nature-2 organ start one bearer interval
+before emission. With a change of rhythm this can precede time zero. In that
+case Julia starts the organ at the simulation origin and dispatches its first
+event no earlier than emission. Other historical backdating remains possible,
+so a single-plant trace is in processing order. The coordinated scheduler
+rejects events that would move the shared clock backwards.
+
 The archived C++ source audit gives the following narrower facts. These paths
 refer to the read-only `thevitisnew` reference tree used during the audit; the
 package and its tests do not require that tree to exist.
@@ -184,10 +249,12 @@ Therefore:
   conditions the result to a proper frame. This numerical emulation is planned
   for removal before release; bitwise C++ geometry identity is not a public
   compatibility contract.
-- Parameter-aware primary insertion currently covers modes 1, 6 and 9; mode 3 is
-  straight. Nontrivial primary modes 2/4/5/7/8 are not yet integrated, although
-  the live lateral path supports modes 1–9. Mode 9 shares the orientation of mode 1 and adds a radial offset for a lateral with nonzero nominal insertion angle. The accepted Rauh/Merisier stage-two
-  cone qualification does not cover those primary configurations.
+- Parameter-aware primary and lateral insertions support modes 1 through 9.
+  Mode 3 is straight. For the absolute modes 4 and 7, primary insertion follows
+  the C++ rotation order. Laterals retain the established Julia convention.
+  Mode 9 adds a radial offset for a lateral with nonzero nominal insertion
+  angle. The historical Rauh and Merisier comparisons cover only their
+  configured modes.
 - Mode-8 insertion accepts an explicit light direction. AMAPSim neither derives
   it directly from PlantMeteo forcing nor silently selects the legacy default;
   a separate light-interception model must own any illumination- and

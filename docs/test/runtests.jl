@@ -41,6 +41,35 @@ end
     home_html = read(home_path, String)
     @test occursin("class=\"VPHome\"", home_html)
     @test !occursin("amapsim-architecture.svg", home_html)
+    @testset "Coffee shade replay" begin
+        page = read(joinpath(DOCS_ROOT, "build", "53-coffee-growth-and-geometry.html"), String)
+        @test occursin("id=\"coffee-light\"", page)
+        @test occursin("assets/coffee-light/viewer.js", page)
+        folder = joinpath(DOCS_ROOT, "build", "assets", "coffee-light")
+        script = read(joinpath(folder, "data.js"), String)
+        data = JSON.parse(chop(strip(last(split(script, "document.currentScript.coffee = "))); tail=1))
+        @test length(data.blade) == 87
+        for location in ("west", "east", "alone"), mode in ("both", "length", "turn", "neither")
+            frames = data[location][mode]
+            @test [f.age for f in frames] == [1.125, 1.25, 1.375, 1.5]
+            @test all(frames) do f
+                length(f.trees) == (location == "alone" ? 1 : 2) &&
+                    all(tree -> !isempty(tree) && all(r -> length(r) in (6,9), tree), f.trees) &&
+                    length(f.par) == 4 && all(>=(0), f.par) && f.age - f.sampled == 1/16 &&
+                    0 <= f.vigor <= 1 && 0 < f.length <= f.potential
+            end
+            for f in frames
+                relative = min(1.0, 1.5 * sum(f.par) / (200 + sum(f.par)))
+                @test f.vigor ≈ relative atol=1e-4
+                fraction = mode in ("both", "length") ? 0.25 + 0.75 * relative : 1.0
+                @test f.length ≈ f.potential * fraction atol=1e-4
+            end
+        end
+        @test last(data.east.both).tip[1] < -1
+        @test last(data.west.both).tip[1] > 1
+        @test sum(f.length for f in data.east.both) ≈ 13.81 atol=0.05
+        @test sum(f.length for f in data.alone.both) ≈ 16 atol=1e-4
+    end
     if !isempty(get(ENV, "AMAPSIM_DOCS_VERSION", ""))
         @test occursin("class=\"VPVersion\"", home_html)
         @test occursin("../versions.js", home_html)

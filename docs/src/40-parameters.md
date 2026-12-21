@@ -176,10 +176,15 @@ scene = SceneDefinition(plants=(
 model = compile_scene(scene)
 ```
 
-FPA files contain numeric physiological ages, but no stable user-defined axis
-category names. The default adapter therefore creates neutral categories such
-as `:fpa_pa_1` and `:fpa_pa_2`. If the botanical meaning is known, provide an
-explicit complete mapping:
+An FPA file gives each axis a numeric physiological age. The adapter
+provides neutral identifiers such as `:fpa_pa_1` on demand. A stop threshold
+of 9999 costs no more storage than one of 9. A curve can also have a knot
+before the first physiological age. The original coordinates stay in the law.
+
+If field observations tell you which ages correspond to botanical
+categories, supply the age at planting and the ages at which new axes start.
+You can leave gaps between those ages. An undeclared child age raises an
+error when the corresponding axis first appears.
 
 ```julia
 mapped = import_fpa(
@@ -188,12 +193,12 @@ mapped = import_fpa(
     category_mapping=Dict(
         1 => AxisCategory(:orthotropic; initial_physiological_age=1),
         2 => AxisCategory(:plagiotropic; initial_physiological_age=2),
-        # Continue for every physiological age required by this file.
+        # Add the other ages at which this species initiates axes.
     ),
 )
 ```
 
-The mapping changes names, not the legacy numerical architecture algorithm.
+The mapping assigns names while preserving the original numerical laws.
 The parsed `AMAPSimParameters` remains available as `mapped.parameters`, with
 its source path, SHA-256 digest, raw records, units, and line provenance.
 Legacy order, nature, bearer rank, and branching mechanism remain explicit

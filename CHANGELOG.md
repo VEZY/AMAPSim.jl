@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning].
 
 ### Added
 
+- Read historical C++ FORM-A MTG and embedded OPF 2.0 trees with
+  `read_legacy_plant` for inspection. The files omit the state needed
+  to resume development.
+- Resolve companion DTA drawing tables against PlantGeom and record
+  their provenance. Botanical product declarations remain independent
+  of the selected drawing.
+- Follow two Rubi coffee trees through a light and growth experiment.
+  The optional PlantSimEngine example sends absorbed light to the leaves
+  and incident PAR and its mean direction to the buds. The guide replays
+  twelve controlled simulations under four light beams.
+- Keep procedural geometry until scene insertion in the annual and
+  ecophysiology examples. Conversion from centimetres to metres occurs
+  when the radiative scene is assembled.
 - Optional `product_symbols` declarations for FPA input, plant generation
   and template import, including child-axis age rules and examples for
   Rauh and wild cherry. The MTG and PlantSimEngine can distinguish

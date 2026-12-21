@@ -148,9 +148,11 @@ opf_path = write_plant("plant.opf", topology)
 write_run_manifest("run.toml", model; outputs=(plant_path, opf_path))
 ```
 
-Passing `parameters` enables mechanical bending and all source insertion modes
-1 through 8. Mode 8 additionally requires the plant-level light vector to be
-explicit:
+Passing `parameters` enables mechanical bending and insertion modes 1 through
+9 on the primary axis and lateral branches. Mode 9 uses the rotation of mode 1
+and shifts the base of a lateral with a nonzero nominal insertion angle
+away from the bearer's centreline. For mode 8, supply a plant-level light
+vector explicitly.
 
 ```julia
 build_geometry!(
@@ -167,7 +169,7 @@ model must compute it from illumination and scene geometry, then pass it
 explicitly. Reconstruction stores each realized radian
 rotation as `GravityBendingAngle`, any shared axis draw as
 `GeometryRandomDraw`, and the realized insertion values and frame mode on the
-first lateral internode.
+first internode of the axis.
 Bearer-dependent plagiotropic modes 2 and 5, absolute modes 4 and 7, and
 light-directed mode 8 also store their complete pre-bending frame as
 direction, secondary, and normal vectors. Mode 5 stores its realized compressed

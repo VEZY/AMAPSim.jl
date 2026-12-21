@@ -297,7 +297,13 @@ legacy absolute delay, non-aging test sleeps are aggregated when the source
 does so, and all other test sleeps remain separate queue events so vigor can
 change at growth-unit timing boundaries. A sleeping bud is marked `"dormant"`
 without creating apical topology; it returns to `"active"` when growth starts,
-or ends its unsprouted axis if the fatal law is selected.
+or ends its unsprouted axis on the signed-law death sentinel. The
+[zero-trial case](47-development-kernels.md#Initial-dormancy) with
+probability one goes straight to the ordinary survival test.
+
+When several cycles form a growth unit, a delayed scan may visit sites
+from earlier cycles. A rank measured from either end of a cycle uses that
+cycle’s own count of tests or realized phytomeres.
 
 When an axis dies or reaches its configured limit, the model now schedules the
 source-defined total or progressive pruning process on the same private queue.

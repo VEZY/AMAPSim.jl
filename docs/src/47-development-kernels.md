@@ -69,6 +69,12 @@ retain their historical internode interpretation for compatible programs. For
 cycles after the first, tests already completed in the growth unit reduce the
 available count.
 
+The sign of the neoformation parameter (`rtneon1`, `rtneon2`, `rtneona`)
+selects the count distribution. For example, −3.1 selects a negative binomial
+with shape 3.1 and requires a positive success probability. The historical
+end-of-cycle mortality loop uses the signed sum, truncated to an integer.
+There are no extra tests when the bound is at or below the completed count.
+
 The returned [`CycleInitialization`](@ref) is a pure description. A later
 event handler uses it to create zones, private developmental records, and
 realized phytomeres. Keeping the sampling step independent makes its random
@@ -116,10 +122,16 @@ random policy remains a later validation decision.
 [`sample_initial_dormancy`](@ref) implements the initial proleptic-delay code
 that is active in the inspected C++ revision. It samples a bounded run of
 growth-unit delays and then selects among positive binomial, zero-count
-geometric, fatal unit-probability, signed negative-binomial, or lag-only test
+geometric, signed negative-binomial, or lag-only test
 delay branches. [`InitialDormancy`](@ref) reports both delays, the immediate
 death flag, and whether physiological age progresses during the growth-unit
 delay.
+
+When `rtproln = 0` and `rtprolp = 1`, the bud skips both delays and proceeds
+to its first growth and survival test. In the archived DRP profiles, the
+temporary death flag in `initProlepticSleep` is overwritten by `testBudDeath`
+during the same event. The separate `0xffff` sentinel in the signed branch
+still signals fatal dormancy.
 
 The architecture model evaluates this law at each root or lateral bud's first
 scheduled event. A positive growth-unit delay schedules one later wake event;

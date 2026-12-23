@@ -1,6 +1,6 @@
 # Feuille de route AMAPSim.jl
 
-Mise à jour du **18 décembre 2026**. Ce document est l'unique feuille de route
+Mise à jour du **21 décembre 2026**. Ce document est l'unique feuille de route
 active du projet. Les acquis, décisions et travaux restants des neuf anciens
 plans et journaux temporaires ont été consolidés ici. Ces documents ont été
 retirés du repository ; leurs anciennes cases à cocher, propositions d'API
@@ -8,12 +8,11 @@ et listes de blocages ne constituent plus une liste de tâches à exécuter.
 
 ## Objectif et périmètre
 
-Lire les paramétrages historiques AMAPsim, reproduire son développement
-architectural, puis permettre des simulations enrichies : organes explicites,
-géométrie, visualisation progressive et modèles de croissance couplés.
-L'écriture de fichiers FPA n'est pas une priorité. Le produit doit rendre la
-paramétrisation et les simulations plus accessibles sans multiplier les moteurs,
-formats internes ou couches de configuration.
+Importer les paramétrages FPA v2 dans un moteur Julia unique. La traduction
+préserve les lois, les unités, les conventions d’âge et la provenance. Les
+sorties historiques servent de témoins pour les règles étudiées. Les nouvelles
+lois peuvent évoluer librement, sans exigence d’identité des tirages avec le
+C++ ni de réexport universel en FPA.
 
 La répartition reste : **AMAPSim** pour les règles botaniques et les événements ;
 **MultiScaleTreeGraph** pour la topologie et les attributs scientifiques ;
@@ -24,6 +23,56 @@ pour leurs hypothèses scientifiques. L'interface utilise ces mêmes objets.
 
 Le mode fidèle aux règles AMAPsim reste reproductible. Les améliorations sont
 des modèles ou options explicites, avec leurs propres validations.
+
+## Import et essais du 21 décembre 2026
+
+- [x] Conserver les âges numériques des FPA et résoudre les identifiants
+  neutres à la demande. Les profils botaniques explicites peuvent être
+  discontinus et doivent couvrir les âges réellement émis.
+- [x] Traiter la néoformation binomiale négative, la dormance DRP à
+  probabilité un et les rangs calculés sur le cycle du porteur. Empêcher
+  une naissance antérieure à l’origine du temps pour les organes immédiats
+  de nature 2. Les autres rétrodatations historiques méritent une étude
+  séparée avant de mélanger ces profils sur une horloge commune.
+- [x] Compléter les modes primaires, les tables DTA et la lecture des
+  architectures historiques. Voir PAR-4 et PAR-5.
+- [x] Tester les [réponses à l’environnement](examples/environment/README.md)
+  sur des scènes fixes. L’expérience ArchimedLight mesure la lumière par
+  direction sur un capteur virtuel. Le caféier sert à tester l’encombrement
+  et la résultante des efforts sur le feuillage.
+- [x] Coupler [deux caféiers Rubi](examples/ecophysiology/coffee_phototropism.jl)
+  dans une scène ArchimedLight. Mesurer le PAR par direction aux apex
+  avant la croissance des deux plantes. Le PAR total module la vigueur
+  relative et l'élongation des nouveaux entre-nœuds. Sa répartition fixe
+  leur orientation. Comparer séparément les deux réponses dans les douze
+  simulations du [tutoriel](docs/src/53-coffee-growth-and-geometry.md).
+- [x] Distribuer les sorties d’un [calcul lumineux commun](examples/ecophysiology/coffee_light_model.jl)
+  par type d’organe dans PlantSimEngine. Les feuilles reçoivent l’aPPFD
+  et les apex le PAR incident et sa direction moyenne. Le bois reste
+  dans la scène pour l’ombrage.
+- [x] Décaler les dates de plantation dans un essai à horloges indépendantes.
+  L'exemple prévient quand l’âge local dépasse `glmaxcalc`. Deux autres
+  essais repèrent les segments qui croisent un plan de taille et calculent
+  la section conductrice des derniers cernes.
+- [ ] Compléter le catalogue PlantGeom pour le palmier à huile. Les cinq
+  noms manquants de la table Elaeis représentent dix entrées. Le dessin
+  `rachis_Elaeis` est identique à `rachcoco` dans les archives examinées.
+  Les trois segments de foliole et `rach107F` ont leurs propres sommets.
+- [ ] Valider le pas de temps et calibrer le phototropisme par catégorie
+  d’axe. Relier les autres observations locales aux événements de
+  croissance. La fermeture du couvert, les dégâts
+  de contact, l’acclimatation au vent et la reprise après taille demandent
+  des données propres à chaque mécanisme.
+
+**Contrôle sur le corpus local.** Au stade 1 avec la graine 1, les 357
+fichiers v2 sont lus, importés dans un `PlantTemplate` et simulés par la voie
+directe avec une géométrie non vide. Au point de départ `c969412`, les
+effectifs respectifs étaient de 356, 256 et 320. Les 320 cas conservent
+leur nombre de lignes géométriques. Les 25 fichiers v0 restent exclus du
+lecteur v2. Les deux voies Julia donnent des tables identiques pour les
+11 920 événements du stade 1 et pour 19 contrôles complémentaires à des
+horizons et graines spécifiés. Une égalité entre ces voies ne valide ni les trajectoires
+botaniques ni l’identité avec des simulations C++.
 
 ## Intégration du 18 décembre 2026
 
@@ -757,12 +806,12 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   Les seuils diagnostiques `atol=rtol=1e-6` restent inchangés et ne passent pas
   partout. Ces résidus sont acceptés pour cette tranche, sans les transformer
   en succès numériques ni poursuivre une identité bit à bit.
-  **Lacune d'implémentation distincte :** l'initialisation primaire paramétrée
-  couvre les modes 1 et 6 ; les modes primaires non triviaux **2/4/5/7/8 restent
-  à implémenter** (le mode 3 est droit). Les modes latéraux 1–8, la flexion,
-  les sympodes et la déviation du porteur existent. Traiter les autres primaires
-  avec de petits cas indépendants lorsqu'un nouveau profil les exige ; ce n'est
-  pas un résidu numérique des deux cas acceptés.
+  **Extension du 21 décembre.** Les modes 1 à 9 sont intégrés au premier
+  axe et aux latéraux. Les repères primaires 2, 4, 5, 7 et 8 sont vérifiés sur
+  des cas obliques. Le mode 8 reçoit sa direction explicitement. Les modes
+  absolus 4 et 7 gardent la convention Julia sur les axes latéraux.
+  La lecture des tables DTA voisines du FPA associe les dessins aux maillages
+  PlantGeom et signale les symboles non résolus.
   **Feuilles et maillages — extension du 23 octobre :** les vrais propriétaires
   `Leaf` Julia passent les contrôles de surface, normales, aire par propriétaire,
   reconstruction, abscission et RNG. Les 300 porteurs natifs restent des cônes ;
@@ -833,11 +882,10 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   les [mécanismes et limites](dev/parity/KNOWN_DIFFERENCES.md) et le
   [reçu de validation existant](dev/parity/validation.toml). Aucune suite complète
   supplémentaire n'est revendiquée par la validation ciblée après fusion.
-- [ ] **PAR-5 — importer des plantes historiques (P2 ; après PAR-1).** Ajouter
-  un adaptateur explicite pour les MTG historiques `P/B/U/Z/E` et OPF non natifs
-  utiles aux utilisateurs. Le `read_plant` actuel attend le schéma natif.
-  **Acceptation :** attributs, unités, pertes et géométrie documentés, provenance
-  préservée ; aucune promesse de restaurer RNG, files d'événements ou état privé.
+- [x] **PAR-5 — importer des plantes historiques.** [`read_legacy_plant`](docs/src/91-legacy-boundaries.md)
+  conserve les niveaux disponibles, attributs et unités des MTG aériens FORM-A
+  et la géométrie des OPF 2.0 autonomes. Les identifiants et échelles reconstitués
+  sont signalés. Ces archives permettent une inspection sans reprise du moteur.
 
 La compatibilité initiale vise le moteur architectural aérien et FPA version 2.
 Les anciennes versions et plugins ne deviennent prioritaires qu'avec un cas
@@ -1781,6 +1829,11 @@ servent de base ; cette cible dynamique avec bilan d'énergie reste à valider.
   Préciser les coûts/réserves
   inclus ou exclus ; la calibration physiologique reste une validation distincte.
 - [ ] **COUP-4 — étendre les effets environnementaux (P2 ; après COUP-3).**
+  Le prototype Rubi traite l'orientation et l'élongation des nouvelles
+  pousses dans l'exemple optionnel. Il reste à calibrer ces réponses,
+  à les généraliser et à vérifier la sensibilité au pas de couplage.
+  Une réponse au rapport rouge/rouge lointain nécessiterait un
+  forçage spectral distinct du PAR.
   Site à l'initialisation, forçages temporels et réponses locales via entrées
   explicites ou modificateurs typés avec contexte plante/organe/temps/environnement.
   Évaluer les contrats encore incomplets dans les modèles partenaires.

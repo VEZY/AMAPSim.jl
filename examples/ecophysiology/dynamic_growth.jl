@@ -298,7 +298,9 @@ function _scenario(topology, parameters, provider; weather=forcing(), seed=7,
                     photosynthesis_model=Fvcb(VcMaxRef=80.0, JMaxRef=140.0, RdRef=1.0),
                     conductance_model=Medlyn(0.03, 12.0))
     isempty(weather) && throw(ArgumentError("supply at least one weather row"))
-    options = LightOptions(turtle_sectors=8, all_in_turtle=true, pixel_size=0.002,
+    # Resolve the first small blades and sample the longwave sky view
+    # on a geodesic grid, including during dark intervals.
+    options = LightOptions(turtle_sectors=16, all_in_turtle=true, pixel_size=0.0005,
         scattering=false, toricity=false, cache_radiation=true,
         radiation_timestep_minutes=60.0, radiation_input_semantics=:interval_mean,
         nir_interception=true, include_sky_fraction=true)

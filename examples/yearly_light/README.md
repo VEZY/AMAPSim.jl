@@ -12,14 +12,16 @@ deliberately pedagogical. Neither the architecture nor the weather forcing is
 a calibrated species or site simulation.
 
 The example project uses the local AMAPSim checkout with registered
-ArchimedLight, MultiScaleTreeGraph, and PlantGeom versions. The committed
-assets retain their original run record; rerunning the example produces new
-evidence for the resolved environment. Start a Kaimon-controlled Julia session
-with this directory as its project, then run:
+ArchimedLight 0.4 and PlantGeom 0.21 on Julia 1.12 or later. The committed
+outputs were generated with ArchimedLight 0.4.0 and PlantGeom 0.21.1.
+Start a Kaimon-controlled Julia session with this directory as its project.
+Choose an output directory to keep the archived figures intact.
 
 ```julia
+using Pkg
+Pkg.instantiate()
 include("run.jl")
-main()
+main(output_dir=mktempdir())
 ```
 
 For a quick API and geometry check without rendering a video:

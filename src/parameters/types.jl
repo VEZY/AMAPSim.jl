@@ -246,14 +246,30 @@ function LateralProductionParameters(
     )
 end
 
-"""Source identity and content digest for a parameter set."""
+# A DTA is local to one parameter set. Only keep the symbol index here,
+# leaving the actual triangle meshes in the shared PlantGeom catalogue.
+const _DrawingSpec = @NamedTuple{kind::Symbol, name::String}
+struct _DrawingTable
+    path::String
+    sha256::String
+    symbols::Dict{Int,_DrawingSpec}
+    procedural::Vector{Int}
+    unresolved::Dict{Int,String}
+    undeclared::Vector{Int}
+end
+
+"""Source identity and content digest for a parameter set and its optional DTA."""
 struct ParameterSource
     path::String
     sha256::String
     format::Symbol
     version::Int
     plant_name::String
+    drawings::Union{Nothing,_DrawingTable}
 end
+
+ParameterSource(path, sha256, format, version, plant_name) =
+    ParameterSource(path, sha256, format, version, plant_name, nothing)
 
 """
     LegacyParameterIndex

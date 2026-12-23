@@ -155,6 +155,7 @@
         :read_reference_axis_project,
         :read_native_scene,
         :read_plant,
+        :read_legacy_plant,
         :reference_axis_editor,
         :register_model!,
         :registered_models,

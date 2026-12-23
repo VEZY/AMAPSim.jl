@@ -1980,13 +1980,34 @@ end
     @test only(values(aging_plant.status.bud_states)).dormancy_complete
 end
 
+@testitem "DRP zero trials and unit probability reach ordinary survival" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    for survival in (0.0, 1.0)
+        parameters = BotanicalArchitectureFixtures.parameters(
+            test_dormancy_probability=1.0, test_dormancy_trial_count=0.0,
+            test_dormancy_lag=2.0, survival_probability=survival,
+        )
+        tree = generate_plant(parameters; stage=0, seed=17, outputs=:none)
+        advance_to!(tree.model, 0.5; outputs=:none)
+        event = only(event_table(tree))
+        @test event.realized
+        @test event.bud_died == iszero(survival)
+        @test event.time == 0.5
+        @test tree.topology.bud[:State] == (iszero(survival) ? "dead" : "active")
+    end
+end
+
 @testitem "Fatal initial dormancy ends an unsprouted axis" setup=[BotanicalArchitectureFixtures] begin
     using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
     parameters = BotanicalArchitectureFixtures.parameters(
+        # Signed binodec sentinel 0xffff, independent of the DRP (0, 1) case.
+        test_dormancy_trial_count=-1.0,
         test_dormancy_probability=1.0,
+        test_dormancy_lag=65535.0,
     )
     topology = build_initial_topology(parameters)
     initial_test_sites = count(
@@ -2453,6 +2474,18 @@ end
     @test topology.axis[:ProjectedTheoreticalTestCount] == 4
     @test getindex.(simulated_internodes, :IndexFromTheoreticalEnd) == [3, 2]
     @test getindex.(simulated_internodes, :Length) == [20.0, 20.0]
+
+    # A local response belongs to one internode. The potential still
+    # matures from 10 to 20, and a second refresh must not apply it twice.
+    simulated_internodes[2][:ElongationFactor] = 0.75
+    for (count, expected) in ((2, 7.5), (4, 15.0), (4, 15.0))
+        AMAPSim._update_axis_dimensions!(topology.axis, 2, parameters;
+            theoretical_test_count=count)
+        @test getindex.(simulated_internodes, :Length) == [20.0, expected]
+        @test getindex.(simulated_internodes, :Width) == [2.0, 2.0]
+    end
+    simulated_internodes[2][:ElongationFactor] = -1.0
+    @test_throws DomainError AMAPSim._update_axis_dimensions!(topology.axis, 2, parameters)
 end
 
 @testitem "Nature-zero order limit stays fixed at the bearer initial age" setup=[BotanicalArchitectureFixtures] begin
@@ -4896,5 +4929,34 @@ end
         end
         units = model_objects(model; scale=:GrowthUnit)
         @test any(o -> source_node(model, o)[:BirthTime] isa T, units)
+    end
+end
+
+@testitem "Polycyclic branching uses the scope of each bearer" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    for base in (0, 1)
+        p = BotanicalArchitectureFixtures.parameters(
+            initial_polycyclism_probability=0.0, maximum_test_count=4.0,
+            preformed_count=3.0, second_cycle_preformed_count=1.0,
+            second_cycle_preformed_elongation_probability=1.0,
+            second_cycle_two_zone=0.0,
+            topology_counting_base=base, topology_counting_unit=1.0,
+            lateral_nature=0.0, axillary_probability=1.0,
+            immediate_initial_probability=0.0, cycle_delayed_initial_probability=0.0,
+            delayed_initial_state_0_probability=0.0, delayed_initial_state_1_probability=1.0,
+            maximum_branching_order=1.0,
+        )
+        tree = generate_plant(p; stage=1, seed=89, outputs=:none)
+        nodes = traverse(tree.topology.scene, identity)
+        sites = filter(n -> symbol(n) == :Phytomer && haskey(n, :CycleInternodeIndex) &&
+            get(node_attributes(n), :CycleInternodeIndex, nothing) isa Integer, nodes)
+        @test length(sites) == 4
+        # The active counter is the one-site second cycle. Rank from the tip
+        # must also use the original scope when the basal index fits both.
+        state = (test_index_within_cycle=1, internode_count_within_cycle=1)
+        rank(n, d) = AMAPSim._branching_position_for_phytomer(n, state, p, 0, d)
+        @test rank.(sites, 0) == [0,1,2,0]
+        @test rank.(sites, 1) == [2,1,0,0]
     end
 end

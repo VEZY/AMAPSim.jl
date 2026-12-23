@@ -389,7 +389,7 @@ The next changes should be made in this order:
    `Distributions.jl` laws indexed by PA, organ age, or crown stratum. AMAPSim
    samples and stores them; PlantGeom only realizes the resulting geometry.
 
-Collision response, asymmetric light response, reproduction, and pruning can
+Collision response, calibration of the light response, reproduction, and pruning can
 follow those structural corrections. They are lower priority than correcting
 scale, leaf allometry, secondary fill, and mechanical posture.
 
@@ -448,7 +448,203 @@ example record containing software versions, measured reference metrics,
 continuation metrics, and SHA-256 hashes. The generated
 `examples/coffee/output` directory is ignored by Git.
 
-The optional ArchimedLight coupling is deliberately deferred. It should be
-added only after assigning distinct leaf and wood optical materials and
-validating that absorbed radiation is attributed to leaf surfaces. It is not a
-condition for accepting the architectural example.
+## [How a neighbour changes the next shoot](@id coffee-phototropism)
+
+Put a taller Rubi 20 cm east of a young coffee tree. Follow the marked
+shoot on the main stem (**orthotropic axis**). Does it turn west? Turn off
+**Phototropism** and see whether the shoot still reaches the same height.
+Then turn off **Light-dependent elongation** to restore its potential length.
+
+```@raw html
+<link rel="stylesheet" href="assets/coffee-light/viewer.css">
+<section id="coffee-light" aria-label="Neighbour shade and shoot growth">
+  <div class="cl-title"><strong>Rubi coffee</strong><span>Julia replay · seed 2026</span></div>
+  <fieldset disabled>
+    <legend>Growth experiment</legend>
+    <div class="cl-options">
+      <label>Older tree
+        <select name="neighbour">
+          <option value="east">20 cm east</option>
+          <option value="alone">No neighbour</option>
+          <option value="west">20 cm west</option>
+        </select>
+      </label>
+      <label><input type="checkbox" name="turn" checked>Phototropism</label>
+      <label><input type="checkbox" name="length" checked>Light-dependent elongation</label>
+    </div>
+    <div class="cl-scene">
+      <canvas role="img" aria-label="The young coffee tree and its neighbour"></canvas>
+      <canvas role="img" aria-label="Enlarged front view of the young main shoot"></canvas>
+    </div>
+    <div class="cl-slider">
+      <label for="coffee-light-age">Young tree age <output for="coffee-light-age"></output></label>
+      <input id="coffee-light-age" type="range" min="1" max="4" value="4" step="1">
+    </div>
+    <div class="cl-metrics" aria-live="polite">
+      <span>PAR at tip<b data-value="par"></b></span>
+      <span>Relative vigor<b data-value="vigor"></b></span>
+      <span>New internode<b data-value="length"></b></span>
+      <span>Shoot extension<b data-value="total"></b></span>
+    </div>
+    <div class="cl-light"></div>
+  </fieldset>
+  <div role="status">Loading recorded coffee trees…</div>
+</section>
+<script defer src="assets/coffee-light/viewer.js"></script>
+```
+
+The browser replays 12 simulations recorded with AMAPSim and ArchimedLight.
+The dot marks the youngest internode's tip. The dashed line shows the
+upright shoot at potential length. **Shoot extension** sums the lengths of
+the new internodes along the shoot. **PAR at tip** is the light measured
+just before the selected internode formed, summed over four sky sectors.
+
+### Try the same experiment in Julia
+
+Open a fresh Julia session with the `examples/ecophysiology` project active.
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "examples", "ecophysiology", "coffee_phototropism.jl"))
+import .CoffeePhototropism as C
+
+east = C.run_example()
+[(g.birth, sum(g.par), g.vigor, g.length_cm, g.tip_cm[1]) for g in C.leader(east)]
+```
+
+Each row gives the virtual age at emission, incident photosynthetically
+active radiation (PAR) in W/m², relative vigor, internode length in cm and
+the tip's eastward position in cm relative to the base. Keep the seed fixed
+while moving the neighbour or turning off one response.
+
+```julia
+west = C.run_example(neighbour_x_m=-0.20)
+alone = C.run_example(neighbour_x_m=nothing)
+turn_only = C.run_example(elongation=false)
+length_only = C.run_example(sensitivity=0.0)
+control = C.run_example(sensitivity=0.0, elongation=false)
+extension(run) = sum(g.length_cm for g in C.leader(run))
+[(extension(r), last(C.leader(r)).tip_cm[1]) for r in
+    (east, west, alone, turn_only, length_only, control)]
+```
+
+With the neighbour to the east, the four internodes add up to about
+13.81 cm by age 1.5. The shoot tip lies 2.22 cm west of the base. With only
+phototropism active, the same shoot extends 16 cm and ends 2.80 cm west.
+Moving the neighbour keeps its crown orientation, so the two scenes need
+not be mirror images.
+
+### From light at a bud to the next shoot
+
+1. **Measure before growth.** Both plants start each interval in one
+   PlantGeom scene. ArchimedLight measures direct PAR on a horizontal
+   2 cm square 5 mm above each active woody tip. The virtual sensors cast
+   no shade. The four incoming sectors face east, west, north and south
+   at 45° elevation, each with 100 W/m² in the open. Leaves and wood are
+   opaque. Scattering and periodic boundaries are disabled.
+2. **Turn the next internode (positive phototropism).** The mean sky
+   direction weighted by incident PAR provides a signal perpendicular
+   to the shoot after projection. Its magnitude times the sensitivity
+   sets the rotation, capped at 0.2 rad. A new lateral keeps its insertion
+   angle until its own bud has been sampled. Darkness gives zero turn.
+3. **Scale the new internode (elongation).** The example uses a saturating
+   response `I / (I + 200)` to total PAR `I`, divided by its value at
+   400 W/m² and capped at one. This relative vigor is a local light index.
+   The developmental age and the FPA vigor transitions stay unchanged.
+   At 300 W/m² the index is 0.90. The internode retains
+   `0.25 + 0.75 × 0.90 = 0.925` of its potential length, giving 3.70 cm
+   for a 4 cm internode. The residual fraction in darkness is an explicit
+   assumption. The MTG stores the fraction as `ElongationFactor` so each
+   later maturation update uses the original potential for that stage.
+4. **Measure again.** Every 1/16 virtual age unit the next scene includes
+   both plants' new shoots and expanding leaves. Inspect
+   `east.frames[1].measurements` and `east.frames[1].growth` by plant and
+   bud ID. The young and older trees start at ages 1 and 2 respectively.
+
+The optional example calls ArchimedLight directly. The response laws take
+numbers and can be tested independently. Try a different half-saturation
+irradiance while keeping the canopy and the sky at the start unchanged.
+
+```julia
+response(I) = C.EnvironmentResponses.shoot_response(I; half_saturation=100.0)
+alternative = C.run_example(; response)
+extension(alternative)
+```
+
+This experiment replaces the prescribed whole-axis upturn and keeps
+Rubi's blade shape, expansion, pitch and roll. The two responses change
+future shading. Birth times, organ counts and survival follow the original
+development rules. The example uses direct PAR only. A red to far-red
+ratio would require separate spectral inputs. Neither that ratio nor a
+carbon balance can be inferred from these measurements. The coefficients
+describe an illustrative response that still needs field calibration.
+
+### Measure leaf absorption and bud exposure in one calculation
+
+For a sky with both direct and diffuse radiation, use the same optional
+project and growth laws. At each step ArchimedLight sees both trees,
+including the wood that casts shadows. PlantSimEngine distributes the
+results through two `OutputTo` selectors.
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "examples", "ecophysiology", "coffee_light_model.jl"))
+stand = CoffeeLightModel.run_example(; steps=4)
+frame = first(stand.frames)
+first(frame.leaves)         # plant, organ ID and aPPFD
+bud = first(frame.measurements)
+(bud.plant, bud.bud_id, bud.par_total, bud.light_vector)
+```
+
+Leaves receive absorbed photon flux density (`aPPFD`, μmol m⁻² s⁻¹).
+Each bud has a transparent sensor just above the apex. Its first-order
+incident PAR (`Ri_PAR_0_f`, W m⁻²) controls elongation. Its dimensionless
+`light_vector` controls the turn. The vector points toward the visible sky,
+with each direction weighted by the PAR power reaching the sensor. Opposing
+horizontal components cancel. A dark sensor returns a zero vector.
+The sensor reads the sky before either tree grows. The next calculation
+uses the updated geometry.
+
+The default sun is in the west. Move it east and compare the first new shoots.
+
+```julia
+morning = merge(CoffeeLightModel.DEFAULT_FORCING, (sun_azimuth_deg=90.0,))
+other = CoffeeLightModel.run_example(; steps=4, forcing=morning)
+leader = CoffeeLightModel.CoffeePhototropism.leader
+[(first(leader(r)).heading, first(leader(r)).length_cm) for r in (stand, other)]
+```
+
+This example samples one hour of light per growth interval. It uses six
+diffuse sky sectors and an explicit sun. The online replay above uses four
+prescribed beams so that you can inspect each contribution separately.
+
+### Try the same stand on a GPU
+
+The Julia example uses CPU rasterization by default. To try the GPU on
+Apple silicon, make the optional Metal.jl package available in your Julia
+environment. Keep the same seed, sky and pixel size for both runs.
+
+```julia
+import ArchimedLight, Metal
+Metal.functional() || error("A working Metal device is required")
+device = Metal.MetalBackend()
+gpu = ArchimedLight.RasterGPUBackend(;
+    backend=device, max_hits_per_pixel=64, tile_face_capacity=128)
+accelerated = CoffeeLightModel.run_example(; steps=4, interception_backend=gpu)
+[(a.tip_cm, b.tip_cm) for (a, b) in zip(leader(stand), leader(accelerated))]
+```
+
+The GPU projects the triangles. ArchimedLight combines the directional
+contributions on the CPU. Small rounding differences in projected area
+can affect where the next internode grows and the shadows it casts.
+
+To check the device and isolate these two effects, run the optional
+comparison below. It first compares every leaf and bud on identical
+scenes. It then lets the GPU readings drive a second stand for six
+intervals, including two dark intervals, and compares each new internode
+by plant and organ ID.
+
+```julia
+include(joinpath(pkgdir(AMAPSim), "examples", "ecophysiology", "test", "coffee_light_gpu.jl"))
+CoffeeLightGPU.run_tests(device)
+```

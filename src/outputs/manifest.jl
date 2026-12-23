@@ -19,7 +19,7 @@ end
 
 function _manifest_parameter_source(parameters::AMAPSimParameters)
     source = parameters.source
-    return Dict{String,Any}(
+    record = Dict{String,Any}(
         "path" => source.path,
         "sha256" => source.sha256,
         "format" => string(source.format),
@@ -29,6 +29,10 @@ function _manifest_parameter_source(parameters::AMAPSimParameters)
             _manifest_production(i, p) for (i, p) in enumerate(parameters.lateral_productions)
         ],
     )
+    if source.drawings !== nothing
+        record["drawings"] = Dict("path" => source.drawings.path, "sha256" => source.drawings.sha256)
+    end
+    return record
 end
 
 function _manifest_summary(plant_node)

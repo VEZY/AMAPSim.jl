@@ -314,10 +314,9 @@ first own growth-unit `<phyAge>` value for each axis on which that value exists,
 plus the exact number of legacy-visible axes for which it is unobserved. It
 never rewrites either raw input.
 
-MultiScaleTreeGraph can parse the legacy FORM-A files, but their hierarchy is
-not AMAPSim.jl's native schema. The public [`read_plant`](@ref) function
-therefore continues to require a native `Scene/Plant/Axis/...` output instead
-of silently treating `P/B/U/Z/E` as equivalent.
+Use [`read_legacy_plant`](@ref) to [inspect the archived files](@ref legacy-architecture)
+in Julia with their original hierarchy. The public [`read_plant`](@ref) function
+continues to require a native `Scene/Plant/Axis/...` output.
 
 ## Common structural comparison
 

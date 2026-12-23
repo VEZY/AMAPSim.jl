@@ -31,7 +31,7 @@ expand every user's namespace.
 | Pre-creation intentions | [`GrowthIntent`](@ref), [`growth_intent_key`](@ref) |
 | Geometry and visualization | [PlantGeom organ library](meshes.md), [`build_geometry!`](@ref), [`plantviz`](@ref plot-amapsim) |
 | Inspection tables | [`event_table`](@ref), [`snapshot_table`](@ref), [`summary_table`](@ref), [`geometry_table`](@ref) |
-| Parameters and exchange | [`read_parameters`](@ref), [`import_fpa`](@ref), [`read_native_scene`](@ref), [`write_native_scene`](@ref), [`read_plant`](@ref), [`write_plant`](@ref) |
+| Parameters and exchange | [`read_parameters`](@ref), [`import_fpa`](@ref), [`read_native_scene`](@ref), [`write_native_scene`](@ref), [`read_plant`](@ref), [`read_legacy_plant`](@ref), [`write_plant`](@ref) |
 | Provenance | [`run_manifest`](@ref), [`write_run_manifest`](@ref) |
 | Expert namespace | [`AMAPSim.Modeling`](@ref) |
 

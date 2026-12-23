@@ -93,3 +93,11 @@ function _validated_axis_categories(categories)
     end
     return realized
 end
+
+function _category_by_id(categories, id::Symbol)
+    match = findfirst(category -> category.id === id, categories)
+    return match === nothing ? nothing : categories[match]
+end
+
+_category_description(categories) =
+    Tuple(sort!(Symbol[category.id for category in categories]; by=string))

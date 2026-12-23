@@ -112,36 +112,29 @@ and an explicit soil or canopy domain for a scientific application.
 
 ## Convert geometry units explicitly
 
-AMAPSim's legacy geometry convention is centimetres; ArchimedLight scene
-geometry is expressed in metres. The driver materializes each procedural
-internode mesh and attaches a `0.01` transformation before assembling the light
-scene. The full run checks that the resulting scene remains below a two-metre
-sanity bound.
+AMAPSim generates geometry in centimetres. The radiative scene uses metres.
+Declare the source unit at insertion so PlantGeom composes the conversion
+with each existing transformation and keeps the original procedural geometry
+until scene assembly. The live botanical tree stays in centimetres.
 
 ```julia
-function materialize_metres!(root)
-    centimetres_to_metres = PlantGeom.scale3(0.01)
-    pending = Any[root]
-    while !isempty(pending)
-        node = pop!(pending)
-        if PlantGeom.has_geometry(node)
-            mesh_cm = PlantGeom.refmesh_to_mesh(node)
-            node[:geometry] = PlantGeom.Geometry(
-                ref_mesh=PlantGeom.RefMesh(
-                    "amapsim_internode_$(node_id(node))",
-                    mesh_cm,
-                ),
-                transformation=centimetres_to_metres,
-            )
-        end
-        append!(pending, children(node))
-    end
-    root
+using Unitful
+
+plant = LightGeometry.detached_plant(topology.plant)
+scene = make_scene(domain=(-1.0, -1.0, 1.0, 1.0)) do builder
+    add_plant!(builder, plant; group="amapsim", id=1, geometry_length_unit=u"cm")
 end
 ```
 
-The final reviewed architecture spans approximately 0.24 m horizontally and
-0.73 m vertically, with about 0.0376 m² of modeled woody surface.
+The example imports `LightGeometry` from `examples/ecophysiology/light_geometry.jl`.
+The helper copies the selected plant with `deepcopy(plant)`. On older
+MTG versions it also detaches the copy from its parent. The full run checks
+that the resulting scene remains below a two-metre sanity bound.
+
+The final architecture spans approximately 0.61 m horizontally and
+0.48 m vertically, with about 0.0376 m² of modeled woody surface.
+The camera uses the combined bounds of all growth stages so that you can
+compare their sizes on a fixed scale.
 
 ## Advance, update, and run
 
@@ -179,29 +172,32 @@ separate:
 
 | Date | Axes | Developed internodes | Total internode length (cm) | Absorbed PAR (kJ day⁻¹) |
 | --- | ---: | ---: | ---: | ---: |
-| 1 January | 1 | 1 | 20.25 | 14.71 |
-| 30 April | 3 | 2 | 40.25 | 49.98 |
-| 29 June | 3 | 4 | 80.25 | 97.71 |
-| 28 August | 3 | 6 | 120.25 | 103.97 |
-| 31 December | 3 | 6 | 120.25 | 46.88 |
+| 1 January | 1 | 1 | 20 | 18.67 |
+| 30 April | 3 | 2 | 40 | 52.14 |
+| 29 June | 3 | 4 | 80 | 103.05 |
+| 28 August | 3 | 6 | 120 | 136.04 |
+| 31 December | 3 | 6 | 120 | 102.00 |
 
-The sharp increases coincide with AMAPSim events that add intercepting
-surface. The smoother change between events comes from the synthetic seasonal
-PAR curve and solar geometry. After 28 August the architecture is fixed, so
-the declining autumn and winter values isolate the forcing side of the
-coupling.
+The jumps on 30 April, 29 June and 28 August coincide with new internodes.
+After 28 August the architecture stays fixed. Look at 25–26 September.
+Incident PAR drops from 80.75 to 79.98 W m⁻² while absorbed energy rises
+from 158.19 to 176.09 kJ per day. The eight sky sectors receive different
+shares of the light as the sun moves, and the same branches present different
+areas to each direction. The coarse angular and time steps make this change
+abrupt. Check the scene update dates before interpreting a jump as growth.
 
-## Reproduce the reviewed assets
+## Run the annual example
 
-The complete environment and driver are under `examples/yearly_light`. They
-use the local AMAPSim checkout and registered dependencies. The reviewed
-assets above retain their original provenance; a new run records the versions
-actually resolved. Start a Kaimon Julia session with that directory as its
-project, then run:
+The table, plot and video come from the same run with ArchimedLight 0.4.0
+and PlantGeom 0.21.1. Start Julia 1.12 or later in `examples/yearly_light`
+with that directory as the active project. Write to a separate directory
+to keep the reviewed files intact.
 
 ```julia
+using Pkg
+Pkg.instantiate()
 include("run.jl")
-main()
+main(output_dir=mktempdir())
 ```
 
 For a quick four-date API, geometry, and video check:

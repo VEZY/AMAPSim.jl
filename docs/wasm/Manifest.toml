@@ -5,7 +5,7 @@ manifest_format = "2.1"
 project_hash = "90b4acbc9b0ebd6e800f481bed9f748c43c9addc"
 
 [[deps.AMAPSim]]
-deps = ["DataStructures", "Distributions", "Interpolations", "LinearAlgebra", "MultiScaleTreeGraph", "PlantGeom", "PlantSimEngine", "Random", "SHA", "TOML", "Tables", "ZipArchives"]
+deps = ["DataStructures", "Distributions", "EzXML", "Interpolations", "LinearAlgebra", "MultiScaleTreeGraph", "PlantGeom", "PlantSimEngine", "Random", "SHA", "TOML", "Tables", "ZipArchives"]
 path = "../.."
 uuid = "976a412c-0a3f-5fcc-b76f-370f5516f661"
 version = "0.1.0"

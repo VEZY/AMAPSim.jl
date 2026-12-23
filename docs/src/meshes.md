@@ -171,10 +171,55 @@ mesh_catalogue(; species="Wild cherry")
 flower = reference_mesh("fleu101")
 ```
 
-AMAPSim recognizes the reviewed FPA files by their SHA-256 digest. Renaming
-a file preserves its match. A new file with the same name can use entirely
-different drawing numbers. For a recognized file, each growth unit's
-physiological age selects a drawing number from the FPA curve.
+### Load your own drawing table
+
+Put `tree.dta` beside `tree.fpa`. When you call `read_parameters("tree.fpa")`,
+AMAPSim reads the table once. The physiological age of each growth unit
+selects a number on the FPA symbol curve. The table links that local number
+to a PlantGeom drawing.
+
+Try swapping the blade of the Rauh model for `feucafe`. This small example
+changes the appearance of the leaves while keeping the same growth rules.
+
+```@example mesh-library
+rauh = joinpath(pkgdir(AMAPSim), "test", "fixtures", "native_originals", "mod_Rauh.fpa")
+parameters = mktempdir() do folder
+    table = joinpath(folder, "alternative.dta")
+    write(table, """
+    6 symbole(s)
+    entre-noeud 1 entn105 6
+    entre-noeud 2 entn105 6
+    entre-noeud 3 entn105 6
+    entre-noeud 4 entn105 6
+    fleur 5 fleu101 6
+    feuille 6 feucafe 6
+    """)
+    read_parameters(rauh; drawings=table)
+end
+parameters.source.drawings.symbols[6]
+```
+
+Use `generate_plant(parameters; stage=2)` and `build_geometry!` as usual.
+Keep using `product_symbols` to declare botanical identities independently.
+The drawing reader uses the exact PlantGeom name, including aliases. It
+ignores old directory paths and the material section. Numbered `entn`,
+`nentn` and `fentn` stems use procedural tubes.
+
+At import, AMAPSim warns about drawing names outside the catalogue
+(`parameters.source.drawings.unresolved`) and missing IDs at the knots
+of the FPA symbol curve (`parameters.source.drawings.undeclared`).
+Interpolation can produce other IDs between knots. For example, a linear
+change from 1 to 3 can select drawing 2. If it is absent, the organ uses
+its default shape. The run manifest records both file digests.
+
+The same keyword works with `generate_plant` and `import_fpa` when you give
+them a file path. Pass `drawings=nothing` to skip automatic lookup. A
+stream also skips it.
+Without a table, AMAPSim recognizes reviewed FPA files by their SHA-256
+digest. Renaming one preserves its match. A new file with the same name
+can use entirely different drawing numbers.
+
+### Fit and replace a drawing
 
 The original LineTree convention gives each vertex a position along the
 organ (`x` times its length), along the normal (`y` times the local

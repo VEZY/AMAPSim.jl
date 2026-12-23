@@ -619,8 +619,8 @@ function check_documentation_asset_ledger(docs_root=@__DIR__)
         "Documentation asset roots must be exactly src/assets and src/coffee-assets",
     )
     rows = get(ledger, "assets", nothing)
-    rows isa Vector && length(rows) == 91 || error(
-        "Documentation asset ledger must contain exactly 91 assets",
+    rows isa Vector && length(rows) == 94 || error(
+        "Documentation asset ledger must contain exactly 94 assets",
     )
 
     resolved_roots = Dict{String,String}()

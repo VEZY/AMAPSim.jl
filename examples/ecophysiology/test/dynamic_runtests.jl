@@ -195,16 +195,21 @@ end
     all_leaves = [leaf for frame in result.frames for leaf in frame.leaves]
     @test any(leaf.carbon_step_gC > 0 for leaf in all_leaves)
     @test any(leaf.carbon_step_gC < 0 for leaf in all_leaves)
+    # A coarse raster missed every blade in the first two sunlit intervals.
+    for frame in result.frames[3:4]
+        @test any(leaf -> leaf.aPPFD > 0 && leaf.sky_fraction > 0, frame.leaves)
+    end
     dark = result.frames[5]
     @test !isempty(dark.leaves)
     @test all(iszero(leaf.aPPFD) && iszero(leaf.Ra_SW_f) for leaf in dark.leaves)
+    @test any(leaf -> leaf.sky_fraction > 0, dark.leaves)
     @test all(leaf.A < 0 && leaf.carbon_step_gC < 0 for leaf in dark.leaves)
 
     # The last scene belongs to the interval's start. New organs born at its
     # end intentionally acquire radiative coverage on the following interval.
     cache = getproperty(result.light_kernel, :runtime_cache)
     @test cache !== nothing
-    @test Set(getproperty(cache, :target_ids)) == Set(last(result.frames).leaves_at_start)
+    @test Set(cache.mappings.target_ids) == Set(last(result.frames).leaves_at_start)
     owner_map = getproperty(cache, :owner_map)
     source_ids = Dict(leaf.object_id => leaf.source_node_id for leaf in last(result.frames).leaves)
     for (id, source_id) in source_ids

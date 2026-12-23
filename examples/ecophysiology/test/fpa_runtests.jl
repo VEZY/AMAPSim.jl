@@ -163,7 +163,7 @@ function check_physiology_and_balance(result; require_positive=true)
     # This scene represents the start of the last interval, before its growth.
     cache = result.light_kernel.runtime_cache
     @test cache !== nothing
-    @test Set(cache.target_ids) == Set(last(result.frames).leaves_at_start)
+    @test Set(cache.mappings.target_ids) == Set(last(result.frames).leaves_at_start)
     owners = cache.owner_map
     for leaf in last(result.frames).leaves
         keys_for_leaf = [key for key in keys(owners) if owners[key] == leaf.object_id]

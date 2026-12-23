@@ -195,7 +195,7 @@ end
         length(check.journal)
     final_frame = last(result.frames)
     cache = getproperty(result.light_kernel, :runtime_cache)
-    @test Set(getproperty(cache, :target_ids)) == Set(final_frame.leaves_at_start)
+    @test Set(cache.mappings.target_ids) == Set(final_frame.leaves_at_start)
     prior_removed = Set(organ.object_id for frame in result.frames[1:end-1]
         for organ in frame.abscission)
     @test isempty(intersect(Set(values(getproperty(cache, :owner_map))), prior_removed))
@@ -261,7 +261,7 @@ end
     @test isempty(filter(organ -> organ.symbol === :Leaf, last(result.frames).expansion))
     @test setup.provider.seed_stem_used == (false, false)
     cache = getproperty(setup.light_kernel, :runtime_cache)
-    @test isempty(getproperty(cache, :target_ids))
+    @test isempty(cache.mappings.target_ids)
     @test isempty(intersect(Set(values(getproperty(cache, :owner_map))), check.removed))
     physical = physical_owner_expectations(result)
     @test Dict(getproperty(cache, :owner_map)) == physical.expected
@@ -290,7 +290,7 @@ end
         for organ in frame.abscission)
     @test !isempty(first_removed)
     cache = getproperty(result.light_kernel, :runtime_cache)
-    @test Set(getproperty(cache, :target_ids)) == Set(last(result.frames).leaves_at_start)
+    @test Set(cache.mappings.target_ids) == Set(last(result.frames).leaves_at_start)
     @test isempty(intersect(Set(values(getproperty(cache, :owner_map))), first_removed))
     @test all(plant.abscised_construction_gC > 0 for plant in last(result.frames).plants)
 end

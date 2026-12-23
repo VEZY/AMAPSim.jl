@@ -31,7 +31,7 @@ sha256 = "56f80f1070ee503bee255e2ba841cfc696ed466904e68ec533c0a648241344c1"
 
 [artifacts."coffee-ensemble-summary.csv"]
 bytes = 5381
-sha256 = "e5bd34387217d82ad503fe0d525ae44b129f8b5550bb99f62fc8d13e9ec4a140"
+sha256 = "faf006f8e9ddd70ae2baf9c08c190f166e9b68780045f7ae4c7cee11ff85ae47"
 
 [artifacts."coffee-final-front.svg"]
 bytes = 339256
@@ -54,16 +54,16 @@ bytes = 339273
 sha256 = "12d3a8d4310359612fefcee02713341f51c3f96547579aa1404b29f289dd65ad"
 
 [artifacts."coffee-final.mtg"]
-bytes = 1473343
-sha256 = "67ad93fb4a2d11577def2d385e06585577e9a02a6b5ed1e03367ef11b49a22fd"
+bytes = 1473223
+sha256 = "9cc5001654282df2a6ec299ca292134b83527df7c4e70904b161301ce6de8161"
 
 [artifacts."coffee-final.opf"]
-bytes = 6026549
-sha256 = "a575dcbb05cc3fc553867b162a31104a4e34973236aa0dd8b529cb32742ffc5a"
+bytes = 6026413
+sha256 = "b8f88f6e96b0b51202152afb70269a1c6d884e4e2908fcd53571cdea4999ffe2"
 
 [artifacts."coffee-geometry-summary.csv"]
 bytes = 841
-sha256 = "a80c8ea2b934ec2926d3be616fc5ad167ad027257354120672a3b532b50aa5a4"
+sha256 = "bd603305daa799fbac9a9f4a6e76685b0e84b9405333bc7d4110648881dbcd09"
 
 [artifacts."coffee-horizon-1.svg"]
 bytes = 11694
@@ -82,8 +82,8 @@ bytes = 2792
 sha256 = "db2e208a8ec43976007f9c5c0ec1319ccb8a4c6f7d05331e1e0a344be29bfe00"
 
 [artifacts."coffee-plantgeom-comparison.csv"]
-bytes = 2144
-sha256 = "18b603e85f84668630bec8f583cef03b02fadcbd173dace066f7ebaedd118552"
+bytes = 2145
+sha256 = "8a206917877b1a0316a1af908937fc364fc662824e7e702ded6c15065afb11e4"
 
 [artifacts."coffee-plantgeom-reference-front.svg"]
 bytes = 1251041
@@ -94,8 +94,8 @@ bytes = 1255182
 sha256 = "b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969"
 
 [artifacts."coffee-run-manifest.toml"]
-bytes = 96449
-sha256 = "441746303fcb9ccb5567d4b8368ac31b2d420300b9771cdc4dcbc0ac1077ed5d"
+bytes = 97102
+sha256 = "12e191c2756fc895c5615af16f1b7f47769c1620948fefb943bbc31b3755dc1b"
 
 [artifacts."coffee-topology-summary.csv"]
 bytes = 1742
@@ -169,7 +169,7 @@ organ_symbol = "Leaf"
 
 [environment]
 amapsim_version = "0.1.0"
-julia_version = "1.12.1"
+julia_version = "1.13.1"
 plantgeom_version = "0.21.0"
 
     [environment.package_versions]
@@ -182,7 +182,7 @@ plantgeom_version = "0.21.0"
 
     [environment.project_files."Manifest.toml"]
     relative_path = "Manifest.toml"
-    sha256 = "7c35577a81662c18903114b56350ec3bb5f26293b5968f3465f359b76001201b"
+    sha256 = "0798f7154e97a00f344861a252bdf4bf3926f6088398931f92c1fde8785856a9"
 
     [environment.project_files."Project.toml"]
     relative_path = "Project.toml"
@@ -357,7 +357,7 @@ horizon = 5.0
     maximum_primary_branch_growth_unit_count = 12
     maximum_primary_growth_unit_metamer_count = 3
     maximum_secondary_dormancy_test_delay = 5
-    maximum_wood_diameter_cm = 4.385452586622601
+    maximum_wood_diameter_cm = 4.3854525866226
     mean_secondary_dormancy_test_delay = 1.0701754385964912
     minimum_primary_branch_growth_unit_count = 0
     native_leaf_count = 2666
@@ -370,7 +370,7 @@ horizon = 5.0
     primary_branch_count = 55
     primary_branch_metamer_count = 936
     primary_branch_pair_count = 22
-    primary_insertion_angle_degrees_median = 51.44373967580759
+    primary_insertion_angle_degrees_median = 51.443739675807585
     primary_leaf_retention = [0.8484848484848485, 0.9813829787234043, 0.9893048128342246, 0.9707446808510638, 0.9903846153846154]
     primary_length_cm_maximum = 115.49999999999993
     primary_length_cm_median = 56.09999999999998
@@ -392,11 +392,11 @@ horizon = 5.0
     taper_consistent = true
     total_axis_count = 2784
     trunk_apical_diameter_cm = 0.9072712239401273
-    trunk_basal_area_cm2 = 15.104930151627682
-    trunk_basal_diameter_cm = 4.385452586622601
+    trunk_basal_area_cm2 = 15.104930151627677
+    trunk_basal_diameter_cm = 4.3854525866226
     trunk_internode_count = 40
     trunk_leaf_retention = [0.0, 0.625, 1.0, 1.0, 1.0]
-    trunk_supported_leaf_area_m2 = 8.823781356023146
+    trunk_supported_leaf_area_m2 = 8.823781356023144
     undeveloped_secondary_axis_count = 10
     woody_metamer_count = 1356
 

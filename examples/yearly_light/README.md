@@ -13,11 +13,13 @@ a calibrated species or site simulation.
 
 The example project uses the local AMAPSim checkout with registered
 ArchimedLight 0.4 and PlantGeom 0.21 on Julia 1.12 or later. The committed
-assets retain their original run record from ArchimedLight 0.1.3.
+outputs were generated with ArchimedLight 0.4.0 and PlantGeom 0.21.1.
 Start a Kaimon-controlled Julia session with this directory as its project.
 Choose an output directory to keep the archived figures intact.
 
 ```julia
+using Pkg
+Pkg.instantiate()
 include("run.jl")
 main(output_dir=mktempdir())
 ```

@@ -131,8 +131,10 @@ The helper copies the selected plant with `deepcopy(plant)`. On older
 MTG versions it also detaches the copy from its parent. The full run checks
 that the resulting scene remains below a two-metre sanity bound.
 
-The final reviewed architecture spans approximately 0.24 m horizontally and
-0.73 m vertically, with about 0.0376 m² of modeled woody surface.
+The final architecture spans approximately 0.61 m horizontally and
+0.48 m vertically, with about 0.0376 m² of modeled woody surface.
+The camera uses the combined bounds of all growth stages so that you can
+compare their sizes on a fixed scale.
 
 ## Advance, update, and run
 
@@ -170,27 +172,30 @@ separate:
 
 | Date | Axes | Developed internodes | Total internode length (cm) | Absorbed PAR (kJ day⁻¹) |
 | --- | ---: | ---: | ---: | ---: |
-| 1 January | 1 | 1 | 20.25 | 14.71 |
-| 30 April | 3 | 2 | 40.25 | 49.98 |
-| 29 June | 3 | 4 | 80.25 | 97.71 |
-| 28 August | 3 | 6 | 120.25 | 103.97 |
-| 31 December | 3 | 6 | 120.25 | 46.88 |
+| 1 January | 1 | 1 | 20 | 18.67 |
+| 30 April | 3 | 2 | 40 | 52.14 |
+| 29 June | 3 | 4 | 80 | 103.05 |
+| 28 August | 3 | 6 | 120 | 136.04 |
+| 31 December | 3 | 6 | 120 | 102.00 |
 
-The sharp increases coincide with AMAPSim events that add intercepting
-surface. The smoother change between events comes from the synthetic seasonal
-PAR curve and solar geometry. After 28 August the architecture is fixed, so
-the declining autumn and winter values isolate the forcing side of the
-coupling.
+The jumps on 30 April, 29 June and 28 August coincide with new internodes.
+After 28 August the architecture stays fixed. Look at 25–26 September.
+Incident PAR drops from 80.75 to 79.98 W m⁻² while absorbed energy rises
+from 158.19 to 176.09 kJ per day. The eight sky sectors receive different
+shares of the light as the sun moves, and the same branches present different
+areas to each direction. The coarse angular and time steps make this change
+abrupt. Check the scene update dates before interpreting a jump as growth.
 
 ## Run the annual example
 
-The plots and video above were recorded with ArchimedLight 0.1.3 and
-PlantGeom 0.19.2. The current `examples/yearly_light` project uses
-ArchimedLight 0.4 and PlantGeom 0.21 on Julia 1.12 or later. Each run
-records the versions it used. Start a Julia session with this example
-project and write to a separate directory to keep the archived files intact.
+The table, plot and video come from the same run with ArchimedLight 0.4.0
+and PlantGeom 0.21.1. Start Julia 1.12 or later in `examples/yearly_light`
+with that directory as the active project. Write to a separate directory
+to keep the reviewed files intact.
 
 ```julia
+using Pkg
+Pkg.instantiate()
 include("run.jl")
 main(output_dir=mktempdir())
 ```

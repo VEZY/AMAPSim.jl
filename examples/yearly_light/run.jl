@@ -196,7 +196,7 @@ function render_outputs(result, dates, poster_path, video_path; render_video::Bo
     architecture_axis = Axis3(
         figure[1, 1],
         aspect=:data,
-        azimuth=0.78,
+        azimuth=1.15,
         elevation=0.36,
         title="AMAPSim architecture and absorbed PAR — $(first(dates))",
         xlabel="x (m)",
@@ -211,9 +211,15 @@ function render_outputs(result, dates, poster_path, video_path; render_video::Bo
         colorrange=(0.0, color_max),
         timestep=1,
     )
-    xlims!(architecture_axis, -0.35, 0.10)
-    ylims!(architecture_axis, -0.225, 0.225)
-    zlims!(architecture_axis, 0.0, 0.80)
+    # Keep one camera for the entire year, including the earliest growth stages.
+    vertices = Iterators.flatten(step.render_geometry.vertices for step in steps)
+    bounds = ntuple(i -> extrema(point[i] for point in vertices), 3)
+    span = maximum(hi - lo for (lo, hi) in bounds)
+    for (set_limits!, (lo, hi)) in zip((xlims!, ylims!, zlims!), bounds)
+        # Leave space for ticks even when the branches lie in a single plane.
+        margin = max(0.06 * span, 0.20 * span - (hi - lo) / 2)
+        set_limits!(architecture_axis, lo - margin, hi + margin)
+    end
     Colorbar(
         figure[1, 2],
         light_plot;

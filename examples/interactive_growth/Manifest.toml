@@ -2,7 +2,7 @@
 
 julia_version = "1.13.1"
 manifest_format = "2.1"
-project_hash = "3ecf70dd9c3a9e5e95e09ed7a61515af193e7619"
+project_hash = "4aba4774bd29c60cf97eff88bf954758323a6d7e"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
@@ -128,16 +128,24 @@ version = "0.4.2"
 
 [[deps.ArchimedLight]]
 deps = ["Adapt", "CSV", "CodecZlib", "Dates", "GeometryBasics", "JSON", "KernelAbstractions", "LazyArtifacts", "LinearAlgebra", "MultiScaleTreeGraph", "OrderedCollections", "PlantGeom", "PlantMeteo", "PlyIO", "Serialization", "StaticArrays", "Tables", "YAML"]
-git-tree-sha1 = "86d41f895fb4c33e526ec3ec5bde54fe1f7f583f"
-repo-rev = "4fd53ca90f1456681e259ee21fd5e444ee1df256"
-repo-url = "https://github.com/VEZY/ArchimedLight.jl.git"
+git-tree-sha1 = "deeaffe89c967a74864e26b20fb2624f7af6ab11"
+registries = "General"
 uuid = "ca362a0f-208d-4994-8e0e-d922fd0d438a"
-version = "0.3.0"
-weakdeps = ["Makie", "PlantSimEngine"]
+version = "0.4.0"
 
     [deps.ArchimedLight.extensions]
+    ArchimedLightCUDAExt = "CUDA"
     ArchimedLightMakieExt = "Makie"
+    ArchimedLightMetalExt = "Metal"
     ArchimedLightPlantSimEngineExt = "PlantSimEngine"
+    ArchimedLightSkyDomesExt = "SkyDomes"
+
+    [deps.ArchimedLight.weakdeps]
+    CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
+    Makie = "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
+    Metal = "dde4c033-4e86-420c-a63e-0dd931031962"
+    PlantSimEngine = "9a576370-710b-4269-adf9-4f603a9c6423"
+    SkyDomes = "1838625c-7cf7-40c6-898b-904883e4b556"
 
 [[deps.ArgCheck]]
 git-tree-sha1 = "f9e9a66c9b7be1ad7372bbd9b062d9230c30c5ce"

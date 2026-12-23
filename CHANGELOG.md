@@ -231,8 +231,10 @@ and this project adheres to [Semantic Versioning].
 ### Changed
 
 - Require registered PlantGeom 0.21 for the organ library and skeleton editor.
-  The three light examples use an ArchimedLight 0.3 revision compatible with
-  PlantGeom 0.21 until that change is registered.
+- Use registered ArchimedLight 0.4 in the three optional light examples
+  (Julia 1.12 or later). The dynamic energy balance uses the isotropic
+  longwave sky view, including at night. The Rubi example accepts an
+  `interception_backend` for CPU or GPU rasterization.
 
 - Native MTG and OPF I/O accepts only AMAPSim.jl schema v0.3. Use
   `Phytomer` for realized units and `DevelopmentSiteCount` for attempts.

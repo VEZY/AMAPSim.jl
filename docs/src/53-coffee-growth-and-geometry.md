@@ -617,3 +617,34 @@ leader = CoffeeLightModel.CoffeePhototropism.leader
 This example samples one hour of light per growth interval. It uses six
 diffuse sky sectors and an explicit sun. The online replay above uses four
 prescribed beams so that you can inspect each contribution separately.
+
+### Try the same stand on a GPU
+
+The Julia example uses CPU rasterization by default. To try the GPU on
+Apple silicon, make the optional Metal.jl package available in your Julia
+environment. Keep the same seed, sky and pixel size for both runs.
+
+```julia
+import ArchimedLight, Metal
+Metal.functional() || error("A working Metal device is required")
+device = Metal.MetalBackend()
+gpu = ArchimedLight.RasterGPUBackend(;
+    backend=device, max_hits_per_pixel=64, tile_face_capacity=128)
+accelerated = CoffeeLightModel.run_example(; steps=4, interception_backend=gpu)
+[(a.tip_cm, b.tip_cm) for (a, b) in zip(leader(stand), leader(accelerated))]
+```
+
+The GPU projects the triangles. ArchimedLight combines the directional
+contributions on the CPU. Small rounding differences in projected area
+can affect where the next internode grows and the shadows it casts.
+
+To check the device and isolate these two effects, run the optional
+comparison below. It first compares every leaf and bud on identical
+scenes. It then lets the GPU readings drive a second stand for six
+intervals, including two dark intervals, and compares each new internode
+by plant and organ ID.
+
+```julia
+include(joinpath(pkgdir(AMAPSim), "examples", "ecophysiology", "test", "coffee_light_gpu.jl"))
+CoffeeLightGPU.run_tests(device)
+```

@@ -21,7 +21,7 @@ default_options() = AL.LightOptions(;
     cache_pixel_table=false, include_sky_fraction=false,
 )
 
-function light_simulation(scene, options)
+function light_simulation(scene, options; interception_backend=:raster_cpu)
     # Wood still casts shadows. Only the small horizontal probes are transparent.
     models = AL.models_for(
         "coffee" => (
@@ -30,11 +30,11 @@ function light_simulation(scene, options)
         ),
         "apex" => ("Bud" => AL.virtual_sensor(),),
     )
-    return AL.LightSimulation(scene, models; options)
+    return AL.LightSimulation(scene, models; options, interception_backend)
 end
 
-function solve(scene, forcing, options)
-    light = AL.ArchimedLightModel(light_simulation(scene, options);
+function solve(sim, forcing)
+    light = AL.ArchimedLightModel(sim;
         output_schema=(:aPPFD, :Ri_PAR_0_f, :light_vector))
     writer = PSE.ModelSpec(light; name=:archimed_light, on=PSE.One(scale=:Scene),
         outputs_to=(
@@ -43,7 +43,7 @@ function solve(scene, forcing, options)
                 vars=(:Ri_PAR_0_f, :light_vector)),
         ))
     # Bind by identity to this exact optical MTG, including both plants.
-    runtime = PSE.CompositeModel(scene.mtg; applications=(writer,), environment=forcing)
+    runtime = PSE.CompositeModel(sim.scene.mtg; applications=(writer,), environment=forcing)
     PSE.run!(runtime; outputs=:none)
     return runtime
 end
@@ -72,13 +72,16 @@ function readings(runtime, scene, tips)
 end
 
 """
-    run_example(; steps=8, forcing=DEFAULT_FORCING, options=default_options(), kwargs...)
+    run_example(; steps=8, forcing=DEFAULT_FORCING, options=default_options(),
+                interception_backend=:raster_cpu, kwargs...)
 
 Grow Rubi coffee trees under a direct and diffuse sky. Supply one forcing row
 or a function `step -> row`. Each row describes the light sampled just before
 growth. Its duration does not set the virtual age increment.
 Set incident PAR through `Ri_PAR_f` in the forcing row and pixel size through
-`options`. For four prescribed beams or a custom light model, use
+`options`. The `interception_backend` selector goes directly to ArchimedLight
+for every new scene. Load the appropriate GPU package before requesting a
+GPU backend. For four prescribed beams or a custom light model, use
 `CoffeePhototropism.run_example` directly.
 
 Each frame records the forcing, leaf `aPPFD` (μmol m⁻² s⁻¹) and bud measurements
@@ -89,7 +92,7 @@ receives the grown plants and the readings used for that increment. See
 `CoffeePhototropism.run_example` for the growth parameters.
 """
 function run_example(; forcing=DEFAULT_FORCING, options=default_options(),
-                     on_frame=nothing, kwargs...)
+                     interception_backend=:raster_cpu, on_frame=nothing, kwargs...)
     haskey(kwargs, :par) && throw(ArgumentError(
         "The four-beam par keyword is unavailable here. Set Ri_PAR_f in the forcing row."))
     haskey(kwargs, :pixel_size) && throw(ArgumentError(
@@ -100,7 +103,8 @@ function run_example(; forcing=DEFAULT_FORCING, options=default_options(),
     function light_model(plants, tips, step)
         row = forcing isa NamedTuple ? forcing : forcing(step)
         scene = C.light_scene(plants, tips)
-        runtime = solve(scene, row, options)
+        sim = light_simulation(scene, options; interception_backend)
+        runtime = solve(sim, row)
         result = readings(runtime, scene, tips)
         push!(samples, (; forcing=row, leaves=result.leaves))
         return result.measurements

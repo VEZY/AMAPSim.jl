@@ -23,7 +23,9 @@ end
     scene = C.light_scene(plants, tips)
     options = M.default_options()
     row = merge(M.DEFAULT_FORCING, (sun_azimuth_deg=90., direct_fraction=1.))
-    runtime = M.solve(scene, row, options)
+    sim = M.light_simulation(scene, options)
+    runtime = M.solve(sim, row)
+    @test AL.cache_summary(sim).resolved_backend isa AL.RasterCPUBackend
     result = M.readings(runtime, scene, tips)
 
     # Independent reference without the distributed writer or vector output.

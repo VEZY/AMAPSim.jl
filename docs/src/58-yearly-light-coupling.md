@@ -182,17 +182,17 @@ PAR curve and solar geometry. After 28 August the architecture is fixed, so
 the declining autumn and winter values isolate the forcing side of the
 coupling.
 
-## Reproduce the reviewed assets
+## Run the annual example
 
-The complete environment and driver are under `examples/yearly_light`. They
-use the local AMAPSim checkout and registered dependencies. The reviewed
-assets above retain their original provenance; a new run records the versions
-actually resolved. Start a Kaimon Julia session with that directory as its
-project, then run:
+The plots and video above were recorded with ArchimedLight 0.1.3 and
+PlantGeom 0.19.2. The current `examples/yearly_light` project uses
+ArchimedLight 0.4 and PlantGeom 0.21 on Julia 1.12 or later. Each run
+records the versions it used. Start a Julia session with this example
+project and write to a separate directory to keep the archived files intact.
 
 ```julia
 include("run.jl")
-main()
+main(output_dir=mktempdir())
 ```
 
 For a quick four-date API, geometry, and video check:

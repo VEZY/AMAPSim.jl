@@ -202,6 +202,7 @@ end
     dark = result.frames[5]
     @test !isempty(dark.leaves)
     @test all(iszero(leaf.aPPFD) && iszero(leaf.Ra_SW_f) for leaf in dark.leaves)
+    @test any(leaf -> leaf.sky_fraction > 0, dark.leaves)
     @test all(leaf.A < 0 && leaf.carbon_step_gC < 0 for leaf in dark.leaves)
 
     # The last scene belongs to the interval's start. New organs born at its

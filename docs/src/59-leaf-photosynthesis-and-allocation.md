@@ -12,7 +12,7 @@ demand and can be financed or deferred independently.
 The executable examples live in
 [`examples/ecophysiology`](https://github.com/VEZY/AMAPSim.jl/tree/main/examples/ecophysiology).
 They require the optional ecosystem dependencies declared in that directory's
-`Project.toml`, including Julia 1.12 or later for ArchimedLight 0.2. The code
+`Project.toml`, including Julia 1.12 or later for ArchimedLight 0.4. The code
 below uses plain Julia blocks because these dependencies are optional for the
 AMAPSim manual build. Start a Kaimon-controlled session with that example project
 to run it.
@@ -205,7 +205,7 @@ radiative-to-botanical area conversion.
 | --- | --- |
 | `aPPFD` | Absorbed photon flux density per represented surface, in μmol photons m⁻² s⁻¹ |
 | `Ra_SW_f` | Absorbed shortwave irradiance per represented surface, in W m⁻² |
-| `sky_fraction` | Mean visible projected area across sky directions divided by leaf area, dimensionless |
+| `sky_fraction` | Geometric view of the isotropic sky for longwave exchange, summed over both leaf faces, dimensionless |
 | `area` | Sum of the mapped organ's geometric mesh surface areas, in m² |
 | `A` | Accepted net assimilation per that same surface, in μmol CO₂ m⁻² s⁻¹ |
 | `carbon_step_gC` | Signed net carbon exchange of one leaf over one interval, in gC |
@@ -214,9 +214,14 @@ The six-interval example uses 0.5 mm pixels to resolve the first small
 blades and 16 geodesic sky directions. Try inspecting the leaves at
 intervals 3 and 4, then compare them with the dark interval 5. A blade can
 still see the sky in the dark while absorbing no shortwave radiation.
-The projection used for `sky_fraction` can give values above one on inclined
-blades. Directions close to the horizon have a large influence on this
-estimate. Check both pixel size and sky discretization for a new plant.
+
+ArchimedLight 0.4 treats the canopy as opaque for this calculation. It
+weights each visible horizontal projection by twice the sector's solid-angle
+weight times the vertical component of its direction. It then divides the
+sum by the one-sided mesh area. The direct solar beam is excluded. For an
+unobstructed flat leaf, the estimate approaches one at any inclination as
+the sky grid is refined. A coarse grid can give values above one. Check
+both pixel size and sky discretization for a new plant.
 
 The scene provider uses the same [PlantGeom shapes](meshes.md) as
 `build_geometry!`. It converts the radiative copy from centimetres to metres

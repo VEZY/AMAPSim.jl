@@ -109,7 +109,7 @@ jobs:
             using AMAPSim
             DocMeta.setdocmeta!(AMAPSim, :DocTestSetup, :(using AMAPSim); recursive=true)
             doctest(AMAPSim)'
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
       - name: Build and verify the Bonito site, simulations and organ gallery

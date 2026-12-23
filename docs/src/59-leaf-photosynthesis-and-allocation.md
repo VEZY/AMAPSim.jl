@@ -482,6 +482,114 @@ cycle = CoffeeCarbon.run_example(; par=(400., 400., 0., 0., 400., 400.),
 [(f.step, f.budgets[1].net_gC, f.budgets[1].reserve_gC) for f in cycle.frames]
 ```
 
+## [When will the next pair of leaves appear?](@id rubi-thermal-time)
+
+Try a year of potential growth at two air temperatures. Load
+`coffee_carbon.jl` as [above](@ref rubi-carbon). The daily run only
+computes architecture, so you can explore a season without solving
+light interception or photosynthesis every hour.
+
+```julia
+profile = CoffeeCarbon.thermal_profile(; base_temperature_C=10., trunk=300.)
+cool = CoffeeCarbon.run_days(fill(20., 365); profile...)
+warm = CoffeeCarbon.run_days(fill(25., 365); profile...)
+slower = CoffeeCarbon.run_days(fill(25., 365);
+    CoffeeCarbon.thermal_profile(; primary=450., secondary=600.)...)
+
+for run in (cool, warm, slower)
+    d = last(run.days)
+    @show d.thermal_time d.stage d.trunk d.primary d.secondary
+end
+```
+
+The **phyllochron** is the thermal interval between successive visible
+metamers on an active axis. In coffee, a metamer carries a pair of opposite
+leaves. Count one internode per pair. The table counts all emitted internodes
+of each type, summed over the tree, with the same random seed in each run.
+
+| Air temperature | Thermal time (°C d) | Trunk | Primary branches | Secondary branches |
+|---|---:|---:|---:|---:|
+| 20 °C | 3,650 | 12 | 25 | 0 |
+| 25 °C | 5,475 | 18 | 110 | 8 |
+| 25 °C, slower branches | 5,475 | 18 | 56 | 0 |
+
+At 25 °C, each day adds 15 °C d above the chosen base. The first trunk
+metamer therefore appears after 20 days. At 20 °C it takes 30 days.
+The third run changes only lateral phyllochrons. Fewer primary metamers
+have formed by day 365, so fewer sites are available for secondary buds.
+Zero here means no secondary internode has appeared yet.
+
+### How the clock drives the plant
+
+For each interval the PlantSimEngine model `ThermalDevelopment` takes
+the mean air temperature `T` (°C) and duration in seconds. It adds
+`max(0, T - base_temperature_C) × duration_seconds / 86400` degree-days.
+Rubi produces eight potential trunk metamers per virtual stage. At the
+illustrative 300 °C d per metamer, one stage takes 2,400 °C d. The
+model supplies the change in stage through `development_increment`.
+Dates of bud break, dormancy and organ survival still follow the
+architectural rules.
+
+By default the primary and secondary branches keep their relative
+rhythms from the [Rubi profile](52-coffee-parameterization.md).
+To specify phyllochrons explicitly, `thermal_profile` changes the
+growth-unit frequency in memory for PA2 or PA3. Each unit contains
+three tests, so 450 °C d per metamer gives `2400 / (3 × 450)` units
+per stage. This mapping works because Rubi keeps each axis at a fixed
+physiological age (PA). The leaf program (PA4) and source FPA stay intact.
+
+To include light and carbon, supply hourly temperature and PAR together.
+Both plants use the same thermal increment. Each keeps its own initial
+stage and reserve.
+
+```julia
+stand = CoffeeCarbon.run_example(; profile..., temperature_C=(9., 25., 25., 10.),
+    par=(400., 400., 400., 400.), reserves_gC=(0.50, 0.50))
+[(f.thermal_time, f.ages, f.budgets[1].net_gC) for f in stand.frames]
+```
+
+The first and last hours add no thermal time. Leaves still exchange
+carbon. The two middle hours add 1.25 °C d in total, a small fraction
+of one phyllochron. Compare this with the accelerated clock used in
+the [short carbon experiment](@ref rubi-carbon).
+
+### Which parameters can we borrow from DynACof?
+
+[Vézy et al. (2020), equation 27](https://doi.org/10.1016/j.envsoft.2019.104609)
+use a daily canopy temperature threshold for reproductive development.
+The [DynACof.jl coffee parameters](https://github.com/VEZY/DynACof.jl/blob/v1.0.0/src/parameters_struct.jl#L116)
+set `MinTT` to 10 °C. Here we test this threshold on vegetative growth
+using air temperature. Applying the threshold hourly can give a different
+sum from applying it to the daily mean when the day crosses the threshold.
+
+**To calibrate Rubi**, match temperatures to tagged axes and estimate
+the slope of cumulative metamer count against accumulated degree-days
+while each axis grows. The reciprocal is the phyllochron. Record the
+delay before growth separately. [Rakočević and Matsunaga (2018)](https://doi.org/10.1093/aob/mcy042)
+used 10.2 °C and the mean of daily air temperature extremes on adult
+coffee trees. Compare estimates using the same base and sampling
+interval. The [six Rubi harvests](50-coffee-architecture-review.md)
+sampled different plants, already five months old at planting. These
+simulations start at virtual age zero with synthetic temperatures.
+
+DynACof also gives a way to check the scale of a leaf construction cost.
+For a 10 cm mature blade, combine the Rubi length–area relationship with
+the specific leaf area, carbon fraction and growth respiration coefficient
+from [DynACof, table 1](https://doi.org/10.1016/j.envsoft.2019.104609).
+
+```julia
+area_m2 = CoffeeCarbon.Rubi.rubi_leaf_area_cm2(10.) / 10_000
+dry_mass_g = 1000 * area_m2 / 10.97
+structural_gC = dry_mass_g * 0.463
+allocated_gC = structural_gC * 1.279
+```
+
+This gives 0.322 g of dry matter and 0.190 g C including growth
+respiration. The short experiment charges 0.005 g C per new leaf.
+Its fixed cost is a teaching parameter. The DynACof values come from
+a Caturra application and need checking for Rubi before using them to
+charge an expanding leaf.
+
 ## Two plants with overlapping source identifiers
 
 `two_plant_growth.jl` places two independently growing plants in one

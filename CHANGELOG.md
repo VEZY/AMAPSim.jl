@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning].
 
 ### Added
 
+- Drive Rubi development with air temperature in the optional PlantSimEngine
+  example. Compare daily metamer counts by branch order, set phyllochrons
+  separately and reuse the clock with hourly light and carbon exchange.
+
 - Couple two Rubi coffee trees in `examples/ecophysiology/coffee_carbon.jl`.
   The trees share a light calculation. Each pays for new leaves and
   internodes from its own reserve and net leaf carbon exchange.

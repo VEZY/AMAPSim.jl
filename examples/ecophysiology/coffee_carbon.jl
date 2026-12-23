@@ -14,13 +14,17 @@ import PlantGeom as PG
 include("coffee_light_model.jl")
 include("dynamic_models.jl")
 using .DynamicPhysiologyModels
-using .DynamicPhysiologyModels.GrowthDemandModels: MassConstructionDemand
+using .DynamicPhysiologyModels.GrowthDemandModels: MassConstructionDemand,
+    FixedDevelopmentRate, ThermalDevelopment
 
 const Light = CoffeeLightModel
 const C = Light.CoffeePhototropism
 const Rubi = C.Rubi
 const MAX_ITERATIONS = 100
 const TEMPERATURE_TOLERANCE_C = 0.05
+const ACCELERATED_CLOCK = FixedDevelopmentRate(rate_per_second=C.DT / 3600)
+
+include("coffee_development.jl")
 
 # Authored potential dry masses per new organ. Existing organs are the opening
 # stock, so their construction is outside the simulated carbon budget.
@@ -45,8 +49,7 @@ end
 own(app, var) = One(within=Self(), application=app, var=var, policy=HoldLast())
 account(tree) = PSE.model_status(tree.model, tree.topology.plant)
 
-function establish(stage, x_m, reserve)
-    parameters = Rubi.coffee_parameters()
+function establish(stage, x_m, reserve, parameters)
     seed = UInt64(Rubi.CANONICAL_SEED)
     topology = build_initial_topology(parameters; position=(100 * x_m, 0., 0.))
     topology.plant[:cumulative_carbon_supply_gC] = 0.0
@@ -74,9 +77,9 @@ function establish(stage, x_m, reserve)
     return C.place!(tree)
 end
 
-function weather(step, par)
+function weather(step, par, temperature_C)
     row = Atmosphere(date=DateTime(2023, 6, 21, 10) + Hour(step - 1),
-        duration=Hour(1), T=25.0, Wind=2.0, P=101.3, Rh=0.65, Cₐ=400.0,
+        duration=Hour(1), T=Float64(temperature_C), Wind=2.0, P=101.3, Rh=0.65, Cₐ=400.0,
         Ri_PAR_f=Float64(par), Ri_NIR_f=0.55 * par,
         sun_azimuth_deg=270.0, sun_elevation_deg=45.0, direct_fraction=0.65)
     return merge(NamedTuple(row), (duration_seconds=3600.0,))
@@ -156,18 +159,27 @@ end
 
 """
     run_example(; par=(400., 400., 400., 400.), reserves_gC=(0.04, 0.04),
-                  neighbour_x_m=0.20, sensitivity=0.3, elongation=true)
+                  neighbour_x_m=0.20, sensitivity=0.3, elongation=true,
+                  temperature_C=fill(25., length(par)), clock=ACCELERATED_CLOCK,
+                  parameters=Rubi.coffee_parameters())
 
 Start two Rubi trees at stages 1 and 2. Each PAR value (W m⁻²) drives one
-hour of leaf exchange and 1/16 virtual stage of development. Both budgets
+hour of leaf exchange. The default clock advances 1/16 virtual stage per
+hour. Pass `thermal_profile()...` to drive growth with the same air temperature
+as leaf exchange. Supply one temperature per PAR value. Both budgets
 exclude the organs already present. Set `neighbour_x_m=nothing` and supply
 one reserve for an isolated control. These are illustrative parameters.
 """
 function run_example(; par=(400., 400., 400., 400.), reserves_gC=(0.04, 0.04),
-                     neighbour_x_m=0.20, sensitivity=0.3, elongation=true)
+                     neighbour_x_m=0.20, sensitivity=0.3, elongation=true,
+                     temperature_C=fill(25., length(par)), clock=ACCELERATED_CLOCK,
+                     parameters=Rubi.coffee_parameters())
     valid(x) = x isa Real && !(x isa Bool) && isfinite(x) && x >= 0
     par isa Union{Tuple,AbstractVector} && !isempty(par) && all(valid, par) ||
         throw(ArgumentError("provide a sequence of finite nonnegative PAR values"))
+    temperatures = checked_temperatures(temperature_C)
+    length(temperatures) == length(par) ||
+        throw(ArgumentError("provide one air temperature per PAR value"))
     valid(sensitivity) || throw(ArgumentError("invalid turn sensitivity"))
     isnothing(neighbour_x_m) || (neighbour_x_m isa Real && !(neighbour_x_m isa Bool) &&
         isfinite(neighbour_x_m) && !iszero(neighbour_x_m)) ||
@@ -176,15 +188,24 @@ function run_example(; par=(400., 400., 400., 400.), reserves_gC=(0.04, 0.04),
     reserves_gC isa Union{Tuple,AbstractVector} && length(reserves_gC) == length(positions) &&
         all(valid, reserves_gC) ||
         throw(ArgumentError("provide a nonnegative initial reserve for each plant"))
-    plants = ntuple(i -> establish(i, positions[i], Float64(reserves_gC[i])), length(positions))
-    frames = map(enumerate(par)) do (step, irradiance)
-        forcing = weather(step, irradiance)
-        sampled_at = map(tree -> tree.requested_stage + (step-1) * C.DT, plants)
-        ages = sampled_at .+ C.DT
+    # Keep one clock across successive optical scenes. Both plants see the
+    # same air and start from different established stages.
+    environment = [weather(i, par[i], temperatures[i]) for i in eachindex(temperatures)]
+    timer = PSE.CompositeModel(clock; environment)
+    simulation = PSE.run!(timer; steps=0, outputs=:none)
+    time_status = only(PSE.model_objects(timer)).status
+    plants = ntuple(i -> establish(i, positions[i], Float64(reserves_gC[i]), parameters),
+        length(positions))
+    elapsed = 0.0
+    frames = map(enumerate(environment)) do (step, forcing)
+        PSE.step!(simulation)
+        elapsed += time_status.development_increment
+        sampled_at = map(tree -> account(tree).development_time, plants)
+        ages = map(tree -> tree.requested_stage + elapsed, plants)
         readings = sample(plants, forcing)
         results = ntuple(i -> grow!(plants[i], i, ages[i], readings, sensitivity, elongation),
             length(plants))
-        (; step, forcing, sampled_at, ages, readings...,
+        (; step, forcing, sampled_at, ages, timing(time_status)..., readings...,
            budgets=map(r -> r.budget, results), growth=reduce(vcat, map(r -> r.growth, results)))
     end
     return (; plants, frames)

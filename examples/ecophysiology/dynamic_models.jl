@@ -208,7 +208,10 @@ are cumulative positive and negative net leaf exchanges, not a signed supply.
 Repeated architecture hard calls credit and pay each cumulative amount once.
 Successful calls preserve
 
-`initial reserve + positive net exchange = reserve + construction + negative net exchange`.
+`initial reserve + positive net exchange = reserve + births + expansion + negative net exchange`.
+
+The Rubi example calls `fund_expansion!` after settling new organs. Other
+examples leave this additional expenditure at zero.
 
 Negative exchange is paid before new organ quotes. If it would exceed the
 reserve remaining after already committed construction, raise an explicit error
@@ -237,6 +240,7 @@ PlantSimEngine.outputs_(model::PhotosyntheticReserveAllocation) = (
     organ_allocation_decisions=NamedTuple[],
     remaining_carbon_gC=copy(model.initial_reserve_gC),
     spent_carbon_gC=zero(model.initial_reserve_gC),
+    spent_expansion_gC=zero(model.initial_reserve_gC),
     credited_carbon_supply_gC=zero(model.initial_reserve_gC),
     paid_carbon_loss_gC=zero(model.initial_reserve_gC),
     allocation_history=NamedTuple[],
@@ -248,6 +252,7 @@ PlantSimEngine.variable_contracts_(::PhotosyntheticReserveAllocation) = (
     organ_allocation_decisions=ORGAN_ALLOCATION_DECISION_CONTRACT,
     remaining_carbon_gC=CARBON_RESERVE_CONTRACT,
     spent_carbon_gC=CUMULATIVE_CARBON_CONTRACT,
+    spent_expansion_gC=CUMULATIVE_CARBON_CONTRACT,
     credited_carbon_supply_gC=CUMULATIVE_CARBON_CONTRACT,
     paid_carbon_loss_gC=CUMULATIVE_CARBON_CONTRACT,
     cumulative_carbon_supply_gC=CUMULATIVE_CARBON_CONTRACT,
@@ -273,18 +278,33 @@ function PlantSimEngine.run!(model::PhotosyntheticReserveAllocation{T}, status,
         "previous carbon available after negative net leaf exchange",
     )
     committed = amount(status.spent_carbon_gC, "spent_carbon_gC")
-    budget >= committed || throw(ArgumentError(
+    expansion = amount(status.spent_expansion_gC, "spent_expansion_gC")
+    budget - committed >= expansion || throw(ArgumentError(
         "negative net leaf exchange exhausts the carbon reserve after committed construction; " *
         "the example does not create implicit carbon debt",
     ))
-    batch = GrowthDemandModels._organ_allocation_batch(status, T, budget, old_budget)
+    batch = GrowthDemandModels._organ_allocation_batch(status, T, budget, old_budget; expansion)
     status.organ_allocation_decisions = batch.decisions
     status.credited_carbon_supply_gC = supply
     status.paid_carbon_loss_gC = loss
-    status.remaining_carbon_gC = budget - batch.spent
+    status.remaining_carbon_gC = budget - batch.spent - expansion
     status.spent_carbon_gC = batch.spent
     status.allocation_history = batch.next_history
     return nothing
+end
+
+"""Pay up to the reserve left after organ births, preserving the ledger's arithmetic order."""
+function fund_expansion!(model::PhotosyntheticReserveAllocation{T}, status, demand_gC) where {T}
+    demand = GrowthDemandModels._carbon_amount(T, demand_gC, "expansion demand")
+    capacity = model.initial_reserve_gC + status.credited_carbon_supply_gC -
+        status.paid_carbon_loss_gC - status.spent_carbon_gC
+    previous = status.spent_expansion_gC
+    capacity - previous == status.remaining_carbon_gC ||
+        throw(ArgumentError("reserve disagrees with the expansion ledger"))
+    payment = min(status.remaining_carbon_gC, demand)
+    status.spent_expansion_gC = payment == status.remaining_carbon_gC ? capacity : previous + payment
+    status.remaining_carbon_gC = capacity - status.spent_expansion_gC
+    return payment
 end
 
 end

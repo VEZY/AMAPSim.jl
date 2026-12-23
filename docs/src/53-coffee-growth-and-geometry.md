@@ -621,7 +621,9 @@ prescribed beams so that you can inspect each contribution separately.
 To see how a change in shading can delay the next leaf, try
 [two Rubi trees with separate carbon reserves](@ref rubi-carbon).
 The buds still steer each shoot. Net carbon exchange now determines
-which new organs each tree can afford.
+which new organs each tree can afford. Then use
+[thermal time](@ref rubi-thermal-time) to compare a year at 20 °C
+and 25 °C and adjust the rhythm of each branch order.
 
 ### Try the same stand on a GPU
 

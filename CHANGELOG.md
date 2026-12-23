@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning].
 
 ### Added
 
+- Let Rubi coffee leaves pay for additional blade area with
+  `CoffeeCarbon.LeafConstruction()`. Track organ births and expansion
+  separately and feed the funded dimensions back to wood growth and light.
+
 - Drive Rubi development with air temperature in the optional PlantSimEngine
   example. Compare daily metamer counts by branch order, set phyllochrons
   separately and reuse the clock with hourly light and carbon exchange.

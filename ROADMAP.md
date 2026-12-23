@@ -69,9 +69,15 @@ L’[exemple annuel](docs/src/58-yearly-light-coupling.md) emploie PlantGeom
 - [ ] Rapprocher les températures de la parcelle des six dates de récolte.
   Estimer le nombre initial de métamères et distinguer le débourrement du
   rythme d’émission sur chaque axe actif. Réserver des dates pour la validation.
-- [ ] Relier la demande en carbone à l’expansion du limbe. Vérifier chez
-  Rubi la surface foliaire spécifique, la teneur en carbone et la respiration
-  de croissance avant de reprendre les valeurs de DynACof pour Caturra.
+- [x] Relier la [demande en carbone](examples/ecophysiology/coffee_leaf_cost.jl)
+  à la surface supplémentaire du limbe. Le scénario de départ utilise la
+  surface foliaire spécifique et le coût de construction estimé chez Catuaí
+  en plein soleil ([Cavatte et al., 2012](https://doi.org/10.1093/jxb/ers027)).
+  Le tutoriel compare ces valeurs à celles de DynACof et à la surface
+  foliaire spécifique mesurée chez Rubi irrigué au stade S3.
+- [ ] Mesurer ou retrouver pour Rubi le coût de construction par unité
+  de masse sèche et l’évolution de la surface foliaire spécifique pendant
+  l’expansion. Tester la priorité donnée aux naissances avant l’expansion.
 - [ ] **Différé.** Après les prochaines versions de PlantSimEngine puis
   de PlantBiophysics, comparer les calculs par lots et sur GPU à la
   référence CPU. À travail identique, distinguer le coût du calcul

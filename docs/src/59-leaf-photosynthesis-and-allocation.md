@@ -572,23 +572,123 @@ interval. The [six Rubi harvests](50-coffee-architecture-review.md)
 sampled different plants, already five months old at planting. These
 simulations start at virtual age zero with synthetic temperatures.
 
-DynACof also gives a way to check the scale of a leaf construction cost.
-For a 10 cm mature blade, combine the Rubi length–area relationship with
-the specific leaf area, carbon fraction and growth respiration coefficient
-from [DynACof, table 1](https://doi.org/10.1016/j.envsoft.2019.104609).
+## [How much carbon does an expanding blade need?](@id rubi-blade-cost)
+
+Start with the same two trees as in the [short experiment](@ref rubi-carbon).
+Give each 0.04 g C in reserve, then repeat with ample carbon. Keep the
+accelerated clock for this comparison so that you can see several births
+in four steps.
 
 ```julia
-area_m2 = CoffeeCarbon.Rubi.rubi_leaf_area_cm2(10.) / 10_000
+sun = CoffeeCarbon.LeafConstruction()
+limited = CoffeeCarbon.run_example(; leaf_construction=sun)
+funded = CoffeeCarbon.run_example(; leaf_construction=sun, reserves_gC=(10., 10.))
+
+for run in (limited, funded)
+    budget = first(run.frames).budgets[1]
+    @show budget.expansion_demand_gC budget.expansion_gC budget.reserve_gC
+end
+```
+
+In the first interval the young tree has no new organs. Its existing
+leaves would need about **0.170 g C** to reach their potential size.
+The reserve and photosynthesis together provide **0.073 g C**. Each
+expanding blade therefore gains about 43% of its potential increase in
+area. In the funded run every blade reaches its target. The two trees
+share the sky and keep separate accounts.
+
+### Follow the payment for one leaf
+
+```julia
+frame = first(limited.frames)
+leaf = first(r for r in frame.leaf_growth if r.plant == 1)
+@show leaf.organ_id leaf.opening_cm2 leaf.area_cm2 leaf.potential_cm2
+@show leaf.dry_mass_increment_g leaf.emergence_gC leaf.expansion_gC
+```
+
+1. The initial canopy is opening stock. A new leaf must first pay for
+   the smallest blade allowed by the Rubi profile. Its length is
+   `12 × 0.35 × 0.80 = 3.36` cm, or about 5.01 cm² using the
+   [Rubi allometry](50-coffee-architecture-review.md). The tree defers
+   the birth if it cannot pay. The short experiment still charges
+   0.010 g C for each new internode.
+2. After births, each active leaf requests the difference between
+   its potential area at this age and the area already paid for.
+   The remaining reserve covers the same fraction of each request.
+   A later carbon gain can fund the rest, even at the same developmental age.
+3. AMAPSim converts the funded area back to blade length, adjusts the petiole
+   and width, and then computes supporting wood and rebuilds the meshes.
+   ArchimedLight uses those meshes at the next interval. Fallen leaves
+   retain their historical area for wood growth and receive no more carbon.
+
+Use the pair `(plant, organ_id)` to follow a leaf across frames. The
+`leaf_growth` rows cover new leaves and requests for additional area.
+`birth_gC` includes the first payment for each leaf and internode.
+`construction_gC` adds `expansion_gC` to those birth payments.
+Keep enough reserve for dark intervals. The example stops when respiration
+would cause a negative balance.
+
+### Choose measured traits
+
+The **specific leaf area** (SLA) is one-sided blade area per unit of dry
+mass. For a gain of `ΔA` cm², dry mass increases by `0.1 × ΔA / SLA`
+grams when SLA is in m²/kg. Multiply by the carbon cost per gram of dry
+matter. This calculation uses blade area estimated from length.
+Light interception uses the triangle surface of the displayed organ.
+
+[Cavatte et al. (2012), figures 1b and 3a](https://doi.org/10.1093/jxb/ers027)
+measured SLA and estimated construction cost from leaf composition and
+calorimetry on Catuaí Vermelho IAC 44. The first two rows below are
+approximate readings from the bars for plants watered to field capacity.
+The light treatments describe acclimation over time. Keep these parameters
+fixed when hourly light changes.
+
+| Scenario | SLA (m²/kg dry matter) | Construction (g glucose/g dry matter) | Cost (g C/m²) |
+|---|---:|---:|---:|
+| Catuaí, full sun (HH–FC), default | 10.9 | 1.34 | 49.2 |
+| Catuaí, 15% sunlight (LL–FC) | 14.9 | 1.21 | 32.5 |
+| Irrigated Rubi SLA with the Catuaí sun cost | 9.6 | 1.34 | 55.8 |
+
+[Pérez-Molina (2018), table S1, pp. 51–52](https://locus.ufv.br/server/api/core/bitstreams/be1cdf4c-2e3c-433c-9aae-e91ee0bbc71c/content#page=60)
+reports an SLA of 9.6 ± 0.16 m²/kg for irrigated Rubi at S3. This is
+a whole-tree ratio. Using it for each expanding leaf and transferring
+the Catuaí construction cost are two hypotheses to test. The reported
+carbon fraction of 47.7% describes carbon retained in tissue.
+The glucose-equivalent cost already includes growth respiration.
+Multiplying that cost by a second respiration factor would charge it twice.
+
+Compare the cost of a 10 cm blade, then run with the thermal clock.
+
+```julia
+shade = CoffeeCarbon.LeafConstruction(; sla_m2_kg=14.9, cost_gC_gDM=1.21 * 72 / 180)
+rubi = CoffeeCarbon.LeafConstruction(; sla_m2_kg=9.6)
+area_cm2 = CoffeeCarbon.Rubi.rubi_leaf_area_cm2(10.)
+costs = [CoffeeCarbon.leaf_cost_gC(p, area_cm2) for p in (sun, shade, rubi)]
+
+stand = CoffeeCarbon.run_example(; CoffeeCarbon.thermal_profile()...,
+    leaf_construction=rubi, temperature_C=(9., 25.), par=(400., 400.))
+[(f.thermal_time, f.budgets[1].expansion_gC) for f in stand.frames]
+```
+
+The factor `72 / 180` converts grams of glucose to grams of carbon.
+The 10 cm blade costs about 0.174 g C using the sun treatment and
+0.197 g C using the Rubi SLA. In the coupled run, the initially funded
+canopy needs no additional area at 9 °C. At 25 °C the young tree spends
+about 0.00077 g C on expansion in one hour.
+
+For comparison, use the Caturra parameters from
+[DynACof, table 1](https://doi.org/10.1016/j.envsoft.2019.104609).
+
+```julia
+area_m2 = area_cm2 / 10_000
 dry_mass_g = 1000 * area_m2 / 10.97
 structural_gC = dry_mass_g * 0.463
 allocated_gC = structural_gC * 1.279
 ```
 
 This gives 0.322 g of dry matter and 0.190 g C including growth
-respiration. The short experiment charges 0.005 g C per new leaf.
-Its fixed cost is a teaching parameter. The DynACof values come from
-a Caturra application and need checking for Rubi before using them to
-charge an expanding leaf.
+respiration. The fixed 0.005 g C per leaf in the original demonstration
+remains available as a teaching control with `leaf_construction=nothing`.
 
 ## Two plants with overlapping source identifiers
 

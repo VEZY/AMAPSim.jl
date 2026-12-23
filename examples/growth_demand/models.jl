@@ -451,7 +451,8 @@ function _quoted_organ_demand(::Type{T}, intent, history) where {T<:Real}
 end
 
 """Validate and prepare one organ quote/settlement batch without changing status."""
-function _organ_allocation_batch(status, ::Type{T}, budget, old_budget) where {T<:Real}
+function _organ_allocation_batch(status, ::Type{T}, budget, old_budget;
+                                 expansion=zero(T)) where {T<:Real}
     quoting = !isempty(status.growth_intents)
     settling = !isempty(status.realized_growth_intents)
     quoting && settling && throw(ArgumentError(
@@ -476,8 +477,10 @@ function _organ_allocation_batch(status, ::Type{T}, budget, old_budget) where {T
     spent == status.spent_carbon_gC || throw(ArgumentError(
         "spent_carbon_gC disagrees with the committed allocation history",
     ))
-    spent <= old_budget || throw(ArgumentError("committed carbon exceeds the previous supply"))
-    old_budget - spent == status.remaining_carbon_gC || throw(ArgumentError(
+    # Post-emergence expansion has its own ledger. It cannot be spent
+    # again on a new organ or added to the immutable birth quote.
+    old_budget - spent >= expansion || throw(ArgumentError("committed carbon exceeds the previous supply"))
+    old_budget - spent - expansion == status.remaining_carbon_gC || throw(ArgumentError(
         "remaining_carbon_gC disagrees with the carbon ledger",
     ))
 
@@ -507,7 +510,7 @@ function _organ_allocation_batch(status, ::Type{T}, budget, old_budget) where {T
                     "cannot settle growth intention $key without its accepted full-demand quote",
                 ))
             next_spent = _finite_result(spent + demand, "spent carbon")
-            next_spent <= budget || throw(ArgumentError(
+            budget - next_spent >= expansion || throw(ArgumentError(
                 "settled carbon exceeds the supplied reserve",
             ))
             push!(next_history, (
@@ -519,7 +522,7 @@ function _organ_allocation_batch(status, ::Type{T}, budget, old_budget) where {T
             spent = next_spent
         else
             next_total = _finite_result(quoted_total + demand, "quoted carbon")
-            realized = next_total <= budget
+            realized = budget - next_total >= expansion
             realized && (quoted_total = next_total)
             push!(decisions, (
                 intent_key=key,

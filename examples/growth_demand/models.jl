@@ -11,7 +11,7 @@ module GrowthDemandModels
 import AMAPSim
 import PlantSimEngine
 
-export FixedDevelopmentRate, MassConstructionDemand, CarbonReserveAllocation
+export FixedDevelopmentRate, ThermalDevelopment, MassConstructionDemand, CarbonReserveAllocation
 export physical_development_increment, construction_carbon_demand
 export CURRENT_DEMAND_CONTRACT, DEMAND_HISTORY_CONTRACT
 export ORGAN_ALLOCATION_DECISION_CONTRACT, ALLOCATION_HISTORY_CONTRACT
@@ -148,6 +148,74 @@ function PlantSimEngine.run!(model::FixedDevelopmentRate, status, environment, c
     end
     _finite_nonnegative(typed_duration, "duration_seconds in $T")
     increment = physical_development_increment(model.rate_per_second, typed_duration)
+    status.development_increment = increment
+    return nothing
+end
+
+"""
+    ThermalDevelopment(; base_temperature_C, degree_days_per_stage)
+
+Integrate positive temperature excess over each forcing interval. Supply
+its mean air temperature `T` in °C and its physical `duration_seconds`.
+The daily form follows the positive-part rule in Vézy et al. (2020),
+Eq. 27. Subdaily clipping and the mapping to vegetative stages are explicit
+modelling choices. The two increments apply to this interval only.
+`thermal_time_increment` is in °C d. Accumulate in °C s to avoid rounding
+each hourly contribution to a fraction of a day before summation.
+"""
+struct ThermalDevelopment{T<:AbstractFloat} <: AbstractPhysical_Development_IncrementModel
+    base_temperature_C::T
+    degree_days_per_stage::T
+    function ThermalDevelopment(; base_temperature_C, degree_days_per_stage)
+        base_temperature_C isa Real && !(base_temperature_C isa Bool) &&
+            isfinite(base_temperature_C) || throw(ArgumentError("invalid base temperature"))
+        _finite_nonnegative(degree_days_per_stage, "degree_days_per_stage") > 0 ||
+            throw(ArgumentError("degree_days_per_stage must be positive"))
+        # A full day in seconds cannot be represented in Float16.
+        T = promote_type(Float32, typeof(float(base_temperature_C)), typeof(float(degree_days_per_stage)))
+        return new{T}(T(base_temperature_C), T(degree_days_per_stage))
+    end
+end
+
+PlantSimEngine.Authoring.model_metadata(::ThermalDevelopment) = (
+    hypothesis="Positive temperature excess drives developmental time at an explicit stage scale.",
+    reference="Vézy et al. (2020), Eq. 27, https://doi.org/10.1016/j.envsoft.2019.104609",
+    maturity=:pedagogical_non_calibrated,
+    validation=:structural_tests_only,
+)
+
+PlantSimEngine.environment_inputs_(::ThermalDevelopment{T}) where {T} =
+    (T=zero(T), duration_seconds=zero(T))
+PlantSimEngine.outputs_(::ThermalDevelopment{T}) where {T} =
+    (thermal_time_increment=zero(T), cumulative_degree_seconds=zero(T), development_increment=zero(T))
+PlantSimEngine.variable_contracts_(::ThermalDevelopment) = (
+    T=PlantSimEngine.VariableContract(unit=:degree_C, temporal=:step,
+        aggregation=:mean, extent=:intensive),
+    duration_seconds=PlantSimEngine.VariableContract(unit=:second, temporal=:step,
+        aggregation=:total, extent=:intensive),
+    thermal_time_increment=PlantSimEngine.VariableContract(unit=:degree_C_day,
+        basis=:plant, temporal=:step, aggregation=:total, extent=:intensive),
+    cumulative_degree_seconds=PlantSimEngine.VariableContract(unit=:degree_C_second,
+        basis=:plant, temporal=:since_start, aggregation=:total, extent=:intensive),
+    development_increment=AMAPSim.DEVELOPMENT_INCREMENT_CONTRACT,
+)
+
+function PlantSimEngine.run!(model::ThermalDevelopment{T}, status, environment, constants, context) where {T}
+    temperature = environment.T
+    temperature isa Real && !(temperature isa Bool) && isfinite(temperature) ||
+        throw(ArgumentError("invalid mean temperature"))
+    seconds = _finite_nonnegative(environment.duration_seconds, "duration_seconds")
+    seconds > 0 || throw(ArgumentError("duration_seconds must be positive"))
+    excess = max(zero(T), _finite_result(T(temperature), "temperature") - model.base_temperature_C)
+    heat = _finite_result(excess * T(seconds), "degree seconds")
+    # Difference the converted totals. Adding 1/160 stage every day otherwise
+    # leaves day 160 just below stage 1 and postpones the eighth metamer.
+    previous = status.cumulative_degree_seconds
+    total = _finite_result(previous + heat, "thermal time")
+    stage(value) = (value / T(86400)) / model.degree_days_per_stage
+    increment = _finite_result(stage(total) - stage(previous), "development increment")
+    status.thermal_time_increment = heat / T(86400)
+    status.cumulative_degree_seconds = total
     status.development_increment = increment
     return nothing
 end

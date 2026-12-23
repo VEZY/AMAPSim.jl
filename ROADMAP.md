@@ -55,8 +55,23 @@ L’[exemple annuel](docs/src/58-yearly-light-coupling.md) emploie PlantGeom
   garde sa réserve et ses intentions différées. Les [tests](examples/ecophysiology/test/coffee_carbon.jl)
   vérifient les échanges foliaires signés, les paiements par organe, la reprise
   et l’effet de la nouvelle géométrie sur les feuilles du voisin au pas suivant.
-  Cette étape de COUP-3 et COUP-4 utilise des coûts fixes par organe et un
-  rapport illustratif entre heure et âge virtuel. Elle reste à calibrer.
+  La [PR #21](https://github.com/VEZY/AMAPSim.jl/pull/21) est intégrée à
+  `main` au commit `2be8a40`. Le scénario court utilise des coûts fixes
+  par organe et un rapport illustratif entre heure et âge virtuel.
+- [x] Proposer une [horloge thermique](examples/growth_demand/models.jl)
+  interchangeable avec le débit constant dans PlantSimEngine. Le
+  [profil Rubi](examples/ecophysiology/coffee_development.jl) relie les
+  degrés-jours au phyllochrone du tronc et permet de régler séparément
+  les branches primaires et secondaires. Les [exemples](docs/src/59-leaf-photosynthesis-and-allocation.md)
+  distinguent le développement potentiel journalier du bilan carbone horaire.
+  La base de 10 °C de [DynACof](https://doi.org/10.1016/j.envsoft.2019.104609)
+  et son emploi pour la croissance végétative de Rubi restent à éprouver.
+- [ ] Rapprocher les températures de la parcelle des six dates de récolte.
+  Estimer le nombre initial de métamères et distinguer le débourrement du
+  rythme d’émission sur chaque axe actif. Réserver des dates pour la validation.
+- [ ] Relier la demande en carbone à l’expansion du limbe. Vérifier chez
+  Rubi la surface foliaire spécifique, la teneur en carbone et la respiration
+  de croissance avant de reprendre les valeurs de DynACof pour Caturra.
 - [ ] **Différé.** Après les prochaines versions de PlantSimEngine puis
   de PlantBiophysics, comparer les calculs par lots et sur GPU à la
   référence CPU. À travail identique, distinguer le coût du calcul

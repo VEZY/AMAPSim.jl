@@ -33,22 +33,26 @@ function light_simulation(scene, options; interception_backend=:raster_cpu)
     return AL.LightSimulation(scene, models; options, interception_backend)
 end
 
-function solve(sim, forcing)
+function light_writer(sim, leaf_outputs)
     light = AL.ArchimedLightModel(sim;
-        output_schema=(:aPPFD, :Ri_PAR_0_f, :light_vector))
-    writer = PSE.ModelSpec(light; name=:archimed_light, on=PSE.One(scale=:Scene),
+        output_schema=(leaf_outputs..., :Ri_PAR_0_f, :light_vector))
+    return PSE.ModelSpec(light; name=:archimed_light, on=PSE.One(scale=:Scene),
         outputs_to=(
-            PSE.OutputTo(PSE.Many(scale=:Leaf, within=PSE.SceneScope()); vars=(:aPPFD,)),
+            PSE.OutputTo(PSE.Many(scale=:Leaf, within=PSE.SceneScope()); vars=leaf_outputs),
             PSE.OutputTo(PSE.Many(scale=:Bud, within=PSE.SceneScope());
                 vars=(:Ri_PAR_0_f, :light_vector)),
         ))
+end
+
+function solve(sim, forcing)
+    writer = light_writer(sim, (:aPPFD,))
     # Bind by identity to this exact optical MTG, including both plants.
     runtime = PSE.CompositeModel(sim.scene.mtg; applications=(writer,), environment=forcing)
     PSE.run!(runtime; outputs=:none)
     return runtime
 end
 
-function readings(runtime, scene, tips)
+function readings(runtime, scene, tips; leaf_record=s -> (; aPPFD=s.aPPFD))
     measurements = Vector{NamedTuple}(undef, length(tips))
     leaves = NamedTuple[]
     for root in MTG.children(scene.mtg)
@@ -64,7 +68,7 @@ function readings(runtime, scene, tips)
         elseif MTG.symbol(node) === :Leaf
             status = PSE.model_status(runtime, node)
             push!(leaves, (; plant=root[:coffee_plant], organ_id=root[:coffee_organ],
-                aPPFD=status.aPPFD))
+                leaf_record(status)...))
         end
     end
     all(i -> isassigned(measurements, i), eachindex(tips)) || error("missing bud probe")

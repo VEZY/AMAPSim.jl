@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning].
 
 ### Added
 
+- Couple two Rubi coffee trees in `examples/ecophysiology/coffee_carbon.jl`.
+  The trees share a light calculation. Each pays for new leaves and
+  internodes from its own reserve and net leaf carbon exchange.
+
 - Read historical C++ FORM-A MTG and embedded OPF 2.0 trees with
   `read_legacy_plant` for inspection. The files omit the state needed
   to resume development.

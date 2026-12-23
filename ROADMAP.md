@@ -1,6 +1,6 @@
 # Feuille de route AMAPSim.jl
 
-Mise à jour du **21 décembre 2026**. Ce document est l'unique feuille de route
+Mise à jour du **23 décembre 2026**. Ce document est l'unique feuille de route
 active du projet. Les acquis, décisions et travaux restants des neuf anciens
 plans et journaux temporaires ont été consolidés ici. Ces documents ont été
 retirés du repository ; leurs anciennes cases à cocher, propositions d'API
@@ -23,6 +23,46 @@ pour leurs hypothèses scientifiques. L'interface utilise ces mêmes objets.
 
 Le mode fidèle aux règles AMAPsim reste reproductible. Les améliorations sont
 des modèles ou options explicites, avec leurs propres validations.
+
+## Couplage du caféier Rubi au 23 décembre 2026
+
+La [PR #19](https://github.com/VEZY/AMAPSim.jl/pull/19), qui reprend les
+deux commits de la [PR #18](https://github.com/VEZY/AMAPSim.jl/pull/18),
+est intégrée dans `main` au commit `7689ddb`. Les huit contrôles de la
+révision `a233f50` ont réussi, dont [55 623 assertions du moteur et la
+vérification des douze jeux de référence](https://github.com/VEZY/AMAPSim.jl/actions/runs/51292262796),
+les [essais d’écophysiologie](https://github.com/VEZY/AMAPSim.jl/actions/runs/51292262766),
+le [comparateur](https://github.com/VEZY/AMAPSim.jl/actions/runs/51292262811)
+et [l’export Bonito](https://github.com/VEZY/AMAPSim.jl/actions/runs/51292262864).
+
+Les trois exemples qui calculent l’interception lumineuse ont été testés
+avec ArchimedLight 0.4.0 du registre General. Sous Julia 1.13.1, le
+[projet d’écophysiologie](examples/ecophysiology/Project.toml) utilise
+PlantGeom 0.21.0, PlantBiophysics 0.18.1 et PlantSimEngine `8df0ec976`.
+L’[exemple annuel](docs/src/58-yearly-light-coupling.md) emploie PlantGeom
+0.21.1 pour ses 365 jours et ses quatre états géométriques.
+
+- [x] Vérifier la [projection des triangles sur CPU et Metal](examples/ecophysiology/test/coffee_light_gpu.jl)
+  dans ArchimedLight. Sur deux caféiers et six intervalles, dont deux
+  dans l’obscurité, les 71 nouveaux entre-nœuds ont les mêmes identifiants.
+  Pour chaque entre-nœud, les positions de son extrémité distale calculées
+  sur CPU et avec Metal diffèrent de moins de 2,7 × 10⁻⁷ cm.
+  Ce contrôle porte sur Metal, sans mesure de vitesse ni essai CUDA.
+- [x] Relier la [réponse des pousses à la lumière](docs/src/53-coffee-growth-and-geometry.md)
+  au [bilan carbone de chaque caféier](docs/src/59-leaf-photosynthesis-and-allocation.md)
+  dans un [exemple Rubi sur CPU](examples/ecophysiology/coffee_carbon.jl).
+  Les deux plantes partagent une scène optique. Chaque simulation de croissance
+  garde sa réserve et ses intentions différées. Les [tests](examples/ecophysiology/test/coffee_carbon.jl)
+  vérifient les échanges foliaires signés, les paiements par organe, la reprise
+  et l’effet de la nouvelle géométrie sur les feuilles du voisin au pas suivant.
+  Cette étape de COUP-3 et COUP-4 utilise des coûts fixes par organe et un
+  rapport illustratif entre heure et âge virtuel. Elle reste à calibrer.
+- [ ] **Différé.** Après les prochaines versions de PlantSimEngine puis
+  de PlantBiophysics, comparer les calculs par lots et sur GPU à la
+  référence CPU. À travail identique, distinguer le coût du calcul
+  physiologique de celui de la mise à jour des lots lors des naissances
+  et des chutes de feuilles. Vérifier les trajectoires, les bilans et les
+  historiques avant de comparer les durées.
 
 ## Import et essais du 21 décembre 2026
 
@@ -143,8 +183,9 @@ révisions vérifiées dans les projets racine et écophysiologie.
    témoin autonome. Les 74 tests couvrent les bilans journaliers, l’allométrie
    des feuilles et du bois en centimètres et l’expansion partielle. Pour la
    feuille n° 6, à stade constant, les longueurs réalisées sont 0, 15,49 et
-   22 cm pour un potentiel de 22 cm. L’apport de carbone y est prescrit. Pour la suite,
-   repartir de ce petit Merisier, désigner sa production foliaire, puis
+   22 cm pour un potentiel de 22 cm. L’apport de carbone y est prescrit.
+   Pour qualifier l’échange TOML (COUP-5), repartir de ce petit Merisier,
+   désigner sa production foliaire, puis
    choisir les modèles de lumière, de photosynthèse et d'allocation dans un même
    `CompositeModel`. Déclarer l'allocation avec `Apply`, la remplacer avec
    `replace_model`, puis rouvrir le scénario TOML avec ses liaisons et
@@ -232,7 +273,7 @@ révisions vérifiées dans les projets racine et écophysiologie.
    échelle réduite et ses réserves illustratives. Les aperçus corrigés et les
    paramètres sont documentés à côté des exemples.
 
-## État de référence et sens des statuts
+## Référence historique d’octobre 2026 et sens des statuts
 
 La branche **`main`** a été consolidée et poussée le
 24 octobre 2026 avec les 153 commits de `canonical-botanical-mtg`. La migration
@@ -242,14 +283,13 @@ branches sont supprimées ; les commits des essais CI ponctuels restent dans
 l'historique sans réintroduire leurs scripts obsolètes. Cette consolidation
 préserve le moteur architectural et les fixtures historiques validés.
 
-La consolidation est vérifiée par lots via Kaimon : 238 contrôles C++,
-172 contrôles du scénario café autonome et un dernier lot de 12 943 assertions
-sans échec ni erreur (233 s sur 600 s). Ce dernier inclut les 298 contrôles
-qualité/assets et 44 cas `broken` déjà connus sur PlantGeom 0.20.0 publiée,
-en attente de publication des corrections amont. Les lots se recouvrent et
-ne constituent pas un total à additionner. La CI GitHub du 24 octobre
-[ne démarre aucun job pour cause de facturation](https://github.com/VEZY/AMAPSim.jl/actions/runs/40076440513) ;
-elle devra être relancée après résolution de ce blocage de compte.
+Cette consolidation a été vérifiée par lots via Kaimon. Les 238 contrôles C++,
+les 172 contrôles du scénario café autonome et un dernier lot de 12 943
+assertions se recouvrent. Ce dernier lot (233 s sur 600 s) incluait les
+298 contrôles qualité/assets et 44 cas `broken` sur PlantGeom 0.20.0.
+La [CI GitHub du 24 octobre](https://github.com/VEZY/AMAPSim.jl/actions/runs/40076440513)
+était bloquée par la facturation. Les contrôles de décembre figurent en
+tête de cette feuille de route.
 
 Le 19 octobre 2026, les environnements ont été résolus puis validés via Kaimon
 2.9.0 sous Julia 1.13.1 : PlantSimEngine 0.15.1, PlantGeom 0.20.0,
@@ -299,7 +339,7 @@ validation de performance, fusion, publication ou parité historique complète.
 | Interface | Partiel | L'éditeur Bonito gère scènes, templates et applications. GLMakie offre le rejeu par stades, la comparaison de deux réserves de carbone et l'édition de deux multiplicateurs FPA (longueur, diamètre) avec patch reproductible. L’atelier WGLMakie édite les lois FPA, compare les stades et affiche les surfaces des organes avec les deux moteurs. Le parcours botanique complet et sa qualification multiplateforme restent à réaliser. |
 | Validation et performance | Partiel | Douze fixtures synthétiques préservées et 26 cas mécanistes C++ indépendants, hachés et rejouables hors ligne ; tests, CI, documentation et benchmarks avec provenance. Parité globale et budgets temps réel restent ouverts. |
 | Dette de conception | Fait | Chantier local clôturé dans l'historique du projet : identité/statut, mutations MTG, contrats et migrations ont été traités. Ne pas rouvrir les anciens problèmes sans régression démontrée. |
-| Dépendances enregistrées | Fait | Migration intégrée localement (`415922a`), environnements résolus sans siblings et validations Kaimon conservées dans les preuves BASE-1. |
+| Dépendances enregistrées | Partiel | La migration d’octobre reste documentée dans BASE-1. Le projet utilise désormais la révision `8df0ec976` de PlantSimEngine. Il reste à qualifier les versions enregistrées pour la [première publication](docs/src/92-release-checklist.md). |
 
 Références maintenues : [fonctionnalités](docs/src/90-supported-features.md),
 [validation](docs/src/70-validation.md), [API native](docs/src/12-native-quickstart.md),
@@ -1586,9 +1626,11 @@ conserve l'énergie ou le flux de photons, sans appliquer deux fois la conversio
 La fraction de ciel et les forçages météorologiques doivent aussi avoir une
 source et un contrat explicites pour Monteith.
 
-Le [couplage lumineux existant](docs/src/58-yearly-light-coupling.md) et le
-[scénario FvCB/Medlyn sur architecture figée](docs/src/59-leaf-photosynthesis-and-allocation.md)
-servent de base ; cette cible dynamique avec bilan d'énergie reste à valider.
+Le [scénario annuel](docs/src/58-yearly-light-coupling.md) mesure la lumière
+sans rétroaction sur la croissance. La [boucle avec bilan d’énergie](docs/src/59-leaf-photosynthesis-and-allocation.md)
+fonctionne déjà sur de petites plantes synthétiques et sur les cas courts
+Rauh et Merisier décrits dans COUP-3. Le caféier Rubi permet d’étudier en
+plus la réponse locale des bourgeons à la lumière.
 
 - [x] **COUP-1 — premier contrat temps, demande et croissance potentielle (P1 ;
   après BASE-1).** Prototype validé le 24 octobre sur une microplante puis sur

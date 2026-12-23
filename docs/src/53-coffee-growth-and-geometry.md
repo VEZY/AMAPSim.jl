@@ -618,6 +618,11 @@ This example samples one hour of light per growth interval. It uses six
 diffuse sky sectors and an explicit sun. The online replay above uses four
 prescribed beams so that you can inspect each contribution separately.
 
+To see how a change in shading can delay the next leaf, try
+[two Rubi trees with separate carbon reserves](@ref rubi-carbon).
+The buds still steer each shoot. Net carbon exchange now determines
+which new organs each tree can afford.
+
 ### Try the same stand on a GPU
 
 The Julia example uses CPU rasterization by default. To try the GPU on

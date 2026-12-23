@@ -58,6 +58,8 @@ jobs:
         run: timeout --kill-after=30s 15m julia --project=examples/ecophysiology -e 'include("examples/ecophysiology/test/fpa_runtests.jl"); FpaCouplingValidation.run_tests()'
       - name: Check directional light and coffee shoot feedback
         run: timeout --kill-after=30s 15m julia --project=examples/ecophysiology -e 'include("examples/ecophysiology/test/phototropism.jl"); include("examples/ecophysiology/test/coffee_phototropism.jl"); include("examples/ecophysiology/test/coffee_light_model.jl")'
+      - name: Check Rubi leaf exchange and carbon-limited growth in a shared canopy
+        run: timeout --kill-after=30s 15m julia --project=examples/ecophysiology examples/ecophysiology/test/coffee_carbon.jl
       - name: Archive resolved environment
         if: ${{ always() }}
         uses: actions/upload-artifact@v7

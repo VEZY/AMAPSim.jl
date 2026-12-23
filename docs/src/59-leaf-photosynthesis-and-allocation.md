@@ -400,6 +400,88 @@ uses the original drawing for each recognized organ. Leave
 span. Set a ratio to test a different blade width. The light and carbon
 calculations use the area of the resulting triangles in square metres.
 
+## [Can a Rubi coffee tree afford its next shoot?](@id rubi-carbon)
+
+Start with two established trees 20 cm apart. The younger tree has 20
+leaves and no stored carbon. Its neighbour has 186 leaves and starts
+with 0.50 g of carbon. Can the young tree pay for new growth from its
+own photosynthesis?
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "examples", "ecophysiology", "coffee_carbon.jl"))
+limited = CoffeeCarbon.run_example(; reserves_gC=(0.0, 0.50))
+funded = CoffeeCarbon.run_example(; reserves_gC=(0.50, 0.50))
+
+map(limited.frames) do frame
+    b = frame.budgets[1]
+    (; step=frame.step, net=b.net_gC, spent=b.construction_gC, left=b.reserve_gC,
+       internodes=b.new_internodes, leaves=b.new_leaves, waiting=b.pending)
+end
+```
+
+In the reference run the young tree earned 0.0333 g C in the first
+hour. At the end of hour two it had earned 0.0692 g C in total. It
+spent 0.060 g C on three internodes and six leaves. The funded tree
+formed four internodes and eight leaves in the same interval. One
+growth event waited until hour three in the limited run.
+
+You can see the effect on the **other** tree. Compare its net exchange
+before and after the two canopies diverge.
+
+```julia
+[(step=i, limited=limited.frames[i].budgets[2].net_gC,
+          funded=funded.frames[i].budgets[2].net_gC) for i in 1:3]
+```
+
+The neighbour receives the same light in the first two hours. In hour
+three its net uptake reaches about 0.3050 g C beside the smaller canopy
+and 0.3046 g C beside the funded one. To remove the neighbour entirely,
+run `CoffeeCarbon.run_example(; neighbour_x_m=nothing, reserves_gC=(0.0,))`.
+
+### Follow one hour
+
+1. Both trees enter one ArchimedLight scene **before** either grows.
+   The [bud sensors](@ref coffee-phototropism) measure incident PAR and
+   its direction. Each leaf receives absorbed light, sky view and mesh
+   area. A leaf is identified by its plant and local organ ID together.
+2. In the optical scene's PlantSimEngine model, Monteith calls FvCB and
+   Medlyn to resolve leaf temperature and net assimilation. Multiply the
+   accepted rate by leaf mesh area, 3,600 seconds and 12 × 10⁻⁶ g C per
+   µmol CO₂. Inspect these inputs in `limited.frames[1].leaves`.
+3. Each tree keeps its own persistent AMAPSim simulation. Credit positive
+   net exchanges to that tree and pay negative exchanges before growth.
+   The opening reserve plus net exchange equals construction cost plus
+   closing reserve. A loss exceeding the available reserve stops the
+   example. There is no borrowing between trees.
+4. A new internode costs 0.010 g C and a leaf costs 0.005 g C. The model
+   charges the full amount once the organ is created. A deferred event
+   keeps its original botanical date. Use the interval budget to find
+   when it was paid. Existing organs are the opening stock.
+   Costs are fixed per organ, independent of
+   its eventual size. Light at the bud controls orientation and elongation.
+   If a bud catches up several nodes, only the first uses that reading.
+5. Rubi's expansion and leaf lifespan rules update the geometry. Only
+   the next hour sees the new leaves and shadows. `frame.growth` lists
+   extensions with a measured bud. `frame.budgets` counts all paid organs.
+
+!!! note "What the experiment assumes"
+    The default forcing holds PAR at 400 W m⁻² with the sun in the west,
+    air at 25 °C and wind at 2 m s⁻¹. Each hour advances 1/16 of a virtual
+    stage. The temperature iteration stops at a difference of 0.05 °C.
+    A leaf reaching 100 iterations stops the interval before any growth.
+    The time mapping, physiology, costs and light responses are illustrative.
+    This short experiment omits woody maintenance and carbon recycling.
+
+To see respiration draw down the reserve, try two hours in darkness
+between illuminated intervals.
+
+```julia
+cycle = CoffeeCarbon.run_example(; par=(400., 400., 0., 0., 400., 400.),
+    reserves_gC=(0.50, 0.50))
+[(f.step, f.budgets[1].net_gC, f.budgets[1].reserve_gC) for f in cycle.frames]
+```
+
 ## Two plants with overlapping source identifiers
 
 `two_plant_growth.jl` places two independently growing plants in one

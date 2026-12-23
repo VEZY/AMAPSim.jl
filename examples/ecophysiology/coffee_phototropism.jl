@@ -142,8 +142,11 @@ function _grow!(tree, plant, target, measurements, sensitivity, max_turn, elonga
     advance_to!(tree.simulation, target)
     increments = NamedTuple[]
     for e in event_table(tree)[previous+1:end]
-        e.organ_symbol === :Internode && haskey(sampled, e.bud_id) || continue
-        tip = sampled[e.bud_id]
+        e.organ_symbol === :Internode || continue
+        # A deferred bud may catch up several nodes in one interval. Only its
+        # first extension had a sensor. Later ones inherit the rotated frame.
+        tip = pop!(sampled, e.bud_id, nothing)
+        isnothing(tip) && continue
         signal = response(tip.par_total)
         factor = elongation ? Float64(signal.factor) : 1.0
         isfinite(factor) && factor > 0 || throw(DomainError(factor, "invalid length factor"))

@@ -183,15 +183,20 @@ PlantSimEngine.Authoring.model_metadata(::ThermalDevelopment) = (
     maturity=:pedagogical_non_calibrated,
     validation=:structural_tests_only,
 )
+PlantSimEngine.Authoring.parameter_metadata(::ThermalDevelopment) = (
+    base_temperature_C=(unit=:degree_celsius, description="Air temperature threshold for development."),
+    degree_days_per_stage=(unit=:degree_C_day_per_stage,
+        description="Positive thermal sum needed to advance one virtual stage."),
+)
 
 PlantSimEngine.environment_inputs_(::ThermalDevelopment{T}) where {T} =
     (T=zero(T), duration_seconds=zero(T))
 PlantSimEngine.outputs_(::ThermalDevelopment{T}) where {T} =
     (thermal_time_increment=zero(T), cumulative_degree_seconds=zero(T), development_increment=zero(T))
 PlantSimEngine.variable_contracts_(::ThermalDevelopment) = (
-    T=PlantSimEngine.VariableContract(unit=:degree_C, temporal=:step,
+    T=PlantSimEngine.VariableContract(unit=:degree_celsius, basis=:air, temporal=:step,
         aggregation=:mean, extent=:intensive),
-    duration_seconds=PlantSimEngine.VariableContract(unit=:second, temporal=:step,
+    duration_seconds=PlantSimEngine.VariableContract(unit=:second, basis=:environment, temporal=:step,
         aggregation=:total, extent=:intensive),
     thermal_time_increment=PlantSimEngine.VariableContract(unit=:degree_C_day,
         basis=:plant, temporal=:step, aggregation=:total, extent=:intensive),

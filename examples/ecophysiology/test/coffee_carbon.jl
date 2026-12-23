@@ -114,6 +114,7 @@ end
     @test_throws ArgumentError M.run_days([]; profile...)
     @test_throws ArgumentError M.run_days([20., NaN]; profile...)
     @test profile.clock.degree_days_per_stage == 2400.
+    @test PSE.Authoring.validate_model(profile.clock; strict=true).valid
     @test PSE.process(profile.clock) == PSE.process(M.ACCELERATED_CLOCK)
     small = M.ThermalDevelopment(base_temperature_C=Float16(10), degree_days_per_stage=Float16(2400))
     @test small.degree_days_per_stage isa Float32

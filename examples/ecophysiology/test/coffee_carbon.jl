@@ -11,7 +11,7 @@ const M = CoffeeCarbon
 key(row) = (row.plant, row.organ_id)
 bud(row) = (row.plant, row.bud_id)
 
-function check_balances(run, reserves; construction=nothing)
+function check_balances(run, reserves; construction=nothing, wood=nothing)
     for frame in run.frames
         @test allunique(key.(frame.leaves))
         @test allunique(bud.(frame.measurements))
@@ -33,16 +33,21 @@ function check_balances(run, reserves; construction=nothing)
             @test b.reserve_gC >= 0
             @test b.opening_gC + b.gain_gC ≈ b.reserve_gC + b.construction_gC + b.loss_gC
             @test b.construction_gC ≈ b.birth_gC + b.expansion_gC
+            @test b.expansion_gC ≈ b.leaf_expansion_gC + b.wood_expansion_gC atol=1e-12
+            @test b.expansion_gC <= b.expansion_demand_gC + 1e-12
+            wood_birth = isnothing(wood) ? 0.010 : M.wood_cost_gC(wood, M.EMERGENCE_CM3)
+            if isnothing(wood)
+                @test iszero(b.wood_expansion_gC) && isempty(frame.wood_growth)
+            end
             if isnothing(construction)
-                @test b.construction_gC ≈ 0.010 * b.new_internodes + 0.005 * b.new_leaves
-                @test iszero(b.expansion_gC) && isempty(frame.leaf_growth)
+                @test b.birth_gC ≈ wood_birth * b.new_internodes + 0.005 * b.new_leaves atol=1e-12
+                @test iszero(b.leaf_expansion_gC) && isempty(frame.leaf_growth)
             else
                 rows = filter(r -> r.plant == i, frame.leaf_growth)
                 @test allunique(key.(rows))
                 @test count(r -> r.opening_cm2 == 0, rows) == b.new_leaves
-                @test 0.010 * b.new_internodes + sum(r -> r.emergence_gC, rows; init=0.) ≈ b.birth_gC atol=1e-12
-                @test sum(r -> r.expansion_gC, rows; init=0.) ≈ b.expansion_gC atol=1e-12
-                @test b.expansion_gC <= b.expansion_demand_gC + 1e-12
+                @test wood_birth * b.new_internodes + sum(r -> r.emergence_gC, rows; init=0.) ≈ b.birth_gC atol=1e-12
+                @test sum(r -> r.expansion_gC, rows; init=0.) ≈ b.leaf_expansion_gC atol=1e-12
                 @test all(rows) do r
                     mass = (r.area_cm2 - r.opening_cm2) / 10_000 * 1000 / construction.sla_m2_kg
                     0 <= r.opening_cm2 <= r.area_cm2 <= r.potential_cm2 &&
@@ -343,6 +348,142 @@ end
     @test again.budget.reserve_gC == funded.budget.reserve_gC
     @test M.account(tree).spent_carbon_gC == 0.
     @test M.account(tree).spent_expansion_gC + again.budget.reserve_gC ≈ 1.
+end
+
+# Read the geometry returned to the user independently of the cost code.
+function placed_wood(tree)
+    rows = filter(r -> r.organ_symbol == :Internode, M.AMAPSim.geometry_table(tree))
+    return Dict(r.organ_id => r for r in rows)
+end
+function measured_volume(r)
+    a, b = r.base_width / 2, r.top_width / 2
+    return π * r.model_length * (a^2 + a*b + b^2) / 3
+end
+
+function check_wood(run, initial, wood)
+    for (i, tree) in enumerate(run.plants)
+        stock = Dict(id => measured_volume(r) for (id, r) in initial[i])
+        start = sum(values(stock))
+        for frame in run.frames
+            rows = filter(r -> r.plant == i, frame.wood_growth)
+            b = frame.budgets[i]
+            @test allunique(key.(rows))
+            @test count(r -> iszero(r.opening_volume_cm3), rows) == b.new_internodes
+            @test sum(r -> r.expansion_gC, rows; init=0.) ≈ b.wood_expansion_gC atol=1e-12
+            for r in rows
+                @test r.opening_volume_cm3 ≈ get(stock, r.organ_id, 0.) atol=1e-12
+                @test r.opening_volume_cm3 <= r.volume_cm3 <= r.potential_volume_cm3 + 1e-12
+                stock[r.organ_id] = r.volume_cm3
+                mass = (r.volume_cm3 - r.opening_volume_cm3) * wood.density_g_cm3
+                @test r.dry_mass_increment_g ≈ mass
+                @test r.structural_gC ≈ mass * wood.carbon_fraction
+                @test r.respiration_gC ≈ r.structural_gC * (wood.growth_multiplier - 1)
+                @test r.emergence_gC + r.expansion_gC ≈ r.structural_gC + r.respiration_gC atol=1e-12
+            end
+        end
+        placed = placed_wood(tree)
+        @test keys(placed) == keys(stock)
+        for (id, r) in placed
+            @test stock[id] ≈ measured_volume(r)
+            n = M.MTG.get_node(tree.topology.scene, id)
+            status = PSE.model_status(tree.model, n)
+            @test status.Length == r.model_length
+            @test status.Width == status.Thickness == n[:PipeModelDiameter] == r.top_width
+            @test n[:PipeModelCrossSectionArea] ≈ π * (r.top_width / 2)^2
+            if r.axis_internode_index == 1
+                @test r.top_width == r.base_width
+            end
+        end
+        births = sum(r.allocated_gC for r in M.account(tree).allocation_history if r.organ_symbol == :Internode)
+        spent = births + sum(f.budgets[i].wood_expansion_gC for f in run.frames)
+        added = sum(measured_volume, values(placed)) - start
+        @test spent ≈ added * wood.density_g_cm3 * wood.carbon_fraction * wood.growth_multiplier atol=1e-11
+        inventory = M.wood_inventory(tree, wood)
+        @test inventory.internodes == length(placed)
+        @test inventory.volume_cm3 ≈ start + added
+        @test inventory.dry_mass_g ≈ (start + added) * wood.density_g_cm3
+        @test 0 < inventory.primary_dry_mass_g < inventory.dry_mass_g
+        @test inventory.primary_dry_mass_g ≈ inventory.primary_volume_cm3 * wood.density_g_cm3
+    end
+end
+
+@testset "Carbon per cubic centimetre of Rubi wood" begin
+    @test_throws ArgumentError M.WoodConstruction(density_g_cm3=0.)
+    @test_throws ArgumentError M.WoodConstruction(density_g_cm3=NaN)
+    @test_throws ArgumentError M.WoodConstruction(carbon_fraction=1.1)
+    @test_throws ArgumentError M.WoodConstruction(carbon_fraction=true)
+    @test_throws ArgumentError M.WoodConstruction(growth_multiplier=0.95)
+    @test_throws ArgumentError M.WoodConstruction(growth_multiplier=Inf)
+    wood = M.WoodConstruction()
+    @test_throws DomainError M.wood_cost_gC(wood, -1.)
+    @test_throws ArgumentError M.wood_cost_gC(wood, Inf)
+    @test M.volume_cm3(3., 2., 2.) ≈ 3π
+    @test M.volume_cm3(3., 4., 2.) ≈ 7π
+    @test M.wood_cost_gC(wood, 1.) ≈ 0.608 * 0.4911 * 1.20
+    @test M.wood_cost_gC(M.WoodConstruction(growth_multiplier=1.), 1.) ≈ 0.608 * 0.4911
+
+    leaf = M.LeafConstruction()
+    initial = ntuple(i -> placed_wood(M.establish(i, (i-1)*0.20,
+        M.PhotosyntheticReserveAllocation(initial_reserve_gC=0.0),
+        M.Rubi.coffee_parameters(), leaf, wood)), 2)
+    full = M.run_example(; leaf_construction=leaf, wood_construction=wood, reserves_gC=(100., 100.))
+    fixed = M.run_example(; reserves_gC=(100., 100.))
+    limited = M.run_example(; leaf_construction=leaf, wood_construction=wood)
+    wood_only = M.run_example(; wood_construction=wood)
+    check_balances(full, (100., 100.); construction=leaf, wood)
+    check_balances(limited, (0.04, 0.04); construction=leaf, wood)
+    check_balances(wood_only, (0.04, 0.04); wood)
+    for run in (full, limited, wood_only)
+        check_wood(run, initial, wood)
+    end
+    @test all(f.leaves == c.leaves for (f,c) in zip(full.frames, fixed.frames))
+    @test all(placed_wood(a) == placed_wood(b) for (a,b) in zip(full.plants, fixed.plants))
+    @test all(r.volume_cm3 == r.potential_volume_cm3 for f in full.frames for r in f.wood_growth)
+    @test any(r.base_cm != r.tip_cm for f in full.frames for r in f.wood_growth)
+    @test first(limited.frames).leaves == first(full.frames).leaves
+    @test limited.frames[2].leaves != full.frames[2].leaves
+    b = first(limited.frames).budgets[1]
+    @test b.new_internodes == 0
+    @test b.leaf_expansion_gC > 0 && b.wood_expansion_gC > 0
+    @test b.expansion_gC < b.expansion_demand_gC
+    @test any(0 < r.length_cm < r.potential_length_cm for f in limited.frames for r in f.wood_growth)
+    @test_throws "negative net leaf exchange exhausts" M.run_example(;
+        par=(400., 0.), leaf_construction=leaf, wood_construction=wood)
+end
+
+@testset "Rubi wood catches up at fixed age without a second birth" begin
+    wood = M.WoodConstruction()
+    allocator = M.PhotosyntheticReserveAllocation(initial_reserve_gC=0.)
+    tree = M.establish(1, 0., allocator, M.Rubi.coffee_parameters(), nothing, wood)
+    start = sum(measured_volume, values(placed_wood(tree)))
+    function settle(target, gain)
+        sample = (leaves=[(plant=1, carbon_step_gC=gain)], measurements=NamedTuple[])
+        M.grow!(tree, 1, target, sample, 0., false, nothing, allocator, wood)
+    end
+    initial = settle(1., 0.)
+    @test isempty(initial.wood_growth) && iszero(initial.budget.construction_gC)
+    @test iszero(settle(1. + M.C.DT, 0.).budget.wood_expansion_gC)
+    target = 1. + 2 * M.C.DT
+    limited = settle(target, 0.1)
+    @test limited.budget.new_internodes > 0
+    @test limited.budget.pending == 0
+    @test any(r -> r.length_cm < r.potential_length_cm, limited.wood_growth)
+    @test 0 < limited.budget.wood_expansion_gC < limited.budget.expansion_demand_gC
+    @test iszero(limited.budget.reserve_gC)
+    waiting = settle(target, 0.)
+    @test iszero(waiting.budget.construction_gC)
+    @test all(r -> r.opening_volume_cm3 == r.volume_cm3, waiting.wood_growth)
+    funded = settle(target, 10.)
+    @test iszero(funded.budget.birth_gC)
+    @test funded.budget.wood_expansion_gC ≈ waiting.budget.expansion_demand_gC
+    @test all(r -> r.length_cm == r.potential_length_cm, funded.wood_growth)
+    @test all(r -> r.volume_cm3 == r.potential_volume_cm3, funded.wood_growth)
+    again = settle(target, 0.)
+    @test isempty(again.wood_growth)
+    @test iszero(again.budget.construction_gC)
+    added = sum(measured_volume, values(placed_wood(tree))) - start
+    paid = M.account(tree).spent_expansion_gC + limited.budget.new_internodes * M.wood_cost_gC(wood, M.EMERGENCE_CM3)
+    @test paid ≈ M.wood_cost_gC(wood, added)
 end
 
 end # module

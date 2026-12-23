@@ -454,7 +454,8 @@ run `CoffeeCarbon.run_example(; neighbour_x_m=nothing, reserves_gC=(0.0,))`.
    The opening reserve plus net exchange equals construction cost plus
    closing reserve. A loss exceeding the available reserve stops the
    example. There is no borrowing between trees.
-4. A new internode costs 0.010 g C and a leaf costs 0.005 g C. The model
+4. In the fixed-cost control a new internode costs 0.010 g C and a leaf
+   costs 0.005 g C. The model
    charges the full amount once the organ is created. A deferred event
    keeps its original botanical date. Use the interval budget to find
    when it was paid. Existing organs are the opening stock.
@@ -689,6 +690,111 @@ allocated_gC = structural_gC * 1.279
 This gives 0.322 g of dry matter and 0.190 g C including growth
 respiration. The fixed 0.005 g C per leaf in the original demonstration
 remains available as a teaching control with `leaf_construction=nothing`.
+
+## [What does an internode cost as it grows?](@id rubi-wood-cost)
+
+A tree can spend carbon on wood without producing a single new internode.
+Use the [same two trees](@ref rubi-carbon) and let both leaves and wood
+draw from each tree's reserve.
+
+```julia
+wood = CoffeeCarbon.WoodConstruction()
+trees = CoffeeCarbon.run_example(; leaf_construction=CoffeeCarbon.LeafConstruction(),
+    wood_construction=wood)
+frame = first(trees.frames)
+b = frame.budgets[1]
+segments = filter(r -> r.plant == 1, frame.wood_growth)
+added_cm3 = sum(r.volume_cm3 - r.opening_volume_cm3 for r in segments)
+@show b.new_internodes added_cm3 b.wood_expansion_gC b.leaf_expansion_gC
+```
+
+With the accelerated clock, the young tree has **zero new internodes**
+in the first hour. Seven existing ones thicken. Their combined volume
+increases by **0.0661 cm³**. Of the 0.0733 g C available, wood uses
+0.0237 g C and blades use 0.0496 g C. These are demonstration results.
+To isolate the wood response, omit `leaf_construction` and keep the
+fixed fee for leaves.
+
+### From diameter to carbon
+
+Each internode is a truncated cone. Its basal diameter `B` equals the
+previous tip diameter **on the same axis**. The first internode of a
+branch starts with its own tip diameter `D`. For length `L` in cm the volume
+in cm³ is `π L (B² + B D + D²) / 12`. Recompute the whole volume when a
+diameter changes, including the adjoining internode's base.
+
+```julia
+segment = first(segments)
+@show segment.organ_id segment.length_cm segment.base_cm segment.tip_cm
+@show segment.dry_mass_increment_g segment.structural_gC segment.respiration_gC
+@show CoffeeCarbon.wood_cost_gC(wood, 1.0)
+```
+
+| Trait | Starting value | Evidence and transfer to Rubi |
+|---|---:|---|
+| `density_g_cm3` | 0.608 g dry matter/cm³ | [Pereira et al. (2014), Table I](https://doi.org/10.1590/0104776020142003833) measured oven-dry mass per saturated volume in mature Mundo Novo stems. We use geometric volume as a proxy for saturated volume. |
+| `carbon_fraction` | 0.4911 g C/g dry matter | [Marroquín Morales et al. (2024), Table 4](https://doi.org/10.29312/remexca.v15i2.3315) measured carbon in arabica trunk wood. We apply the same fraction to the whole internode, including young branches. |
+| `growth_multiplier` | 1.20 | [DynACof.jl v1.0.0](https://github.com/VEZY/DynACof.jl/blob/v1.0.0/src/parameters_struct.jl#L160) uses this coefficient for [resprout wood](https://github.com/VEZY/DynACof.jl/blob/v1.0.0/src/coffee.jl#L68). Its transfer to growing Rubi internodes is a hypothesis. |
+
+One additional cm³ gives 0.608 g dry matter, containing 0.299 g C.
+The example adds 20% of that carbon for growth respiration, bringing
+the total to **0.358 g C**. Set `growth_multiplier=1.0` to count only
+structural carbon. Keep the traits fixed within each run.
+
+### When carbon runs short
+
+1. The existing wood is opening stock. A new internode prepays 0.03387 cm³
+   instead of the fixed 0.010 g C fee. This common minimum comes from the
+   smallest Rubi axis (2.2 cm long, 0.28 cm diameter) at the 25% light
+   response floor. The prepaid length depends on the segment's actual
+   diameters. Revisit this minimum if you change the FPA dimensions.
+2. After births, the tree estimates the full demand of expanding blades
+   and wood. Blades receive their proportional share. The pipe model then
+   recalculates target diameters from the funded leaf areas, retaining the
+   historical contribution of fallen leaves.
+3. The remaining carbon pays for wood up to that revised target. One
+   fraction of the remaining length and diameter increments applies to
+   the whole tree, keeping joints continuous. The solver adjusts that
+   fraction until the volume added fits the budget. The next light
+   calculation sees the funded geometry. Deferred growth can resume at
+   the same developmental age.
+
+Track an internode by `(plant, organ_id)`. Its `emergence_gC` is already
+in `birth_gC`. Its `expansion_gC` covers the additional volume only.
+The sum equals `structural_gC + respiration_gC`. The two descriptions
+refer to the same payment. The split between sinks is experimental.
+A dark interval after reserve exhaustion stops the example because
+there is no provision for carbon debt or protected overnight reserves.
+
+### Check the standing mass against a harvest
+
+Use the [20 gallery seeds at horizon 3](53-coffee-growth-and-geometry.md)
+to check the conversion from geometry to mass separately from the
+carbon budget. This includes all wood already present at the harvest.
+
+```julia
+stocks = map(CoffeeCarbon.Rubi.ENSEMBLE_SEEDS) do seed
+    tree = CoffeeCarbon.Rubi.grow_coffee(3; seed).result
+    CoffeeCarbon.wood_inventory(tree, wood)
+end
+mean_volume_cm3 = sum(s.volume_cm3 for s in stocks) / length(stocks)
+mean_mass_g = sum(s.dry_mass_g for s in stocks) / length(stocks)
+primary_mass_g = sum(s.primary_dry_mass_g for s in stocks) / length(stocks)
+@show mean_volume_cm3 mean_mass_g primary_mass_g
+```
+
+The mean of 475.3 cm³ gives **289.0 g dry matter**. For irrigated Rubi at
+the third harvest (352 days after planting), [Pérez-Molina (2018), Table S1](https://locus.ufv.br/server/api/core/bitstreams/be1cdf4c-2e3c-433c-9aae-e91ee0bbc71c/content#page=59)
+reports **108.8 ± 8.95 g** of shoots per plant (mean ± SE, leaves weighed
+separately). The model estimate is **2.66 times** that mean. The gallery
+matches several organ counts at S3, yet its wood mass needs calibration.
+
+Keeping the same lengths and only the primary diameters gives about
+118.8 g. This diagnostic shows how strongly secondary growth affects
+the result. Before fitting a respiration coefficient, measure lengths,
+basal and tip diameters, fresh volume and dry mass by axis order and age.
+Check the radial growth law and the density transfer separately. Changing
+respiration alone cannot change the mass inferred from a given geometry.
 
 ## Two plants with overlapping source identifiers
 

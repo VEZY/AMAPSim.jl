@@ -33,6 +33,7 @@ const ORGANS = (
     Leaf=(potential_dry_mass_g=0.01, construction_cost_gC_per_gDM=0.5),
 )
 include("coffee_leaf_cost.jl")
+include("coffee_wood_cost.jl")
 
 struct EstablishedDemand{M} <: PSE.Examples.AbstractCarbon_DemandModel
     stock::M
@@ -51,12 +52,12 @@ end
 own(app, var) = One(within=Self(), application=app, var=var, policy=HoldLast())
 account(tree) = PSE.model_status(tree.model, tree.topology.plant)
 
-function establish(stage, x_m, allocation, parameters, leaf_construction)
+function establish(stage, x_m, allocation, parameters, leaf_construction, wood_construction=nothing)
     seed = UInt64(Rubi.CANONICAL_SEED)
     topology = build_initial_topology(parameters; position=(100 * x_m, 0., 0.))
     topology.plant[:cumulative_carbon_supply_gC] = 0.0
     topology.plant[:cumulative_carbon_loss_gC] = 0.0
-    organs = organ_costs(leaf_construction)
+    organs = organ_costs(leaf_construction, wood_construction)
     stock = map(o -> merge(o, (potential_dry_mass_g=0.0,)), organs)
     demand = EstablishedDemand(MassConstructionDemand(organs=stock),
         MassConstructionDemand(organs=organs))
@@ -136,7 +137,8 @@ function sample(plants, forcing)
 end
 
 # All exchanges are frozen before either plant changes the shared canopy.
-function grow!(tree, plant, target, sample, sensitivity, elongation, leaf_construction, allocator)
+function grow!(tree, plant, target, sample, sensitivity, elongation, leaf_construction, allocator,
+               wood_construction=nothing)
     s = account(tree)
     opening_gC = s.remaining_carbon_gC
     spent = s.spent_carbon_gC
@@ -148,8 +150,21 @@ function grow!(tree, plant, target, sample, sensitivity, elongation, leaf_constr
     s.cumulative_carbon_supply_gC += gain_gC
     s.cumulative_carbon_loss_gC += loss_gC
     leaf_growth = NamedTuple[]
-    finalize! = isnothing(leaf_construction) ? Rubi.finalize_coffee! :
-        (tree, age) -> expand_leaves!(leaf_growth, tree, plant, age, leaf_construction, allocator)
+    wood_growth = NamedTuple[]
+    # Maturation can reset all primary dimensions during advance_to!.
+    opening = isnothing(wood_construction) ? nothing : wood_stock(tree)
+    function finalize!(tree, age)
+        if isnothing(leaf_construction)
+            Rubi.finalize_coffee!(tree, age)
+        else
+            expand_leaves!(leaf_growth, tree, plant, age, leaf_construction, allocator,
+                wood_construction, opening)
+        end
+        if !isnothing(wood_construction)
+            expand_wood!(wood_growth, tree, plant, opening, wood_construction, allocator)
+        end
+        return tree
+    end
     growth = C._grow!(tree, plant, target, sample.measurements, sensitivity, 0.2,
         elongation, C.EnvironmentResponses.shoot_response; finalize!)
     # Settlements include all newly constructed organs, even those with no
@@ -157,20 +172,25 @@ function grow!(tree, plant, target, sample, sensitivity, elongation, leaf_constr
     made = s.allocation_history[paid+1:end]
     birth_gC = s.spent_carbon_gC - spent
     expansion_gC = s.spent_expansion_gC - expanded
+    leaf_demand = sum(r -> r.demand_gC, leaf_growth; init=0.0)
+    wood_demand = sum(r -> r.demand_gC, wood_growth; init=0.0)
     budget = (; plant, opening_gC, gain_gC, loss_gC, net_gC=gain_gC-loss_gC,
-        birth_gC, expansion_gC, expansion_demand_gC=sum(r -> r.demand_gC, leaf_growth; init=0.0),
+        birth_gC, expansion_gC, expansion_demand_gC=leaf_demand+wood_demand,
+        leaf_expansion_gC=sum(r -> r.expansion_gC, leaf_growth; init=0.0),
+        wood_expansion_gC=sum(r -> r.expansion_gC, wood_growth; init=0.0),
         construction_gC=birth_gC+expansion_gC, reserve_gC=s.remaining_carbon_gC,
         new_leaves=count(r -> r.organ_symbol === :Leaf, made),
         new_internodes=count(r -> r.organ_symbol === :Internode, made),
         pending=length(s.pending_growth_plans))
-    return (; growth, budget, leaf_growth)
+    return (; growth, budget, leaf_growth, wood_growth)
 end
 
 """
     run_example(; par=(400., 400., 400., 400.), reserves_gC=(0.04, 0.04),
                   neighbour_x_m=0.20, sensitivity=0.3, elongation=true,
                   temperature_C=fill(25., length(par)), clock=ACCELERATED_CLOCK,
-                  parameters=Rubi.coffee_parameters(), leaf_construction=nothing)
+                  parameters=Rubi.coffee_parameters(), leaf_construction=nothing,
+                  wood_construction=nothing)
 
 Start two Rubi trees at stages 1 and 2. Each PAR value (W m⁻²) drives one
 hour of leaf exchange. The default clock advances 1/16 virtual stage per
@@ -178,13 +198,15 @@ hour. Pass `thermal_profile()...` to drive growth with the same air temperature
 as leaf exchange. Supply one temperature per PAR value. Both budgets
 exclude the organs already present. Set `neighbour_x_m=nothing` and supply
 one reserve for an isolated control. Pass `leaf_construction=LeafConstruction()`
-to pay for blade area progressively. By default the short control pays
-the fixed fee at birth. These are illustrative parameters.
+to pay for blade area progressively and/or `wood_construction=WoodConstruction()`
+to pay for internode elongation and thickening. Each option replaces its
+organ's fixed fee at birth. These are illustrative parameters.
 """
 function run_example(; par=(400., 400., 400., 400.), reserves_gC=(0.04, 0.04),
                      neighbour_x_m=0.20, sensitivity=0.3, elongation=true,
                      temperature_C=fill(25., length(par)), clock=ACCELERATED_CLOCK,
-                     parameters=Rubi.coffee_parameters(), leaf_construction=nothing)
+                     parameters=Rubi.coffee_parameters(), leaf_construction=nothing,
+                     wood_construction=nothing)
     valid(x) = x isa Real && !(x isa Bool) && isfinite(x) && x >= 0
     par isa Union{Tuple,AbstractVector} && !isempty(par) && all(valid, par) ||
         throw(ArgumentError("provide a sequence of finite nonnegative PAR values"))
@@ -206,8 +228,8 @@ function run_example(; par=(400., 400., 400., 400.), reserves_gC=(0.04, 0.04),
     simulation = PSE.run!(timer; steps=0, outputs=:none)
     time_status = only(PSE.model_objects(timer)).status
     allocators = map(c -> PhotosyntheticReserveAllocation(initial_reserve_gC=Float64(c)), reserves_gC)
-    plants = ntuple(i -> establish(i, positions[i], allocators[i], parameters, leaf_construction),
-        length(positions))
+    plants = ntuple(i -> establish(i, positions[i], allocators[i], parameters,
+        leaf_construction, wood_construction), length(positions))
     elapsed = 0.0
     frames = map(enumerate(environment)) do (step, forcing)
         PSE.step!(simulation)
@@ -216,9 +238,10 @@ function run_example(; par=(400., 400., 400., 400.), reserves_gC=(0.04, 0.04),
         ages = map(tree -> tree.requested_stage + elapsed, plants)
         readings = sample(plants, forcing)
         results = ntuple(i -> grow!(plants[i], i, ages[i], readings, sensitivity, elongation,
-            leaf_construction, allocators[i]), length(plants))
+            leaf_construction, allocators[i], wood_construction), length(plants))
         (; step, forcing, sampled_at, ages, timing(time_status)..., readings...,
            leaf_growth=reduce(vcat, map(r -> r.leaf_growth, results)),
+           wood_growth=reduce(vcat, map(r -> r.wood_growth, results)),
            budgets=map(r -> r.budget, results), growth=reduce(vcat, map(r -> r.growth, results)))
     end
     return (; plants, frames)

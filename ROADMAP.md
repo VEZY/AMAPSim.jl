@@ -78,6 +78,14 @@ L’[exemple annuel](docs/src/58-yearly-light-coupling.md) emploie PlantGeom
 - [ ] Mesurer ou retrouver pour Rubi le coût de construction par unité
   de masse sèche et l’évolution de la surface foliaire spécifique pendant
   l’expansion. Tester la priorité donnée aux naissances avant l’expansion.
+- [x] Facturer [l’allongement et l’épaississement des entre-nœuds](examples/ecophysiology/coffee_wood_cost.jl)
+  sur le volume ajouté. Distinguer carbone incorporé et respiration de
+  croissance. Comparer les paiements aux dimensions reconstruites et
+  vérifier le rattrapage à âge constant.
+- [ ] Mesurer chez Rubi la masse sèche par volume frais sur les jeunes axes
+  et distinguer tronc et rameaux. Confronter la masse cumulée des axes aux
+  récoltes destructives à âge comparable. Tester le partage du carbone
+  entre limbes et bois et le coefficient de respiration repris de DynACof.
 - [ ] **Différé.** Après les prochaines versions de PlantSimEngine puis
   de PlantBiophysics, comparer les calculs par lots et sur GPU à la
   référence CPU. À travail identique, distinguer le coût du calcul

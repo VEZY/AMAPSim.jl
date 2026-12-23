@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning].
 
 ### Added
 
+- Let Rubi internodes pay for elongation and thickening with
+  `CoffeeCarbon.WoodConstruction()`. Track new wood volume, dry mass,
+  structural carbon and growth respiration per internode.
+
 - Let Rubi coffee leaves pay for additional blade area with
   `CoffeeCarbon.LeafConstruction()`. Track organ births and expansion
   separately and feed the funded dimensions back to wood growth and light.

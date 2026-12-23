@@ -51,7 +51,8 @@ function restrict_blade!(tree, leaf, area)
     Rubi._sync_existing_coffee_status_field!(status, Val(:Width), width)
 end
 
-function expand_leaves!(rows, tree, plant, target, model, allocator)
+function expand_leaves!(rows, tree, plant, target, model, allocator,
+                        wood_construction=nothing, opening_wood=nothing)
     view = Rubi._coffee_leaf_program_view(tree)
     leaves = view.leaves
     opening = [leaf[:EstimatedLeafAreaCm2] for leaf in leaves]
@@ -64,11 +65,17 @@ function expand_leaves!(rows, tree, plant, target, model, allocator)
         potential = leaf[:EstimatedLeafAreaCm2]
         potential >= paid || error("Rubi potential area fell below the funded area")
         # Keep the last funded area of fallen leaves for irreversible wood growth.
-        extra = AMAPSim.organ_is_active(leaf) ? potential - paid : 0.0
+        if !AMAPSim.organ_is_active(leaf) && potential > paid
+            restrict_blade!(tree, leaf, paid)
+            potential = paid
+        end
+        extra = potential - paid
         (; leaf, before, paid, potential, extra)
     end
     demand = leaf_cost_gC(model, sum(r -> r.extra, requests; init=0.0))
-    payment = DynamicPhysiologyModels.fund_expansion!(allocator, account(tree), demand)
+    request = isnothing(wood_construction) ? demand :
+        blade_share(tree, opening_wood, wood_construction, demand)
+    payment = DynamicPhysiologyModels.fund_expansion!(allocator, account(tree), request)
     fraction = iszero(demand) ? 0.0 : payment / demand
     for r in requests
         area = if iszero(r.extra)

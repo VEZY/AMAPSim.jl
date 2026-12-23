@@ -134,7 +134,8 @@ function _turn!(node, tangent, light_vector, sensitivity, max_turn)
     return angle
 end
 
-function _grow!(tree, plant, target, measurements, sensitivity, max_turn, elongation, response)
+function _grow!(tree, plant, target, measurements, sensitivity, max_turn, elongation, response;
+                finalize! = Rubi.finalize_coffee!)
     # Bud IDs persist through elongation. A branch born inside this interval
     # has no prior measurement and retains its botanical insertion angle.
     sampled = Dict(t.bud_id => t for t in measurements if t.plant == plant)
@@ -169,7 +170,7 @@ function _grow!(tree, plant, target, measurements, sensitivity, max_turn, elonga
         end
         isempty(increments) || PG.bump_scene_version!(tree.topology.scene)
     end
-    Rubi.finalize_coffee!(tree, target)
+    finalize!(tree, target)
     place!(tree)
     rows = Dict(r.organ_id => r for r in geometry_table(tree))
     growth = NamedTuple[]

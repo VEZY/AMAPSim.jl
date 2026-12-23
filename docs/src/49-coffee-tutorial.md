@@ -73,4 +73,7 @@ interception](58-yearly-light-coupling.md) introduces the AMAPSim–PlantGeom–
 ArchimedLight boundary. [From light to leaf photosynthesis and plant
 allocation](59-leaf-photosynthesis-and-allocation.md) then reuses that boundary
 to compute leaf photosynthesis and plant-scale carbon allocation with
-PlantSimEngine.
+PlantSimEngine. In the [expanding leaf example](@ref rubi-blade-cost),
+follow the cost of one blade and compare published coffee traits with
+measurements on irrigated Rubi. Then [add the cost of wood](@ref rubi-wood-cost)
+and check how much carbon goes into thickening even when no new internode appears.

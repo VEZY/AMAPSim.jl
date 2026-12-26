@@ -232,3 +232,76 @@ functions are installed. Defaults keep the original `9c53fb1` baseline; the
 same three renamed functions and unchanged shared-helper checks apply.
 See the [axial selection experiment](../dev/evidence/perf3-axial-2026-10-22/README.md)
 for a later pinned reference and the separate local-mesh reuse experiment.
+
+## Fixed canopy, changing weather
+
+Use a Kaimon session in `examples/ecophysiology/` for this CPU experiment.
+Start with a single trajectory.
+
+```julia
+include("coffee_carbon.jl")
+include("fixed_canopy.jl")
+include("coffee_fixed_canopy.jl")
+include("../../benchmark/fixed_canopy.jl")
+
+plants = FixedCanopyProfile.stand(2)
+rows = FixedCanopyProfile.weather()
+run = CoffeeFixedCanopy.prepare(plants, rows; cache_radiation=true)
+frames = [CoffeeFixedCanopy.step!(run) for _ in rows]
+[sum(leaf.carbon_step_gC for leaf in frame.leaves) for frame in frames]
+```
+
+All four stage-2 trees share one scene at 0.50 m spacing. The five one-hour
+rows change PAR, change azimuth at constant PAR, pass through darkness and
+restore the initial sky. Leaf carbon is signed, in grams of C per step.
+Growth and allocation are suspended. Use the existing `CoffeeCarbon.run_example`
+to advance a living canopy with new geometry each hour.
+
+```julia
+small = FixedCanopyProfile.benchmark(side=2, repeats=5)
+large = FixedCanopyProfile.benchmark(side=5, repeats=3)
+[(r.pair, r.mode, r.first.seconds, r.subsequent.seconds / 4, r.max_error)
+ for r in small.samples]
+small.diagnostics[2].phases
+```
+
+Both grids use 2 mm pixels, 16 diffuse sectors, explicit sun, open boundaries
+and no scattering. Each repetition rotates the order of three fresh runs.
+`rebuild` calls the original single-row exchange each hour. `persistent`
+retains the scene, optical simulation and PSE bindings across rows.
+`cached` also enables ArchimedLight radiation caching. Each frame is checked
+by plant and leaf or bud identity. The maximum absolute difference in net
+carbon must stay below 10⁻⁶ g C per tree per hour.
+
+Report `establishment` and `warmup` separately. Each sample has `first`
+(preparation and first hour) and `subsequent` (remaining hours together),
+including elapsed time, bytes allocated, compilation and GC time. Allocation
+counts do not measure peak resident memory. Validation is outside the timers.
+Separate diagnostic passes expose phases, PSE counters and final optical cache
+sizes. The solve includes radiation and physiology. Its nested counters and
+GC or compilation times overlap the wall clock.
+
+### Reuse with another architecture
+
+Include [fixed_canopy.jl](../examples/ecophysiology/fixed_canopy.jl) alone.
+Supply a fresh ArchimedLight simulation and a composition for the full series.
+
+```julia
+run = FixedCanopy.prepare(light, rows) do optics, weather
+    model = build_model_for_scene(optics, weather)
+    return model, snapshot_outputs
+end
+for row in rows
+    frame = FixedCanopy.step!(run)
+    # Consume this frame or save independent values before the next step.
+end
+```
+
+The two application functions above define the PSE composition and readout.
+The [standalone sensor test](../examples/ecophysiology/test/fixed_canopy.jl)
+has a complete implementation. Use fresh model state per trajectory. Only
+compare with independent hourly solves when the model has no intended
+carry-over between hours. The loop checks the optical scene identity, mesh
+face map and PlantGeom version before advancing. Rebuild explicitly after
+changes to source plants, geometry, optics or widths. Direct edits outside
+the versioned scene cannot be detected automatically.

@@ -34,8 +34,8 @@ function place!(tree)
     return Rubi.orient_leaf_laminae!(tree)
 end
 
-function coffee(age, x_m; seed=Rubi.CANONICAL_SEED)
-    tree = generate_plant(Rubi.coffee_parameters(); stage=age, seed, position=(100 * x_m, 0., 0.))
+function coffee(age, x_m; seed=Rubi.CANONICAL_SEED, y_m=0.0)
+    tree = generate_plant(Rubi.coffee_parameters(); stage=age, seed, position=(100 * x_m, 100 * y_m, 0.))
     Rubi.finalize_coffee!(tree, age)
     return place!(tree)
 end
@@ -61,10 +61,10 @@ function apices(tree, plant)
     return tips
 end
 
-function light_scene(plants, tips)
+function light_scene(plants, tips; domain=(-2., -2., 2., 2.))
     # The origin and all plant translations are already in the world meshes.
     # Convert cm to m once, at the entry to the light scene.
-    PG.make_scene(domain=(-2., -2., 2., 2.)) do builder
+    PG.make_scene(; domain) do builder
         serial = 0
         for (index, plant) in enumerate(plants), node in MTG.traverse(plant.topology.plant, identity)
             PG.has_geometry(node) || continue

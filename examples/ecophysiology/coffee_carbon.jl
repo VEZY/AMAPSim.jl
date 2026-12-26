@@ -89,13 +89,14 @@ function exchange(s)
         iterations=s.iter, carbon_step_gC=s.carbon_step_gC)
 end
 
-function sample(plants, forcing)
-    tips = [t for (i, tree) in enumerate(plants) for t in C.apices(tree, i)]
-    scene = C.light_scene(plants, tips)
-    options = AL.LightOptions(; turtle_sectors=16, all_in_turtle=false, pixel_size=0.001,
+function optical_options(pixel_size_m; cache_radiation=false)
+    return AL.LightOptions(; turtle_sectors=16, all_in_turtle=false, pixel_size=pixel_size_m,
         toricity=false, scattering=false, nir_interception=true, include_sky_fraction=true,
-        cache_radiation=false, cache_pixel_table=false)
-    sim = Light.light_simulation(scene, options)
+        cache_radiation, cache_pixel_table=false)
+end
+
+function exchange_model(sim, plants, forcing)
+    scene = sim.scene
     writer = Light.light_writer(sim, (:aPPFD, :Ra_SW_f, :sky_fraction, :area))
     applications = (
         writer,
@@ -122,12 +123,24 @@ function sample(plants, forcing)
         return PSE.Status(Width=widths[(root[:coffee_plant], root[:coffee_organ])])
     end
     runtime = PSE.CompositeModel(scene.mtg; applications, environment=forcing, status=initial)
-    PSE.run!(runtime; outputs=:none)
+    return runtime, widths
+end
+
+function collect_exchange(runtime, scene, tips, widths)
     readings = Light.readings(runtime, scene, tips; leaf_record=exchange)
     owners = [(r.plant, r.organ_id) for r in readings.leaves]
     length(owners) == length(widths) && Set(owners) == keys(widths) ||
         error("each active Rubi leaf must receive exactly one light and carbon record")
     return readings
+end
+
+function sample(plants, forcing; pixel_size_m=0.001, domain=(-2., -2., 2., 2.))
+    tips = [t for (i, tree) in enumerate(plants) for t in C.apices(tree, i)]
+    scene = C.light_scene(plants, tips; domain)
+    sim = Light.light_simulation(scene, optical_options(pixel_size_m))
+    runtime, widths = exchange_model(sim, plants, forcing)
+    PSE.run!(runtime; outputs=:none)
+    return collect_exchange(runtime, scene, tips, widths)
 end
 
 # All exchanges are frozen before either plant changes the shared canopy.

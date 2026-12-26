@@ -77,6 +77,42 @@ end
         end
     end
 
+    @testset "Simultaneous turns match two independent placements" begin
+        # A translated tree exercises world coordinates and radial offsets.
+        # Derive the reference tangents from full geometry tables before
+        # turning any shoot, then rebuild from the botanical nodes.
+        reference = C.coffee(2, 0.50)
+        tree = C.coffee(2, 0.50)
+        tips = [merge(t, (par_total=300., light_vector=[0.6, 0., 0.7]))
+                for t in C.apices(reference, 1)]
+        grow!(plant, sensitivity) = C._grow!(plant, 1, 2. + C.DT, tips,
+            sensitivity, 0.2, true, C.EnvironmentResponses.shoot_response)
+        straight = grow!(reference, 0.)
+        turned = grow!(tree, 0.3)
+        @test length(turned) == length(straight) > 1
+        @test getproperty.(turned, :organ_id) == getproperty.(straight, :organ_id)
+        rows = Dict(r.organ_id => r for r in geometry_table(reference))
+        for g in turned
+            row = rows[g.organ_id]
+            tangent = [row.direction_x, row.direction_y, row.direction_z]
+            @test g.tangent == tangent
+            node = MTG.get_node(reference.topology.scene, g.organ_id)
+            @test g.angle == C._turn!(node, tangent, g.light_vector, 0.3, 0.2) > 0
+        end
+        C.place!(reference)
+        @test isequal(event_table(tree), event_table(reference))
+        @test isequal(geometry_table(tree), geometry_table(reference))
+        @test isequal(blade_poses(tree), blade_poses(reference))
+
+        # A bad second reading must not leave the first shoot rotated.
+        bad = C.coffee(2, 0.50)
+        i = only(findall(t -> t.bud_id == turned[2].bud_id, tips))
+        tips[i] = merge(tips[i], (bearer_id=-1,))
+        @test_throws ErrorException grow!(bad, 0.3)
+        first_shoot = MTG.get_node(bad.topology.scene, first(turned).organ_id)
+        @test isnothing(first_shoot[:WorldAxisAngle])
+    end
+
     @testset "Final leaf frames match a complete reconstruction" begin
         # Exercise a turn, zero sensitivity and an interval without a measured shoot.
         unmeasured = C.coffee(1, 0.)

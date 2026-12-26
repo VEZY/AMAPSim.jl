@@ -167,6 +167,18 @@ function sample(plants, forcing; leaf_executor=nothing, pixel_size_m=0.001, inte
 end
 
 # Finish all exchanges before any plant changes the shared canopy.
+function map_growth(f, ids, threaded::Bool)
+    if !threaded || length(ids) < 2 || Threads.nthreads(:default) == 1
+        return map(f, ids)
+    end
+    # Each plant owns its topology, stochastic streams and carbon account.
+    # Join even if one task fails. Fetch in planting order, never completion order.
+    tasks = @sync map(ids) do i
+        Threads.@spawn f(i)
+    end
+    return map(fetch, tasks)
+end
+
 function grow!(tree, plant, target, sample, sensitivity, elongation, leaf_construction, allocator,
                wood_construction=nothing)
     s = account(tree)
@@ -237,26 +249,32 @@ pass `leaf_executor=PlantSimEngine.GPU(strict=true)` to require device
 execution for each canopy. ArchimedLight and growth keep their own execution paths.
 Multi-hour runs keep the coupled model and update the optical scene after growth.
 Set `incremental=false` to rebuild from the plants at every hour.
+Set `threaded_growth=true` to grow independent trees on Julia threads once
+all exchanges have finished. Each tree reads the shared observations without modifying them.
+Custom parameters and construction rules shared by trees must be safe to read
+concurrently.
 """
 function run_example(; par=(400., 400., 400., 400.), reserves_gC=(0.04, 0.04),
                      neighbour_x_m=0.20, sensitivity=0.3, elongation=true,
                      temperature_C=fill(25., length(par)), clock=ACCELERATED_CLOCK,
                      parameters=Rubi.coffee_parameters(), leaf_construction=nothing,
-                     wood_construction=nothing, leaf_executor=nothing, incremental=true)
+                     wood_construction=nothing, leaf_executor=nothing, incremental=true,
+                     threaded_growth::Bool=false)
     isnothing(neighbour_x_m) || (neighbour_x_m isa Real && !(neighbour_x_m isa Bool) &&
         isfinite(neighbour_x_m) && !iszero(neighbour_x_m)) ||
         throw(ArgumentError("use a nonzero neighbour offset in metres or nothing"))
     positions = isnothing(neighbour_x_m) ? (0.0,) : (0.0, neighbour_x_m)
     plots = ntuple(i -> (; stage=i, x_m=positions[i], y_m=0.0), length(positions))
     return simulate(plots; par, reserves_gC, sensitivity, elongation, temperature_C, clock,
-        parameters, leaf_construction, wood_construction, leaf_executor, incremental)
+        parameters, leaf_construction, wood_construction, leaf_executor, incremental,
+        threaded_growth)
 end
 
 function simulate(plots; par, reserves_gC, sensitivity, elongation, temperature_C, clock,
                   parameters, leaf_construction, wood_construction, leaf_executor,
                   pixel_size_m=0.001, interception_backend=:raster_cpu, domain=(-2., -2., 2., 2.),
                   incremental=true, partial_mesh=isdefined(PG, :refresh_scene),
-                  measure=FixedCanopy.untimed)
+                  threaded_growth::Bool=false, measure=FixedCanopy.untimed)
     valid(x) = x isa Real && !(x isa Bool) && isfinite(x) && x >= 0
     par isa Union{Tuple,AbstractVector} && !isempty(par) && all(valid, par) ||
         throw(ArgumentError("provide a sequence of finite nonnegative PAR values"))
@@ -302,7 +320,7 @@ function simulate(plots; par, reserves_gC, sensitivity, elongation, temperature_
             end
         end
         results = measure(:growth) do
-            map(ids) do i
+            map_growth(ids, threaded_growth) do i
                 grow!(plants[i], i, ages[i], readings, sensitivity, elongation,
                     leaf_construction, allocators[i], wood_construction)
             end

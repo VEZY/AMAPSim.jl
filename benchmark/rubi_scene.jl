@@ -46,8 +46,8 @@ function plant(side)
     return (; trees, allocators)
 end
 
-function grow!(stand, frame, hour)
-    map(eachindex(stand.trees)) do i
+function grow!(stand, frame, hour; threaded_growth=false)
+    Coffee.map_growth(eachindex(stand.trees), threaded_growth) do i
         Coffee.grow!(stand.trees[i], i, 2.0 + hour/16, frame, 0.3, true,
             nothing, stand.allocators[i])
     end
@@ -116,6 +116,7 @@ end
 # the first growth call, including establishment in first_s and both frame
 # summaries in second_s. The host readouts already materialize device results.
 function two_hours(side, backend, executor, incremental; synchronize=()->nothing,
+                   threaded_growth=false,
                    partial_mesh=isdefined(Coffee.PG, :refresh_scene))
     plots = Coffee.planting_grid(side, 0.5)
     phases = Dict{Symbol,Vector{Float64}}()
@@ -139,17 +140,18 @@ function two_hours(side, backend, executor, incremental; synchronize=()->nothing
     start = time_ns()
     stats = @timed begin
         result = Coffee.stand(plots; hours=2, pixel_size_m=PIXEL, leaf_executor=executor,
-            interception_backend=backend, incremental, partial_mesh, measure)
+            interception_backend=backend, incremental, partial_mesh, threaded_growth, measure)
         synchronize()
         result.frames
     end
     finish = time_ns()
     incremental && checked_backend(trajectory[], backend)
-    times = (; incremental, partial_mesh=incremental && partial_mesh,
+    times = (; incremental, partial_mesh=incremental && partial_mesh, threaded_growth,
         first_s=(split[]-start)/1e9, second_s=(finish-split[])/1e9,
         total_s=stats.time, compilation_s=stats.compile_time, gc_s=stats.gctime,
         allocated_GB=stats.bytes/1e9, exchange_s=last(phases[:exchange]),
-        growth_s=last(phases[:growth]), refresh_s=incremental ? only(phases[:refresh]) : 0.)
+        growth_s=last(phases[:growth]), growth_total_s=sum(phases[:growth]),
+        refresh_s=incremental ? only(phases[:refresh]) : 0.)
     println((; side, times, changes=changes[]))
     flush(stdout)
     return (; times, frames=stats.value)
@@ -165,16 +167,50 @@ function growing_pair(side, backend, executor; reverse_order=false, synchronize=
         two_hours(side, backend, executor, mode; synchronize)
     first, second = run(reverse_order), run(!reverse_order)
     rebuilt, updated = reverse_order ? (second, first) : (first, second)
+    errors = check_pair(rebuilt, updated)
+    return (; rebuild=rebuilt.times, incremental=updated.times, errors)
+end
+
+function check_pair(rebuilt, updated)
+    @assert length(rebuilt.frames) == length(updated.frames) == 2
     errors = map(rebuilt.frames, updated.frames) do a, b
         deltas = compare_frames(a,b)
+        @assert length(a.budgets) == length(b.budgets)
         carbon = maximum(abs(x.net_gC-y.net_gC) for (x,y) in zip(a.budgets,b.budgets))
         @assert carbon < 1e-6
+        @assert deltas.carbon_gC < 1e-6
         @assert length(a.growth) == length(b.growth)
+        for (x, y) in zip(a.growth, b.growth)
+            @assert (x.plant,x.bud_id,x.axis_id,x.organ_id,x.birth) ==
+                    (y.plant,y.bud_id,y.axis_id,y.organ_id,y.birth)
+            @assert isapprox(x.length_cm, y.length_cm; atol=1e-6, rtol=1e-5)
+            @assert all(isapprox.(x.tip_cm, y.tip_cm; atol=1e-5, rtol=1e-5))
+        end
         merge(deltas, (; carbon))
     end
     println((; errors))
     flush(stdout)
-    return (; rebuild=rebuilt.times, incremental=updated.times, errors)
+    return errors
+end
+
+function growth_pair(side, backend, executor; synchronize, reverse_order)
+    run(threaded_growth) = two_hours(side, backend, executor, true;
+        synchronize, threaded_growth)
+    a, b = run(reverse_order), run(!reverse_order)
+    serial, threaded = reverse_order ? (b, a) : (a, b)
+    errors = check_pair(serial, threaded)
+    return (; serial=serial.times, threaded=threaded.times, errors)
+end
+
+"""Compare only growth scheduling. Both runs keep the optical MTG and backend."""
+function growth_scaling(backend=:raster_cpu, executor=nothing;
+                        side=5, repeats=3, synchronize=()->nothing)
+    Threads.nthreads(:default) > 1 || error("Start Julia with multiple worker threads")
+    side >= 2 && repeats > 0 || throw(ArgumentError("provide side ≥ 2 and repeats > 0"))
+    # A single tree would skip the threaded path and leave it uncompiled.
+    growth_pair(2, backend, executor; synchronize, reverse_order=false)
+    return [growth_pair(side, backend, executor; synchronize, reverse_order=iseven(i))
+            for i in 1:repeats]
 end
 
 """Measure both hours including both growth calls. Warm up both paths on one tree."""

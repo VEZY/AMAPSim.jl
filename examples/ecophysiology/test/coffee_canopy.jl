@@ -68,12 +68,43 @@ end
 @testset "Incremental stand keeps each clone's carbon budget" begin
     plots = M.planting_grid(2, 0.5)
     opts = (; hours=2, pixel_size_m=0.002, leaf_executor=nothing)
-    fresh = M.stand(plots; opts..., incremental=false)
-    reused = M.stand(plots; opts...)
+    fresh = M.stand(plots; opts..., incremental=false, threaded_growth=false)
+    reused = M.stand(plots; opts..., threaded_growth=false)
+    threaded = M.stand(plots; opts..., threaded_growth=true)
     for (a, b) in zip(fresh.frames, reused.frames)
         @test a.leaves == b.leaves
         @test a.measurements == b.measurements
         @test a.budgets == b.budgets
         @test a.growth == b.growth
+    end
+    @test length(threaded.frames) == length(reused.frames)
+    for (a, b) in zip(reused.frames, threaded.frames)
+        @test isequal(a.leaves, b.leaves)
+        @test isequal(a.measurements, b.measurements)
+        @test isequal(a.budgets, b.budgets)
+        @test isequal(a.growth, b.growth)
+        @test isequal(a.leaf_growth, b.leaf_growth)
+        @test isequal(a.wood_growth, b.wood_growth)
+    end
+    for (a, b) in zip(reused.plants, threaded.plants)
+        @test isequal(M.C.event_table(a), M.C.event_table(b))
+        @test isequal(M.C.geometry_table(a), M.C.geometry_table(b))
+    end
+end
+
+@testset "Plant tasks preserve order and join before returning" begin
+    @test M.map_growth(identity, (3, 1, 2), true) === (3, 1, 2)
+    @test M.map_growth(_ -> current_task(), (1,), true) === (current_task(),)
+    @test M.map_growth(_ -> current_task(), 1:3, false) == fill(current_task(), 3)
+    if Threads.nthreads(:default) > 1
+        parent = current_task()
+        @test all(t -> t !== parent, M.map_growth(_ -> current_task(), 1:3, true))
+        finished = zeros(Int, 3)
+        @test_throws CompositeException M.map_growth(1:3, true) do i
+            i == 1 && error("failed plant")
+            yield()
+            finished[i] = i
+        end
+        @test finished == [0, 2, 3]
     end
 end

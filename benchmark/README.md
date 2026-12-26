@@ -256,8 +256,9 @@ metal = RubiScene.growing(projection, leaves; synchronize=Metal.synchronize)
 ```
 
 Both paths start from seeds, grow for two hours and check the same organs,
-light and carbon budgets. Each pair compares `incremental=false` with the
-default of `CoffeeCarbon.run_plantation(hours=2)`. The benchmark excludes the
+light and carbon budgets. Each pair compares `incremental=false` with
+`incremental=true`, holding growth scheduling sequential in both runs.
+The benchmark excludes the
 isolated control and competition report. It warms up on one tree, alternates
 the order and returns three paired trials. Compare the medians of
 `r.rebuild.second_s` and `r.incremental.second_s` over the trials. The first
@@ -279,3 +280,30 @@ metal_mesh = RubiScene.growing(projection, leaves; mesh_only=true, repeats=5,
 In this comparison `rebuild` calls `prepare_scene` on the updated MTG and
 `incremental` calls `refresh_scene`. Compare the paired `second_s` times for
 end-to-end changes and `refresh_s` for the shared scene update alone.
+
+### Compare sequential and threaded growth
+
+Run the following in a multi-threaded Kaimon session with the same setup as
+above. The plantation uses CPU threads for growth by default. To reproduce
+the sequential reference, call `CoffeeCarbon.run_plantation(threaded_growth=false)`.
+
+```julia
+using Statistics
+cpu_growth = RubiScene.growth_scaling(; repeats=5)
+metal_growth = RubiScene.growth_scaling(projection, leaves;
+    repeats=5, synchronize=Metal.synchronize)
+
+for trials in (cpu_growth, metal_growth)
+    growth = median(r.serial.growth_total_s / r.threaded.growth_total_s for r in trials)
+    elapsed = median(r.serial.total_s / r.threaded.total_s for r in trials)
+    @show growth elapsed
+end
+```
+
+Both runs retain the optical scene between hours and use the same light and
+leaf exchange backends. Each tree grows after the shared light calculation
+finishes. Its position in the planting grid determines the order of its outputs.
+The warm-up uses four trees so both scheduling paths run before timing.
+`growth_total_s` sums both growth phases, while `growth_s` covers the second
+one. `total_s` includes establishment and both complete hours. The ratios
+above compare paired times, with values greater than one indicating a speedup.

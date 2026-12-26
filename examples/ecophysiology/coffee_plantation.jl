@@ -11,14 +11,14 @@ end
 
 function stand(plots; hours, pixel_size_m, leaf_executor, interception_backend=:raster_cpu,
                incremental=true, partial_mesh=isdefined(PG, :refresh_scene),
-               measure=FixedCanopy.untimed)
+               threaded_growth::Bool=true, measure=FixedCanopy.untimed)
     # Leave room for crowns beyond the outer stems. The stand has open edges.
     radius = maximum(p -> max(abs(p.x_m), abs(p.y_m)), plots) + 2.0
     simulate(plots; par=fill(400., hours), temperature_C=fill(25., hours),
         reserves_gC=fill(0.50, length(plots)), clock=ACCELERATED_CLOCK,
         sensitivity=0.3, elongation=true, parameters=Rubi.coffee_parameters(),
         leaf_construction=nothing, wood_construction=nothing, leaf_executor,
-        pixel_size_m, interception_backend, incremental, partial_mesh, measure,
+        pixel_size_m, interception_backend, incremental, partial_mesh, threaded_growth, measure,
         domain=(-radius, -radius, radius, radius))
 end
 
@@ -43,9 +43,13 @@ Rounding and raster sampling can produce small negative shade values.
 Use `interception_backend` for ArchimedLight projection and `leaf_executor`
 for PlantBiophysics exchange. Both run on the CPU by default.
 Set `incremental=false` to rebuild the coupled scene every hour.
+Growth runs on Julia CPU threads across trees, including when projection and
+leaf exchange use a GPU. Set `threaded_growth=false` for the sequential reference.
+The isolated control and single-thread sessions always run sequentially.
 """
 function run_plantation(; side=5, spacing_m=0.5, hours=1, pixel_size_m=0.002,
-                        leaf_executor=nothing, interception_backend=:raster_cpu, incremental=true)
+                        leaf_executor=nothing, interception_backend=:raster_cpu, incremental=true,
+                        threaded_growth::Bool=true)
     hours isa Integer && !(hours isa Bool) && hours > 0 ||
         throw(ArgumentError("hours must be a positive integer"))
     pixel_size_m isa Real && !(pixel_size_m isa Bool) && isfinite(pixel_size_m) &&
@@ -54,7 +58,8 @@ function run_plantation(; side=5, spacing_m=0.5, hours=1, pixel_size_m=0.002,
     control = stand(planting_grid(1, spacing_m); hours=1, pixel_size_m, leaf_executor, interception_backend)
     isolated = only(tree_fluxes(first(control.frames)))
     isolated.absorbed_umol_s > 0 || error("isolated tree absorbed no light")
-    run = stand(plots; hours, pixel_size_m, leaf_executor, interception_backend, incremental)
+    run = stand(plots; hours, pixel_size_m, leaf_executor, interception_backend, incremental,
+                threaded_growth)
     competition = map(tree_fluxes(first(run.frames))) do row
         plot = plots[row.plant]
         (; row..., plot.x_m, plot.y_m,

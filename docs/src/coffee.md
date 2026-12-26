@@ -52,4 +52,5 @@ Loading only the raw FPA omits the coffee-specific organ mapping, trait
 sampling, blade expansion and posture corrections. Follow the [worked
 example](49-coffee-tutorial.md) to examine each hypothesis. Compare the
 [measured and simulated means](53-coffee-growth-and-geometry.md) before
-reusing the fitted values.
+reusing the fitted values. [Compare branch diameter laws and inspect
+stem taper](@ref rubi-calibration) on ten irrigated Rubi trees.

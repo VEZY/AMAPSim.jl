@@ -55,6 +55,7 @@ end
 function readings(runtime, scene, tips; leaf_record=s -> (; aPPFD=s.aPPFD))
     measurements = Vector{NamedTuple}(undef, length(tips))
     leaves = NamedTuple[]
+    serials = Int[]
     for root in MTG.children(scene.mtg)
         node = only(MTG.children(root))
         if MTG.symbol(node) === :Bud
@@ -66,12 +67,16 @@ function readings(runtime, scene, tips; leaf_record=s -> (; aPPFD=s.aPPFD))
             measurements[i] = merge(tips[i], (;
                 par_total=status.Ri_PAR_0_f, light_vector=status.light_vector))
         elseif MTG.symbol(node) === :Leaf
+            push!(serials, root[:id])
             status = PSE.model_status(runtime, node)
             push!(leaves, (; plant=root[:coffee_plant], organ_id=root[:coffee_organ],
                 leaf_record(status)...))
         end
     end
     all(i -> isassigned(measurements, i), eachindex(tips)) || error("missing bud probe")
+    # Newly attached leaves may follow older trees in the optical MTG.
+    # Preserve the source traversal order for per-plant carbon reductions.
+    issorted(serials) || (leaves = leaves[sortperm(serials)])
     return (; measurements, leaves)
 end
 

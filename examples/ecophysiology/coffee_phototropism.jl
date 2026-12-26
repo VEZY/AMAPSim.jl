@@ -25,14 +25,15 @@ const PROBE = GB.Mesh(
     GB.TriangleFace{Int}[(1,2,3), (1,3,4)],
 )
 
-function place!(tree)
+function _reconstruct!(tree)
     # Keep Rubi's insertion, leaf shape, pitch and roll. Its separate upturn
     # distributes a total angle over the entire axis and would rebend old wood.
-    build_geometry!(tree; cap_ends=true,
+    return build_geometry!(tree; cap_ends=true,
         rng=AMAPSim.stochastic_stream(tree.seed, :coffee_geometry),
         organ_prototypes=Dict(:Leaf => Rubi.coffee_leaf_prototype()))
-    return Rubi.orient_leaf_laminae!(tree)
 end
+
+place!(tree) = Rubi.orient_leaf_laminae!(_reconstruct!(tree))
 
 function coffee(age, x_m; seed=Rubi.CANONICAL_SEED)
     tree = generate_plant(Rubi.coffee_parameters(); stage=age, seed, position=(100 * x_m, 0., 0.))
@@ -61,10 +62,15 @@ function apices(tree, plant)
     return tips
 end
 
-function light_scene(plants, tips)
+function probe_position(tip)
+    x, y, z = tip.tip_cm
+    return (0.01x, 0.01y, 0.01z + 0.005)
+end
+
+function light_scene(plants, tips; domain=(-2., -2., 2., 2.))
     # The origin and all plant translations are already in the world meshes.
     # Convert cm to m once, at the entry to the light scene.
-    PG.make_scene(domain=(-2., -2., 2., 2.)) do builder
+    PG.make_scene(; domain) do builder
         serial = 0
         for (index, plant) in enumerate(plants), node in MTG.traverse(plant.topology.plant, identity)
             PG.has_geometry(node) || continue
@@ -74,9 +80,8 @@ function light_scene(plants, tips)
                 coffee_plant=index, coffee_organ=MTG.node_id(node))
         end
         for (i, tip) in enumerate(tips)
-            x, y, z = tip.tip_cm
             PG.add_object!(builder, PROBE; group="apex", type="Bud", id=i,
-                at=(0.01x, 0.01y, 0.01z + 0.005))
+                at=probe_position(tip))
         end
     end
 end
@@ -171,7 +176,14 @@ function _grow!(tree, plant, target, measurements, sensitivity, max_turn, elonga
         isempty(increments) || PG.bump_scene_version!(tree.topology.scene)
     end
     finalize!(tree, target)
-    place!(tree)
+    if isempty(increments)
+        # Older organs can still mature when no measured apex extends.
+        place!(tree)
+        return NamedTuple[]
+    end
+    # Turning uses the actual internode tangents. Blade pitch and roll only
+    # affect leaves, so apply them once, after the last change of axis frame.
+    _reconstruct!(tree)
     rows = Dict(r.organ_id => r for r in geometry_table(tree))
     growth = NamedTuple[]
     for (; e, tip, node, potential_cm, factor, vigor) in increments
@@ -186,8 +198,13 @@ function _grow!(tree, plant, target, measurements, sensitivity, max_turn, elonga
             light_vector=tip.light_vector, vigor, factor, potential_cm, length_cm=r.model_length,
             tangent, angle))
     end
-    any(g -> !iszero(g.angle), growth) && place!(tree)
-    placed = Dict(r.organ_id => r for r in geometry_table(tree))
+    placed = if any(g -> !iszero(g.angle), growth)
+        place!(tree)
+        Dict(r.organ_id => r for r in geometry_table(tree))
+    else
+        Rubi.orient_leaf_laminae!(tree)
+        rows
+    end
     return [merge(g, (heading=_direction(placed[g.organ_id]), tip_cm=_tip(placed[g.organ_id])))
             for g in growth]
 end

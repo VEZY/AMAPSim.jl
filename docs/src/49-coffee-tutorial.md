@@ -55,6 +55,14 @@ The implementation is deliberately auditable. The complete example lives in
 and every parameter with a scientific interpretation is linked to the
 machine-readable evidence ledger.
 
+## Part 3 — Calibrate Rubi from leaves to wood
+
+The model gets leaf area about right. Why does it produce so much wood?
+[Compare the diameter laws and inspect the stem](54-coffee-calibration.md).
+Start with a published leaf equation, fit primary branch diameters on
+whole trees, then check the result against the harvest. Each step explains
+which values we fixed, which we estimated and what we still need to measure.
+
 ## What belongs in each package
 
 The same separation is useful when extending the example:

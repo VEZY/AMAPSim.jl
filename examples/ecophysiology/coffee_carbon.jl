@@ -3,13 +3,14 @@ module CoffeeCarbon
 
 using AMAPSim
 using Dates
-using PlantBiophysics: Fvcb, Medlyn
+using PlantBiophysics: Fvcb, Medlyn, Monteith
 using PlantMeteo: Atmosphere
 using PlantSimEngine: ModelSpec, One, Many, Self, HoldLast
 import PlantSimEngine as PSE
 import ArchimedLight as AL
 import MultiScaleTreeGraph as MTG
 import PlantGeom as PG
+import GeometryBasics as GB
 
 include("coffee_light_model.jl")
 include("dynamic_models.jl")
@@ -34,6 +35,7 @@ const ORGANS = (
 )
 include("coffee_leaf_cost.jl")
 include("coffee_wood_cost.jl")
+include("coffee_diameter.jl")
 
 struct EstablishedDemand{M} <: PSE.Examples.AbstractCarbon_DemandModel
     stock::M
@@ -52,9 +54,11 @@ end
 own(app, var) = One(within=Self(), application=app, var=var, policy=HoldLast())
 account(tree) = PSE.model_status(tree.model, tree.topology.plant)
 
-function establish(stage, x_m, allocation, parameters, leaf_construction, wood_construction=nothing)
+function establish(stage, x_m, allocation, parameters, leaf_construction, wood_construction=nothing;
+                   y_m=0.0)
+    parameters = wood_parameters(parameters, wood_construction)
     seed = UInt64(Rubi.CANONICAL_SEED)
-    topology = build_initial_topology(parameters; position=(100 * x_m, 0., 0.))
+    topology = build_initial_topology(parameters; position=(100 * x_m, 100 * y_m, 0.))
     topology.plant[:cumulative_carbon_supply_gC] = 0.0
     topology.plant[:cumulative_carbon_loss_gC] = 0.0
     organs = organ_costs(leaf_construction, wood_construction)
@@ -76,7 +80,7 @@ function establish(stage, x_m, allocation, parameters, leaf_construction, wood_c
     PSE.model_status(model, topology.plant).establishing = false
     topology.plant[:Stage] = stage
     tree = AMAPSim.GeneratedPlant(parameters, topology, model, simulation, stage, seed)
-    Rubi.finalize_coffee!(tree, stage)
+    potential_dimensions!(tree, stage, wood_construction)
     return C.place!(tree)
 end
 
@@ -95,48 +99,74 @@ function exchange(s)
         iterations=s.iter, carbon_step_gC=s.carbon_step_gC)
 end
 
-function sample(plants, forcing)
-    tips = [t for (i, tree) in enumerate(plants) for t in C.apices(tree, i)]
-    scene = C.light_scene(plants, tips)
-    options = AL.LightOptions(; turtle_sectors=16, all_in_turtle=false, pixel_size=0.001,
+leaf_models() = (
+    energy_balance=Monteith(maxiter=MAX_ITERATIONS, ΔT=TEMPERATURE_TOLERANCE_C),
+    photosynthesis=Fvcb(VcMaxRef=80.0, JMaxRef=140.0, RdRef=1.0),
+    stomatal_conductance=Medlyn(0.03, 12.0),
+)
+
+function optical_options(pixel_size_m; cache_radiation=false)
+    return AL.LightOptions(; turtle_sectors=16, all_in_turtle=false, pixel_size=pixel_size_m,
         toricity=false, scattering=false, nir_interception=true, include_sky_fraction=true,
-        cache_radiation=false, cache_pixel_table=false)
-    sim = Light.light_simulation(scene, options)
+        cache_radiation, cache_pixel_table=false)
+end
+
+function exchange_model(sim, plants, forcing)
+    scene = sim.scene
     writer = Light.light_writer(sim, (:aPPFD, :Ra_SW_f, :sky_fraction, :area))
+    models = leaf_models()
     applications = (
         writer,
-        ModelSpec(LeafDimension(); name=:leaf_dimensions, on=Many(scale=:Leaf)),
-        ModelSpec(SurfaceEnergyBalance(maxiter=MAX_ITERATIONS, ΔT=TEMPERATURE_TOLERANCE_C);
+        ModelSpec(models.energy_balance;
             name=:energy_balance, on=Many(scale=:Leaf),
-            inputs=(d=own(:leaf_dimensions, :d), Ra_SW_f=own(:archimed_light, :Ra_SW_f),
+            inputs=(Ra_SW_f=own(:archimed_light, :Ra_SW_f),
                     sky_fraction=own(:archimed_light, :sky_fraction)),
             calls=(photosynthesis=One(within=Self(), application=:photosynthesis),)),
-        ModelSpec(Fvcb(VcMaxRef=80.0, JMaxRef=140.0, RdRef=1.0);
+        ModelSpec(models.photosynthesis;
             name=:photosynthesis, on=Many(scale=:Leaf),
             inputs=(aPPFD=own(:archimed_light, :aPPFD),),
             calls=(stomatal_conductance=One(within=Self(), application=:stomatal_conductance),)),
-        ModelSpec(Medlyn(0.03, 12.0); name=:stomatal_conductance, on=Many(scale=:Leaf)),
+        ModelSpec(models.stomatal_conductance; name=:stomatal_conductance, on=Many(scale=:Leaf)),
         ModelSpec(LeafNetCarbon(); name=:leaf_carbon, on=Many(scale=:Leaf),
             inputs=(A=own(:energy_balance, :A), area_m2=own(:archimed_light, :area))),
     )
-    widths = Dict((i, MTG.node_id(n)) => n[:Width] for (i, tree) in enumerate(plants)
+    # Geometry stays fixed during each exchange. Convert width once per leaf
+    # at import so PlantBiophysics can dispatch directly on Monteith.
+    widths_m = Dict((i, MTG.node_id(n)) => DynamicPhysiologyModels.leaf_dimension_m(n[:Width])
+        for (i, tree) in enumerate(plants)
         for n in MTG.traverse(tree.topology.plant, identity)
         if MTG.symbol(n) === :Leaf && PG.has_geometry(n))
     function initial(node)
         MTG.symbol(node) === :Leaf || return PSE.Status()
         root = parent(node)
-        return PSE.Status(Width=widths[(root[:coffee_plant], root[:coffee_organ])])
+        return PSE.Status(d=widths_m[(root[:coffee_plant], root[:coffee_organ])])
     end
     runtime = PSE.CompositeModel(scene.mtg; applications, environment=forcing, status=initial)
-    PSE.run!(runtime; outputs=:none)
+    return runtime, widths_m
+end
+
+function collect_exchange(runtime, scene, tips, widths_m)
     readings = Light.readings(runtime, scene, tips; leaf_record=exchange)
     owners = [(r.plant, r.organ_id) for r in readings.leaves]
-    length(owners) == length(widths) && Set(owners) == keys(widths) ||
+    length(owners) == length(widths_m) && Set(owners) == keys(widths_m) ||
         error("each active Rubi leaf must receive exactly one light and carbon record")
     return readings
 end
 
-# All exchanges are frozen before either plant changes the shared canopy.
+include("fixed_canopy.jl")
+include("coffee_canopy.jl")
+
+function sample(plants, forcing; leaf_executor=nothing, pixel_size_m=0.001, interception_backend=:raster_cpu,
+                domain=(-2., -2., 2., 2.))
+    tips = canopy_tips(plants)
+    scene = C.light_scene(plants, tips; domain)
+    sim = Light.light_simulation(scene, optical_options(pixel_size_m); interception_backend)
+    runtime, widths_m = exchange_model(sim, plants, forcing)
+    PSE.run!(runtime; outputs=:none, executor=leaf_executor)
+    return collect_exchange(runtime, scene, tips, widths_m)
+end
+
+# Finish all exchanges before any plant changes the shared canopy.
 function grow!(tree, plant, target, sample, sensitivity, elongation, leaf_construction, allocator,
                wood_construction=nothing)
     s = account(tree)
@@ -155,7 +185,7 @@ function grow!(tree, plant, target, sample, sensitivity, elongation, leaf_constr
     opening = isnothing(wood_construction) ? nothing : wood_stock(tree)
     function finalize!(tree, age)
         if isnothing(leaf_construction)
-            Rubi.finalize_coffee!(tree, age)
+            potential_dimensions!(tree, age, wood_construction)
         else
             expand_leaves!(leaf_growth, tree, plant, age, leaf_construction, allocator,
                 wood_construction, opening)
@@ -190,7 +220,7 @@ end
                   neighbour_x_m=0.20, sensitivity=0.3, elongation=true,
                   temperature_C=fill(25., length(par)), clock=ACCELERATED_CLOCK,
                   parameters=Rubi.coffee_parameters(), leaf_construction=nothing,
-                  wood_construction=nothing)
+                  wood_construction=nothing, leaf_executor=nothing, incremental=true)
 
 Start two Rubi trees at stages 1 and 2. Each PAR value (W m⁻²) drives one
 hour of leaf exchange. The default clock advances 1/16 virtual stage per
@@ -200,13 +230,33 @@ exclude the organs already present. Set `neighbour_x_m=nothing` and supply
 one reserve for an isolated control. Pass `leaf_construction=LeafConstruction()`
 to pay for blade area progressively and/or `wood_construction=WoodConstruction()`
 to pay for internode elongation and thickening. Each option replaces its
-organ's fixed fee at birth. These are illustrative parameters.
+organ's fixed fee at birth. Use `WoodConstruction(branch_diameter=:rubi_s3)`
+to change the primary branch diameters and the minimum wood volume at birth.
+Leaf exchange runs on the CPU by default. After loading a GPU driver,
+pass `leaf_executor=PlantSimEngine.GPU(strict=true)` to require device
+execution for each canopy. ArchimedLight and growth keep their own execution paths.
+Multi-hour runs keep the coupled model and update the optical scene after growth.
+Set `incremental=false` to rebuild from the plants at every hour.
 """
 function run_example(; par=(400., 400., 400., 400.), reserves_gC=(0.04, 0.04),
                      neighbour_x_m=0.20, sensitivity=0.3, elongation=true,
                      temperature_C=fill(25., length(par)), clock=ACCELERATED_CLOCK,
                      parameters=Rubi.coffee_parameters(), leaf_construction=nothing,
-                     wood_construction=nothing)
+                     wood_construction=nothing, leaf_executor=nothing, incremental=true)
+    isnothing(neighbour_x_m) || (neighbour_x_m isa Real && !(neighbour_x_m isa Bool) &&
+        isfinite(neighbour_x_m) && !iszero(neighbour_x_m)) ||
+        throw(ArgumentError("use a nonzero neighbour offset in metres or nothing"))
+    positions = isnothing(neighbour_x_m) ? (0.0,) : (0.0, neighbour_x_m)
+    plots = ntuple(i -> (; stage=i, x_m=positions[i], y_m=0.0), length(positions))
+    return simulate(plots; par, reserves_gC, sensitivity, elongation, temperature_C, clock,
+        parameters, leaf_construction, wood_construction, leaf_executor, incremental)
+end
+
+function simulate(plots; par, reserves_gC, sensitivity, elongation, temperature_C, clock,
+                  parameters, leaf_construction, wood_construction, leaf_executor,
+                  pixel_size_m=0.001, interception_backend=:raster_cpu, domain=(-2., -2., 2., 2.),
+                  incremental=true, partial_mesh=isdefined(PG, :refresh_scene),
+                  measure=FixedCanopy.untimed)
     valid(x) = x isa Real && !(x isa Bool) && isfinite(x) && x >= 0
     par isa Union{Tuple,AbstractVector} && !isempty(par) && all(valid, par) ||
         throw(ArgumentError("provide a sequence of finite nonnegative PAR values"))
@@ -214,31 +264,49 @@ function run_example(; par=(400., 400., 400., 400.), reserves_gC=(0.04, 0.04),
     length(temperatures) == length(par) ||
         throw(ArgumentError("provide one air temperature per PAR value"))
     valid(sensitivity) || throw(ArgumentError("invalid turn sensitivity"))
-    isnothing(neighbour_x_m) || (neighbour_x_m isa Real && !(neighbour_x_m isa Bool) &&
-        isfinite(neighbour_x_m) && !iszero(neighbour_x_m)) ||
-        throw(ArgumentError("use a nonzero neighbour offset in metres or nothing"))
-    positions = isnothing(neighbour_x_m) ? (0.0,) : (0.0, neighbour_x_m)
-    reserves_gC isa Union{Tuple,AbstractVector} && length(reserves_gC) == length(positions) &&
+    reserves_gC isa Union{Tuple,AbstractVector} && length(reserves_gC) == length(plots) &&
         all(valid, reserves_gC) ||
         throw(ArgumentError("provide a nonnegative initial reserve for each plant"))
-    # Keep one clock across successive optical scenes. Both plants see the
-    # same air and start from different established stages.
+    # All plants see the same air and share one clock across successive scenes.
     environment = [weather(i, par[i], temperatures[i]) for i in eachindex(temperatures)]
     timer = PSE.CompositeModel(clock; environment)
     simulation = PSE.run!(timer; steps=0, outputs=:none)
     time_status = only(PSE.model_objects(timer)).status
     allocators = map(c -> PhotosyntheticReserveAllocation(initial_reserve_gC=Float64(c)), reserves_gC)
-    plants = ntuple(i -> establish(i, positions[i], allocators[i], parameters,
-        leaf_construction, wood_construction), length(positions))
+    ids = plots isa Tuple ? ntuple(identity, length(plots)) : eachindex(plots)
+    plants = map(ids) do i
+        plot = plots[i]
+        establish(plot.stage, plot.x_m, allocators[i], parameters,
+            leaf_construction, wood_construction; y_m=plot.y_m)
+    end
     elapsed = 0.0
+    trajectory = nothing
     frames = map(enumerate(environment)) do (step, forcing)
         PSE.step!(simulation)
         elapsed += time_status.development_increment
         sampled_at = map(tree -> account(tree).development_time, plants)
         ages = map(tree -> tree.requested_stage + elapsed, plants)
-        readings = sample(plants, forcing)
-        results = ntuple(i -> grow!(plants[i], i, ages[i], readings, sensitivity, elongation,
-            leaf_construction, allocators[i], wood_construction), length(plants))
+        readings = measure(:exchange) do
+            if incremental && length(environment) > 1
+                if step == 1
+                    trajectory = prepare_canopy(plants, environment; leaf_executor,
+                        pixel_size_m, domain, interception_backend)
+                else
+                    trajectory, _ = measure(:refresh) do
+                        refresh_canopy!(trajectory, plants; partial_mesh)
+                    end
+                end
+                FixedCanopy.step!(trajectory; measure)
+            else
+                sample(plants, forcing; leaf_executor, pixel_size_m, domain, interception_backend)
+            end
+        end
+        results = measure(:growth) do
+            map(ids) do i
+                grow!(plants[i], i, ages[i], readings, sensitivity, elongation,
+                    leaf_construction, allocators[i], wood_construction)
+            end
+        end
         (; step, forcing, sampled_at, ages, timing(time_status)..., readings...,
            leaf_growth=reduce(vcat, map(r -> r.leaf_growth, results)),
            wood_growth=reduce(vcat, map(r -> r.wood_growth, results)),
@@ -246,5 +314,7 @@ function run_example(; par=(400., 400., 400., 400.), reserves_gC=(0.04, 0.04),
     end
     return (; plants, frames)
 end
+
+include("coffee_plantation.jl")
 
 end # module

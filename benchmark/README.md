@@ -10,7 +10,7 @@ julia --project=benchmark -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); P
 
 The repository declares `benchmark/` as a Julia workspace project, so recent
 Julia versions use the root workspace manifest. AMAPSim itself is the only
-local source; PlantSimEngine 0.15 and PlantGeom 0.21 resolve from General.
+local source; PlantSimEngine 0.16 and PlantGeom 0.21.1 resolve from General.
 Use `dev/setup.jl --core-only --benchmark` only when intentionally testing
 reviewed sibling checkouts, and retain their resolved revisions in the report.
 
@@ -232,3 +232,50 @@ functions are installed. Defaults keep the original `9c53fb1` baseline; the
 same three renamed functions and unchanged shared-helper checks apply.
 See the [axial selection experiment](../dev/evidence/perf3-axial-2026-10-22/README.md)
 for a later pinned reference and the separate local-mesh reuse experiment.
+
+## Two growth steps on 25 Rubi coffee trees
+
+Use a Kaimon session in the ecophysiology environment. Run from the repository
+root. The CPU comparison needs no GPU driver.
+
+```julia
+include("examples/ecophysiology/coffee_carbon.jl")
+include("benchmark/rubi_scene.jl")
+cpu = RubiScene.growing()
+```
+
+For Metal, use an environment with Metal installed alongside the same packages.
+
+```julia
+import Metal, ArchimedLight, PlantSimEngine
+device = Metal.MetalBackend()
+projection = ArchimedLight.RasterGPUBackend(; backend=device, tile_size=1,
+    max_hits_per_pixel=128, tile_face_capacity=128)
+leaves = PlantSimEngine.GPU(device; strict=true)
+metal = RubiScene.growing(projection, leaves; synchronize=Metal.synchronize)
+```
+
+Both paths start from seeds, grow for two hours and check the same organs,
+light and carbon budgets. Each pair compares `incremental=false` with the
+default of `CoffeeCarbon.run_plantation(hours=2)`. The benchmark excludes the
+isolated control and competition report. It warms up on one tree, alternates
+the order and returns three paired trials. Compare the medians of
+`r.rebuild.second_s` and `r.incremental.second_s` over the trials. The first
+hour includes establishment. The second includes another growth step.
+`refresh_s` is part of `exchange_s`. A change in geometry triggers a fresh
+light projection. With PlantGeom's `refresh_scene`, the simulator copies
+unchanged mesh blocks and materializes only new or modified geometries.
+
+To isolate the mesh assembly cost, keep the same evolving MTG and coupled
+model in both runs. This comparison requires a PlantGeom checkout providing
+`refresh_scene`. Earlier versions use full assembly for regular simulations.
+
+```julia
+cpu_mesh = RubiScene.growing(; mesh_only=true, repeats=5)
+metal_mesh = RubiScene.growing(projection, leaves; mesh_only=true, repeats=5,
+    synchronize=Metal.synchronize)
+```
+
+In this comparison `rebuild` calls `prepare_scene` on the updated MTG and
+`incremental` calls `refresh_scene`. Compare the paired `second_s` times for
+end-to-end changes and `refresh_s` for the shared scene update alone.

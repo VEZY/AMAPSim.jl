@@ -47,9 +47,29 @@
     app_project = TOML.parsefile(joinpath(pkgdir(AMAPSim), "app", "Project.toml"))
     docs_project = TOML.parsefile(joinpath(pkgdir(AMAPSim), "docs", "Project.toml"))
     extension_project = TOML.parsefile(joinpath(pkgdir(AMAPSim), "test", "extensions", "Project.toml"))
-    # A standalone environment does not inherit the package's [sources].
-    @test get(extension_project["sources"], "PlantSimEngine", nothing) ==
-          get(get(project, "sources", Dict()), "PlantSimEngine", nothing)
+    # Standalone projects resolve the registered engine independently.
+    for environment in (project, benchmark_project, docs_project, extension_project)
+        @test environment["compat"]["PlantSimEngine"] == project["compat"]["PlantSimEngine"]
+        @test !haskey(get(environment, "sources", Dict()), "PlantSimEngine")
+    end
+    @testset "Light examples use registered dependencies" begin
+        examples = joinpath(pkgdir(AMAPSim), "examples")
+        packages = ("ArchimedLight", "PlantBiophysics", "PlantSimEngine", "PlantGeom")
+        for name in ("yearly_light", "ecophysiology", "interactive_growth")
+            example = TOML.parsefile(joinpath(examples, name, "Project.toml"))
+            for package in packages
+                @test !haskey(example["sources"], package)
+            end
+        end
+        # The viewer ships a manifest, which can retain an override after
+        # removing it from the project.
+        viewer = TOML.parsefile(joinpath(examples, "interactive_growth", "Manifest.toml"))
+        for package in packages
+            entry = only(viewer["deps"][package])
+            @test haskey(entry, "git-tree-sha1")
+            @test !haskey(entry, "path") && !haskey(entry, "repo-url")
+        end
+    end
     docs_preferences = TOML.parsefile(
         joinpath(pkgdir(AMAPSim), "docs", "LocalPreferences.toml"),
     )

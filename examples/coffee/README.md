@@ -7,6 +7,10 @@ experiment, with reported population means for trunk, primary and secondary
 branch metamers, leaves, and leaf area. AMAPSim horizon 3 is tuned to those
 structural summaries but is not asserted to equal 352 days.
 
+[Reproduce the Rubi calibration](calibration/README.md) to fit leaf
+size and branch diameter from summaries or to repeat the individual-tree
+analysis with a local data artifact.
+
 The generated topology contains an orthotropic PA1 trunk, opposite pairs of
 immediate PA2 primary branches, proleptic PA3 secondary branches, and native
 `Leaf` organs. The raw FPA reader preserves `:Internode` as the compatibility

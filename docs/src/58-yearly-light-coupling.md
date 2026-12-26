@@ -191,7 +191,8 @@ abrupt. Check the scene update dates before interpreting a jump as growth.
 The table, plot and video come from the same run with ArchimedLight 0.4.0
 and PlantGeom 0.21.1. Start Julia 1.12 or later in `examples/yearly_light`
 with that directory as the active project. Write to a separate directory
-to keep the reviewed files intact.
+to keep the reviewed files intact. The example now installs ArchimedLight
+from the General registry, starting at version 0.4.1.
 
 ```julia
 using Pkg

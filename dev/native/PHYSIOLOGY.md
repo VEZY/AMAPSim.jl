@@ -4,11 +4,9 @@ This optional prototype connects the native architecture arenas to ArchimedLight
 and PlantBiophysics through ordinary PlantSimEngine applications. It keeps the
 reference engine unchanged. Use the optional `examples/interactive_growth`
 environment in Kaimon for the qualified viewer and this headless example;
-light and physiology packages are not core AMAPSim dependencies. Its versioned
-Project and Manifest pin the measured PlantSimEngine native-boundary revision
-`592307c`. The qualification reports record the exact loaded sources. The older
-`examples/ecophysiology` environment serves the earlier examples and retains
-its different PSE pin.
+light and physiology packages are not core AMAPSim dependencies. Both the viewer and the
+`examples/ecophysiology` project now use registered PlantSimEngine 0.16.
+The qualification reports retain the exact sources used for earlier runs.
 
 ```julia
 using AMAPSim
@@ -40,9 +38,11 @@ flowchart LR
 `NativeAMAPPhysiology.scenario` composes scene radiation, leaf atmosphere,
 photosynthesis, stomatal conductance, leaf carbon integration, plant supply,
 construction demand, allocation and expansion. The photosynthesis wrapper
-delegates to the existing PlantBiophysics FvCB model with its declared Medlyn
-hard call. A zero-surface native organ contributes zero exchange and does not
-enter a physiological calculation requiring a positive leaf area.
+delegates to the PlantBiophysics FvCB model with its declared Medlyn hard call.
+It exposes both stomatal conductance to CO₂ (`Gₛ`) and leaf conductance to
+water vapour (`Gₗw`). When the represented area is zero, it resets both
+conductances, net assimilation and intercellular CO₂ to zero and skips the
+physiological calculation.
 
 Temperature, surface CO₂ and leaf-to-air vapour pressure deficit are imposed
 from the atmosphere. This is an explicit leaf-state hypothesis; this prototype

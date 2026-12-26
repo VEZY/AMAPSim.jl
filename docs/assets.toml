@@ -173,7 +173,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/coffee-assets/coffee-example-record.toml"
-sha256 = "ac942f1d2815079352f08d31ec01d7653e8c6ec13e8f3fe2ab5a8ea9613d231e"
+sha256 = "547e33bc5f12752810f78488d918bb26ad491e8836627ad5b0e7636ade2d0b0c"
 media_type = "application/toml"
 license = "MIT"
 provenance_kind = "generation_record"
@@ -994,3 +994,33 @@ provenance_kind = "stylesheet"
 publication_status = "published"
 provenance = "Responsive layout for the Rubi light experiment."
 redistribution = "Included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/rubi/plots.css"
+sha256 = "2e018ab892256555c7697f16a62c14ab6cde020fe451821a7cbe4c9cd0032f98"
+media_type = "text/css"
+license = "MIT"
+provenance_kind = "authored_stylesheet"
+publication_status = "published"
+provenance = "Responsive layout for the Rubi calibration plots."
+redistribution = "This documentation asset is included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/rubi/explore.mjs"
+sha256 = "b7fcbb3e7dde850772f38cf7afcefceb98b11d2bdc25df6883e01a89747ea922"
+media_type = "text/javascript"
+license = "MIT"
+provenance_kind = "authored_script"
+publication_status = "published"
+provenance = "Interactive comparison of blade area, leaf history, diameter laws, stem profiles and wood mass."
+redistribution = "This documentation asset is included under the repository MIT license."
+
+[[assets]]
+path = "src/assets/rubi/s3.mjs"
+sha256 = "7a6b3be55aa62507dbe00d0d00cdcfe94164152dd3f663a7b3c365beb9fb7537"
+media_type = "text/javascript"
+license = "MIT"
+provenance_kind = "derived_summary"
+publication_status = "published"
+provenance = "Group summaries and fitted predictions from examples/coffee/calibration/replay.jl for irrigated Rubi S3 and the 20 simulated trees. Individual field records are excluded."
+redistribution = "This documentation asset is included under the repository MIT license."

@@ -24,7 +24,21 @@ pour leurs hypothèses scientifiques. L'interface utilise ces mêmes objets.
 Le mode fidèle aux règles AMAPsim reste reproductible. Les améliorations sont
 des modèles ou options explicites, avec leurs propres validations.
 
-## Couplage du caféier Rubi au 23 décembre 2026
+## Couplage du caféier Rubi au 26 décembre 2026
+
+Les trois exemples de lumière utilisent désormais les versions de General.
+Avec ArchimedLight 0.4.1, PlantSimEngine 0.16.1 et PlantGeom 0.21.2, le
+calcul annuel reproduit à l’octet près le CSV de référence des 365 jours.
+Le comparateur et le caféier utilisent aussi PlantBiophysics 0.19.0.
+
+- [x] Vérifier sur Metal le [bilan foliaire de Rubi par lots](examples/ecophysiology/test/coffee_carbon_gpu.jl).
+  Sur six heures dont deux dans l’obscurité, le couvert passe de 206 à
+  318 feuilles. L’écart absolu maximal de réserve entre CPU et Metal est
+  inférieur à 3 × 10⁻⁸ g C par arbre. Seuls les échanges foliaires utilisent
+  le GPU dans cet essai. La projection lumineuse sur Metal est vérifiée
+  séparément.
+
+### Référence du 23 décembre 2026
 
 La [PR #19](https://github.com/VEZY/AMAPSim.jl/pull/19), qui reprend les
 deux commits de la [PR #18](https://github.com/VEZY/AMAPSim.jl/pull/18),
@@ -37,7 +51,7 @@ et [l’export Bonito](https://github.com/VEZY/AMAPSim.jl/actions/runs/512922628
 
 Les trois exemples qui calculent l’interception lumineuse ont été testés
 avec ArchimedLight 0.4.0 du registre General. Sous Julia 1.13.1, le
-[projet d’écophysiologie](examples/ecophysiology/Project.toml) utilise
+[projet d’écophysiologie](examples/ecophysiology/Project.toml) utilisait alors
 PlantGeom 0.21.0, PlantBiophysics 0.18.1 et PlantSimEngine `8df0ec976`.
 L’[exemple annuel](docs/src/58-yearly-light-coupling.md) emploie PlantGeom
 0.21.1 pour ses 365 jours et ses quatre états géométriques.
@@ -82,6 +96,11 @@ L’[exemple annuel](docs/src/58-yearly-light-coupling.md) emploie PlantGeom
   sur le volume ajouté. Distinguer carbone incorporé et respiration de
   croissance. Comparer les paiements aux dimensions reconstruites et
   vérifier le rattrapage à âge constant.
+- [x] Ajuster le [diamètre des branches primaires](examples/ecophysiology/coffee_diameter.jl)
+  de Rubi à S3 en fonction de la surface foliaire portée. Vérifier la prédiction
+  en retirant un caféier à la fois et comparer les masses à densité constante.
+- [ ] Mesurer la décroissance du diamètre le long des axes et vérifier
+  les longueurs du tronc avant de généraliser la loi à d’autres récoltes.
 - [ ] Mesurer chez Rubi la masse sèche par volume frais sur les jeunes axes
   et distinguer tronc et rameaux. Confronter la masse cumulée des axes aux
   récoltes destructives à âge comparable. Tester le partage du carbone
@@ -368,7 +387,7 @@ validation de performance, fusion, publication ou parité historique complète.
 | Interface | Partiel | L'éditeur Bonito gère scènes, templates et applications. GLMakie offre le rejeu par stades, la comparaison de deux réserves de carbone et l'édition de deux multiplicateurs FPA (longueur, diamètre) avec patch reproductible. L’atelier WGLMakie édite les lois FPA, compare les stades et affiche les surfaces des organes avec les deux moteurs. Le parcours botanique complet et sa qualification multiplateforme restent à réaliser. |
 | Validation et performance | Partiel | Douze fixtures synthétiques préservées et 26 cas mécanistes C++ indépendants, hachés et rejouables hors ligne ; tests, CI, documentation et benchmarks avec provenance. Parité globale et budgets temps réel restent ouverts. |
 | Dette de conception | Fait | Chantier local clôturé dans l'historique du projet : identité/statut, mutations MTG, contrats et migrations ont été traités. Ne pas rouvrir les anciens problèmes sans régression démontrée. |
-| Dépendances enregistrées | Partiel | La migration d’octobre reste documentée dans BASE-1. Le projet utilise désormais la révision `8df0ec976` de PlantSimEngine. Il reste à qualifier les versions enregistrées pour la [première publication](docs/src/92-release-checklist.md). |
+| Dépendances enregistrées | Partiel | La migration d’octobre reste documentée dans BASE-1. Le projet utilise PlantSimEngine 0.16 et PlantGeom 0.21.1 depuis General. Il reste à qualifier les versions enregistrées pour la [première publication](docs/src/92-release-checklist.md). |
 
 Références maintenues : [fonctionnalités](docs/src/90-supported-features.md),
 [validation](docs/src/70-validation.md), [API native](docs/src/12-native-quickstart.md),

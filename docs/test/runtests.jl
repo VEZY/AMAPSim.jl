@@ -10,6 +10,8 @@ if get(ENV, "AMAPSIM_CHECK_WASM", "") == "true"
     @testset "Read a coffee tree" begin
         check = joinpath(@__DIR__, "reading.mjs")
         @test success(`node $check`)
+        calibration = joinpath(@__DIR__, "rubi.mjs")
+        @test success(`node $calibration`)
     end
     include(joinpath(DOCS_ROOT, "wasm", "reference.jl"))
     include(joinpath(DOCS_ROOT, "wasm", "historical_reference.jl"))
@@ -41,6 +43,43 @@ end
     home_html = read(home_path, String)
     @test occursin("class=\"VPHome\"", home_html)
     @test !occursin("amapsim-architecture.svg", home_html)
+    # Bonito embeds excerpts on every page. An HTML script in an excerpt
+    # can close the search script before the end of the JSON array.
+    search = match(r"window\.__DOCS_SEARCH__\s*=\s*(.*?)</script>"s, home_html)
+    @test !isnothing(search)
+    index = JSON.parse(chopsuffix(strip(only(search.captures)), ";"))
+    @test any(item -> item.url == "54-coffee-calibration.html", index)
+    @testset "Rubi calibration" begin
+        page = read(joinpath(DOCS_ROOT, "build", "54-coffee-calibration.html"), String)
+        @test occursin("RubiLeaves", page)
+        @test occursin("RubiGrouped", page)
+        @test occursin("0.99519", page)
+        for id in ("rubi-leaf", "rubi-pipe", "rubi-branch", "rubi-retention", "rubi-history", "rubi-trunk", "rubi-mass")
+            @test occursin("id=\"$id\"", page)
+        end
+        dir = joinpath(DOCS_ROOT, "build", "assets", "rubi")
+        for asset in ("plots.css", "explore.mjs")
+            @test occursin("assets/rubi/$asset", page)
+            @test isfile(joinpath(dir, asset))
+        end
+        script = read(joinpath(dir, "s3.mjs"), String)
+        data = JSON.parse(chop(chopprefix(strip(script), "export default "); tail=1))
+        @test !occursin("P3_Ru_", script)
+        @test sum(b.n for b in data.branches) == data.retained == 237
+        @test data.retained + data.excluded == 278
+        @test all(b -> b.n >= 5, data.base)
+        @test all(b -> b.n == data.trees, data.apex)
+        @test sum(b.mean for b in data.base[1:7]) ≈ 15.67
+        @test data.scores.section.rmse ≈ 0.550 atol=0.0005
+        @test data.scores.floor.rmse ≈ 0.552 atol=0.0005
+        @test length(data.history.by_rank) == 17
+        @test data.history.better == 82
+        @test data.history.brier < data.history.uniform
+        @test last(data.history.cohorts).standing == 538.5
+        @test last(data.history.cohorts).emitted ≈ 615.94 atol=0.005
+        @test data.history.scores.historical.power.rmse ≈ 0.555 atol=0.0005
+        @test data.wood.profile < data.wood.uniform < data.wood.default < data.wood.gallery
+    end
     @testset "Coffee shade replay" begin
         page = read(joinpath(DOCS_ROOT, "build", "53-coffee-growth-and-geometry.html"), String)
         @test occursin("id=\"coffee-light\"", page)

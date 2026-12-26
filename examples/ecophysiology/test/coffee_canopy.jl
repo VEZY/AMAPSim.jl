@@ -1,0 +1,79 @@
+@testset "Incremental optical MTG across weather and growth" begin
+    function check_mesh(run)
+        scene = run.scene
+        reference = M.PG.prepare_scene(scene.mtg; domain=scene.scene_xy_bounds, units=scene.units)
+        @test M.GB.coordinates(scene.merged_mesh) == M.GB.coordinates(reference.merged_mesh)
+        @test M.GB.faces(scene.merged_mesh) == M.GB.faces(reference.merged_mesh)
+        @test scene.face2node == reference.face2node
+        @test isequal(scene.nodes, reference.nodes)
+    end
+    function seedling()
+        allocator = M.PhotosyntheticReserveAllocation(initial_reserve_gC=0.5)
+        return M.establish(2, 0., allocator, M.Rubi.coffee_parameters(), nothing), allocator
+    end
+    tree, allocation = seedling()
+    options = (; pixel_size_m=0.002, domain=(-2., -2., 2., 2.))
+    weather = [M.weather(i, par, 24. + i) for (i, par) in enumerate((400., 280., 370., 320., 310.))]
+    run = M.prepare_canopy([tree], weather; options...)
+    initial = M.FixedCanopy.step!(run)
+    leaf = first(n for n in M.MTG.traverse(tree.topology.plant, identity)
+        if M.MTG.symbol(n) === :Leaf && M.PG.has_geometry(n))
+    # A corrected Monteith input alone must not trigger a projection rebuild.
+    original_width = leaf[:Width]
+    leaf[:Width] = 0.9 * original_width
+    unchanged, counts = M.refresh_canopy!(run, [tree])
+    @test counts.kept == counts.total
+    @test unchanged.scene === run.scene
+    @test unchanged.faces === run.faces
+    @test unchanged.version == run.version
+    cloudy = M.FixedCanopy.step!(unchanged)
+    @test first(cloudy.leaves).d ≈ 0.9 * first(initial.leaves).d
+    @test first(cloudy.leaves).aPPFD ≈ 0.7 * first(initial.leaves).aPPFD
+    @test cloudy == M.sample([tree], weather[2]; options...)
+    leaf[:Width] = original_width
+
+    M.grow!(tree, 1, 2. + 1/16, cloudy, 0.3, true, nothing, allocation)
+    grown, delta = M.refresh_canopy!(unchanged, [tree])
+    @test delta.added > 0 && delta.updated > 0
+    @test delta.total == counts.total + delta.added - delta.removed
+    @test grown.model === run.model && grown.simulation === run.simulation
+    @test grown.scene.mtg === run.scene.mtg
+    @test grown.faces !== run.faces
+    check_mesh(grown)
+    @test_throws ArgumentError M.FixedCanopy.step!(unchanged)
+    after = M.FixedCanopy.step!(grown)
+    @test length(after.leaves) > length(initial.leaves)
+    @test after == M.sample([tree], weather[3]; options...)
+
+    # Replay the smaller canopy to exercise removal of newly born organs.
+    smaller, _ = seedling()
+    pruned, removed = M.refresh_canopy!(grown, [smaller])
+    @test removed.removed == delta.added
+    @test removed.total == counts.total
+    check_mesh(pruned)
+    @test M.FixedCanopy.step!(pruned) == M.sample([smaller], weather[4]; options...)
+    restored, inserted = M.refresh_canopy!(pruned, [tree])
+    @test inserted.added == removed.removed
+    @test inserted.total == delta.total
+    check_mesh(restored)
+    @test M.FixedCanopy.step!(restored) == M.sample([tree], weather[5]; options...)
+    @test_throws ArgumentError M.FixedCanopy.step!(restored)
+    @test_throws ArgumentError M.refresh_canopy!(restored, [tree])
+
+    invalid = M.prepare_canopy([smaller], weather; options...)
+    M.PG.bump_scene_version!(invalid.scene.mtg)
+    @test_throws ArgumentError M.refresh_canopy!(invalid, [smaller])
+end
+
+@testset "Incremental stand keeps each clone's carbon budget" begin
+    plots = M.planting_grid(2, 0.5)
+    opts = (; hours=2, pixel_size_m=0.002, leaf_executor=nothing)
+    fresh = M.stand(plots; opts..., incremental=false)
+    reused = M.stand(plots; opts...)
+    for (a, b) in zip(fresh.frames, reused.frames)
+        @test a.leaves == b.leaves
+        @test a.measurements == b.measurements
+        @test a.budgets == b.budgets
+        @test a.growth == b.growth
+    end
+end

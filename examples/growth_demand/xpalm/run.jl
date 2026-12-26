@@ -9,7 +9,7 @@ include(joinpath(pkgdir(AMAPSim), "dev", "native", "pse.jl"))
 const Adapter = NativeAMAPPSE
 include("organ_growth.jl")
 
-"""Attach XPalm 0.7's documented daily °C d units to its plant-scale output."""
+"""Attach XPalm 0.8's documented daily °C d units to its plant-scale output."""
 struct PlantDegreeDays{M<:XPalm.Models.DailyDegreeDays} <: XPalm.Models.AbstractThermal_TimeModel
     model::M
 end

@@ -18,10 +18,10 @@ realpath(pkgdir(AMAPSim)) == realpath(repository) || error("AMAPSim must use thi
 
 dependencies = Pkg.dependencies()
 expected_versions = Dict(
-    "PlantSimEngine" => v"0.15.0",
-    "PlantGeom" => v"0.21.0",
+    "PlantSimEngine" => v"0.16.0",
+    "PlantGeom" => v"0.21.1",
     "MultiScaleTreeGraph" => v"0.16.0",
-    "PlantMeteo" => v"0.9.0",
+    "PlantMeteo" => v"0.9.1",
 )
 package_records = Dict{String,Any}()
 for (name, version) in expected_versions

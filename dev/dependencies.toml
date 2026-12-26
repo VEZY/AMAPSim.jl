@@ -1,19 +1,19 @@
 schema_version = 1
-recorded_at = "2026-12-18"
+recorded_at = "2026-12-24"
 
 [packages.PlantSimEngine]
 uuid = "9a576370-710b-4269-adf9-4f603a9c6423"
 url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl.git"
-branch = "v0.15.0"
-commit = "7f3293644c408a1197131a57ab5301c700ed3140"
+branch = "v0.16.0"
+commit = "74e3c2152daf3353a0df5a15444b199e93ac2cd8"
 relative_path = "PlantSimEngine"
 environment = "core"
 
 [packages.PlantGeom]
 uuid = "5edaa67e-25db-4eb9-bf81-05d793b2238d"
 url = "https://github.com/VEZY/PlantGeom.jl.git"
-branch = "v0.21.0"
-commit = "04e184e178936f36244b41945d901e230cacc9f7"
+branch = "v0.21.1"
+commit = "ba4c8f0c4d7fd9c5634b5e54b3727ef176d2d5a6"
 relative_path = "PlantGeom"
 environment = "core"
 

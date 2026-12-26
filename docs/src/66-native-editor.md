@@ -165,8 +165,7 @@ air. The lamina conversion, structural-mass law and physiological coefficients
 are illustrative, with no Monteith energy balance or species calibration claimed.
 The older [From light to carbon-limited organ growth](@ref) remains a separate
 example. These controls do not edit FPA or serialize native TOML bindings.
-The optional project pins its measured PlantSimEngine native-boundary revision
-until a registered release includes it.
+The optional project uses registered PlantSimEngine 0.16.
 
 See the [visualizer guide](https://github.com/VEZY/AMAPSim.jl/tree/main/examples/interactive_growth#compare-lightcarbongrowth-scenarios)
 for presets, bounds and closure behavior. Close the window with

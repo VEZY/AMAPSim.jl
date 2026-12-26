@@ -94,8 +94,8 @@ bytes = 1255182
 sha256 = "b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969"
 
 [artifacts."coffee-run-manifest.toml"]
-bytes = 97102
-sha256 = "12e191c2756fc895c5615af16f1b7f47769c1620948fefb943bbc31b3755dc1b"
+bytes = 97053
+sha256 = "4706c183cdd063c91af9f8f827bc24683be6cf5b873dd91f33985f59f6963926"
 
 [artifacts."coffee-topology-summary.csv"]
 bytes = 1742
@@ -170,23 +170,23 @@ organ_symbol = "Leaf"
 [environment]
 amapsim_version = "0.1.0"
 julia_version = "1.13.1"
-plantgeom_version = "0.21.0"
+plantgeom_version = "0.21.1"
 
     [environment.package_versions]
     AMAPSim = "0.1.0"
     Distributions = "0.25.131"
     MultiScaleTreeGraph = "0.16.0"
-    PlantGeom = "0.21.0"
-    PlantSimEngine = "0.15.0"
+    PlantGeom = "0.21.1"
+    PlantSimEngine = "0.16.0"
     Tables = "1.14.0"
 
     [environment.project_files."Manifest.toml"]
     relative_path = "Manifest.toml"
-    sha256 = "0798f7154e97a00f344861a252bdf4bf3926f6088398931f92c1fde8785856a9"
+    sha256 = "621dacbac5cdae5dd4822b3bce04b59bb1d117219e54bda0e7795c1d330dba8a"
 
     [environment.project_files."Project.toml"]
     relative_path = "Project.toml"
-    sha256 = "d5b92c5ca4532d9bd15614dcd4a9649c224e3fa34716a557dbd0f29d4e612f72"
+    sha256 = "1abdcccb50ebd4d66291e9c921b846a29c1fe2e248d4473a401b688356c4d595"
 
 [final_architecture]
 abscised_leaf_axis_count = 0

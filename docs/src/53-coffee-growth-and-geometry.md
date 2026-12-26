@@ -6,10 +6,10 @@ geometry; and an example-owned geometry helper interprets the dimensions and
 blade roll already stored on each native Leaf.
 Biological acceptance targets and the evidence-based realism audit are maintained in the
 [coffee architecture review](50-coffee-architecture-review.md).
-This is the final implementation step in the [coffee tutorial
-path](49-coffee-tutorial.md): it checks that the executable model still matches
-the modelling brief instead of judging only whether the rendered plant looks
-plausible.
+This step in the [coffee tutorial](49-coffee-tutorial.md) checks the
+executable model against the modelling brief. Next, [calibrate Rubi
+from leaves to wood](@ref rubi-calibration) to see how closely matching
+leaf area can still leave a large error in wood mass.
 
 !!! note "Numerical provenance"
 
@@ -48,8 +48,15 @@ filtered to select an attractive plant.
 | primary metamers | 242.4 (10.1) | 244.70 |
 | developed secondary axes | 16.7 (3.3) | 12.70 |
 | secondary metamers | 53.8 (5.6) | 44.10 |
-| leaves | 638.0 (34.4) | 614.5 |
+| Field leaf records / simulated leaves | 638.0 (34.4) | 614.5 |
 | leaf area | 1.56 m² (0.10) | 1.57 m² |
+
+The field count includes **two records per metamer**, even where blade
+area is zero. Only 538.5 records per tree have positive area on average.
+All gallery leaves survive to horizon 3. Use the
+[leaf history experiment](@ref rubi-leaf-history) to estimate how many
+may have already fallen. Agreement with the count of 638 records alone
+tells us little about leaf retention.
 
 The figures below show one of these plants, seed `2026`. Its 613 leaves
 cover an estimated 1.59 m². Across the 20 seeds, leaf counts range from 422

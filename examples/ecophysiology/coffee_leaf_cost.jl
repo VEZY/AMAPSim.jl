@@ -56,9 +56,7 @@ function expand_leaves!(rows, tree, plant, target, model, allocator,
     view = Rubi._coffee_leaf_program_view(tree)
     leaves = view.leaves
     opening = [leaf[:EstimatedLeafAreaCm2] for leaf in leaves]
-    Rubi._realize_coffee_variability!(tree, Rubi.COFFEE_LEAF_TRAIT_DISTRIBUTIONS, view)
-    Rubi._apply_leaf_dimensions!(tree, target, leaves)
-    Rubi._update_coffee_leaf_states!(tree, target, leaves)
+    potential_foliage!(tree, target, view)
 
     requests = map(leaves, opening) do leaf, before
         paid = something(before, EMERGENCE_CM2)
@@ -96,5 +94,5 @@ function expand_leaves!(rows, tree, plant, target, model, allocator,
     end
     # Only funded surfaces may determine branch diameters or cast shadows.
     PG.bump_scene_version!(tree.topology.scene)
-    return Rubi.apply_coffee_secondary_growth!(tree)
+    return apply_diameters!(tree, wood_construction)
 end

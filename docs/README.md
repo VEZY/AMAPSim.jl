@@ -5,8 +5,8 @@ release, or [dev](https://vezy.github.io/AMAPSim.jl/dev/) before the first
 release. Use the version menu in the top bar to switch guides.
 
 Use the docs project in a fresh Kaimon session and work from the repository
-root. The docs project points at the local AMAPSim checkout and pins
-PlantSimEngine. PlantGeom 0.21 comes from General. The static export includes
+root. The docs project points at the local AMAPSim checkout. PlantSimEngine
+0.16 and PlantGeom 0.21.1 come from General. The static export includes
 the growth controls and the parameter filter. Running the local reference-axis workshop is optional.
 
 ```julia
@@ -46,6 +46,51 @@ a combined length of 9.8 cm at stage 3.
 See the [compiler and validation notes](wasm/README.md) to regenerate
 the modules and their PlantGeom drawings.
 
+## Reproduce the Rubi calibration
+
+Open [Calibrating Rubi](http://127.0.0.1:8000/54-coffee-calibration.html).
+At 100 cm², check 3.53 mm for the refitted section and 5.20 mm for
+the gallery. Switch the dashed line to the diameter floor (3.58 mm).
+Zoom in on small branches. In the stem plot, compare rank 1 from
+both ends and inspect the interpolated diameter at mid-length.
+
+The page uses checked-in aggregate results. A normal build runs
+without access to the individual trees. Follow the [Rubi calibration
+example](../examples/coffee/calibration/README.md) to fit from the public
+summaries or to reproduce every figure from authorized individual data.
+
+For a full check, use a Julia session in `examples/ecophysiology`. Set
+`RUBI_SOURCE` to an absolute path to the ZIP or the local tar artifact.
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "examples", "coffee", "calibration", "replay.jl"))
+RubiReplay.replay(ENV["RUBI_SOURCE"])
+```
+
+The optional `output` keyword writes the verified summary to a new file.
+The runner discards the private tables after the comparison. When changing
+a model, inspect the first difference reported by the check before updating
+the figures. The calibration README lists the seven inputs for a manual run.
+
+At horizon 3, check that the history plot reaches 615.9 emitted and
+538.5 standing leaves. The script matches sites by branching order,
+axis size and relative rank. It shortens a simulated shoot's development
+window when its first emission would predate its insertion. It recalibrates
+foliage and diameters on the same nine training trees for each held-out
+tree. Check the positional comparison on long branches (167 of 504
+basal and 482 of 504 apical positions with a blade). The two baselines
+use training trees only. For a rank missing in training, use the order
+mean. Only the conditional history adds estimated fallen blades to the
+recorded foliage. The simulated predictor uses no recorded blade areas
+or counts from the held-out tree.
+
+Review the group sizes, parameters, held-out errors and mass estimates
+before updating the figures. The Julia script fits the curves on individual
+branches and publishes only summaries. Keep the checks in `docs/test`,
+the asset hashes in `docs/assets.toml`, the release checklist and the
+[calibration decisions](src/54-coffee-calibration.md) together.
+
 ## Replay the coffee light experiment
 
 On the Arabica coffee page, follow the link to the neighbour experiment.
@@ -55,9 +100,11 @@ Turn off phototropism too to bring the tip back to the vertical guide.
 
 The browser loads the twelve recorded scenarios only near the viewer.
 To regenerate them, open a fresh Kaimon session in `examples/ecophysiology`.
-Use an existing project environment or instantiate it first.
+See the [coupling setup](src/59-leaf-photosynthesis-and-allocation.md).
 
 ```julia
+import Pkg
+Pkg.instantiate()
 using AMAPSim
 include(joinpath(pkgdir(AMAPSim), "docs", "coffee_light.jl"))
 CoffeeLightReplay.generate()

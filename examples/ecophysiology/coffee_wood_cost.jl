@@ -1,24 +1,30 @@
 """
-    WoodConstruction(; density_g_cm3=0.608, carbon_fraction=0.4911, growth_multiplier=1.20)
+    WoodConstruction(; density_g_cm3=0.608, carbon_fraction=0.4911,
+                      growth_multiplier=1.20, branch_diameter=:gallery)
 
 Price each additional cm³ of internode volume. The wood basic density
 (Pereira et al. 2014, Table I) and dry-mass carbon fraction (Marroquín
 Morales et al. 2024, Table 4) are transfers from arabica stems. DynACof's
 resprout multiplier is a provisional allowance for growth respiration.
-Keep these traits constant throughout one run.
+Use `branch_diameter=:rubi_s3` for the fit to primary branch bases of
+irrigated Rubi at the third harvest. Keep the profile fixed throughout a run.
 """
 struct WoodConstruction
     density_g_cm3::Float64
     carbon_fraction::Float64
     growth_multiplier::Float64
-    function WoodConstruction(; density_g_cm3=0.608, carbon_fraction=0.4911, growth_multiplier=1.20)
+    branch_diameter::Symbol
+    function WoodConstruction(; density_g_cm3=0.608, carbon_fraction=0.4911,
+                              growth_multiplier=1.20, branch_diameter=:gallery)
         for value in (density_g_cm3, carbon_fraction, growth_multiplier)
             value isa Real && !(value isa Bool) && isfinite(Float64(value)) && Float64(value) > 0 ||
                 throw(ArgumentError("wood traits must be finite and positive"))
         end
         carbon_fraction <= 1 || throw(ArgumentError("carbon fraction cannot exceed one"))
         growth_multiplier >= 1 || throw(ArgumentError("growth multiplier must cover structural carbon"))
-        return new(density_g_cm3, carbon_fraction, growth_multiplier)
+        branch_diameter in (:gallery, :rubi_s3) ||
+            throw(ArgumentError("choose :gallery or :rubi_s3 for branch_diameter"))
+        return new(density_g_cm3, carbon_fraction, growth_multiplier, branch_diameter)
     end
 end
 
@@ -59,12 +65,17 @@ function wood_inventory(tree, model::WoodConstruction)
         primary_volume_cm3=primary, primary_dry_mass_g=dry_mass_g(model, primary))
 end
 
-# The birth transaction precedes placement and light-dependent elongation.
-# Use the smallest Rubi cylinder (PA3 in coffee_demo.fpa, shoot_response floor).
+# The birth transaction uses one minimum cylinder across all woody ages.
+# At the 25% elongation floor PA3 is smallest in the gallery, PA2 in the fit.
 const EMERGENCE_CM3 = volume_cm3(2.2 * 0.25, 0.28, 0.28)
+function emergence_cm3(model::WoodConstruction)
+    model.branch_diameter === :gallery && return EMERGENCE_CM3
+    d = S3_MIN_DIAMETER_MM / 10
+    return volume_cm3(3.3 * 0.25, d, d)
+end
 organ_costs(leaf, ::Nothing) = organ_costs(leaf)
 organ_costs(leaf, model::WoodConstruction) = merge(organ_costs(leaf), (Internode=(
-    potential_dry_mass_g=dry_mass_g(model, EMERGENCE_CM3),
+    potential_dry_mass_g=dry_mass_g(model, emergence_cm3(model)),
     construction_cost_gC_per_gDM=model.carbon_fraction * model.growth_multiplier),))
 
 wood_stock(tree) = Dict(MTG.node_id(n) => (length=n[:Length], tip=n[:Width],
@@ -86,7 +97,8 @@ struct WoodRequest{N}
     paid_cm3::Float64
 end
 
-function wood_requests(tree, opening)
+function wood_requests(tree, opening, model)
+    birth_volume = emergence_cm3(model)
     requests = WoodRequest{typeof(tree.topology.scene)}[]
     for axis in Rubi._axes(tree)
         AMAPSim.organ_is_active(axis) || continue
@@ -97,7 +109,7 @@ function wood_requests(tree, opening)
             born = isnothing(before)
             tip = born ? n[:PrimaryGrowthDiameter] : before.tip
             base = isnothing(previous) ? tip : previous.start.tip
-            length_cm = born ? EMERGENCE_CM3 / section_cm2(base, tip) : before.length
+            length_cm = born ? birth_volume / section_cm2(base, tip) : before.length
             start = WoodDimensions(length_cm, base, tip)
             # Maturation may skip an unchanged age. Preserve the light-adjusted
             # target so deferred elongation can resume even at that same age.
@@ -106,7 +118,7 @@ function wood_requests(tree, opening)
             target = WoodDimensions(potential, isnothing(previous) ? width : previous.target.tip, width)
             length_cm <= potential + 1e-12 ||
                 error("internode $(MTG.node_id(n)) is too small for the Rubi emergence volume")
-            paid = born ? EMERGENCE_CM3 : volume_cm3(start)
+            paid = born ? birth_volume : volume_cm3(start)
             previous = WoodRequest(n, MTG.node_id(axis), born, start, target, paid)
             push!(requests, previous)
         end
@@ -131,8 +143,8 @@ wood_demand(model, requests, f) =
 function blade_share(tree, opening, model, demand)
     available = account(tree).remaining_carbon_gC
     (iszero(demand) || iszero(available)) && return 0.0
-    Rubi.apply_coffee_secondary_growth!(tree)
-    requests = wood_requests(tree, opening)
+    apply_diameters!(tree, model)
+    requests = wood_requests(tree, opening, model)
     for r in requests
         area = r.born ? π * r.start.tip^2 / 4 : opening[MTG.node_id(r.node)].area
         r.node[:PipeModelCrossSectionArea] = area
@@ -160,7 +172,7 @@ function wood_fraction(model, requests, demand, payment)
 end
 
 function expand_wood!(rows, tree, plant, opening, model, allocator)
-    requests = wood_requests(tree, opening)
+    requests = wood_requests(tree, opening, model)
     demand = wood_demand(model, requests, 1.0)
     payment = DynamicPhysiologyModels.fund_expansion!(allocator, account(tree), demand)
     fraction = wood_fraction(model, requests, demand, payment)

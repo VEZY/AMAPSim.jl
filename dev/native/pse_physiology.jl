@@ -358,13 +358,13 @@ function PSE.run!(::AtmosphericLeafState, status, environment, constants, contex
     return nothing
 end
 
-"""Delegate real FvCB/Medlyn calls; a zero represented area exchanges no carbon."""
+"""Delegate FvCB/Medlyn on active surfaces and clear gas exchange at zero area."""
 struct SurfaceFvcb{M<:PB.Fvcb} <: PB.AbstractPhotosynthesisModel
     model::M
 end
 PSE.inputs_(model::SurfaceFvcb) = merge(PSE.inputs_(model.model),
     (area_m2=PSE.Required(Real),))
-PSE.outputs_(::SurfaceFvcb) = (A=0.0, Gₛ=0.0, Cᵢ=0.0)
+PSE.outputs_(model::SurfaceFvcb) = map(zero, PSE.outputs_(model.model))
 PSE.dep(model::SurfaceFvcb) = PSE.dep(model.model)
 PSE.variable_contracts_(model::SurfaceFvcb) = merge(PSE.variable_contracts_(model.model),
     (area_m2=AREA_CONTRACT,))
@@ -375,6 +375,7 @@ function PSE.run!(model::SurfaceFvcb, status, environment, constants, context)
     if iszero(area)
         status.A = 0.0
         status.Gₛ = 0.0
+        status.Gₗw = 0.0
         status.Cᵢ = 0.0
     else
         PSE.run!(model.model, status, environment, constants, context)

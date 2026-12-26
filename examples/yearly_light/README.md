@@ -11,9 +11,9 @@ mapping from calendar day to AMAPSim's virtual developmental coordinate is
 deliberately pedagogical. Neither the architecture nor the weather forcing is
 a calibrated species or site simulation.
 
-The example project uses the local AMAPSim checkout with registered
-ArchimedLight 0.4 and PlantGeom 0.21 on Julia 1.12 or later. The committed
-outputs were generated with ArchimedLight 0.4.0 and PlantGeom 0.21.1.
+The example uses the local AMAPSim checkout with registered ArchimedLight
+0.4.1 or a later 0.4 release on Julia 1.12 or later. The committed outputs
+were generated with ArchimedLight 0.4.0 and PlantGeom 0.21.1.
 Start a Kaimon-controlled Julia session with this directory as its project.
 Choose an output directory to keep the archived figures intact.
 

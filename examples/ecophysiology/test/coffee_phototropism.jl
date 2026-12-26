@@ -8,6 +8,13 @@ import PlantSimEngine as PSE
 include(joinpath(@__DIR__, "..", "coffee_phototropism.jl"))
 const C = CoffeePhototropism
 
+# The midrib endpoints in geometry_table do not capture roll about that axis.
+function blade_poses(tree)
+    return Dict(MTG.node_id(leaf) => C.PG.get_transformation_matrix(
+        leaf[:geometry].transformation; coordinate_scale=1.0)
+        for leaf in C.Rubi._coffee_leaves(tree; active_only=true))
+end
+
 @testset "Directional light feeds back on growing Rubi axes" begin
     east = C.run_example()
     west = C.run_example(neighbour_x_m=-0.20)
@@ -64,10 +71,23 @@ const C = CoffeePhototropism
         end
         for (i, tree) in enumerate(east.plants)
             before = geometry_table(tree)
-            @test isequal(before, geometry_table(C.place!(tree)))
             rotated = filter(r -> !isnothing(MTG.get_node(tree.topology.scene, r.organ_id)[:WorldAxisAngle]), before)
             @test !isempty(rotated)
             @test all(r -> r.organ_symbol === :Internode && (i, r.organ_id) in seen, rotated)
+        end
+    end
+
+    @testset "Final leaf frames match a complete reconstruction" begin
+        # Exercise a turn, zero sensitivity and an interval without a measured shoot.
+        unmeasured = C.coffee(1, 0.)
+        @test isempty(C._grow!(unmeasured, 1, 1. + C.DT, NamedTuple[], 0.3, 0.2,
+            true, C.EnvironmentResponses.shoot_response))
+        for tree in (east.plants..., control.plants..., unmeasured)
+            rows, poses = geometry_table(tree), blade_poses(tree)
+            @test !isempty(poses)
+            C.place!(tree)
+            @test isequal(rows, geometry_table(tree))
+            @test isequal(poses, blade_poses(tree))
         end
     end
 

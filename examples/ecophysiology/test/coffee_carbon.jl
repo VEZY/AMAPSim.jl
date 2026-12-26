@@ -35,7 +35,7 @@ function check_balances(run, reserves; construction=nothing, wood=nothing)
             @test b.construction_gC ≈ b.birth_gC + b.expansion_gC
             @test b.expansion_gC ≈ b.leaf_expansion_gC + b.wood_expansion_gC atol=1e-12
             @test b.expansion_gC <= b.expansion_demand_gC + 1e-12
-            wood_birth = isnothing(wood) ? 0.010 : M.wood_cost_gC(wood, M.EMERGENCE_CM3)
+            wood_birth = isnothing(wood) ? 0.010 : M.wood_cost_gC(wood, M.emergence_cm3(wood))
             if isnothing(wood)
                 @test iszero(b.wood_expansion_gC) && isempty(frame.wood_growth)
             end
@@ -68,6 +68,42 @@ function check_balances(run, reserves; construction=nothing, wood=nothing)
         @test sum(r.allocated_gC for r in payments) ≈
             sum(f.budgets[i].birth_gC for f in run.frames)
         @test M.account(tree).spent_expansion_gC ≈ sum(f.budgets[i].expansion_gC for f in run.frames)
+    end
+end
+
+@testset "Rubi leaf width at canopy import" begin
+    dimension = M.DynamicPhysiologyModels.leaf_dimension_m
+    @test dimension(2.5) == 0.025
+    for width in (0.0, -0.5)
+        @test_throws DomainError dimension(width)
+    end
+    for width in (Inf, NaN, true)
+        @test_throws ArgumentError dimension(width)
+    end
+end
+
+@testset "Rubi stand and isolated control" begin
+    @test_throws ArgumentError M.run_plantation(; side=0)
+    @test_throws ArgumentError M.run_plantation(; spacing_m=Inf)
+    @test_throws ArgumentError M.run_plantation(; pixel_size_m=0.)
+    @test_throws ArgumentError M.run_plantation(; hours=-1)
+    @test M.planting_grid(5, 0.5)[13] == (stage=2, x_m=0., y_m=0.)
+    run = M.run_plantation(; side=2, spacing_m=0.5)
+    frame = only(run.frames)
+    check_balances(run, fill(0.5, 4))
+    @test frame.sampled_at == fill(2., 4)
+    @test length(run.competition) == length(run.plants) == 4
+    @test any(row -> row.shade > 0.01, run.competition)
+    first_tip = first(frame.measurements)
+    for (i, row) in enumerate(run.competition)
+        @test row.plant == i
+        tip = only(t for t in frame.measurements if t.plant == i && t.bud_id == first_tip.bud_id)
+        delta = collect(tip.tip_cm .- first_tip.tip_cm)
+        @test delta ≈ [50.0 * ((i - 1) % 2), 50.0 * ((i - 1) ÷ 2), 0.] atol=1e-5
+        leaves = filter(l -> l.plant == i, frame.leaves)
+        @test row.absorbed_umol_s ≈ sum(l.aPPFD * l.area_m2 for l in leaves)
+        @test row.absorbed_umol_s ≈ (1 - row.shade) * run.isolated.absorbed_umol_s
+        @test row.net_change_gC ≈ frame.budgets[i].net_gC - run.isolated.net_gC
     end
 end
 
@@ -451,6 +487,108 @@ end
         par=(400., 0.), leaf_construction=leaf, wood_construction=wood)
 end
 
+# Controlled perturbation behind the "Follow one leaf" plot. Use a disposable
+# horizon-3 tree: the blade area changes without rebuilding the rendered mesh.
+function check_leaf_path(tree, law)
+    scene = tree.topology.scene
+    leaf = M.MTG.get_node(scene, 1760)
+    @test M.MTG.symbol(leaf) === :Leaf
+    internodes = M.Rubi._developed_internodes(scene)
+    path = Set{Int}()
+    bases = Int[]
+    carrier = leaf
+    for (pa, rank) in ((3, 2), (2, 2), (1, 10))
+        @test carrier[:BearerAxisInternodeIndex] == rank
+        carrier = M.MTG.get_node(scene, carrier[:BearerAxisID])
+        @test carrier[:InitialPhysiologicalAge] == pa
+        nodes = sort(M.Rubi._axis_internodes(carrier); by=M.AMAPSim._internode_axis_index_value)
+        union!(path, M.MTG.node_id.(nodes[1:rank]))
+        push!(bases, M.MTG.node_id(first(nodes)))
+    end
+    @test carrier === tree.topology.axis
+    @test length(path) == 14 && length(internodes) == 311
+
+    function measure(area; reset=false)
+        leaf[:EstimatedLeafAreaCm2] = area
+        pipe = M.Rubi.COFFEE_PIPE_MODEL
+        M.AMAPSim.apply_pipe_model!(tree; pipe...,
+            demand_exponent=law === :linear ? 1.0 : pipe.demand_exponent,
+            section_law=law === :rubi_s3 ? M.rubi_section : nothing,
+            irreversible=!reset)
+        Dict(M.MTG.node_id(n) => (s=n[:PipeModelSupportedDemand],
+             a=n[:PipeModelCrossSectionArea], d=n[:Width]) for n in internodes)
+    end
+
+    # Reset once to compare potential sizes independently of the original blade.
+    zero_area = measure(0.; reset=true)
+    @test [1e4 * zero_area[id].s for id in bases] ≈ [331.2800437, 1305.1180405, 15816.48423914]
+    small = measure(10.)
+    large = measure(30.)
+    @test measure(30.) == large
+    leaf[:OrganState] = :abscised
+    @test measure(30.) == large
+    leaf[:OrganState] = :active
+    for (previous, current, extra) in ((zero_area, small, 10.), (small, large, 20.))
+        @test all(keys(previous)) do id
+            before, after = previous[id], current[id]
+            id in path || return before == after
+            isapprox(after.s - before.s, extra * 1e-4; atol=1e-13) &&
+                after.d > before.d && after.a > before.a &&
+                (law !== :linear || isapprox(after.a - before.a,
+                    M.Rubi.COFFEE_PIPE_MODEL.area_coefficient * extra * 1e-4; atol=1e-13))
+        end
+    end
+    return [100 * (large[id].a - small[id].a) for id in bases] # mm²
+end
+
+@testset "Rubi S3 primary branches use one total diameter" begin
+    @test_throws ArgumentError M.WoodConstruction(branch_diameter=:unknown)
+    @test_throws DomainError M.rubi_branch_diameter_mm(-1.)
+    @test M.rubi_branch_diameter_mm(0.) == 1.45
+    @test M.rubi_branch_diameter_mm(100.) ≈ 3.582806
+    @test M.rubi_branch_diameter_mm(162.) ≈ 4.0 atol=0.01
+    @test M.rubi_branch_diameter_mm(1000.) ≈ 6.05 atol=0.01
+    wood = M.WoodConstruction(branch_diameter=:rubi_s3)
+    @test M.emergence_cm3(wood) ≈ π * (0.145 / 2)^2 * 3.3 * 0.25
+    fitted = M.harvest_tree(wood)
+    control = M.Rubi.grow_coffee(3).result
+    old, new = placed_wood(control), placed_wood(fitted)
+    @test keys(old) == keys(new)
+    @test all(id -> old[id].model_length == new[id].model_length, keys(new))
+    @test all(keys(new)) do id
+        n = M.MTG.get_node(fitted.topology.scene, id)
+        if n[:PhysiologicalAge] == 2
+            10 * new[id].top_width ≈ M.rubi_branch_diameter_mm(n[:PipeModelSupportedDemand] * 1e4)
+        else
+            old[id].top_width == new[id].top_width && old[id].base_width == new[id].base_width
+        end
+    end
+    @test M.wood_inventory(fitted, wood).volume_cm3 < M.wood_inventory(control, wood).volume_cm3
+    @testset "One blade reaches only the path to the root collar" begin
+        @test check_leaf_path(control, :gallery) ≈ [0.711507, 0.564016, 0.365425] atol=1e-6
+        @test check_leaf_path(control, :linear) ≈ fill(0.480008, 3) atol=1e-6
+        @test check_leaf_path(fitted, :rubi_s3) ≈ [0.711507, 0.224895, 0.365425] atol=1e-6
+    end
+    parameters = M.Rubi.coffee_parameters()
+    initial = ntuple(i -> placed_wood(M.establish(i, (i-1)*0.20,
+        M.PhotosyntheticReserveAllocation(initial_reserve_gC=0.0),
+        parameters, nothing, wood)), 2)
+    @test M.AMAPSim.valueat(parameters.axis.geometry.initial_organ_diameter, 1) == 0.45
+    for (leaf, reserves) in ((M.LeafConstruction(), (0.04, 0.04)), (nothing, (100., 100.)))
+        run = M.run_example(; leaf_construction=leaf, wood_construction=wood, reserves_gC=reserves)
+        check_balances(run, reserves; construction=leaf, wood)
+        check_wood(run, initial, wood)
+        branches = [n for tree in run.plants for n in M.Rubi._developed_internodes(tree.topology.scene)
+                    if n[:PhysiologicalAge] == 2]
+        @test !isempty(branches)
+        @test all(n -> n[:PrimaryGrowthDiameter] ≈ 0.145, branches)
+        if isnothing(leaf)
+            @test all(n -> 10 * n[:Width] ≈
+                M.rubi_branch_diameter_mm(n[:PipeModelSupportedDemand] * 1e4), branches)
+        end
+    end
+end
+
 @testset "Rubi wood catches up at fixed age without a second birth" begin
     wood = M.WoodConstruction()
     allocator = M.PhotosyntheticReserveAllocation(initial_reserve_gC=0.)
@@ -485,5 +623,7 @@ end
     paid = M.account(tree).spent_expansion_gC + limited.budget.new_internodes * M.wood_cost_gC(wood, M.EMERGENCE_CM3)
     @test paid ≈ M.wood_cost_gC(wood, added)
 end
+
+include("coffee_canopy.jl")
 
 end # module

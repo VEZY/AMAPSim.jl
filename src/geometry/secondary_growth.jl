@@ -211,7 +211,7 @@ end
 """
     apply_pipe_model!(plant; demand_attribute, woody_physiological_ages,
         demand_scale=1.0, area_coefficient=1.0, demand_exponent=1.0,
-        include_inactive_demand=true, irreversible=true)
+        section_law=nothing, include_inactive_demand=true, irreversible=true)
 
 Apply secondary radial growth to realized woody internodes using the distal
 conductive demand that they support.
@@ -236,6 +236,13 @@ diameter remain explicit MTG attributes. Repeated calls are idempotent. With
 `irreversible=true`, a smaller later demand cannot shrink previously realized
 wood.
 
+For a different allometry, supply `section_law(pa, primary_area, demand)`.
+It receives the initial physiological age of the woody axis, the primary
+section and the scaled distal demand. Return the **total** target section
+in squared source-width units, at least as large as the primary section.
+Return `nothing` to use the power law above for that axis. The irreversible
+floor applies to either result.
+
 `woody_physiological_ages` must explicitly identify the PAs that represent
 wood. Non-woody axes carrying `demand_attribute` contribute their demand at
 their recorded bearer position. The allometric coefficients are deterministic;
@@ -253,6 +260,7 @@ function apply_pipe_model!(
     demand_scale::Real=1.0,
     area_coefficient::Real=1.0,
     demand_exponent::Real=1.0,
+    section_law=nothing,
     include_inactive_demand::Bool=true,
     irreversible::Bool=true,
 )
@@ -370,6 +378,7 @@ function apply_pipe_model!(
         push!(visiting, axis_id)
         internodes = internodes_by_axis[axis_id]
         position_nodes = position_nodes_by_axis[axis_id]
+        pa = _pipe_model_axis_pa(axis_by_id[axis_id])
         distal_demand = 0.0
         for position in sort!(collect(keys(position_nodes)); rev=true)
             for child_id in get(child_axes, (axis_id, position), Int[])
@@ -379,8 +388,17 @@ function apply_pipe_model!(
             internode = position_nodes[position]
             primary_diameter = _pipe_model_primary_diameter(internode)
             primary_area = pi * primary_diameter^2 / 4
-            computed_area =
+            target = isnothing(section_law) ? nothing :
+                     section_law(pa, primary_area, distal_demand)
+            computed_area = if isnothing(target)
                 primary_area + area_coefficient * distal_demand^demand_exponent
+            else
+                target isa Real && !(target isa Bool) && isfinite(Float64(target)) &&
+                    Float64(target) >= primary_area || throw(DomainError(
+                    target, "section_law must return a finite area at least as large as the primary section",
+                ))
+                Float64(target)
+            end
             attributes = MultiScaleTreeGraph.node_attributes(internode)
             previous_area = get(attributes, _PIPE_AREA_ATTRIBUTE, nothing)
             area = if irreversible && previous_area isa Real && isfinite(previous_area)

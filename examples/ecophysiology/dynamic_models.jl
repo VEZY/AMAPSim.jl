@@ -59,13 +59,17 @@ PlantSimEngine.variable_contracts_(::LeafDimension) = (
     d=LEAF_DIMENSION_CONTRACT,
 )
 
-function PlantSimEngine.run!(::LeafDimension, status, environment,
-                             constants=nothing, context=nothing)
-    width = _finite_real(status.Width, "leaf Width in centimetres")
+function leaf_dimension_m(width_cm)
+    width = _finite_real(width_cm, "leaf Width in centimetres")
     width > zero(width) || throw(DomainError(width, "leaf Width must be positive"))
     d = _finite_result(width * 0.01, "leaf dimension in metres")
     d > zero(d) || throw(ArgumentError("leaf dimension underflows to zero"))
-    status.d = d
+    return d
+end
+
+function PlantSimEngine.run!(::LeafDimension, status, environment,
+                             constants=nothing, context=nothing)
+    status.d = leaf_dimension_m(status.Width)
     return nothing
 end
 

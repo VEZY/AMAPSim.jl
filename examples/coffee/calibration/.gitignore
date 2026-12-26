@@ -1,0 +1,12 @@
+# Keep individual data and generated tables out of version control.
+*.tar
+*.tar.gz
+*.zip
+*.opf
+axes-s3.csv
+individus.csv
+sites3.csv
+troncs.csv
+emissions.csv
+paired.csv
+trunk_sim.csv

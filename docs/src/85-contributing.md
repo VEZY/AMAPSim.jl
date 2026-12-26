@@ -24,6 +24,24 @@ results must not be presented as registry-only CI or release evidence.
 Codex-driven Julia work must use a Kaimon-controlled project session. The shell
 commands on this page document the equivalent ordinary human workflow.
 
+## Document a coffee calibration
+
+When adding or changing a calibrated law, update the [Rubi
+tutorial](@ref rubi-calibration) in the same change. Use the same
+sequence for each decision.
+
+1. Define the organ, response, units, cultivar, treatment, stage and
+   independent sampling unit. Record exclusions and missing values.
+2. Link every fixed value to the original table, figure, equation or
+   versioned implementation. Label transfers and assumptions explicitly.
+3. Plot observations with the previous law and the candidates. Give the
+   fitting objective, weights, validation split and errors in field units.
+4. Record the decision, the active default and the next independent test.
+   Check its effect on the tree with the same seeds and other inputs.
+5. Keep the aggregate, regeneration instructions and a numerical check
+   beside the figure. Follow the [asset inventory](92-release-checklist.md).
+   Update the gallery parameter record if its defaults change.
+
 ## Test environments
 
 The package suite must not invoke Docker, `gaspp`, AMAPStudio, a private host
@@ -51,8 +69,8 @@ julia --project=docs docs/make.jl
 julia --project=docs docs/check_static_export.jl
 ```
 
-The docs project pins the PlantSimEngine development revision.
-PlantGeom 0.21, MultiScaleTreeGraph 0.16, and PlantMeteo 0.9 resolve from General.
+The docs project resolves PlantSimEngine 0.16, PlantGeom 0.21.1,
+MultiScaleTreeGraph 0.16 and PlantMeteo 0.9 from General.
 Use fresh manifests when checking registered resolution after a sibling
 experiment.
 

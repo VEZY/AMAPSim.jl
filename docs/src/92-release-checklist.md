@@ -15,7 +15,7 @@ Status terms on this page have narrow meanings:
 
 !!! warning "The first release is not ready yet"
     The dependency migration requires fresh acceptance against registered
-    PlantSimEngine 0.15 and PlantGeom 0.21. Record the resolved versions
+    PlantSimEngine 0.16 and PlantGeom 0.21.1. Record the resolved versions
     and test results. The current scientific evidence also lacks approved Merisier
     ensemble criteria, completed calibration and holdout runs, and promoted
     authentic Rauh and Merisier fixtures. Do not tag or register AMAPSim while
@@ -56,8 +56,8 @@ it does not establish release acceptance for these environments.
 
 | Package | AMAPSim contract | Candidate acceptance |
 | --- | --- | --- |
-| PlantSimEngine | Direct, `0.15` | Version 0.15.0 is registered; record fresh AMAPSim test and documentation results |
-| PlantGeom | Direct, `0.21` | Record fresh test and documentation results with the registered version |
+| PlantSimEngine | Direct, `0.16` | Version 0.16.0 is registered; record fresh AMAPSim test and documentation results |
+| PlantGeom | Direct, `0.21.1` | Record fresh test and documentation results with the registered version |
 | MultiScaleTreeGraph | Direct, `0.16` | Version 0.16.0 is registered; record the resolved tree hash |
 | PlantMeteo | Integration and docs, `0.9`; transitive in the core graph | Version 0.9.0 is registered; record the resolved tree hash |
 
@@ -230,7 +230,7 @@ pull request and link it from the candidate evidence table.
 ## Metadata, licenses, and publication
 
 The schema-2 documentation-asset ledger governs the exact union of
-`docs/src/assets` and `docs/src/coffee-assets`: 94 files, with no unregistered
+`docs/src/assets` and `docs/src/coffee-assets`: 97 files, with no unregistered
 file permitted in either root. Every row records its SHA-256, media type,
 redistribution basis, provenance kind, and publication status. The static gate
 also rejects absolute or escaping paths and follows resolved paths to prevent a
@@ -240,6 +240,9 @@ The gallery serves one 3D plant at a time. Historical organ drawings are credite
 
 | Asset | SHA-256 | Origin and redistribution |
 | --- | --- | --- |
+| `docs/src/assets/rubi/plots.css` | `2e018ab892256555c7697f16a62c14ab6cde020fe451821a7cbe4c9cd0032f98` | Responsive layout for the Rubi calibration plots. MIT. |
+| `docs/src/assets/rubi/explore.mjs` | `b7fcbb3e7dde850772f38cf7afcefceb98b11d2bdc25df6883e01a89747ea922` | Interactive comparison of blade area, leaf history, diameter laws, stem profiles and wood mass. MIT. |
+| `docs/src/assets/rubi/s3.mjs` | `7a6b3be55aa62507dbe00d0d00cdcfe94164152dd3f663a7b3c365beb9fb7537` | Group summaries and fitted predictions from examples/coffee/calibration/replay.jl for irrigated Rubi S3 and the 20 simulated trees. Individual field records are excluded. MIT. |
 | `docs/src/assets/coffee-light/data.js` | `a52c1dbbdbd225e2518ee59c326c37f5b4c86746826f4452b0d00eb70053bf96` | Twelve Rubi shoot growth scenarios from docs/coffee_light.jl using AMAPSim and ArchimedLight. MIT. |
 | `docs/src/assets/coffee-light/viewer.js` | `0906c3e0ab00b680e553fb95c6eedf797fc9c9456af1d972328410a7220e0d7a` | Interactive replay and projected coffee shoot geometry for the Rubi light experiment. MIT. |
 | `docs/src/assets/coffee-light/viewer.css` | `b8f9b3288cfbcfc7420809169d28c3a8e7df15f7e1c56c52542ac0d1c8056364` | Responsive layout for the Rubi light experiment. MIT. |
@@ -314,7 +317,16 @@ The gallery serves one 3D plant at a time. Historical organ drawings are credite
 | `docs/src/assets/amapsim-archimedlight-year.mp4` | `a50d70eba2025a2427438e5d281759fb3b53c1eed030913fbe475aef38a2c99d` | Original 365-frame animation rendered from the validated yearly coupling run; included under the repository MIT license |
 | `docs/src/assets/amapsim-archimedlight-year-run.toml` | `6390ff7a1e1fcc0378a7802c9d0d294129f60752a6a6a4f245b3b1a52934ef49` | Original run record containing options, bounds, versions, and output hashes; included under the repository MIT license |
 
-### Coffee environment update for PlantGeom 0.21
+### Coffee environment update for PlantSimEngine 0.16
+
+A local run with Julia 1.13.1, registered PlantSimEngine 0.16.0 and PlantGeom
+0.21.1 reproduced the 20-seed scenario (2026–2045). The strict comparison
+with the prior record passed. All 13 SVGs, seven CSVs, the MTG and the OPF
+retained their recorded SHA-256 hashes. The environment and run manifest
+changed. The table below uses the new generation record. Repeat the check
+on a clean release candidate.
+
+### Earlier coffee environment update for PlantGeom 0.21
 
 The [18 December 2026 run](https://github.com/VEZY/AMAPSim.jl/actions/runs/50362520700)
 used commit `b03645248fcace6f9e8242ed9de716e1718f2961`, Julia 1.12.1 and
@@ -329,7 +341,6 @@ All other fields tested by the comparator matched. Several raw file hashes
 also changed, including the final MTG and OPF. The comparison does not establish
 byte identity for those files or isolate the cause of the numerical difference.
 
-The table below uses the new, unedited generation record.
 [The original record and strict comparison report](https://github.com/VEZY/AMAPSim.jl/tree/edb99263499a51b5bf2c9891756753142a997b85/dev/evidence/coffee-plantgeom-021)
 preserve the October baseline and the observed difference.
 
@@ -447,7 +458,7 @@ explanatory diagrams remain authored artwork. Their ledger status is
 | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.svg` | `b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969` | Generated PlantGeom reference vector |
 | `docs/src/coffee-assets/coffee-observation-to-geometry.svg` | `36c97c93992cee06ba45c21fceb075280a1247eebc0a44adb136dffa4f2912e2` | Authored vector |
 | `docs/src/coffee-assets/coffee-parameter-curves.svg` | `d5775e153b2ab329f4271ab5662853832864ab825886b9f15a023c460e380212` | Authored vector |
-| `docs/src/coffee-assets/coffee-example-record.toml` | `ac942f1d2815079352f08d31ec01d7653e8c6ec13e8f3fe2ab5a8ea9613d231e` | Schema-3 generation record |
+| `docs/src/coffee-assets/coffee-example-record.toml` | `547e33bc5f12752810f78488d918bb26ad491e8836627ad5b0e7636ade2d0b0c` | Schema-3 generation record |
 
 The generation-record gate verifies the exact 13-SVG artifact set, 820 × 900
 dimensions, renderer, seed, horizon, and named camera coordinates. It also
@@ -464,8 +475,8 @@ against its recorded content hash. Its live source evidence is:
 | `examples/coffee/coffee_traits_geometry.jl` | `99831afe800702c56d7e5dacd06de40490ac442a7afc15f82e32c4d82d132242` |
 | `examples/coffee/coffee_validation.jl` | `a1fadcc4e53013556372c90ce9bba66b17516760f75497ed0774b4fefc722aee` |
 | `examples/coffee/coffee_report.jl` | `4bae982589b963f8c13841a10958e9c330a4ed81e96e1f4b14fad253d040b9c9` |
-| `examples/coffee/Project.toml` | `d5b92c5ca4532d9bd15614dcd4a9649c224e3fa34716a557dbd0f29d4e612f72` |
-| `examples/coffee/Manifest.toml` | `0798f7154e97a00f344861a252bdf4bf3926f6088398931f92c1fde8785856a9` |
+| `examples/coffee/Project.toml` | `1abdcccb50ebd4d66291e9c921b846a29c1fe2e248d4473a401b688356c4d595` |
+| `examples/coffee/Manifest.toml` | `621dacbac5cdae5dd4822b3bce04b59bb1d117219e54bda0e7795c1d330dba8a` |
 | `examples/coffee/geometry/coffee_leaf_reference.jl` | `bfecbb6dff9d544e4fd78bdc71722dff24dd15e4ee0c44c9ad3d02ba7d858b80` |
 | PlantGeom `test/files/coffee.opf` | `fed3516a8292a605f6b3f7cf801ea1cd2df1d8422ad7cf42ab100ea483547694` |
 

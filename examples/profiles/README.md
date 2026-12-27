@@ -165,13 +165,33 @@ With WGLMakie available, display the current maize view in a browser.
 ```julia
 using WGLMakie
 WGLMakie.activate!()
-figure, axis, plot = plantviz(p; ground=true)
+figure, axis, plot = plantviz(p; ground=:auto)
 display(figure)
 ```
 
-The ground preview projects the plotted triangles onto `z = 0` along a
-fixed direction. The shadow is a display aid. It has no role in light
-interception, soil contact or the exported geometry.
+With [PlantGeom #194](https://github.com/VEZY/PlantGeom.jl/pull/194), this projects the
+shadow onto the existing ground or a temporary plane at `z = 0` when the
+scene has none. The preview leaves the MTG unchanged. `ground=true` is an
+alias for `:auto`. The default `ground=false` displays the original meshes
+without adding a plane or shadow.
+
+To specify the extent and elevation of a real ground, prepare the detached
+view, add the ground once and plot that MTG. The maize coordinates below
+are in centimetres. A fresh call to `plantviz(p)` rebuilds the plant view
+and will not include the ground attached to the detached scene.
+
+```julia
+import PlantGeom
+scene = PlantGeom.prepare_scene(profile_geometry(p); domain=(-150., -150., 150., 150.))
+PlantGeom.add_ground!(scene; nx=6, ny=5, z=0.0)
+figure, axis, plot = plantviz(scene; ground=:auto)
+display(figure)
+```
+
+![Maize on the same grid with and without projected shadows](ground.png)
+
+Only `add_ground!` adds nodes to the scene. The projected shadow is a
+display aid and has no role in light interception or soil contact.
 
 ## Ray-traced portraits and growth
 

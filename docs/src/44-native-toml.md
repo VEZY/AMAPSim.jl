@@ -374,16 +374,25 @@ Oil palm defaults to `:prescribed` and PB121 defaults to `:balanced`.
 ### Preview in the browser
 
 Load WGLMakie in an environment that includes it, then use the maize plant
-created above. The optional ground shadow projects the meshes onto `z = 0`.
-It provides a visual reference for scale and posture. It has no effect on
-plant growth, light interception or the exported geometry.
+created above. With `ground=:auto`, PlantGeom projects a shadow onto the
+ground added by `PlantGeom.add_ground!` in the displayed scene. For a plant
+without a ground, it supplies a temporary plane at `z = 0`. The preview
+does not change growth, light interception or the exported geometry.
 
 ```julia
 using WGLMakie
 WGLMakie.activate!()
-figure, axis, plot = plantviz(plant; ground=true)
+figure, axis, plot = plantviz(plant; ground=:auto)
 display(figure)
 ```
+
+The default `ground=false` leaves existing ground meshes visible without
+requesting a shadow. `ground=true` is an alias for `:auto`. The optional
+shadow requires [PlantGeom #194](https://github.com/VEZY/PlantGeom.jl/pull/194).
+
+If you call `PlantGeom.add_ground!(scene)` on a scene prepared from
+`profile_geometry(plant)`, use `plantviz(scene.mtg; ground=:auto)` to
+show that scene. Calling `plantviz(plant)` builds a new view each time.
 
 See [Interactive visualization](@ref interactive-visualization) for browser
 setup and `examples/profiles/README.md` for the origin of each example's

@@ -42,6 +42,54 @@ needed to audit the calculation. Live bending and orientation transforms
 outside the supported bending and sympodial modes remain deferred until their
 attributes and reference behavior are validated.
 
+## Optional expansion of emitted organs
+
+Use the qualified helpers below for a detached view of a live generated plant.
+The example assumes that the input parameters declare leaf products as
+`:Leaf`. The durations are illustrative and measured in virtual development
+units. They require a separate calibration to convert to days.
+
+```julia
+plant = generate_plant(parameters; stage=0, seed=1)
+blade = AMAPSim.ExpansionLaw(duration=0.4, initial=0.05)
+width = AMAPSim.ExpansionLaw(duration=0.3, delay=0.1, initial=0.02)
+stem = AMAPSim.ExpansionLaw(duration=0.25, initial=0.1, curve=:linear)
+laws = (Leaf=(length=blade, width=width), Internode=(length=stem,))
+for t in 0.125:0.125:2.0
+    advance_to!(plant.simulation, t)
+    frame = AMAPSim.expanded_geometry(plant; laws)
+    # Render frame.scene or inspect geometry_table(frame).
+end
+```
+
+Each call starts from the **current** botanical dimensions, including any
+existing rank-dependent maturation. It applies the specified multipliers once
+on a fresh topology before reconstructing child attachment frames. The view
+preserves the live topology, its dimensions and its random stream. It can be
+requested repeatedly at the same time without advancing PlantSimEngine.
+Each `advance_to!` call, in contrast, executes a PlantSimEngine step. Choose
+that cadence according to the coupled models.
+
+The clock starts at the latest `EmissionTime` along the organ's
+`BearerInternodeID` chain. This accounts for a retrospectively scheduled
+lateral whose bearer appeared later. The axis's `BirthTime` and the initial
+generation stage do not determine organ age. Scaffolds, inactive products and
+products on inactive axes are skipped. The rule cannot recover delays due to deferred
+resource allocation. Use an explicit realization clock in that case, as in
+the [coupled example](59-leaf-photosynthesis-and-allocation.md).
+
+Rules accept `length`, `width` and `thickness` for `Internode`, `Leaf`,
+`Flower`, `Inflorescence` and `Fruit`. The prototype decides which dimensions
+affect its mesh. For example, LineTree drawings use width on both transverse
+axes. A zero initial fraction can produce a degenerate mesh at emission.
+Choose a positive initial value if your renderer requires a nonzero surface.
+
+```@docs
+AMAPSim.ExpansionLaw
+AMAPSim.expansion_fraction
+AMAPSim.expanded_geometry
+```
+
 ## Mechanical bending kernels
 
 [`initialize_axis_bending`](@ref) ports the multi-internode mechanical branch

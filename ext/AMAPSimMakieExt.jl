@@ -4,6 +4,12 @@ import AMAPSim
 import AMAPSim: AMAPSimTopology, GeneratedPlant
 import PlantGeom
 
+function PlantGeom.plantviz(plant::AMAPSim.ProfiledPlant;
+    bending=nothing, geometry_options::NamedTuple=NamedTuple(), kwargs...)
+    tree = AMAPSim.profile_geometry(plant; bending, geometry_options...)
+    return PlantGeom.plantviz(tree; kwargs...)
+end
+
 """
     plantviz(plant::Union{AMAPSimTopology,GeneratedPlant};
              reconstruct_geometry=true, geometry_options=NamedTuple(), kwargs...)

@@ -6,6 +6,7 @@ import PlantSimEngine
 import TOML
 
 import AMAPSim: editor_scene, editor_toml, load_editor_toml!, scene_editor
+import AMAPSim: editor_profile, profile_editor
 
 const PANEL_STYLE = "background:#ffffff;border:1px solid #dbe5df;border-radius:14px;" *
                     "box-shadow:0 8px 24px rgba(22,67,45,.07);padding:1.1rem;"
@@ -901,5 +902,7 @@ end
 function Base.show(io::IO, mime::MIME"text/html", editor::NativeSceneEditor)
     return show(io, mime, editor.app)
 end
+
+include("profile_editor.jl")
 
 end

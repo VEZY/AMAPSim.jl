@@ -22,6 +22,53 @@ In a plain Julia process, call `Bonito.browser_display()` before `display` to
 open the live app in a browser. Notebook environments can display `editor.app`
 directly.
 
+## Edit a plant profile
+
+Open a trusted local schema-version-2 profile with [`profile_editor`](@ref).
+The following example opens the maize profile and its neighbouring FPA.
+
+```julia
+using AMAPSim, Bonito
+
+path = joinpath(pkgdir(AMAPSim), "examples", "profiles", "maize.toml")
+editor = profile_editor(path)
+display(editor.app)
+```
+
+In **Adjust a parameter**, select `organs.Leaf.shape.lengths_m`, choose
+**Rank 3**, enter `0.124` metres and press **Apply value**. The editor uses
+[`with_parameter`](@ref) to validate the change. It marks the edited series
+with origin `user` and source `Bonito`. The previous measurements and their
+provenance remain in the original file. Models with nested numeric series
+offer a separate position for each physiological age and rank.
+
+**Effective parameters** shows the resolved values, units, model references
+and provenance returned by [`inspect_profile`](@ref). Filter the table by
+name or source and expand a series to inspect the full list. To change a
+model or a nonnumeric field, edit the TOML and click **Validate**. When
+editing the TOML directly, update provenance alongside any changed values.
+A failed validation preserves the draft and the last valid profile.
+**Restore validated** discards the draft. Resolve pending TOML changes
+before applying a guided edit.
+
+```julia
+current = editor_profile(editor)
+validated = editor_toml(editor)
+draft = editor_toml(editor; draft=true)
+ok = load_editor_toml!(editor, validated)
+```
+
+Validation uses [`profile_registry`](@ref) by default. Supply a trusted
+`registry` keyword to use your own models. The editor fixes
+`architecture.source` to the initial relative file name before resolving
+any draft. To switch architecture, open a different profile in Julia.
+
+**Download validated TOML** exports only the latest valid canonical profile.
+Canonical serialization pins the architecture digest and rewrites formatting
+without retaining comments. Keep the referenced architecture at the same
+relative path when reopening the downloaded file. Editing and downloading
+leave the original profile and architecture files unchanged.
+
 ## What the guided editor changes
 
 The live editor provides forms for:

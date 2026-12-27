@@ -227,7 +227,13 @@ function generate_plant(
     )
 end
 
-function generate_plant(path::AbstractString; drawings=:auto, kwargs...)
+function generate_plant(path::AbstractString; drawings=:auto, registry=nothing, kwargs...)
+    if endswith(lowercase(path), ".toml")
+        drawings === :auto || throw(ArgumentError("Set drawings on the original FPA import"))
+        profile = registry === nothing ? read_profile(path) : read_profile(path; registry)
+        return generate_plant(profile; kwargs...)
+    end
+    registry === nothing || throw(ArgumentError("registry is only used for TOML profiles"))
     return generate_plant(read_parameters(path; drawings); kwargs...)
 end
 

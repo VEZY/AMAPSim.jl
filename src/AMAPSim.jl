@@ -17,6 +17,12 @@ Bonito v5 is loaded; Bonito remains outside AMAPSim's core dependencies.
 """
 function scene_editor end
 
+"""Open the optional Bonito editor on a local plant profile."""
+function profile_editor end
+
+"""Return the last validated profile of a Bonito profile editor."""
+function editor_profile end
+
 """
     reference_axis_editor(path; historical_replay=nothing)
     reference_axis_editor(; name="AMAPsimPlant", historical_replay=nothing)
@@ -100,6 +106,10 @@ include("outputs/manifest.jl")
 include("generation.jl")
 include("geometry/expansion.jl")
 include("geometry/secondary_growth.jl")
+include("native/leaf_models.jl")
+include("native/profiles.jl")
+include("geometry/profile_geometry.jl")
+include("geometry/pinnate.jl")
 include("modeling.jl")
 
 export AMAPSimParameters,
@@ -121,6 +131,19 @@ export AMAPSimParameters,
     Modeling,
     ModelParameterSpec,
     ModelRegistry,
+    PlantProfile,
+    ProfiledPlant,
+    profile_registry,
+    read_profile,
+    write_profile,
+    inspect_profile,
+    validate_profile,
+    with_parameter,
+    describe_model,
+    available_models,
+    profile_geometry,
+    profile_editor,
+    editor_profile,
     Plant,
     PlantInstance,
     PlantTemplate,

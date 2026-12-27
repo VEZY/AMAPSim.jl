@@ -231,3 +231,72 @@ FPA-imported templates retain their complete `AMAPSimParameters` provenance.
 That legacy structure is intentionally not serialized as a native model
 definition: create a registry-backed native template for editable TOML, and
 keep the original FPA as the immutable imported artifact.
+
+## Experimental single-plant profiles
+
+A profile is the entry point for one species. Its TOML file declares a
+template, a local architecture source, leaf models and parameter origins.
+The FPA remains the source of botanical events. The profile reader uses the
+existing AMAPSim parameter loader and the same simulation as a direct FPA run.
+
+```julia
+using AMAPSim
+dir = joinpath(pkgdir(AMAPSim), "examples", "profiles")
+path = joinpath(dir, "maize.toml")
+validate_profile(path)
+available_models(:Leaf)
+describe_model(:RankedBlade)
+profile = read_profile(path)
+inspect_profile(profile).parameters
+
+plant = generate_plant(path; seed=2026)
+advance_to!(plant, 10)
+trial = with_parameter(plant, "organs.Leaf.shape.bend_deg", 40.0)
+original = profile_geometry(plant)
+variant = profile_geometry(trial)
+@assert isequal(event_table(plant), event_table(trial))
+```
+
+Changing a parameter on a generated plant gives a second **view** of the
+same simulation. Advancing either view advances both. For independent
+runs, edit the profile first and generate a new plant from each profile.
+The default origin of an edited field is `user`. Save a variant with
+`write_profile("trial.toml", trial.profile)` in a directory containing
+the unchanged architecture at its declared relative path. The writer
+records its SHA-256 digest. The run manifest includes the resolved profile.
+
+For a compound leaf, one AMAPSim production owns the petiole, rachis and
+leaflet meshes. Compare shapes on a single simulated plant with a Makie
+backend loaded.
+
+```julia
+using CairoMakie
+palm = generate_plant(joinpath(dir, "pb121.toml"); stage=10, seed=2026)
+plantviz(palm; bending=:planar)
+plantviz(palm; bending=:prescribed)
+```
+
+The example's default `:balanced` mode and `:vpalm` need
+`PlantGeom.bend_axis` from [PlantGeom PR 193](https://github.com/VEZY/PlantGeom.jl/pull/193).
+The two explicit overrides above also work without that API. The detached
+pinnate scene uses metres. Existing simple-leaf geometry uses centimetres.
+Botanical MTG export works for both. OPF currently supports simple leaves.
+
+### File contract
+
+* Use `format = "AMAPSim.native_scene"`, `schema_version = 2` and one
+  `[[templates]]` entry. Use [`read_profile`](@ref) for this experimental
+  subset. The version-1 reader [`read_native_scene`](@ref) keeps its existing
+  multi-instance scene contract.
+* `templates.architecture.source` names a file under the profile directory.
+  For an FPA, map production names to roles with
+  `[templates.architecture.products]`, e.g. `Lamina = "Leaf"`. There is no
+  implicit DTA search. A reference-axis workshop (`.axis.toml`) already
+  supplies its production roles.
+* Model names are versioned references in [`profile_registry`](@ref).
+  The reader checks keys, parameter types, dimensions and declared roles
+  before simulation. A rank encountered only during growth can still
+  exceed a tabulated range at geometry construction.
+* The Julia API, Bonito profile editor and [command line](@ref command-line-application)
+  expose the same effective parameter values, units and origins. See
+  `examples/profiles` for runnable files and calibration notes.

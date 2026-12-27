@@ -1,0 +1,30 @@
+format = "AMAPSim.native_scene"
+schema_version = 2
+
+[[templates]]
+id = "maize"
+species = "zea_mays"
+
+    [templates.architecture]
+    source = "maize.fpa"
+
+        [templates.architecture.products]
+        Lamina = "Leaf"
+
+    [templates.organs.Leaf.shape]
+    lengths_m = [0.06069894, 0.07920955, 0.12331581, 0.20174608, 0.30633742, 0.42341401, 0.54506386, 0.66821478, 0.79184, 0.79274595, 0.77218134, 0.73492446, 0.67159951, 0.57480896, 0.4484936, 0.31375315, 0.19768841]
+    model = "AMAPSim.RankedBlade@1"
+    bend_deg = 65.0
+    widths_m = [0.01894176, 0.02109841, 0.02463454, 0.0301464, 0.03817427, 0.04897004, 0.06236234, 0.07785004, 0.09483155, 0.11278566, 0.11664141, 0.1161391, 0.11499203, 0.11242009, 0.10688265, 0.09593662, 0.0775419]
+
+    [templates.provenance.lengths_m]
+    origin = "derived"
+    source = "Demarco et al., 17 feuilles, équations 2 à 4 et tableau 3, doi:10.1093/aob/mcaf328"
+
+    [templates.provenance.widths_m]
+    origin = "derived"
+    source = "Demarco et al., 17 feuilles, équations 2 à 4 et tableau 3, doi:10.1093/aob/mcaf328"
+
+    [templates.provenance.bend_deg]
+    origin = "assumed"
+    source = "Illustrative cereal blade geometry"

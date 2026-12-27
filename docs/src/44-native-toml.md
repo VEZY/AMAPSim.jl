@@ -1,14 +1,13 @@
 # [Native TOML exchange](@id native-toml-exchange)
 
-AMAPSim's native exchange format stores plant templates, plant instances,
-categories, selectors, named applications, model parameters, and instance
-overrides in a versioned TOML document. It complements Julia scripts: scripts
-may contain arbitrary models and rules, while TOML accepts only explicitly
-registered constructors.
+Choose a [single-plant profile](@ref single-plant-profiles) (schema version 2)
+to pair an existing architecture with reusable organ models. Choose a scene
+(schema version 1) to store templates, plant instances, categories, selectors,
+applications and instance overrides.
 
-This is not an FPA writer. Legacy FPA remains an import boundary; the native
-format describes the Julia/PlantSimEngine model composition directly and does
-not promise compatibility with historical C++ software.
+Both use registered constructors. Julia scripts can define additional models
+and rules. AMAPSim imports legacy FPA files and keeps them separate from the
+TOML definitions.
 
 ## Register a reusable model
 
@@ -232,71 +231,160 @@ That legacy structure is intentionally not serialized as a native model
 definition: create a registry-backed native template for editable TOML, and
 keep the original FPA as the immutable imported artifact.
 
-## Experimental single-plant profiles
+## [Experimental single-plant profiles](@id single-plant-profiles)
 
-A profile is the entry point for one species. Its TOML file declares a
-template, a local architecture source, leaf models and parameter origins.
-The FPA remains the source of botanical events. The profile reader uses the
-existing AMAPSim parameter loader and the same simulation as a direct FPA run.
+A schema-version-2 profile describes **one reusable plant template**. The
+architecture source supplies the botanical events. Registered organ models
+translate the emitted sites and their ages into dimensions and meshes.
+For instance, a grass can carry an ear only once its bearing internode exists.
+Moving the ear to another rank changes the view and leaves the simulation
+history intact.
+
+### File contract
+
+Use [`read_profile`](@ref) for version 2. The version-1 reader
+[`read_native_scene`](@ref) handles multi-instance scenes. This minimal
+version-2 document works alongside `examples/profiles/maize.fpa`.
+
+```toml
+format = "AMAPSim.native_scene"
+schema_version = 2
+
+[[templates]]
+id = "maize"
+species = "zea_mays"
+
+[templates.architecture]
+source = "maize.fpa"
+
+[templates.architecture.products]
+Lamina = "Leaf"
+```
+
+The document must contain exactly one `[[templates]]` entry. The relative
+architecture path must resolve inside the profile directory. For an FPA,
+map production names to roles with `templates.architecture.products`.
+There is no implicit DTA search. A reference-axis workshop (`.axis.toml`)
+already supplies its production roles, so omit the products table.
+
+### Choose organ models by slot
+
+The complete maize example adds a table for each model. In
+`[templates.organs.Ear.ear]`, `Ear` is the organ and `ear` is the slot
+that accepts the model. The table contains `model = "AMAPSim.AxillaryEar@1"`
+and its parameters. The species name is metadata. The same models work with
+another compatible architecture and set of parameter values.
+
+When `templates.organs` is present, the architecture must supply a `Leaf`
+production and the profile must define `Leaf.shape`. The table below lists
+the supported combinations. The references use `AMAPSim.Name@1` unless a
+different namespace is shown.
+
+| Architecture | Required slots and models | Optional slots and models |
+| --- | --- | --- |
+| Ranked blades | `Leaf.shape` → `RankedBlade` | `Internode.culm` → `RankedCulm`. With a culm, add `Ear.ear` → `AxillaryEar` and/or `Panicle.panicle` → `TerminalPanicle`. |
+| Pinnate crown | `Leaf.shape` → `PinnateLeaf`, `Leaf.expansion` → `Expansion`, `Leaf.rachis` → `PlantGeom.BendAxis@1` | `Leaf.cohort` → `PinnateCohorts`, `Infructescence.bunch` → `AxillaryCluster` |
+| Expanding broad leaves | `Leaf.shape` → `ExpandingBlade`, `Axis.branch` → `BranchPosture`, `Leaf.surface` → `VeinedBlade` | None |
+| Observations at a single stage | `Leaf.shape` → `SimpleLeaf` | Add `Axis.branch` → `BranchPosture` and `Leaf.surface` → `VeinedBlade` together. |
+
+Use `registered_models(profile_registry())` to inspect the full
+[`profile_registry`](@ref). The reader
+checks model references, slots, parameter types, ranges and table dimensions.
+A simulated rank can still exceed the available measurements when constructing
+geometry. Check axis order and units before reusing a table.
+
+* **Maize** counts blades and internodes from the base, starting at rank 1.
+  The length and width arrays and the optional culm array share that order.
+* **Oil palm** distinguishes insertion order from current crown rank. The
+  height series starts at the oldest site. Cohort dimensions follow insertion
+  order. The inclination series starts at the youngest rank. Coconut PB121
+  uses the same pinnate model without the cohort or fruit tables.
+* **Coffee and cacao** share the same three broadleaf models. Branch posture,
+  leaf placement, expansion and flush colour vary by profile. For observations
+  at one stage, `SimpleLeaf` instead indexes length, area and retention by
+  physiological age and rank counted from the apex.
+
+### Inspect, compare and save a variant
 
 ```julia
 using AMAPSim
 dir = joinpath(pkgdir(AMAPSim), "examples", "profiles")
 path = joinpath(dir, "maize.toml")
 validate_profile(path)
-available_models(:Leaf)
-describe_model(:RankedBlade)
+available_models(:Ear)
+describe_model("AMAPSim.AxillaryEar@1")
 profile = read_profile(path)
-inspect_profile(profile).parameters
-
-plant = generate_plant(path; seed=2026)
-advance_to!(plant, 10)
-trial = with_parameter(plant, "organs.Leaf.shape.bend_deg", 40.0)
-original = profile_geometry(plant)
-variant = profile_geometry(trial)
-@assert isequal(event_table(plant), event_table(trial))
+key = "organs.Ear.ear.ear_rank"
+row = only(r for r in inspect_profile(profile).parameters if r.path == key)
+(row.value, row.unit, row.origin, row.source)
 ```
 
-Changing a parameter on a generated plant gives a second **view** of the
-same simulation. Advancing either view advances both. For independent
-runs, edit the profile first and generate a new plant from each profile.
-The default origin of an edited field is `user`. Save a variant with
-`write_profile("trial.toml", trial.profile)` in a directory containing
-the unchanged architecture at its declared relative path. The writer
-records its SHA-256 digest. The run manifest includes the resolved profile.
-
-For a compound leaf, one AMAPSim production owns the petiole, rachis and
-leaflet meshes. Compare shapes on a single simulated plant with a Makie
-backend loaded.
+Inspection returns the effective value, unit, model, description, provenance
+and whether a default was used. Edit using the full `path` returned by
+`inspect_profile`. In TOML, the provenance table uses the **parameter name**
+alone, such as `[templates.provenance.ear_rank]`. Parameter names must
+therefore be unique within a profile. Each provenance entry has a nonempty
+`source` and an `origin` of `measured`, `derived`, `fitted`, `transferred`,
+`assumed` or `user`. Inspection labels missing entries `unspecified`.
 
 ```julia
-using CairoMakie
-palm = generate_plant(joinpath(dir, "pb121.toml"); stage=10, seed=2026)
-plantviz(palm; bending=:planar)
-plantviz(palm; bending=:prescribed)
+plant = generate_plant(profile; seed=2026)
+advance_to!(plant, 10)
+before = snapshot_table(plant)
+trial = with_parameter(plant, key, 12)
+original = profile_geometry(plant; detailed=true)
+variant = profile_geometry(trial; detailed=true)
+@assert isequal(before, snapshot_table(plant))
 ```
 
-The example's default `:balanced` mode and `:vpalm` need
+The two views share a simulation. Advancing either advances both. For independent
+runs, edit the profile with `with_parameter(profile, key, 12)` and generate
+each plant separately. A guided edit replaces the old provenance for that
+field with origin `user` by default. When editing TOML directly, update its
+provenance alongside the value.
+
+Save the variant with `write_profile("trial.toml", trial.profile)` in a
+directory containing the unchanged architecture at its declared relative
+path. The writer records the architecture's SHA-256 digest. The run manifest
+includes the profile. The [Bonito editor](@ref native-scene-editor) and
+[command line](@ref command-line-application) use the same registry and
+inspection data.
+
+### Choose the geometry for your task
+
+| Goal | API | Contents |
+| --- | --- | --- |
+| Inspect development | `event_table(plant)`, `snapshot_table(plant)`, MTG export | Botanical state and history from AMAPSim. MTG saves the plant state. |
+| Measure or export native geometry | `geometry_table(plant)`, OPF export | Reconstructed organs in centimetres for the grass and broadleaf profiles. |
+| Display a detailed grass or broadleaf plant | `profile_geometry(plant; detailed=true)` | A copy with visual meshes, including collars, husks and silks or petioles and midribs. Use `detailed=false` for the native scene. |
+| Display a pinnate crown | `profile_geometry(palm; bending=:planar)` | A detached assembly in metres with one botanical leaf per frond. Use MTG for the botanical state. Native geometry tables and OPF are unavailable for this assembly. |
+
+For grass and broadleaf profiles, the detailed view is the default.
+Native geometry already uses the profile's blade dimensions. Broadleaf
+profiles can also apply leaf retention and a pipe model to the reconstructed
+frame. The detailed copy can change the visible stem shape and attach parts
+to an existing organ. Follow `SourceID` to identify the bearer. These parts
+stay outside the native geometry table, OPF, event log and simulated topology.
+
+For palms, `:prescribed` and `:planar` are available without the spatial
+bending solver. The `:balanced` and `:vpalm` modes require
 `PlantGeom.bend_axis` from [PlantGeom PR 193](https://github.com/VEZY/PlantGeom.jl/pull/193).
-The two explicit overrides above also work without that API. The detached
-pinnate scene uses metres. Existing simple-leaf geometry uses centimetres.
-Botanical MTG export works for both. OPF currently supports simple leaves.
+Oil palm defaults to `:prescribed` and PB121 defaults to `:balanced`.
 
-### File contract
+### Preview in the browser
 
-* Use `format = "AMAPSim.native_scene"`, `schema_version = 2` and one
-  `[[templates]]` entry. Use [`read_profile`](@ref) for this experimental
-  subset. The version-1 reader [`read_native_scene`](@ref) keeps its existing
-  multi-instance scene contract.
-* `templates.architecture.source` names a file under the profile directory.
-  For an FPA, map production names to roles with
-  `[templates.architecture.products]`, e.g. `Lamina = "Leaf"`. There is no
-  implicit DTA search. A reference-axis workshop (`.axis.toml`) already
-  supplies its production roles.
-* Model names are versioned references in [`profile_registry`](@ref).
-  The reader checks keys, parameter types, dimensions and declared roles
-  before simulation. A rank encountered only during growth can still
-  exceed a tabulated range at geometry construction.
-* The Julia API, Bonito profile editor and [command line](@ref command-line-application)
-  expose the same effective parameter values, units and origins. See
-  `examples/profiles` for runnable files and calibration notes.
+Load WGLMakie in an environment that includes it, then use the maize plant
+created above. The optional ground shadow projects the meshes onto `z = 0`.
+It provides a visual reference for scale and posture. It has no effect on
+plant growth, light interception or the exported geometry.
+
+```julia
+using WGLMakie
+WGLMakie.activate!()
+figure, axis, plot = plantviz(plant; ground=true)
+display(figure)
+```
+
+See [Interactive visualization](@ref interactive-visualization) for browser
+setup and `examples/profiles/README.md` for the origin of each example's
+parameters and its visual assumptions.

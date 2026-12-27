@@ -156,6 +156,7 @@ end
     doc = TOML.parsefile(path)
     t = only(doc["templates"])
     delete!(t,"provenance")
+    t["organs"] = Dict("Leaf" => t["organs"]["Leaf"])
     t["organs"]["Leaf"]["shape"] = Dict(
         "model"=>"AMAPSim.SimpleLeaf@1", "blade_cm"=>[[10.0,12.0]],
         "areas_cm2"=>[[30.0,36.0]], "retention"=>[[0.0,1.0]],

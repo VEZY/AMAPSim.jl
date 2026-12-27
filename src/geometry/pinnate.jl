@@ -2,7 +2,7 @@
 # time come from the simulation. All coordinates in this visual MTG are metres.
 module PinnateGeometry
 
-import ..AMAPSim: ExpansionLaw, expansion_fraction, snapshot_table
+import ..AMAPSim: ExpansionLaw, expansion_fraction, snapshot_table, DG
 import MultiScaleTreeGraph as MTG
 import PlantGeom, PlantSimEngine
 using LinearAlgebra: cross, norm
@@ -41,7 +41,13 @@ function state(plant)
     unfolding = ExpansionLaw(duration=e.opening_duration, initial=e.opening_initial,
                              delay=e.opening_delay)
     stem = ExpansionLaw(duration=0.30*10/(s.sites+0.35), initial=0.08)
-    height(i) = s.stem_height_m*i/s.sites
+    c = get(plant.profile.models,:cohort,nothing)
+    function height(i)
+        i==0 && return 0.
+        isnothing(c) && return s.stem_height_m*i/s.sites
+        i<=s.sites || throw(ArgumentError("Stem growth table ends at site $(s.sites)"))
+        return c.height_profile[i]*s.stem_height_m
+    end
     z = zeros(length(wood)+1)
     for (i,w) in enumerate(wood)
         age = max(0., time-w.attr_EmissionTime)
@@ -63,13 +69,31 @@ function state(plant)
         scale = 0.08+0.92*smooth(site/(0.65*s.sites))
         posture = 0.68+0.32*smooth(site/(0.30*s.sites))
         angle = 9+s.declination_deg*u^0.78
+        base_angle, tip_angle = deg2rad(0.8angle)*posture, deg2rad(angle)*posture
+        cohort = 0
+        extra_load = 0.
+        pairs = s.leaflets_per_side
+        relative = 1.
+        if !isnothing(c)
+            # The oldest measured cohort also sets the juvenile asymptote.
+            first = s.sites - length(c.rachis_profile) + 1
+            cohort = clamp(site-first+1,1,length(c.rachis_profile))
+            scale = site>=first ? 1. : 0.06+0.94*smooth(site/first)
+            relative = c.rachis_profile[cohort]
+            pairs = max(1,round(Int,pairs*c.density_profile[cohort]*scale))
+            i = clamp(rank,1,length(c.join_profile))
+            base_angle = deg2rad(s.declination_deg*c.inclination_profile[i])
+            tip_angle = max(base_angle,deg2rad(s.declination_deg*c.join_profile[i]))
+            extra_load = 9.80665*c.fresh_masses_kg[cohort]/(relative*s.rachis_length_m)
+        end
         azimuth = Float64(f.attr_Phyllotaxy)+pi/2
         bearer = f.attr_BearerInternodeID
         h = z[bases[bearer]+1]
         origin = h*UP+stem_radius(s,length(wood),h,last(z))*radial(azimuth)
         (; id=f.node_id,bearer,site,rank,u,growth,opening,scale,origin,azimuth,
-           base_angle=deg2rad(0.8angle)*posture, tip_angle=deg2rad(angle)*posture,
-           petiole=growth*(s.petiole_length_m*scale), rachis=growth*(s.rachis_length_m*scale))
+           base_angle,tip_angle,cohort,pairs,extra_load,
+           petiole=growth*(s.petiole_length_m*scale)*relative,
+           rachis=growth*(s.rachis_length_m*scale)*relative)
     end
     return (; time,z,fronds,source=MTG.node_id(result.topology.plant))
 end
@@ -87,7 +111,7 @@ end
 # moments from the tip and integrate curvature back from the clamped end.
 function planar(f, r, n)
     ds = f.rachis/n
-    q = r.load_n_m*f.scale^2*f.growth^2
+    q = (r.load_n_m+f.extra_load)*f.scale^2*f.growth^2
     angles = fill(f.tip_angle,n+1)
     moments = zeros(n+1)
     for _ in 1:80
@@ -119,7 +143,7 @@ function spatial(f, s, r, mode)
     side = [0.,0.0658151279405379,0.201957451540734,0.105263443497354,0.0475385258600695]
     d = V(sin(f.tip_angle),0,cos(f.tip_angle))
     points = [x*f.rachis*d for x in u]
-    q = r.load_n_m*f.scale^2*f.growth^2
+    q = (r.load_n_m+f.extra_load)*f.scale^2*f.growth^2
     mass = (q*f.rachis/9.80665)/(sum(stem)+2sum(side))
     x = 0.6636
     ratio(t) = t < x ? 0.522+t*(1.5789-0.522)/x : 1.5789+(1.0053-1.5789)*(t-x)/(1-x)
@@ -185,7 +209,13 @@ function blade!(points,faces,p,d,len,width,fold,droop,n,exponent)
     end
 end
 
-function frond(s, r, f, mode; sections=36, leaflet_segments=7)
+function _relative(x,profile,exponent)
+    left,right,peak = profile
+    edge,span = x<peak ? (left,peak) : (right,1-peak)
+    return 1 - (1-edge)*(abs(x-peak)/span)^exponent
+end
+
+function frond(s, r, f, mode; sections=36, leaflet_segments=7, cohort=nothing)
     a = radial(f.azimuth)
     lat = cross(UP,a)
     world(v) = v[1]*a+v[2]*lat+v[3]*UP
@@ -209,7 +239,7 @@ function frond(s, r, f, mode; sections=36, leaflet_segments=7)
     radius = f.rachis*0.007
     petiole = tube(:Petiole,f.id,base,range(2radius,radius; length=9),fill(lat,9))
     rachis = tube(:Rachis,f.id,axis,range(radius,0.055radius; length=n+1),sides)
-    count = s.leaflets_per_side
+    count = f.pairs
     points = sizehint!(Point[],6*(leaflet_segments+1)*count)
     faces = sizehint!(Face[],8*leaflet_segments*count)
     for j in 1:count
@@ -217,6 +247,13 @@ function frond(s, r, f, mode; sections=36, leaflet_segments=7)
         factor = END_RATIO+(1-END_RATIO)*sinpi(x)/(isodd(count) ? 1. : cospi(0.5/count))
         len = s.leaflet_length_m*factor*f.scale*f.growth
         width = s.leaflet_width_m*factor*f.scale*f.growth
+        if !isnothing(cohort)
+            c = cohort
+            x += (1-mod(j-1,3))*c.group_offset/count
+            x = (1+c.spacing_shape)*x^2/(1+c.spacing_shape*x^2)
+            len = s.leaflet_length_m*c.length_profile[f.cohort]*_relative(x,c.pinna_length,2)*f.scale*f.growth
+            width = s.leaflet_width_m*c.width_profile[f.cohort]*_relative(x,c.pinna_width,1)*f.scale*f.growth
+        end
         k = min(n,1+floor(Int,x*n))
         t = x*n-(k-1)
         p = (1-t)*axis[k]+t*axis[k+1]
@@ -239,12 +276,46 @@ function frond(s, r, f, mode; sections=36, leaflet_segments=7)
             alpha = deg2rad((71-15x-26x^5+2.6sin(2.31j+phase))*f.opening)
             beta = deg2rad(12-13x+5.1sin(2.03j-phase))
             drop = deg2rad((88-27x+6cos(0.52j+phase))*f.opening)
+            if !isnothing(cohort)
+                c = cohort
+                bins = length(c.upper_frequency)
+                bin = min(bins,1+floor(Int,bins*x))
+                z = mod(0.61803398875j+0.317f.site+0.137side,1.)
+                plane = z < c.upper_frequency[bin] ? 1 : z>1-c.lower_frequency[bin] ? -1 : 0
+                C,A = c.axial_base_deg,c.axial_tip_deg
+                B = 2*c.axial_slope*C
+                axial = sqrt(max(0.,C^2+B*x+(A^2-C^2-B)*x^3))
+                alpha = deg2rad((axial+2.6sin(2.31j+phase))*f.opening)
+                beta = deg2rad(4+plane*(15+18sinpi(x))+5.1sin(2.03j-phase))
+                drop = deg2rad((c.pinna_drop_deg+11sin(1.7j+f.site+side)+6cos(0.52j+phase))*f.opening)
+            end
             dir = cos(alpha)*d+sin(alpha)*(cos(beta)*(side*across)+sin(beta)*up)
             blade!(points,faces,p,dir,len,width,deg2rad(s.fold_deg),drop,
                    leaflet_segments,s.leaflet_exponent)
         end
     end
     return petiole, rachis, geometry(:Leaflets,f.id,points,faces,(0.25,0.49,0.12))
+end
+
+function _cluster!(owner, f, e, bunch, s)
+    bunch.first_rank<=f.rank<=bunch.last_rank || return
+    mod(f.site-1,bunch.bunch_interval)==0 || return
+    u = smooth((e.time-bunch.bunch_onset)/bunch.bunch_duration)*
+        smooth((f.rank-bunch.first_rank+1)/max(1,0.12s.crown_size))*f.scale
+    u>1e-6 || return
+    radius = u*bunch.cluster_radius_m
+    center = f.origin + radius*(1.25radial(f.azimuth+0.37) + 0.54UP)
+    stalk,fruits = DG.Mesh(),DG.Mesh()
+    DG.rod!(stalk,f.origin,center,0.30radius,0.24radius)
+    DG.ellipsoid!(stalk,center,UP,2.1radius,0.94radius)
+    for j in 1:bunch.fruits_per_cluster
+        h = 2*(j-0.5)/bunch.fruits_per_cluster-1
+        axis = radial(j*2.39996323)*sqrt(1-h^2)+UP*h
+        DG.ellipsoid!(fruits,center+radius*(axis+0.12h*UP),axis,
+            u*bunch.fruit_length_m,u*bunch.fruit_radius_m;sides=6,rings=5)
+    end
+    cluster = DG.part!(owner,:Infructescence,stalk,:fiber;source=f.bearer)
+    DG.part!(cluster,:Fruit,fruits,:fruit;source=f.bearer)
 end
 
 function build(plant; bending=nothing, sections=36, leaflet_segments=7)
@@ -270,20 +341,32 @@ function build(plant; bending=nothing, sections=36, leaflet_segments=7)
     end
     radii = [stem_radius(s,length(e.z)-1,h,last(e.z)) for h in e.z]
     stem = tube(:Stem,0,[h*UP for h in e.z],radii,fill(V(1,0,0),length(e.z)); resolution=16)
-    MTG.Node(root,MTG.NodeMTG(:/,:Stem,1,2),Dict{Symbol,Any}(:geometry=>stem,:SourceID=>e.source))
+    trunk = MTG.Node(root,MTG.NodeMTG(:/,:Stem,1,2),Dict{Symbol,Any}(:geometry=>stem,:SourceID=>e.source))
+    cohort = get(plant.profile.models,:cohort,nothing)
+    bunch = get(plant.profile.models,:bunch,nothing)
+    stubs = DG.Mesh()
     for f in e.fronds
+        if !isnothing(cohort) && cohort.stub_ratio>0 && f.rank>s.crown_size
+            a = radial(f.azimuth)
+            radius = stem_radius(s,length(e.z)-1,f.origin[3],last(e.z))
+            DG.rod!(stubs,f.origin-0.24radius*a,
+                f.origin+cohort.stub_ratio*radius*(a+0.75UP),0.38radius,0.26radius;sides=6)
+        end
         haskey(owners,f.id) || continue
-        parts = frond(s,r,f,mode; sections,leaflet_segments)
+        parts = frond(s,r,f,mode; sections,leaflet_segments,cohort)
+        owners[f.id][:LeafletPairs] = f.pairs
+        isnothing(bunch) || _cluster!(owners[f.id],f,e,bunch,s)
         for (name,geom) in zip((:Petiole,:Rachis,:Leaflets),parts)
             MTG.Node(owners[f.id],MTG.NodeMTG(:/,name,1,3),
                      Dict{Symbol,Any}(:geometry=>geom,:SourceID=>f.id))
         end
     end
+    DG.part!(trunk,:PetioleBase,stubs,:fiber;source=e.source)
     return root
 end
 
 end # module PinnateGeometry
 
-function profile_geometry(::LeafModel{:shape,:pinnate}, plant::ProfiledPlant; bending=nothing, kwargs...)
+function profile_geometry(::ProfileModel{:shape,:pinnate}, plant::ProfiledPlant; bending=nothing, kwargs...)
     return PinnateGeometry.build(plant; bending, kwargs...)
 end

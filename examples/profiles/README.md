@@ -1,27 +1,191 @@
 # Experimental plant profiles
 
-Keep each TOML file with the adjacent FPA. These FPA files are constructed
-scenarios for demonstrating architecture and geometry together. The
-provenance entries document individual leaf parameters. Neither example
-validates a complete developmental trajectory.
+Each TOML file selects organ models and records where the parameters came
+from. Keep the referenced FPA beside it. The FPA controls which sites appear,
+when they appear and how they branch. These files are constructed scenarios.
+The evidence supports individual traits, with no validation of a complete
+developmental trajectory. Stage is an AMAPSim developmental coordinate.
 
-| File | Reproduction | What is constrained |
-| --- | --- | --- |
-| `maize.toml` | Stage 10, seed 2026 | 17 main stem leaves. Length and maximum width by rank were computed from the generic maize coefficients of [Demarco et al., equations 2–4 and table 3](https://doi.org/10.1093/aob/mcaf328). Final leaf count and blade curvature are scenario choices. |
-| `pb121.toml` | Stage 10, seed 2026 | 98 emitted leaves and 19 retained fronds. Dimensions and crown size use the K2Cl2 treatment from [Mialet-Serra and Bonneau (2004)](https://doi.org/10.37833/cord.v20i02.387). The leaflet profile targets 6.90 m² per frond. Opening, load and posture are illustrative. Elastic properties and taper are transferred from oil palm in [XPalm](https://github.com/PalmStudio/XPalm.jl/tree/101d03b2869d03cd205324eb4a09c800fdee0212). See LICENSE-XPalm. |
+![Maize and oil palm above cacao and coffee, with shadows cast onto the ground](portraits.jpg)
+
+The four examples use separate camera framing. Heights cannot be compared
+across the panels. The ground and light sources exist only in the renderer.
+
+| Profile | Stage | What to look for with seed 2026 |
+| --- | ---: | --- |
+| [Maize](maize.toml) | 10 | 17 blades, one lateral ear and a terminal tassel |
+| [Oil palm](oil.toml) | 10 | 145 emitted leaves, 45 retained fronds and four illustrative fruit bunches |
+| [Coffee](coffee.toml) | 3 | Opposite leaf pairs, green emerging leaves and stems sized by supported leaf area |
+| [Cacao](cacao.toml) | 10 | Four branches at the first fork, alternate leaves on lateral axes and a bronze flush |
+| [Coconut PB121](pb121.toml) | 10 | 98 emitted leaves and 19 retained fronds, using [coconut.fpa](coconut.fpa) |
+
+## Grow and inspect a plant
 
 ```julia
 using AMAPSim
+
 dir = joinpath(pkgdir(AMAPSim), "examples", "profiles")
-plant = generate_plant(joinpath(dir, "pb121.toml"); stage=10, seed=2026)
-scene = profile_geometry(plant; bending=:planar)
-trial = with_parameter(plant, "organs.Leaf.shape.rachis_length_m", 3.2)
-shorter = profile_geometry(trial; bending=:planar)
+path = joinpath(dir, "maize.toml")
+validate_profile(path)
+profile = read_profile(path)
+available_models(:Internode)
+describe_model("AMAPSim.RankedCulm@1")
+inspect_profile(profile).parameters
+
+p = generate_plant(profile; seed=2026)
+advance_to!(p, 7)
+vegetative = profile_geometry(p)
+advance_to!(p, 8.5)
+ear_emerging = profile_geometry(p)
+advance_to!(p, 10)
+mature = profile_geometry(p)
 ```
 
-The supported bending choices are `:prescribed`, `:planar`, `:vpalm` and
-`:balanced`. The latter two, including the default for PB121, require
-[PlantGeom PR 193](https://github.com/VEZY/PlantGeom.jl/pull/193). In a
-released environment without that method, specify `bending=:planar` as
-above. Export the botanical plant as MTG. The pinnate visualization is
-a detached assembly with coordinates in metres and no ground contact.
+The timing of each visual part depends on the presence of its bearer.
+In this maize scenario, the ear is half expanded at 8.5. The tassel appears
+only once the final internode exists and the onset time has passed.
+
+## Compare views of the same plant
+
+A slot specifies what a model does for an organ. For example, the
+`[templates.organs.Ear.ear]` table selects `AMAPSim.AxillaryEar@1` for the
+ear slot. Use the exact parameter path returned by `inspect_profile`.
+
+```julia
+key = "organs.Ear.ear.ear_rank"
+row = only(r for r in inspect_profile(profile).parameters if r.path == key)
+(row.value, row.unit, row.origin, row.source)
+trial = with_parameter(p, key, 12)
+shifted = profile_geometry(trial; detailed=true)
+@assert trial.result === p.result
+```
+
+The original view keeps the ear at rank 11. The variant displays it one
+internode higher and marks the edit as `user`. Advancing either view
+advances their shared simulation. For independent runs, edit the profile
+before calling `generate_plant` separately. Use `write_profile` to save a
+variant next to a copy of the unchanged FPA.
+
+See the [model and slot guide](../../docs/src/44-native-toml.md),
+[Bonito profile editor](../../docs/src/66-native-editor.md) and
+[JSON commands](../../docs/src/62-command-line.md).
+
+## Evidence and visual assumptions
+
+### Maize
+
+`RankedBlade` uses blade length and maximum width by rank from the base,
+derived from [Demarco et al., equations 2–4 and table 3](https://doi.org/10.1093/aob/mcaf328)
+for a scenario with 17 leaves. `RankedCulm` assigns short basal internodes,
+a total mature culm length of 2.10 m, alternating lean and drying of the
+five basal blades. Those choices, blade curvature, the ear at rank 11 and
+the terminal panicle are illustrative. Remove the `Ear` and `Panicle`
+tables and their provenance entries to reuse the models for a vegetative shoot.
+
+### Oil palm and coconut
+
+Both use `PinnateLeaf`, `Expansion` and `PlantGeom.BendAxis@1`. Each
+emitted leaf supplies one site for a petiole, rachis and set of leaflets.
+`PinnateCohorts` adds oil palm data derived from the VPalm parameter file
+in [XPalm](https://github.com/PalmStudio/XPalm.jl/tree/101d03b2869d03cd205324eb4a09c800fdee0212)
+([licence](../../LICENSE-XPalm)). Stem heights and frond dimensions follow
+insertion order. Inclinations depend on current rank, with rank 1 at the
+young end of the crown. The opening schedule, droop, residual petiole bases
+and `AxillaryCluster` bunches are visual assumptions. Bunch counts and fruit
+sizes have no yield calibration.
+
+PB121 dimensions and crown size use the K2Cl2 treatment from
+[Mialet-Serra and Bonneau (2004)](https://doi.org/10.37833/cord.v20i02.387).
+The fitted leaflet profile targets 6.90 m² per frond at ranks 10–17.
+Elastic properties and taper come from oil palm. The opening schedule,
+load and posture are illustrative.
+
+```julia
+palm = generate_plant(joinpath(dir, "oil.toml"); stage=10, seed=2026)
+prescribed = profile_geometry(palm; bending=:prescribed)
+planar = profile_geometry(palm; bending=:planar)
+```
+
+Oil palm defaults to `:prescribed`. PB121 defaults to `:balanced`.
+The spatial `:balanced` and `:vpalm` modes need `PlantGeom.bend_axis`
+from [PlantGeom PR 193](https://github.com/VEZY/PlantGeom.jl/pull/193).
+Use `:planar` or `:prescribed` if that API is unavailable.
+
+### Coffee and cacao
+
+Both use `ExpandingBlade` for leaf size through time, `BranchPosture` for
+wood geometry and `VeinedBlade` for the leaf surface, insertion and flush.
+
+* **Coffee.** Mature blade dimensions (11.16 × 5.0 cm), petiole length
+  (0.93 cm), expansion time, branch angles and pipe-model coefficients
+  come from the public [coffee profile](../coffee/coffee_profile.jl)
+  and [trait reconstruction](../coffee/coffee_traits_geometry.jl).
+  Blade variation, curvature and flush appearance are illustrative.
+* **Cacao.** [Tosto et al., DANS v2](https://doi.org/10.17026/LS/7PQIBR)
+  supplies the median field blade length of 21.374 cm (207 leaves on two
+  trees) and the greenhouse petiole median of 2.43 cm (13 petioles).
+  The trunk taper of 0.45 comes from diameter medians on eight two-year-old
+  trees. Blade width, branch curvature, flush colour, initial droop and
+  trunk leaf lifetime are visual assumptions.
+
+## Native geometry and interactive preview
+
+All five profiles support botanical MTG export. For maize, coffee and cacao,
+`geometry_table(p)` and OPF use the native reconstruction in centimetres.
+`profile_geometry(p; detailed=true)` adds visual parts such as maize silks or
+coffee petioles and midribs to a separate copy. These additions leave the
+simulation, native table and export unchanged. Use `detailed=false` to inspect
+the native scene. The two palm profiles use a detached crown in metres and
+support botanical MTG export only.
+
+With WGLMakie available, display the current maize view in a browser.
+
+```julia
+using WGLMakie
+WGLMakie.activate!()
+figure, axis, plot = plantviz(p; ground=true)
+display(figure)
+```
+
+The ground preview projects the plotted triangles onto `z = 0` along a
+fixed direction. The shadow is a display aid. It has no role in light
+interception, soil contact or the exported geometry.
+
+## Ray-traced portraits and growth
+
+[meshes.jl](meshes.jl) groups triangles from `profile_geometry` by material
+in metres. [studio.jl](studio.jl) uses RayMakie and Hikari to light those
+triangles with three area lights, transmissive blades and an opaque floor
+at zero height. Parts below the surface are occluded. Colours and lighting
+are illustrative. The mesh exporter is independent of Makie.
+
+Run both stages from the repository root with the same Julia version.
+Keep the ray tracer in a separate project as it uses development versions
+of Makie. The examples below use Julia 1.13.4. Set `RAY_PROJECT` to an
+environment with FileIO, GeometryBasics, Makie, Mantle, Hikari and RayMakie.
+The tested Metal environment used [Makie and RayMakie](https://github.com/MakieOrg/Makie.jl/tree/b6830245e386e572a2a5fbce249084beacb4a17b),
+[Hikari](https://github.com/JuliaGraphics/Hikari.jl/tree/ef19805bfce4ee04cb46c13c750b479cedb84bec),
+[Raycore](https://github.com/JuliaGeometry/Raycore.jl/tree/ca74c3dac427e5101e3a3bbcdece72e4c11df24d)
+and [Mantle and Shaders](https://github.com/SimonDanisch/Mantle.jl/tree/913d194c2d56501ee282de7e9f082167a7e2f87f).
+Other backends are untested. Only load trusted Julia serialization files
+created locally with the matching exporter.
+
+```sh
+export PROFILE_MESH_DIR="$PWD/profile-meshes"
+julia --project=. examples/profiles/meshes.jl maize oil cacao coffee
+RES=1200 SPP=192 julia --project="$RAY_PROJECT" examples/profiles/studio.jl maize oil cacao coffee
+```
+
+[The growth example](growth.jl) advances a single maize plant to 125 successive
+times. It writes the time, emitted leaf count and event count to `growth.csv`
+and asserts that the final events match a direct simulation. The renderer
+locks the camera to the final frame. Playback slows down during ear and
+tassel expansion. The time axis has no conversion to calendar days.
+
+```sh
+julia --project=. examples/profiles/growth.jl meshes
+RES=672 SPP=16 julia --project="$RAY_PROJECT" examples/profiles/growth.jl render
+```
+
+The PNG frames are written to `PROFILE_MESH_DIR` unless `DESTDIR` is set.
+Play them at 12 frames per second.

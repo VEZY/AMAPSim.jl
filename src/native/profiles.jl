@@ -1,7 +1,7 @@
 """
     PlantProfile
 
-One resolved, reusable FPA-backed template and its optional leaf models.
+One resolved, reusable FPA-backed template and its optional organ models.
 The original architecture file is referenced by path and checked by digest.
 Treat these fields as read-only. Use [`with_parameter`](@ref) to make a variant.
 """
@@ -61,20 +61,25 @@ function _profile_models(t, registry, template)
     any(p -> p.organ_symbol === :Leaf || :Leaf in values(p.by_initial_age),
         template.parameters.lateral_productions) ||
         throw(ArgumentError("organs.Leaf requires a Leaf production in the architecture"))
-    organs = _validate_toml_keys(t["organs"], ("Leaf",), "organs")
-    leaf = _validate_toml_keys(organs["Leaf"], ("shape","expansion","rachis"),
-        "organs.Leaf"; required=("shape",))
+    organs = _validate_toml_keys(t["organs"], unique(String.(values(_PROFILE_ORGANS))),
+        "organs"; required=("Leaf",))
+    for (name, slots) in organs
+        allowed = [String(k) for (k,v) in pairs(_PROFILE_ORGANS) if String(v)==name]
+        _validate_toml_keys(slots, allowed, "organs.$name";
+            required=name=="Leaf" ? ("shape",) : allowed)
+    end
     shape = nothing
     rows = Pair{Symbol,Any}[]
-    for slot in (:shape,:expansion,:rachis)
-        haskey(leaf,String(slot)) || continue
-        table = leaf[String(slot)]
-        context = "organs.Leaf.$slot"
+    for (slot,owner) in pairs(_PROFILE_ORGANS)
+        organ = String(owner)
+        haskey(organs,organ) && haskey(organs[organ],String(slot)) || continue
+        table = organs[organ][String(slot)]
+        context = "organs.$organ.$slot"
         table isa AbstractDict && haskey(table,"model") ||
             throw(ArgumentError("$context.model is required"))
         values = filter(p -> first(p) != "model", table)
         instance = _construct_registered_model(registry, table["model"], values,
-            AbstractLeafModel{slot}, context)
+            AbstractProfileModel{slot}, context)
         slot === :shape && (shape = instance)
         record = _registered_model_record(registry, instance, context)
         for (k,v) in pairs(record.parameters)
@@ -83,7 +88,7 @@ function _profile_models(t, registry, template)
         push!(rows, slot => record.parameters)
     end
     models = (; rows...)
-    _check_leaf_models(models, shape)
+    _check_profile_models(models, shape)
     return models, shape
 end
 
@@ -143,11 +148,12 @@ function inspect_profile(p::PlantProfile)
         fpa_sha256=a.source.sha256, products=roles)
     rows = NamedTuple[]
     for (slot, params) in pairs(p.models)
-        data = t["organs"]["Leaf"][String(slot)]
+        organ = String(_PROFILE_ORGANS[slot])
+        data = t["organs"][organ][String(slot)]
         model = data["model"]
         schema = p.registry.entries[_model_reference(model)].parameters
         for (key, value) in pairs(params)
-            path = "organs.Leaf.$slot.$key"
+            path = "organs.$organ.$slot.$key"
             meta = get(prov, String(key), nothing)
             origin = isnothing(meta) ? "unspecified" : meta["origin"]
             source = isnothing(meta) ? "" : meta["source"]
@@ -172,8 +178,8 @@ function with_parameter(p::PlantProfile, path::AbstractString, value;
         throw(ArgumentError("Unknown parameter $path"))
     doc = deepcopy(p.document)
     t = only(doc["templates"])
-    _, _, slot, key = split(path, '.')
-    t["organs"]["Leaf"][slot][key] = value isa Symbol ? String(value) : deepcopy(value)
+    _, organ, slot, key = split(path, '.')
+    t["organs"][organ][slot][key] = value isa Symbol ? String(value) : deepcopy(value)
     get!(t, "provenance", Dict{String,Any}())[key] =
         Dict("origin"=>String(origin), "source"=>String(source))
     t["architecture"]["sha256"] = p.source_hash

@@ -5,7 +5,7 @@ function _profile_blade!(leaf, length_cm, width_cm)
     leaf[:Thickness] = 0.045 * width_cm
 end
 
-function _profile_prototypes!(shape::LeafModel{:shape,:ranked}, topology, plant)
+function _profile_prototypes!(shape::ProfileModel{:shape,:ranked}, topology, plant)
     s = shape.values
     for node in traverse(topology.plant, identity)
         symbol(node) === :Leaf || continue
@@ -16,7 +16,7 @@ function _profile_prototypes!(shape::LeafModel{:shape,:ranked}, topology, plant)
     return Dict(:Leaf => PlantGeom.organ_prototype(:cereal; bend=s.bend_deg))
 end
 
-function _profile_prototypes!(shape::LeafModel{:shape,:simple}, topology, plant)
+function _profile_prototypes!(shape::ProfileModel{:shape,:simple}, topology, plant)
     s = shape.values
     time = PlantSimEngine.model_status(plant.result.model, plant.result.topology.plant).development_time
     time == s.stage || throw(ArgumentError(
@@ -47,6 +47,9 @@ function _profile_prototypes!(shape::LeafModel{:shape,:simple}, topology, plant)
     return Dict(:Leaf => PlantGeom.organ_prototype(:broadleaf; bend=s.bend_deg))
 end
 
+_profile_prototypes!(::ProfileModel{:shape,:foliage}, topology, plant) =
+    Dict(:Leaf=>PlantGeom.organ_prototype(:broadleaf))
+
 function build_geometry!(p::ProfiledPlant; kwargs...)
     p.frame = nothing
     topology = deepcopy(p.result.topology)
@@ -54,11 +57,12 @@ function build_geometry!(p::ProfiledPlant; kwargs...)
     if isnothing(shape)
         build_geometry!(topology; parameters=p.result.parameters, kwargs...)
     else
-        shape isa LeafModel{:shape,:pinnate} && throw(ArgumentError(
+        shape isa ProfileModel{:shape,:pinnate} && throw(ArgumentError(
             "A pinnate leaf uses a detached assembly. Use profile_geometry instead of native OPF."))
         haskey(kwargs,:organ_prototypes) && throw(ArgumentError(
             "The leaf model already defines its prototype"))
         prototypes = _profile_prototypes!(shape, topology, p)
+        haskey(p.profile.models,:branch) && _woody_prepare!(topology,p)
         PlantGeom.bump_scene_version!(topology.scene)
         build_geometry!(topology; parameters=p.result.parameters, organ_prototypes=prototypes, kwargs...)
     end
@@ -91,8 +95,17 @@ function profile_geometry(plant::ProfiledPlant; bending=nothing, kwargs...)
     return profile_geometry(plant.profile.shape, plant; bending, kwargs...)
 end
 
-function profile_geometry(shape, plant::ProfiledPlant; bending=nothing, kwargs...)
+function profile_geometry(shape, plant::ProfiledPlant; bending=nothing, detailed=true, kwargs...)
     isnothing(bending) || throw(ArgumentError("This leaf does not support a bending override"))
     build_geometry!(plant; kwargs...)
-    return plant.frame.scene
+    scene = plant.frame.scene
+    models = plant.profile.models
+    if detailed && (haskey(models, :culm) || haskey(models, :branch))
+        # A visual part must never enter the export topology or event trace.
+        scene = deepcopy(scene)
+        haskey(models,:culm) && _grass_geometry!(scene,plant)
+        haskey(models,:branch) && _woody_geometry!(scene,plant)
+        PlantGeom.bump_scene_version!(scene)
+    end
+    return scene
 end

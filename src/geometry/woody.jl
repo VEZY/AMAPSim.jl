@@ -1,0 +1,236 @@
+# Profile views use centimetres throughout. The botanical MTG and its random
+# streams are read-only. The first pass assigns dimensions on the detached copy.
+function _register_woody!(r)
+    positive(unit, label) = ModelParameterSpec(Float64; unit, minimum=nextfloat(0.0), description=label)
+    nonnegative(unit, label) = ModelParameterSpec(Float64; unit, minimum=0., description=label)
+    bounded(unit, label, lo, hi) = ModelParameterSpec(Float64; unit, minimum=lo,
+                                                      maximum=hi, description=label)
+    variation(label) = bounded("deg", label, 0., 90.)
+    angle(label) = bounded("deg", label, -180., 180.)
+    _profile_model!(r, "AMAPSim.ExpandingBlade@1", ProfileModel{:shape,:foliage}, (
+        blade_length_cm=positive("cm", "Mature blade length along the midrib"),
+        blade_width_cm=positive("cm", "Mature maximum width"),
+        petiole_cm=nonnegative("cm", "Mature petiole length"),
+        expansion_time=positive("development_time", "Time from insertion to full expansion"),
+        blade_variation=bounded("fraction", "Half range of length and width variation", 0., 0.95),
+        bend_deg=angle("Total downward change in midrib elevation"),
+        area_fraction=bounded("fraction", "Area divided by blade length times width", nextfloat(0.), 1.),
+    ))
+    _profile_model!(r, "AMAPSim.BranchPosture@1", ProfileModel{:branch,:woody}, (
+        pair_error_deg=variation("Maximum departure from the FPA opposition of a branch pair"),
+        insertion_spread_deg=variation("Half range of branch inclination around the FPA angle"),
+        upturn_deg=angle("Net elevation change along a primary branch"),
+        secondary_upturn_deg=angle("Net elevation change along higher-order branches"),
+        upturn_spread_deg=variation("Half range of variation of the net elevation change"),
+        trunk_sway_deg=variation("Deflection from the FPA trunk direction, zero for a straight stem"),
+        trunk_turn_deg=angle("Rotation of the trunk deflection per successive internode"),
+        trunk_taper=bounded("fraction", "Relative trunk diameter loss at the tip", 0., 0.99),
+        branch_taper=bounded("fraction", "Relative branch diameter loss at the tip", 0., 0.99),
+        pipe_factor=nonnegative("cm²/(m²)^p", "Secondary cross section per supported leaf area raised to p"),
+        pipe_power=positive("1", "Pipe-model exponent p"),
+    ))
+    _profile_model!(r, "AMAPSim.VeinedBlade@1", ProfileModel{:surface,:broad}, (
+        outline=ModelParameterSpec(Symbol; allowed=(:oval, :elliptic, :point),
+            description="Normalised blade width profile"),
+        placement=ModelParameterSpec(Symbol; allowed=(:insertion, :alternate),
+            description="Use the FPA insertion frame or alternate along a lateral axis"),
+        side_angle_deg=bounded("deg", "Mean offset from the bearer azimuth for alternate leaves", 0., 180.),
+        pitch_deg=angle("Pitch adjustment at petiole insertion"),
+        spread_deg=variation("Half range of leaf pitch and azimuth variation"),
+        roll_deg=variation("Maximum absolute twist along the midrib"),
+        sweep_deg=variation("Maximum absolute lateral sweep"),
+        camber=bounded("fraction", "Signed transverse relief relative to half width", -1., 1.),
+        wave=bounded("fraction", "Margin wave amplitude relative to half width", 0., 0.5),
+        flush_time=nonnegative("development_time", "Age below which new foliage has flush colours"),
+        flush_style=ModelParameterSpec(Symbol; allowed=(:green, :bronze),
+            description="Colour of freshly expanded leaves"),
+        flush_pitch_deg=angle("Additional pitch at emergence, progressively relaxed"),
+        trunk_leaf_life=nonnegative("development_time", "Trunk leaf retention time, zero disables filtering"),
+    ))
+end
+
+function _check_woody(models)
+    all(k -> haskey(models, k), (:shape, :surface, :branch)) ||
+        throw(ArgumentError("Broadleaf profiles require Leaf.shape, Leaf.surface and Axis.branch"))
+    haskey(models.shape, :blade_cm) || haskey(models.shape, :blade_length_cm) ||
+        throw(ArgumentError("VeinedBlade requires SimpleLeaf or ExpandingBlade"))
+    haskey(models.shape, :length_ratio) && models.shape.length_ratio < 1 &&
+        throw(ArgumentError("Total leaf length must include the full blade"))
+    return nothing
+end
+
+# One visual stream per organ. Removing a leaf must not change its neighbours.
+_woody_stream(p, id) = stochastic_stream(p.result.seed, "view/organ/$id")
+_woody_signed(rng) = 2rand(rng) - 1
+
+function _woody_prepare!(topology, plant)
+    shape, branch, surface = plant.profile.models.shape, plant.profile.models.branch, plant.profile.models.surface
+    now = DG.time(plant)
+    nodes = collect(traverse(topology.scene, identity))
+    by_id = Dict(node_id(n) => n for n in nodes)
+    table = haskey(shape, :blade_cm)
+    growth = table ? nothing : ExpansionLaw(duration=shape.expansion_time, initial=0.35)
+    ages = Set{Int}()
+    for n in nodes
+        if symbol(n) === :Internode && !_is_runtime_scaffold(n)
+            push!(ages, Int(_axis_initial_physiological_age(_pipe_model_owner_axis(n))))
+        end
+        symbol(n) === :Leaf || continue
+        bearer = by_id[n[:BearerInternodeID]]
+        # Retrospective FPA productions may have an earlier clock than their bearer.
+        age = max(0., now - max(n[:EmissionTime], bearer[:EmissionTime]))
+        n[:LeafAge] = age
+        if surface.trunk_leaf_life > 0 && bearer[:PhysiologicalAge] == 1 && age > surface.trunk_leaf_life
+            n[:OrganState] = :abscised
+        end
+        if table
+            # Preserve the measured length and the retention mask of SimpleLeaf.
+            n[:LeafBladeLength] = n[:Length] / shape.length_ratio
+            n[:PetioleLength] = n[:Length] - n[:LeafBladeLength]
+        else
+            rng = _woody_stream(plant, node_id(n))
+            g = expansion_fraction(growth, age)
+            longitudinal = g*(1 + shape.blade_variation*_woody_signed(rng))
+            blade = shape.blade_length_cm*longitudinal
+            petiole = shape.petiole_cm*longitudinal
+            width = shape.blade_width_cm*(0.55 + 0.45g)*(1 + shape.blade_variation*_woody_signed(rng))
+            _profile_blade!(n, blade + petiole, width)
+            n[:LeafBladeLength] = blade
+            n[:PetioleLength] = petiole
+            n[:EstimatedLeafAreaCm2] = organ_is_active(n) ? shape.area_fraction * blade * width : 0.
+        end
+    end
+    if branch.pipe_factor > 0 && !isempty(ages)
+        # Supported demand is the realised leaf area in this profile. Use
+        # retained measurements when available, never the triangular mesh area.
+        apply_pipe_model!(topology; demand_attribute=:EstimatedLeafAreaCm2,
+            woody_physiological_ages=ages, demand_scale=1e-4, area_coefficient=branch.pipe_factor,
+            demand_exponent=branch.pipe_power, include_inactive_demand=false)
+    end
+    return topology
+end
+
+# The native pass has already resolved FPA insertions, radial attachments and
+# dimensions. Preserve its length per internode, bending relative to that frame.
+function _woody_axis!(by_id, rows, plant, tips, azimuths)
+    s = plant.profile.models.branch
+    surface = plant.profile.models.surface
+    now = DG.time(plant)
+    first_row = first(rows)
+    basal = by_id[first_row.organ_id]
+    pa = Int(basal[:PhysiologicalAge])
+    bearer = get(MultiScaleTreeGraph.node_attributes(basal), :BearerInternodeID, nothing)
+    rng = _woody_stream(plant, first_row.axis_id)
+    main = isnothing(bearer) || ismissing(bearer)
+    origin = main ? DG.V(first_row.base_x, first_row.base_y, first_row.base_z) : tips[bearer]
+    angle = main ? 0. : deg2rad(s.insertion_spread_deg * _woody_signed(rng))
+    turn = pa == 2 ? s.upturn_deg : s.secondary_upturn_deg
+    turn = main ? 0. : deg2rad(turn + s.upturn_spread_deg * _woody_signed(rng))
+    taper = main ? s.trunk_taper : s.branch_taper
+    phase = 2π*rand(rng)
+    opposition = 0.
+    if !main && basal[:WhorlSize] == 2
+        # The two members share one residual, with opposite signs.
+        residual = _woody_signed(_woody_stream(plant,bearer))
+        opposition = (basal[:WhorlSlot] == 1 ? -0.5 : 0.5)*deg2rad(s.pair_error_deg)*residual
+    end
+    n = length(rows)
+    previous_radius = first_row.base_width / 2
+    for (i,r) in enumerate(rows)
+        internode = by_id[r.organ_id]
+        u = n == 1 ? 0. : (i-1)/(n-1)
+        az = atan(r.direction_y, r.direction_x) + opposition
+        # Small non-planar deviations vary smoothly along one axis.
+        az += 0.4*angle*sin(phase + 2π*u)
+        el = asin(clamp(r.direction_z,-1.,1.)) + angle + u*turn
+        direction = DG.dir(az,el)
+        if main && s.trunk_sway_deg > 0
+            # A small rotating deflection in the plane normal to the FPA
+            # tangent. Index by rank, so early internodes do not drift over time.
+            a = abs(r.direction_z) > 1-1e-10 ? 0. : az
+            turn_angle = phase + deg2rad(s.trunk_turn_deg)*(i-1)
+            radial = cos(turn_angle)*DG.radial(a+π/2) + sin(turn_angle)*DG.dir(a,el+π/2)
+            direction = DG.unit(cosd(s.trunk_sway_deg)*direction + sind(s.trunk_sway_deg)*radial)
+        end
+        tip = origin + r.model_length*direction
+        radius = (1 - taper*u)*r.top_width/2
+        age = max(0., now - internode[:EmissionTime])
+        wood = DG.Mesh()
+        DG.rod!(wood, origin, tip, previous_radius, radius; sides=main ? 10 : 7)
+        DG.attach!(internode, wood, !main && age < surface.flush_time ? :twig : :stem)
+        internode[:VisualBase] = origin
+        internode[:VisualTip] = tip
+        internode[:VisualDiameterCm] = 2radius
+        tips[r.organ_id] = tip
+        azimuths[r.organ_id] = az
+        previous_radius, origin = radius, tip
+    end
+end
+
+function _woody_leaf!(leaf, r, origin, branch_azimuth, lateral, plant)
+    shape, s = plant.profile.models.shape, plant.profile.models.surface
+    age = leaf[:LeafAge]
+    rng = stochastic_stream(plant.result.seed, "view/blade/$(r.organ_id)")
+    fresh = age < s.flush_time
+    # Keep the emerging blade at its initial pitch until the second half
+    # of the flush, then gradually release it to the mature posture.
+    hanging = fresh ? 1 - DG.smooth(max(0.,2age/s.flush_time - 1)) : 0.
+    if lateral && s.placement === :alternate
+        side = isodd(leaf[:BearerAxisInternodeIndex]) ? 1 : -1
+        az = branch_azimuth + side*deg2rad(s.side_angle_deg)
+        elevation = 0.
+    else
+        az = atan(r.direction_y, r.direction_x)
+        elevation = asin(clamp(r.direction_z, -1., 1.))
+    end
+    az += deg2rad(s.spread_deg * _woody_signed(rng))
+    pitch = s.pitch_deg + s.spread_deg*_woody_signed(rng) + hanging*s.flush_pitch_deg
+    elevation = clamp(elevation + deg2rad(pitch), -π/2, π/2)
+    blade_base = origin + leaf[:PetioleLength]*DG.dir(az,elevation)
+    width = leaf[:Width]
+    petiole = DG.Mesh()
+    DG.rod!(petiole,origin,blade_base,0.017width,0.012width; sides=5)
+    lamina = DG.Mesh()
+    # Freely turning the lamina around the insertion tangent would leave
+    # many blades edge-on. The common builder derives the upper face from +Z.
+    midrib = DG.blade!(lamina,blade_base,az,elevation,leaf[:LeafBladeLength],width;
+        form=s.outline,
+        drop=deg2rad(shape.bend_deg * (1 + 0.29*_woody_signed(rng))),
+        roll=deg2rad(s.roll_deg * _woody_signed(rng)),
+        sweep=deg2rad(s.sweep_deg * _woody_signed(rng)),
+        phase=2π*rand(rng), camber=s.camber, wave=s.wave, steps=18, across=4)
+    vein = DG.Mesh()
+    DG.tube!(vein,midrib,range(0.012width, 0.001width; length=length(midrib)); sides=4)
+    color = fresh ? (s.flush_style === :bronze ? :shoot : :young) :
+        (rand(rng) < 0.32 ? :old : :blade)
+    DG.attach!(leaf,lamina,color)
+    DG.part!(leaf,:Petiole,petiole,:petiole)
+    DG.part!(leaf,:Midrib,vein,:midrib)
+    leaf[:VisualBase] = origin
+    leaf[:VisualTip] = last(midrib)
+end
+
+function _woody_geometry!(tree, plant)
+    rows = geometry_table(tree)
+    by_id = Dict(node_id(n) => n for n in traverse(tree, identity))
+    tips = Dict{Int,DG.V}()
+    azimuths = Dict{Int,Float64}()
+    groups = Dict{Int,Vector{eltype(rows)}}()
+    for r in rows
+        r.organ_symbol === :Internode || continue
+        push!(get!(groups,r.axis_id,eltype(rows)[]),r)
+    end
+    # Each bearer axis is created before the axes inserted on it.
+    for id in sort!(collect(keys(groups)))
+        axis = sort!(groups[id]; by=r -> r.axis_internode_index)
+        _woody_axis!(by_id,axis,plant,tips,azimuths)
+    end
+    for r in rows
+        r.organ_symbol === :Leaf || continue
+        leaf = by_id[r.organ_id]
+        id = leaf[:BearerInternodeID]
+        lateral = by_id[id][:PhysiologicalAge] > 1
+        _woody_leaf!(leaf,r,tips[id],azimuths[id],lateral,plant)
+    end
+    return tree
+end

@@ -17,14 +17,68 @@ species = "zea_mays"
     bend_deg = 65.0
     widths_m = [0.01894176, 0.02109841, 0.02463454, 0.0301464, 0.03817427, 0.04897004, 0.06236234, 0.07785004, 0.09483155, 0.11278566, 0.11664141, 0.1161391, 0.11499203, 0.11242009, 0.10688265, 0.09593662, 0.0775419]
 
-    [templates.provenance.lengths_m]
-    origin = "derived"
-    source = "Demarco et al., 17 feuilles, équations 2 à 4 et tableau 3, doi:10.1093/aob/mcaf328"
+    [templates.organs.Internode.culm]
+    model = "AMAPSim.RankedCulm@1"
+    internode_lengths_m = [0.0128791747, 0.0128791747, 0.0128791747, 0.0130969952, 0.032236746, 0.0726280609, 0.1205270019, 0.1621896311, 0.1838720104, 0.1846015038, 0.1846015038, 0.1846015038, 0.1846015038, 0.1846015038, 0.1846015038, 0.1846015038, 0.1846015038]
+    culm_duration = 0.18
+    blade_duration = 0.20
+    taper_ratio = 0.71
+    zigzag_deg = 2.3
+    basal_elevation_deg = 42.0
+    apical_elevation_deg = 64.0
+    basal_bend_deg = 31.0
+    azimuth_scatter_deg = 13.0
+    blade_twist_deg = 40.0
+    blade_sweep_deg = 15.0
+    dry_ranks = 5
+    dry_age = 6.5
 
-    [templates.provenance.widths_m]
-    origin = "derived"
-    source = "Demarco et al., 17 feuilles, équations 2 à 4 et tableau 3, doi:10.1093/aob/mcaf328"
+    [templates.organs.Ear.ear]
+    model = "AMAPSim.AxillaryEar@1"
+    ear_rank = 11
+    ear_onset = 7.4
+    ear_duration = 2.2
+    ear_length_m = 0.243
+    ear_radius_m = 0.037
+    ear_elevation_deg = 65.0
+    husk_count = 6
+    silk_count = 44
 
-    [templates.provenance.bend_deg]
-    origin = "assumed"
-    source = "Illustrative cereal blade geometry"
+    [templates.organs.Panicle.panicle]
+    model = "AMAPSim.TerminalPanicle@1"
+    panicle_onset = 9.8
+    panicle_duration = 0.2
+    panicle_length_m = 0.32
+    panicle_branches = 16
+    spikelets_per_branch = 16
+
+    [templates.provenance]
+    lengths_m = {origin = "derived", source = "Demarco et al., 17 leaves, equations 2–4 and table 3, doi:10.1093/aob/mcaf328"}
+    widths_m = {origin = "derived", source = "Demarco et al., 17 leaves, equations 2–4 and table 3, doi:10.1093/aob/mcaf328"}
+    bend_deg = {origin = "assumed", source = "Illustrative mature deflection at the apex"}
+    internode_lengths_m = {origin = "assumed", source = "Visual atlas, basal compression using smoothstep weights summing to 2.10 m"}
+    culm_duration = {origin = "assumed", source = "Short expansion after each bearer appears, in simulation time"}
+    blade_duration = {origin = "assumed", source = "Illustrative deployment after bearer emergence"}
+    taper_ratio = {origin = "assumed", source = "Visual atlas, tapered stalk"}
+    zigzag_deg = {origin = "assumed", source = "Visual atlas, alternating stalk lean"}
+    basal_elevation_deg = {origin = "assumed", source = "Illustrative basal leaf posture"}
+    apical_elevation_deg = {origin = "assumed", source = "Illustrative apical leaf posture"}
+    basal_bend_deg = {origin = "assumed", source = "Illustrative basal droop gradient"}
+    azimuth_scatter_deg = {origin = "assumed", source = "Visual atlas, variation about simulated phyllotaxy"}
+    blade_twist_deg = {origin = "assumed", source = "Visual atlas, blade roll"}
+    blade_sweep_deg = {origin = "assumed", source = "Visual atlas, lateral curvature"}
+    dry_ranks = {origin = "assumed", source = "Illustrative lower leaf senescence"}
+    dry_age = {origin = "assumed", source = "Illustrative age threshold in simulation time"}
+    ear_rank = {origin = "assumed", source = "Visual atlas, one lateral ear at rank 11"}
+    ear_onset = {origin = "assumed", source = "Visual atlas, emergence at 74% of the reference horizon"}
+    ear_duration = {origin = "assumed", source = "Visual atlas, development over 22% of the reference horizon"}
+    ear_length_m = {origin = "assumed", source = "Illustrative ear size in the visual atlas"}
+    ear_radius_m = {origin = "assumed", source = "Illustrative ear size in the visual atlas"}
+    ear_elevation_deg = {origin = "assumed", source = "Visual atlas, ear inclination"}
+    husk_count = {origin = "assumed", source = "Illustrative number of visible husks"}
+    silk_count = {origin = "assumed", source = "Illustrative bundle of silks"}
+    panicle_onset = {origin = "assumed", source = "Earliest terminal panicle after internode 17 appears"}
+    panicle_duration = {origin = "assumed", source = "Illustrative expansion by simulation time 10"}
+    panicle_length_m = {origin = "assumed", source = "Visual atlas, main spike length"}
+    panicle_branches = {origin = "assumed", source = "Visual atlas, lateral branches"}
+    spikelets_per_branch = {origin = "assumed", source = "Visual atlas, representative spikelet groups"}

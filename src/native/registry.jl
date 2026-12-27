@@ -3,7 +3,7 @@ const _NO_MODEL_PARAMETER_DEFAULT = _NoModelParameterDefault()
 
 # Separate from simulation processes and initiation rules. These models
 # describe the geometry of an already emitted product.
-abstract type AbstractLeafModel{Slot} end
+abstract type AbstractProfileModel{Slot} end
 
 """
     ModelParameterSpec(type; default, minimum=nothing, maximum=nothing,
@@ -236,10 +236,10 @@ function register_model!(
     model_type <: Union{
         PlantSimEngine.AbstractModel,
         AbstractAxisCategoryInitiationModel,
-        AbstractLeafModel,
+        AbstractProfileModel,
     } || throw(ArgumentError(
         "registered model type $model_type must subtype PlantSimEngine.AbstractModel " *
-        "or an AMAPSim initiation or leaf model",
+        "or an AMAPSim initiation or profile model",
     ))
     for registration in values(registry.entries)
         registration.model_type === model_type && throw(ArgumentError(

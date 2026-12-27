@@ -25,6 +25,7 @@ include("branch_editor.jl")
 include("organ_editor.jl")
 
 include("plantviz.jl")
+include("profile_ground.jl")
 include("../test-profile-editor.jl")
 
 PlantSimEngine.@process "editor_carbon" verbose = false

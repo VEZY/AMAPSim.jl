@@ -1,11 +1,14 @@
 # Parameter schemas belong to the registry so CLI, editor and Julia agree.
-struct LeafModel{Slot,Kind,P} <: AbstractLeafModel{Slot}
+const _PROFILE_ORGANS = (shape=:Leaf, expansion=:Leaf, rachis=:Leaf, cohort=:Leaf,
+                         surface=:Leaf, branch=:Axis, culm=:Internode,
+                         ear=:Ear, panicle=:Panicle, bunch=:Infructescence)
+struct ProfileModel{Slot,Kind,P} <: AbstractProfileModel{Slot}
     values::P
 end
-LeafModel{S,K}(v) where {S,K} = LeafModel{S,K,typeof(v)}(v)
-_leaf_slot(::Type{<:AbstractLeafModel{S}}) where {S} = S
+ProfileModel{S,K}(v) where {S,K} = ProfileModel{S,K,typeof(v)}(v)
+_profile_slot(::Type{<:AbstractProfileModel{S}}) where {S} = S
 
-function _leaf_model!(r, reference, T, schema)
+function _profile_model!(r, reference, T, schema)
     register_model!(r, reference, T; parameters=schema, construct=T, extract=m -> m.values)
 end
 
@@ -23,14 +26,14 @@ function profile_registry()
     angle(label) = measure("deg", label; minimum=-180.0, maximum=180.0)
     count(label, minimum=1) = ModelParameterSpec(Int; minimum, unit="count", description=label)
     series(label, unit) = ModelParameterSpec(AbstractVector; unit, description=label)
-    _leaf_model!(r, "AMAPSim.Expansion@1", LeafModel{:expansion,:development}, (
+    _profile_model!(r, "AMAPSim.Expansion@1", ProfileModel{:expansion,:development}, (
         duration=measure("development_time", "Time to reach the final length"),
         initial=measure("fraction", "Length fraction at emission"; maximum=1.0, default=0.4),
         opening_duration=measure("development_time", "Time to unfold the leaflets"),
         opening_initial=measure("fraction", "Initial opening"; minimum=0.0, maximum=1.0, default=0.08),
         opening_delay=measure("development_time", "Delay before unfolding"; minimum=0.0, default=0.0),
     ))
-    _leaf_model!(r, "AMAPSim.PinnateLeaf@1", LeafModel{:shape,:pinnate}, (
+    _profile_model!(r, "AMAPSim.PinnateLeaf@1", ProfileModel{:shape,:pinnate}, (
         petiole_length_m=metres("Mature petiole length"),
         rachis_length_m=metres("Mature rachis length, excluding petiole"),
         leaflets_per_side=count("Leaflet pairs on the rachis"),
@@ -45,7 +48,7 @@ function profile_registry()
         stem_diameter_m=metres("Adult stem diameter"),
         sites=count("Leaf sites at the reference stage"),
     ))
-    _leaf_model!(r, "PlantGeom.BendAxis@1", LeafModel{:rachis,:bending}, (
+    _profile_model!(r, "PlantGeom.BendAxis@1", ProfileModel{:rachis,:bending}, (
         mode=ModelParameterSpec(Symbol; allowed=(:prescribed,:planar,:vpalm,:balanced),
             description="Posture model for the same unloaded geometry"),
         twist_deg=angle("Prescribed tip twist at full opening"),
@@ -55,12 +58,12 @@ function profile_registry()
         shear_modulus_pa=measure("Pa", "Shear modulus for spatial torsion"),
         taper=measure("1", "Cubic taper coefficient"; minimum=nextfloat(-1.0)),
     ))
-    _leaf_model!(r, "AMAPSim.RankedBlade@1", LeafModel{:shape,:ranked}, (
+    _profile_model!(r, "AMAPSim.RankedBlade@1", ProfileModel{:shape,:ranked}, (
         lengths_m=series("Lengths by insertion from the base, starting at 1", "m"),
         widths_m=series("Maximum widths by insertion from the base, starting at 1", "m"),
         bend_deg=angle("Prescribed tip bend"),
     ))
-    _leaf_model!(r, "AMAPSim.SimpleLeaf@1", LeafModel{:shape,:simple}, (
+    _profile_model!(r, "AMAPSim.SimpleLeaf@1", ProfileModel{:shape,:simple}, (
         blade_cm=series("Blade lengths by physiological age and rank from the apex", "cm"),
         areas_cm2=series("Lamina areas on the same grid", "cm^2"),
         retention=series("Retention probabilities on the same grid", "fraction"),
@@ -70,13 +73,16 @@ function profile_registry()
         stage=count("Development stage of the observations"),
         seed_offset=ModelParameterSpec(Int; minimum=0, description="Offset for a separate retention stream"),
     ))
+    _register_grass!(r)
+    _register_woody!(r)
+    _register_cohorts!(r)
     return r
 end
 
 """List discoverable model references, optionally restricting them to a botanical organ."""
 function available_models(organ=nothing; registry=profile_registry())
     return [m.reference for m in registered_models(registry) if isnothing(organ) ||
-        (organ === :Leaf && m.model_type <: AbstractLeafModel)]
+        (m.model_type <: AbstractProfileModel && _PROFILE_ORGANS[_profile_slot(m.model_type)] === organ)]
 end
 
 function _describe_field(name, s)
@@ -95,9 +101,9 @@ function describe_model(ref; registry=profile_registry())
     end
     m = get(registry.entries, _model_reference(text), nothing)
     isnothing(m) && throw(ArgumentError("Unknown model $text, see available_models()"))
-    leaf = m.model_type <: AbstractLeafModel
-    return (; reference=text, organ=leaf ? "Leaf" : nothing,
-            slot=leaf ? String(_leaf_slot(m.model_type)) : nothing,
+    profile = m.model_type <: AbstractProfileModel
+    return (; reference=text, organ=profile ? String(_PROFILE_ORGANS[_profile_slot(m.model_type)]) : nothing,
+            slot=profile ? String(_profile_slot(m.model_type)) : nothing,
             parameters=[_describe_field(k, s) for (k,s) in pairs(m.parameters)])
 end
 
@@ -109,20 +115,38 @@ function _check_series(xs, name; probability=false)
     end
 end
 
-function _check_leaf_models(models, shape)
-    if shape isa LeafModel{:shape,:pinnate}
+function _check_profile_models(models, shape)
+    if shape isa ProfileModel{:shape,:pinnate}
+        all(k -> k in (:shape,:expansion,:rachis,:cohort,:bunch), keys(models)) ||
+            throw(ArgumentError("Only expansion, rachis, cohort and bunch can accompany PinnateLeaf"))
         all(k -> haskey(models, k), (:expansion, :rachis)) ||
             throw(ArgumentError("PinnateLeaf requires both Leaf.expansion and Leaf.rachis"))
+        haskey(models,:cohort) && _check_cohort(models)
+        if haskey(models,:bunch)
+            models.bunch.first_rank <= models.bunch.last_rank <= models.shape.crown_size ||
+                throw(ArgumentError("Fruit cluster ranks must lie inside the retained crown"))
+        end
         return
     end
-    length(models) == 1 || throw(ArgumentError("Only PinnateLeaf accepts opening and rachis models"))
+    if shape isa ProfileModel{:shape,:ranked}
+        all(k -> k in (:shape,:culm,:ear,:panicle), keys(models)) ||
+            throw(ArgumentError("Only a culm and inflorescences can accompany RankedBlade"))
+        if length(models)>1
+            haskey(models,:culm) || throw(ArgumentError("An ear or panicle requires Internode.culm"))
+            _check_grass(models)
+        end
+    elseif shape isa ProfileModel{:shape,:foliage} || length(models)>1
+        Set(keys(models)) == Set((:shape,:branch,:surface)) ||
+            throw(ArgumentError("Branch posture and blade surface must be provided together"))
+        _check_woody(models)
+    end
     s = models.shape
-    if shape isa LeafModel{:shape,:ranked}
+    if shape isa ProfileModel{:shape,:ranked}
         _check_series(s.lengths_m, "lengths_m")
         _check_series(s.widths_m, "widths_m")
         length(s.lengths_m) == length(s.widths_m) ||
             throw(ArgumentError("Blade lengths and widths must use the same ranks"))
-    elseif shape isa LeafModel{:shape,:simple}
+    elseif shape isa ProfileModel{:shape,:simple}
         n = length(s.blade_cm)
         n > 0 && n == length(s.areas_cm2) == length(s.retention) ||
             throw(ArgumentError("Inconsistent physiological ages in Leaf.shape"))

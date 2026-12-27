@@ -12,13 +12,15 @@ julia --project=app app/amapsim.jl --help
 
 ## Species profiles and model discovery
 
-These queries run without generating a plant. Try them with the maize
-profile included in the repository.
+These queries run without generating a plant. Start with an organ name,
+then use a versioned model reference from the returned list.
 
 ```sh
 julia --project=app app/amapsim.jl models
 julia --project=app app/amapsim.jl models Leaf
+julia --project=app app/amapsim.jl models Internode
 julia --project=app app/amapsim.jl describe AMAPSim.RankedBlade@1
+julia --project=app app/amapsim.jl describe AMAPSim.AxillaryEar@1
 julia --project=app app/amapsim.jl inspect examples/profiles/maize.toml
 julia --project=app app/amapsim.jl validate examples/profiles/maize.toml
 ```
@@ -33,6 +35,26 @@ julia --project=app app/amapsim.jl validate examples/profiles/maize.toml
 For maize, inspect `result.parameters`. The row with the path
 `organs.Leaf.shape.lengths_m` gives blade lengths in metres, ordered from
 the base. Its `origin` and `source` document how these values were obtained.
+The row for `organs.Ear.ear.ear_rank` identifies an assumed attachment at
+rank 11. Use `describe` to check the model's organ, slot, parameter types,
+units and bounds before editing.
+
+The same commands work for the other profiles. Use `models Infructescence`
+to find the oil palm cluster model and `models Axis` to find the branch
+posture model shared by coffee and cacao.
+
+```sh
+julia --project=app app/amapsim.jl inspect examples/profiles/oil.toml
+julia --project=app app/amapsim.jl describe AMAPSim.BranchPosture@1
+julia --project=app app/amapsim.jl inspect examples/profiles/coffee.toml
+julia --project=app app/amapsim.jl inspect examples/profiles/cacao.toml
+```
+
+The queries are read-only. Edit a copy of the TOML alongside its architecture
+file and update the provenance for every changed field. Run `validate` again
+before generation. See [single-plant profiles](@ref single-plant-profiles)
+for programmatic edits with `with_parameter` and the model combinations
+accepted in each slot.
 
 Use the command name first. Add `--help` for text help on one command. The
 queries return JSON by default. Generation uses the same protocol with
@@ -89,33 +111,43 @@ The response has `command` set to `generate`. Its `result.plant` and
 
 ## MTG and OPF examples
 
-Write the complete architectural reconstruction state and a deterministic manifest:
+To keep the simulated architecture of an oil palm and the profile used for
+the run, request MTG and a manifest.
 
 ```sh
-julia --project=app app/amapsim.jl species.fpa 20 \
-  --seed 1 \
+julia --project=app app/amapsim.jl examples/profiles/oil.toml 10 \
+  --seed 2026 \
   --format mtg \
-  --output plant.mtg \
-  --manifest run.toml
+  --output oil.mtg \
+  --manifest oil-run.toml
 ```
 
-Write standalone embedded OPF geometry instead:
+For native coffee geometry in a standalone embedded OPF file, use stage 3
+of the example scenario.
 
 ```sh
-julia --project=app app/amapsim.jl species.fpa 20 \
-  --seed 1 \
+julia --project=app app/amapsim.jl examples/profiles/coffee.toml 3 \
+  --seed 2026 \
   --format opf \
-  --output plant.opf \
-  --manifest run.toml \
+  --output coffee.opf \
+  --manifest coffee-run.toml \
   --internode-sides 8
 ```
 
 OPF generation calls [`build_geometry!`](@ref) before [`write_plant`](@ref).
-Profiles with detached palm geometry cannot be exported to OPF through
-this command. Use MTG for their architectural state.
+The maize, coffee and cacao profiles export the native reconstruction used
+by `geometry_table`. The extra display meshes in
+`profile_geometry(p; detailed=true)`, such as the maize ear and tassel, are
+absent from OPF.
+Oil palm and coconut have detached pinnate crowns. Their OPF requests fail
+with exit code 1. Use MTG for their architectural state and
+`profile_geometry(p)` in Julia for the crown.
+
+Existing FPA commands still work, for example
+`julia --project=app app/amapsim.jl species.fpa 20 --seed 1 --format mtg`.
 Insertion mode 8 requires an explicit vector such as
-`--light-direction 0 0 100`; this preserves the historical default as a
-visible caller choice. `--cap-ends` requests capped internode meshes.
+`--light-direction 0 0 100`. The `--cap-ends` flag requests capped internode
+meshes.
 
 ## Arguments and publication behavior
 

@@ -1,0 +1,292 @@
+format = "AMAPSim.native_scene"
+schema_version = 2
+
+[[templates]]
+id = "oil"
+species = "elaeis_guineensis"
+
+    [templates.architecture]
+    source = "oil.fpa"
+
+        [templates.architecture.products]
+        Lamina = "Leaf"
+
+    [templates.organs.Infructescence.bunch]
+    bunch_duration = 2.5
+    bunch_interval = 5
+    bunch_onset = 5.3
+    cluster_radius_m = 0.176
+    first_rank = 21
+    fruit_length_m = 0.076
+    fruit_radius_m = 0.031
+    fruits_per_cluster = 126
+    last_rank = 41
+    model = "AMAPSim.AxillaryCluster@1"
+
+    [templates.organs.Leaf.cohort]
+    axial_base_deg = 78.2176071812236
+    axial_slope = -4.69087957587579
+    axial_tip_deg = 10.4267136372089
+    density_profile = [1.0141843971631206, 1.0141843971631206, 1.0141843971631206, 1.0141843971631206, 1.0141843971631206, 1.0141843971631206, 1.0141843971631206, 1.0141843971631206, 1.0070921985815602, 1.0070921985815602, 1.0070921985815602, 1.0070921985815602, 1.0070921985815602, 1.0070921985815602, 1.0070921985815602, 1.0070921985815602, 1.0070921985815602, 1.0070921985815602, 1.0070921985815602, 1.0070921985815602, 1.0070921985815602, 1.0070921985815602, 1.0070921985815602, 1.0070921985815602, 1.0070921985815602, 1.0070921985815602, 1.0070921985815602, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    fresh_masses_kg = [2.60760521189879, 2.58276405648725, 2.55792290107571, 2.5330817456641697, 2.50824059025263, 2.48339943484109, 2.45855827942956, 2.43371712401802, 2.40887596860648, 2.38403481319494, 2.3591936577834, 2.3343525023718597, 2.30951134696033, 2.2846701915487904, 2.25982903613725, 2.23498788072571, 2.21014672531417, 2.18530556990263, 2.16046441449109, 2.13562325907956, 2.1107821036680203, 2.0859409482564804, 2.06109979284494, 2.0362586374334, 2.01141748202186, 1.98657632661033, 1.96173517119879, 1.93689401578725, 1.91205286037571, 1.88721170496417, 1.8623705495526302, 1.8375293941411, 1.81268823872956, 1.78784708331802, 1.76300592790648, 1.73816477249494, 1.7133236170834, 1.6884824616718699, 1.6636413062603301, 1.6388001508487902, 1.61395899543725, 1.58911784002571, 1.56427668461417, 1.53943552920264, 1.5145943737911]
+    group_offset = 0.28
+    height_profile = [0.043132710702388236, 0.04391327706773137, 0.04470796922857361, 0.045517042817372844, 0.04634075809273014, 0.04717938002310848, 0.04803317837206643, 0.04890242778503426, 0.04978740787766046, 0.05068840332575711, 0.05160570395687282, 0.05253960484352308, 0.05349040639810755, 0.05445841446954522, 0.05544394044165829, 0.056447301333336475, 0.0574688199005141, 0.05850882473999244, 0.05956765039514111, 0.06064563746351219, 0.061743132706401936, 0.06286048916039512, 0.06399806625092802, 0.06515622990790657, 0.06633535268341671, 0.06753581387156508, 0.06875799963048838, 0.07000230310657068, 0.07126912456090878, 0.07255887149806603, 0.07387195879715638, 0.07520880884530048, 0.07656985167349703, 0.0779555250949529, 0.07936627484591656, 0.08080255472906035, 0.0822648267594572, 0.08375356131319941, 0.08526923727870665, 0.08681234221077241, 0.08838337248739803, 0.08998283346946508, 0.09161123966329718, 0.09326911488616366, 0.09495699243477858, 0.09667541525684864, 0.09842493612572595, 0.10020611781822118, 0.10201953329563479, 0.10386576588806413, 0.10574540948204622, 0.1076590687115959, 0.10960735915270149, 0.1115909075213401, 0.11361035187507627, 0.11566634181830909, 0.11775953871123365, 0.11989061588258385, 0.12206025884622526, 0.12426916552166785, 0.12651804645856896, 0.12880762506529936, 0.1311386378416453, 0.13351183461572222, 0.13592797878517543, 0.13838784756274583, 0.14089223222627986, 0.14344193837326352, 0.14603778617996283, 0.14868061066525398, 0.15137126195922768, 0.15411060557665476, 0.1568995226954005, 0.15973891043987715, 0.16262968216962662, 0.1655727677731249, 0.16856911396690386, 0.17161968460008623, 0.17472546096443156, 0.17788744210999308, 0.18110664516648667, 0.18438410567047636, 0.18772087789848005, 0.19111803520610376, 0.19457667037331314, 0.19809789595595323, 0.2016828446436298, 0.20533266962406685, 0.20904854495405817, 0.21283166593713207, 0.21668324950804985, 0.2206045346242638, 0.22459678266445798, 0.22866127783430248, 0.2327993275795496, 0.23701226300660663, 0.24130143931071893, 0.24566823621190245, 0.25011405839876455, 0.2546403359803572, 0.2592485249462071, 0.2639401076346706, 0.26871659320976476, 0.27357951814662756, 0.27853044672576305, 0.283570971536231, 0.28870271398794295, 0.29392732483322864, 0.2992464846978415, 0.30466190462157394, 0.31017532660865543, 0.31578852418811176, 0.32150330298426416, 0.3273215012975536, 0.33324499069587576, 0.3392756766166167, 0.34541549897958485, 0.3516664328110342, 0.35803048887898015, 0.3645097143400132, 0.3899293257664127, 0.41534893719281213, 0.4407685486192116, 0.4661881600456111, 0.49160777147201057, 0.51702738289841, 0.5424469943248095, 0.567866605751209, 0.5932862171776084, 0.6187058286040079, 0.6441254400304074, 0.6695450514568069, 0.6949646628832064, 0.7203842743096057, 0.7458038857360052, 0.7712234971624047, 0.7966431085888043, 0.8220627200152038, 0.847482331441603, 0.8729019428680027, 0.898321554294402, 0.9237411657208016, 0.949160777147201, 0.9745803885736005, 1.0]
+    inclination_profile = [0.00040956716499999994, 0.0005002011071111111, 0.0006108793594444445, 0.000746028833888889, 0.0009110511944444444, 0.0011125360333333334, 0.00135851995, 0.00165880108, 0.0020253203888888887, 0.002472623156666667, 0.0030184163244444443, 0.003684239898888889, 0.004496273161111111, 0.0054862989, 0.006692850924444444, 0.008162571153333334, 0.009951801866666667, 0.01212843498888889, 0.014774031688888889, 0.017986209966666666, 0.021881270933333332, 0.026596993577777776, 0.0322954647, 0.0391657228, 0.04742587317777778, 0.057324175899999996, 0.06913842034444444, 0.08317269648888889, 0.09975048912222222, 0.119202922, 0.1418510648888889, 0.16798161488888888, 0.19781611144444444, 0.23147521655555556, 0.2689414213333333, 0.3100255188888889, 0.3543436937777778, 0.40131233988888887, 0.4501660026666667, 0.5, 0.5498339973333333, 0.5986876601111111, 0.6456563062222223, 0.6899744811111111, 0.7310585786666667]
+    join_profile = [0.06554157732222222, 0.07291398436666667, 0.16057278277777776, 0.1753175968888889, 0.19006241100000001, 0.2048072251111111, 0.21955203922222222, 0.23429685333333336, 0.24904166733333336, 0.26378648144444444, 0.27853129555555556, 0.2932761096666667, 0.3080209237777778, 0.3227657378888889, 0.3375105518888889, 0.35225536599999996, 0.36700018011111113, 0.38174499422222224, 0.39648980833333336, 0.41123462233333336, 0.42597943644444447, 0.44072425055555553, 0.45546906466666665, 0.47021387877777776, 0.4849586928888889, 0.4997035068888889, 0.514448321, 0.5291931351111111, 0.5439379492222222, 0.5586827633333333, 0.5734275774444444, 0.5881723914444444, 0.6029172055555556, 0.6176620196666667, 0.6324068337777778, 0.6471516478888889, 0.661896462, 0.676641276, 0.6913860901111111, 0.7061309042222222, 0.7208757183333333, 0.7356205324444444, 0.7503653464444445, 0.7651101605555556, 0.7798549746666668]
+    length_profile = [1.0063763606149616, 1.006231443226766, 1.0060865259560874, 1.0059416086854087, 1.00579669141473, 1.0056517741440514, 1.0055068568733727, 1.0053619396026943, 1.0052170223320156, 1.0050721049438198, 1.0049271876731414, 1.0047822704024627, 1.004637353131784, 1.0044924358611054, 1.0043475185904267, 1.0042026013197483, 1.0040576840490696, 1.0039127666608738, 1.0037678493901954, 1.0036229321195167, 1.003478014848838, 1.0033330975781594, 1.0031881803074807, 1.0030432630368022, 1.0028983457661236, 1.0027534283779278, 1.0026085111072494, 1.0024635938365707, 1.002318676565892, 1.0021737592952134, 1.0020288420245347, 1.0018839247538562, 1.0017390074831776, 1.001594090212499, 1.0014491728243033, 1.0013042555536247, 1.001159338282946, 1.0010144210122673, 1.0008695037415887, 1.00072458647091, 1.0005796692002316, 1.000434751929553, 1.0002898345413573, 1.0001449172706787, 1.0]
+    lower_frequency = [0.0184804928131417, 0.165991902834008, 0.28310502283105, 0.318627450980392, 0.357843137254902, 0.41588785046729, 0.378504672897196, 0.227272727272727, 0.2, 0.036231884057971]
+    model = "AMAPSim.PinnateCohorts@1"
+    pinna_drop_deg = 40.0
+    pinna_length = [0.180641437601563, 0.523055131720828, 0.522462119491008]
+    pinna_width = [0.223139439734409, 0.53199251056915, 0.613356804949367]
+    rachis_profile = [1.0251370458439344, 1.024565749323639, 1.0239944528033436, 1.0234231562830485, 1.0228518597627532, 1.0222805632424579, 1.0217092669844272, 1.021137970464132, 1.0205666739438366, 1.0199953774235413, 1.019424080903246, 1.0188527843829507, 1.0182814878626554, 1.01771019134236, 1.0171388948220648, 1.0165675983017697, 1.0159963017814744, 1.0154250052611788, 1.0148537090031482, 1.0142824124828531, 1.0137111159625578, 1.0131398194422623, 1.0125685229219672, 1.011997226401672, 1.0114259298813766, 1.0108546333610813, 1.010283336840786, 1.0097120403204907, 1.0091407438001954, 1.0085694472799, 1.0079981507596047, 1.007426854501574, 1.0068555579812788, 1.0062842614609835, 1.0057129649406884, 1.0051416684203929, 1.0045703719000976, 1.0039990753798025, 1.0034277788595072, 1.0028564823392119, 1.0022851858189166, 1.0017138892986213, 1.001142592778326, 1.0005712965202953, 1.0]
+    spacing_shape = 2.47840369933858
+    stub_ratio = 0.32
+    upper_frequency = [0.219712525667351, 0.388663967611336, 0.333333333333333, 0.333333333333333, 0.367647058823529, 0.369158878504673, 0.313084112149533, 0.43801652892562, 0.341176470588235, 0.0688405797101449]
+    width_profile = [0.9919844878724614, 0.992166658661077, 0.9923488294496926, 0.9925310000404969, 0.9927131708291125, 0.992895341617728, 0.9930775122085322, 0.993259682997148, 0.9934418537857636, 0.993624024574379, 0.9938061951651833, 0.9939883659537989, 0.9941705367424145, 0.9943527073332188, 0.9945348781218343, 0.9947170489104499, 0.9948992195012542, 0.9950813902898699, 0.9952635610784853, 0.995445731867101, 0.9956279024579052, 0.9958100732465208, 0.9959922440351363, 0.9961744146259406, 0.9963565854145562, 0.9965387562031718, 0.9967209269917875, 0.9969030975825915, 0.9970852683712071, 0.9972674391598229, 0.9974496097506271, 0.9976317805392426, 0.9978139513278582, 0.9979961219186625, 0.9981782927072781, 0.9983604634958937, 0.9985426342845092, 0.9987248048753135, 0.998906975663929, 0.9990891464525448, 0.999271317043349, 0.9994534878319645, 0.9996356586205801, 0.9998178294091957, 1.0]
+
+    [templates.organs.Leaf.expansion]
+    duration = 0.04815961266405
+    initial = 0.4
+    model = "AMAPSim.Expansion@1"
+    opening_delay = 0.0
+    opening_duration = 0.165
+    opening_initial = 0.08
+
+    [templates.organs.Leaf.rachis]
+    elastic_modulus_pa = 2.22167460261657e9
+    load_n_m = 4.0
+    mode = "prescribed"
+    model = "PlantGeom.BendAxis@1"
+    rigidity_nm2 = 218.0
+    shear_modulus_pa = 6.82023880878693e7
+    taper = -0.934263209088339
+    twist_deg = 4.0
+
+    [templates.organs.Leaf.shape]
+    crown_size = 45
+    declination_deg = 90.0
+    droop_deg = 66.0
+    fold_deg = 20.0
+    leaflet_exponent = 1.45
+    leaflet_length_m = 0.8509406741
+    leaflet_width_m = 0.05055322025
+    leaflets_per_side = 141
+    model = "AMAPSim.PinnateLeaf@1"
+    petiole_length_m = 0.9478556968318191
+    rachis_length_m = 3.812942881
+    sites = 145
+    stem_diameter_m = 0.399
+    stem_height_m = 1.1801911326167471
+
+    [templates.provenance.axial_base_deg]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.axial_slope]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.axial_tip_deg]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.bunch_duration]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.bunch_interval]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.bunch_onset]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.cluster_radius_m]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.crown_size]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.declination_deg]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.density_profile]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.droop_deg]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.duration]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.elastic_modulus_pa]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.first_rank]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.fold_deg]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.fresh_masses_kg]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.fruit_length_m]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.fruit_radius_m]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.fruits_per_cluster]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.group_offset]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.height_profile]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.inclination_profile]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.initial]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.join_profile]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.last_rank]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.leaflet_exponent]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.leaflet_length_m]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.leaflet_width_m]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.leaflets_per_side]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.length_profile]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.load_n_m]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.lower_frequency]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.mode]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.opening_delay]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.opening_duration]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.opening_initial]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.petiole_length_m]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.pinna_drop_deg]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.pinna_length]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.pinna_width]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.rachis_length_m]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.rachis_profile]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.rigidity_nm2]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.shear_modulus_pa]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.sites]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.spacing_shape]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.stem_diameter_m]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.stem_height_m]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.stub_ratio]
+    origin = "assumed"
+    source = "Illustrative palm geometry and timing, no yield calibration"
+
+    [templates.provenance.taper]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.twist_deg]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.upper_frequency]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"
+
+    [templates.provenance.width_profile]
+    origin = "derived"
+    source = "XPalm.jl 101d03b, vpalm-parameter_file.yml, Elaeis guineensis, reference crown at 145 sites"

@@ -1,6 +1,27 @@
 @testset "Incremental optical MTG across weather and growth" begin
+    function check_apices(tree)
+        tips = M.C.apices(tree, 1)
+        states = PSE.model_status(tree.model, tree.topology.plant).bud_states
+        by_id = Dict(M.MTG.node_id(n) => n for n in M.MTG.traverse(tree.topology.plant, identity))
+        expected = NamedTuple[]
+        for r in M.C.geometry_table(tree)
+            r.organ_symbol === :Internode || continue
+            for bud in M.MTG.children(parent(by_id[r.organ_id]))
+                M.MTG.symbol(bud) === :Bud || continue
+                id = UInt64(M.MTG.node_id(bud))
+                states[id].ended && continue
+                push!(expected, (; plant=1, bud_id=id, axis_id=r.axis_id,
+                                  bearer_id=r.organ_id, tip_cm=(r.tip_x, r.tip_y, r.tip_z)))
+            end
+        end
+        @test !isempty(tips)
+        @test isequal(tips, expected)
+    end
     function check_mesh(run)
         scene = run.scene
+        # A rebuild on this same MTG alone would preserve any ordering error.
+        @test issorted(M.MTG.children(scene.mtg); by=root ->
+            (M.MTG.symbol(only(M.MTG.children(root))) === :Bud, root[:id]))
         reference = M.PG.prepare_scene(scene.mtg; domain=scene.scene_xy_bounds, units=scene.units)
         @test M.GB.coordinates(scene.merged_mesh) == M.GB.coordinates(reference.merged_mesh)
         @test M.GB.faces(scene.merged_mesh) == M.GB.faces(reference.merged_mesh)
@@ -12,9 +33,11 @@
         return M.establish(2, 0., allocator, M.Rubi.coffee_parameters(), nothing), allocator
     end
     tree, allocation = seedling()
+    check_apices(tree)
     options = (; pixel_size_m=0.002, domain=(-2., -2., 2., 2.))
     weather = [M.weather(i, par, 24. + i) for (i, par) in enumerate((400., 280., 370., 320., 310.))]
     run = M.prepare_canopy([tree], weather; options...)
+    @test !run.light.options.store_node_metadata
     initial = M.FixedCanopy.step!(run)
     leaf = first(n for n in M.MTG.traverse(tree.topology.plant, identity)
         if M.MTG.symbol(n) === :Leaf && M.PG.has_geometry(n))
@@ -33,6 +56,7 @@
     leaf[:Width] = original_width
 
     M.grow!(tree, 1, 2. + 1/16, cloudy, 0.3, true, nothing, allocation)
+    check_apices(tree)
     grown, delta = M.refresh_canopy!(unchanged, [tree])
     @test delta.added > 0 && delta.updated > 0
     @test delta.total == counts.total + delta.added - delta.removed
@@ -67,7 +91,7 @@ end
 
 @testset "Incremental stand keeps each clone's carbon budget" begin
     plots = M.planting_grid(2, 0.5)
-    opts = (; hours=2, pixel_size_m=0.002, leaf_executor=nothing)
+    opts = (; hours=3, pixel_size_m=0.002, leaf_executor=nothing)
     fresh = M.stand(plots; opts..., incremental=false, threaded_growth=false)
     reused = M.stand(plots; opts..., threaded_growth=false)
     threaded = M.stand(plots; opts..., threaded_growth=true)
@@ -86,6 +110,7 @@ end
         @test isequal(a.leaf_growth, b.leaf_growth)
         @test isequal(a.wood_growth, b.wood_growth)
     end
+    @test allunique(objectid(t.topology.plant) for t in threaded.plants)
     for (a, b) in zip(reused.plants, threaded.plants)
         @test isequal(M.C.event_table(a), M.C.event_table(b))
         @test isequal(M.C.geometry_table(a), M.C.geometry_table(b))

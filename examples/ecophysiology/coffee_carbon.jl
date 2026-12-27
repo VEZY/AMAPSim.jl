@@ -106,9 +106,11 @@ leaf_models() = (
 )
 
 function optical_options(pixel_size_m; cache_radiation=false)
+    # The writer uses component identities. We never export the optional MTG
+    # attribute table, which would otherwise be rebuilt after every growth step.
     return AL.LightOptions(; turtle_sectors=16, all_in_turtle=false, pixel_size=pixel_size_m,
         toricity=false, scattering=false, nir_interception=true, include_sky_fraction=true,
-        cache_radiation, cache_pixel_table=false)
+        store_node_metadata=false, cache_radiation, cache_pixel_table=false)
 end
 
 function exchange_model(sim, plants, forcing)
@@ -249,8 +251,9 @@ pass `leaf_executor=PlantSimEngine.GPU(strict=true)` to require device
 execution for each canopy. ArchimedLight and growth keep their own execution paths.
 Multi-hour runs keep the coupled model and update the optical scene after growth.
 Set `incremental=false` to rebuild from the plants at every hour.
-Set `threaded_growth=true` to grow independent trees on Julia threads once
-all exchanges have finished. Each tree reads the shared observations without modifying them.
+Set `threaded_growth=true` to establish and grow independent trees on Julia threads.
+All trees finish establishment before the first light calculation. Growth waits
+for all exchanges and reads the shared observations without modifying them.
 Custom parameters and construction rules shared by trees must be safe to read
 concurrently.
 """
@@ -292,10 +295,12 @@ function simulate(plots; par, reserves_gC, sensitivity, elongation, temperature_
     time_status = only(PSE.model_objects(timer)).status
     allocators = map(c -> PhotosyntheticReserveAllocation(initial_reserve_gC=Float64(c)), reserves_gC)
     ids = plots isa Tuple ? ntuple(identity, length(plots)) : eachindex(plots)
-    plants = map(ids) do i
-        plot = plots[i]
-        establish(plot.stage, plot.x_m, allocators[i], parameters,
-            leaf_construction, wood_construction; y_m=plot.y_m)
+    plants = measure(:establishment) do
+        map_growth(ids, threaded_growth) do i
+            plot = plots[i]
+            establish(plot.stage, plot.x_m, allocators[i], parameters,
+                leaf_construction, wood_construction; y_m=plot.y_m)
+        end
     end
     elapsed = 0.0
     trajectory = nothing

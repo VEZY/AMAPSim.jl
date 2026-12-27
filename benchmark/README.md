@@ -263,7 +263,12 @@ isolated control and competition report. It warms up on one tree, alternates
 the order and returns three paired trials. Compare the medians of
 `r.rebuild.second_s` and `r.incremental.second_s` over the trials. The first
 hour includes establishment. The second includes another growth step.
-`refresh_s` is part of `exchange_s`. A change in geometry triggers a fresh
+`establishment_s` measures tree construction within the first hour.
+For incremental runs, the second hour's `exchange_s` includes the optical
+scene update (`refresh_s`), the light and leaf calculations (`solve_s`) and
+the extraction of leaf and bud records (`readout_s`). The last two counters
+are `nothing` when the coupled model is rebuilt at each step.
+A change in geometry triggers a fresh
 light projection. With PlantGeom's `refresh_scene`, the simulator copies
 unchanged mesh blocks and materializes only new or modified geometries.
 
@@ -284,7 +289,7 @@ end-to-end changes and `refresh_s` for the shared scene update alone.
 ### Compare sequential and threaded growth
 
 Run the following in a multi-threaded Kaimon session with the same setup as
-above. The plantation uses CPU threads for growth by default. To reproduce
+above. The plantation uses CPU threads for establishment and growth by default. To reproduce
 the sequential reference, call `CoffeeCarbon.run_plantation(threaded_growth=false)`.
 
 ```julia
@@ -294,9 +299,10 @@ metal_growth = RubiScene.growth_scaling(projection, leaves;
     repeats=5, synchronize=Metal.synchronize)
 
 for trials in (cpu_growth, metal_growth)
+    establishment = median(r.serial.establishment_s / r.threaded.establishment_s for r in trials)
     growth = median(r.serial.growth_total_s / r.threaded.growth_total_s for r in trials)
     elapsed = median(r.serial.total_s / r.threaded.total_s for r in trials)
-    @show growth elapsed
+    @show establishment growth elapsed
 end
 ```
 

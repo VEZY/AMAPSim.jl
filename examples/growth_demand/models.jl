@@ -407,6 +407,9 @@ PlantSimEngine.variable_contracts_(::CarbonReserveAllocation) = (
 
 function _carbon_amount(::Type{T}, value, label) where {T<:Real}
     _finite_nonnegative(value, label)
+    # History entries normally have the target type already. Avoid formatting
+    # a conversion label and validating the same value again at each step.
+    typeof(value) === T && return value
     typed = try
         convert(T, value)
     catch exception
@@ -492,8 +495,8 @@ function _organ_allocation_batch(status, ::Type{T}, budget, old_budget;
         key, demand = _quoted_organ_demand(T, intent, status.demand_history)
         key in seen && continue
         push!(seen, key)
-        committed = _only_keyed_record(next_history, key, "allocation_history")
-        if committed !== nothing
+        if key in committed_keys
+            committed = _only_keyed_record(next_history, key, "allocation_history")
             committed.allocated_gC == demand || throw(ArgumentError(
                 "committed growth intention $key has a different demand",
             ))

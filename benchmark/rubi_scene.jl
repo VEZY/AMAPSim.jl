@@ -149,7 +149,10 @@ function two_hours(side, backend, executor, incremental; synchronize=()->nothing
     times = (; incremental, partial_mesh=incremental && partial_mesh, threaded_growth,
         first_s=(split[]-start)/1e9, second_s=(finish-split[])/1e9,
         total_s=stats.time, compilation_s=stats.compile_time, gc_s=stats.gctime,
+        establishment_s=only(phases[:establishment]),
         allocated_GB=stats.bytes/1e9, exchange_s=last(phases[:exchange]),
+        solve_s=incremental ? last(phases[:solve]) : nothing,
+        readout_s=incremental ? last(phases[:readout]) : nothing,
         growth_s=last(phases[:growth]), growth_total_s=sum(phases[:growth]),
         refresh_s=incremental ? only(phases[:refresh]) : 0.)
     println((; side, times, changes=changes[]))

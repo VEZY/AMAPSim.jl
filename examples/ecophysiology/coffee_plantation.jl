@@ -43,7 +43,7 @@ Rounding and raster sampling can produce small negative shade values.
 Use `interception_backend` for ArchimedLight projection and `leaf_executor`
 for PlantBiophysics exchange. Both run on the CPU by default.
 Set `incremental=false` to rebuild the coupled scene every hour.
-Growth runs on Julia CPU threads across trees, including when projection and
+Establishment and growth run on Julia CPU threads across trees, even when projection and
 leaf exchange use a GPU. Set `threaded_growth=false` for the sequential reference.
 The isolated control and single-thread sessions always run sequentially.
 """

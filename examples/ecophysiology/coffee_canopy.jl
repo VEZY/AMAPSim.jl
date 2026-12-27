@@ -82,6 +82,24 @@ function update_optical!(run, roots, key, symbol, serial, mesh, width, tip=nothi
     return :updated
 end
 
+# A fresh light_scene emits plant organs in traversal order, then bud probes.
+# Equal-depth hits are resolved in face order. Appending new leaves after
+# older trees can therefore change which leaf receives a pixel. Restore the
+# same traversal without renumbering surviving MTG nodes or PSE objects.
+function order_optical_roots!(mtg, organ_count)
+    roots = MTG.children(mtg)
+    ordered = similar(roots)
+    changed = false
+    for (i, root) in enumerate(roots)
+        probe = MTG.symbol(only(MTG.children(root))) === :Bud
+        slot = Int(root[:id]) + (probe ? organ_count : 0)
+        ordered[slot] = root
+        changed |= slot != i
+    end
+    changed && MTG.rechildren!(mtg, ordered)
+    return changed
+end
+
 """
 Reconcile the current plants with the optical MTG before the next weather row.
 Return the new trajectory handle and a count of the changes. Reuse the PSE
@@ -121,7 +139,8 @@ function refresh_canopy!(run, plants; partial_mesh=isdefined(PG, :refresh_scene)
     end
     removed = length(roots)
     total = serial + length(tips)
-    if added + updated + removed > 0
+    reordered = order_optical_roots!(mtg, serial)
+    if reordered || added + updated + removed > 0
         # One invalidation for the entire change set. Never reuse obsolete shadows.
         PG.bump_scene_version!(mtg)
         scene = if partial_mesh

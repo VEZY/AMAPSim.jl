@@ -43,21 +43,24 @@ function coffee(age, x_m; seed=Rubi.CANONICAL_SEED)
     return place!(tree)
 end
 
-_tip(r) = (r.tip_x, r.tip_y, r.tip_z)
-
 # An active apical Bud shares a Phytomer with its last wood product.
 # Distinct AMAPSim simulations can assign the very same ID to two buds.
 function apices(tree, plant)
     states = PSE.model_status(tree.model, tree.topology.plant).bud_states
-    nodes = Dict(MTG.node_id(n) => n for n in MTG.traverse(tree.topology.plant, identity))
     tips = NamedTuple[]
-    for r in geometry_table(tree)
-        r.organ_symbol === :Internode || continue
-        for bud in MTG.children(parent(nodes[r.organ_id]))
+    # Keep geometry_table's selection and stable order, but only compute
+    # coordinates for internodes carrying a live bud.
+    for node in AMAPSim._geometry_nodes(tree.topology)
+        PG.has_geometry(node) || throw(ArgumentError("organ $(MTG.node_id(node)) has no reconstructed geometry"))
+        MTG.symbol(node) === :Internode || continue
+        for bud in MTG.children(parent(node))
             MTG.symbol(bud) === :Bud || continue
             id = UInt64(MTG.node_id(bud))
             states[id].ended && continue
-            push!(tips, (; plant, bud_id=id, axis_id=r.axis_id, bearer_id=r.organ_id, tip_cm=_tip(r)))
+            axis = AMAPSim._ancestor_with_symbol(node, :Axis)
+            tip_cm = AMAPSim._geometry_coordinates(node, true).tip
+            push!(tips, (; plant, bud_id=id, axis_id=MTG.node_id(axis),
+                         bearer_id=MTG.node_id(node), tip_cm))
         end
     end
     return tips

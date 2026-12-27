@@ -323,8 +323,24 @@ A local run with Julia 1.13.1, registered PlantSimEngine 0.16.0 and PlantGeom
 0.21.1 reproduced the 20-seed scenario (2026–2045). The strict comparison
 with the prior record passed. All 13 SVGs, seven CSVs, the MTG and the OPF
 retained their recorded SHA-256 hashes. The environment and run manifest
-changed. The table below uses the new generation record. Repeat the check
-on a clean release candidate.
+changed. The [local generation record](https://github.com/VEZY/AMAPSim.jl/blob/3e7d7543d484adaa75621aa2e8868189f0089628/docs/src/coffee-assets/coffee-example-record.toml)
+preserves this result.
+
+The table below uses the complete record from the Linux CI environment.
+Two independent runs on [AMD](https://github.com/VEZY/AMAPSim.jl/actions/runs/52067799358)
+and [Intel](https://github.com/VEZY/AMAPSim.jl/actions/runs/52068719225) used
+the Haswell target for Julia and OpenBLAS. Both produced the same 24 files
+byte for byte. Both failed the strict comparison against the local record on
+one field at horizon 5. The median primary insertion angle was
+51.443739675807585° on the Mac and 51.44373967580759° on Linux. These
+are adjacent Float64 values. The comparator and all 13 SVGs are unchanged.
+
+The local and CI runs agreed on topology, organ counts and individual organ
+records. Seven CSV cells differed across platforms, covering four metamer
+curve RMSEs, one surface area, the median angle and its relative difference
+from the measured tree. Differences in the MTG and OPF were confined to
+geometry. Repeat the strict check on a clean release candidate with the CI
+target.
 
 ### Earlier coffee environment update for PlantGeom 0.21
 
@@ -458,7 +474,7 @@ explanatory diagrams remain authored artwork. Their ledger status is
 | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.svg` | `b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969` | Generated PlantGeom reference vector |
 | `docs/src/coffee-assets/coffee-observation-to-geometry.svg` | `36c97c93992cee06ba45c21fceb075280a1247eebc0a44adb136dffa4f2912e2` | Authored vector |
 | `docs/src/coffee-assets/coffee-parameter-curves.svg` | `d5775e153b2ab329f4271ab5662853832864ab825886b9f15a023c460e380212` | Authored vector |
-| `docs/src/coffee-assets/coffee-example-record.toml` | `547e33bc5f12752810f78488d918bb26ad491e8836627ad5b0e7636ade2d0b0c` | Schema-3 generation record |
+| `docs/src/coffee-assets/coffee-example-record.toml` | `e88afaff12d024bc4717ec7dcdb436d565e889f43b4e3d5e53090326549b4c93` | Schema-3 generation record |
 
 The generation-record gate verifies the exact 13-SVG artifact set, 820 × 900
 dimensions, renderer, seed, horizon, and named camera coordinates. It also

@@ -31,7 +31,7 @@ sha256 = "56f80f1070ee503bee255e2ba841cfc696ed466904e68ec533c0a648241344c1"
 
 [artifacts."coffee-ensemble-summary.csv"]
 bytes = 5381
-sha256 = "faf006f8e9ddd70ae2baf9c08c190f166e9b68780045f7ae4c7cee11ff85ae47"
+sha256 = "e457de4a0fe1f77645cd6057c8e5d6c57e13443343d5ffebb9255cb8399a9914"
 
 [artifacts."coffee-final-front.svg"]
 bytes = 339256
@@ -54,16 +54,16 @@ bytes = 339273
 sha256 = "12d3a8d4310359612fefcee02713341f51c3f96547579aa1404b29f289dd65ad"
 
 [artifacts."coffee-final.mtg"]
-bytes = 1473223
-sha256 = "9cc5001654282df2a6ec299ca292134b83527df7c4e70904b161301ce6de8161"
+bytes = 1473343
+sha256 = "67ad93fb4a2d11577def2d385e06585577e9a02a6b5ed1e03367ef11b49a22fd"
 
 [artifacts."coffee-final.opf"]
-bytes = 6026413
-sha256 = "b8f88f6e96b0b51202152afb70269a1c6d884e4e2908fcd53571cdea4999ffe2"
+bytes = 6026549
+sha256 = "1e56d129ebaaa2bb55494b7a98133045b1846f3e950f43ce30914d0cb169c90a"
 
 [artifacts."coffee-geometry-summary.csv"]
 bytes = 841
-sha256 = "bd603305daa799fbac9a9f4a6e76685b0e84b9405333bc7d4110648881dbcd09"
+sha256 = "a80c8ea2b934ec2926d3be616fc5ad167ad027257354120672a3b532b50aa5a4"
 
 [artifacts."coffee-horizon-1.svg"]
 bytes = 11694
@@ -82,8 +82,8 @@ bytes = 2792
 sha256 = "db2e208a8ec43976007f9c5c0ec1319ccb8a4c6f7d05331e1e0a344be29bfe00"
 
 [artifacts."coffee-plantgeom-comparison.csv"]
-bytes = 2145
-sha256 = "8a206917877b1a0316a1af908937fc364fc662824e7e702ded6c15065afb11e4"
+bytes = 2143
+sha256 = "dbd4ca432e5d965f4555f45d57a5651c1906d29967bdf9a778bc9ed42690cbd5"
 
 [artifacts."coffee-plantgeom-reference-front.svg"]
 bytes = 1251041
@@ -94,8 +94,8 @@ bytes = 1255182
 sha256 = "b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969"
 
 [artifacts."coffee-run-manifest.toml"]
-bytes = 97053
-sha256 = "4706c183cdd063c91af9f8f827bc24683be6cf5b873dd91f33985f59f6963926"
+bytes = 97082
+sha256 = "e1951651173caaad8212d977c3f3b747e87ef0a517c9e1f1454899c366975140"
 
 [artifacts."coffee-topology-summary.csv"]
 bytes = 1742
@@ -370,7 +370,7 @@ horizon = 5.0
     primary_branch_count = 55
     primary_branch_metamer_count = 936
     primary_branch_pair_count = 22
-    primary_insertion_angle_degrees_median = 51.443739675807585
+    primary_insertion_angle_degrees_median = 51.44373967580759
     primary_leaf_retention = [0.8484848484848485, 0.9813829787234043, 0.9893048128342246, 0.9707446808510638, 0.9903846153846154]
     primary_length_cm_maximum = 115.49999999999993
     primary_length_cm_median = 56.09999999999998

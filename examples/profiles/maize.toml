@@ -38,11 +38,18 @@ species = "zea_mays"
     ear_rank = 11
     ear_onset = 7.4
     ear_duration = 2.2
-    ear_length_m = 0.243
-    ear_radius_m = 0.037
-    ear_elevation_deg = 65.0
-    husk_count = 6
-    silk_count = 44
+    ear_length_m = 0.2013
+    ear_radius_m = 0.018
+    ear_elevation_deg = 70.0
+    shank_length_m = 0.050
+    core_length_ratio = 0.80
+    core_radius_ratio = 0.58
+    husk_count = 10
+    husk_width_m = 0.0829
+    silk_count = 108
+    silk_delay = 2.47
+    silk_duration = 0.13
+    silk_length_m = 0.064
 
     [templates.organs.Panicle.panicle]
     model = "AMAPSim.TerminalPanicle@1"
@@ -72,11 +79,18 @@ species = "zea_mays"
     ear_rank = {origin = "assumed", source = "Visual atlas, one lateral ear at rank 11"}
     ear_onset = {origin = "assumed", source = "Visual atlas, emergence at 74% of the reference horizon"}
     ear_duration = {origin = "assumed", source = "Visual atlas, development over 22% of the reference horizon"}
-    ear_length_m = {origin = "assumed", source = "Illustrative ear size in the visual atlas"}
-    ear_radius_m = {origin = "assumed", source = "Illustrative ear size in the visual atlas"}
-    ear_elevation_deg = {origin = "assumed", source = "Visual atlas, ear inclination"}
-    husk_count = {origin = "assumed", source = "Illustrative number of visible husks"}
-    silk_count = {origin = "assumed", source = "Illustrative bundle of silks"}
+    ear_length_m = {origin = "transferred", source = "Cui et al. 2016 table 1, mature husk length used as covered length near silking, doi:10.1186/s12864-016-3229-6"}
+    ear_radius_m = {origin = "assumed", source = "Illustrative 36 mm diameter including the overlapping husks at silking"}
+    ear_elevation_deg = {origin = "assumed", source = "Visual placement inside the axil of leaf 11"}
+    shank_length_m = {origin = "assumed", source = "Illustrative shank length at silking"}
+    core_length_ratio = {origin = "derived", source = "Approximate ratio targeting 16 cm without husks from four control fits at R1, Wang et al. 2022 table 1, doi:10.3390/plants11243515"}
+    core_radius_ratio = {origin = "derived", source = "Approximate ratio targeting 21 mm without husks from four control fits at R1, Wang et al. 2022 table 1, doi:10.3390/plants11243515"}
+    husk_count = {origin = "transferred", source = "Cui et al. 2016 table 1, rounded mean of 9.67 mature layers, doi:10.1186/s12864-016-3229-6"}
+    husk_width_m = {origin = "transferred", source = "Cui et al. 2016 table 1, mean mature husk width, doi:10.1186/s12864-016-3229-6"}
+    silk_count = {origin = "assumed", source = "Representative strands only, no inference on ovule number"}
+    silk_delay = {origin = "assumed", source = "First visible silk at 9.87 in this scenario, R1 definition after Nielsen 2020, Purdue Extension"}
+    silk_duration = {origin = "assumed", source = "Progressive emergence through the end of the sequence"}
+    silk_length_m = {origin = "assumed", source = "Visual length of the exposed bundle"}
     panicle_onset = {origin = "assumed", source = "Earliest terminal panicle after internode 17 appears"}
     panicle_duration = {origin = "assumed", source = "Illustrative expansion by simulation time 10"}
     panicle_length_m = {origin = "assumed", source = "Visual atlas, main spike length"}

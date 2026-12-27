@@ -79,7 +79,29 @@ derived from [Demarco et al., equations 2–4 and table 3](https://doi.org/10.10
 for a scenario with 17 leaves. `RankedCulm` assigns short basal internodes,
 a total mature culm length of 2.10 m, alternating lean and drying of the
 five basal blades. Those choices, blade curvature, the ear at rank 11 and
-the terminal panicle are illustrative. Remove the `Ear` and `Panicle`
+the terminal panicle are illustrative.
+
+The ear example ends around silk emergence. In `AxillaryEar`, the shank
+carries overlapping husks. The model distinguishes the dehusked ear from
+the covered envelope. Visible silk starts after `silk_delay` has elapsed
+since the later of nominal onset and bearer emission. The bundle grows
+through the distal opening over `silk_duration`. This sequence follows
+[Nielsen, Purdue Extension](https://www.agry.purdue.edu/ext/corn/news/timeless/Silks.html).
+The times, number of strands, 5 cm shank and 36 mm outer diameter are
+visual choices. The model does not simulate pollination or grain filling.
+
+* [Cui et al. (2016), table 1](https://doi.org/10.1186/s12864-016-3229-6)
+  report means of 9.67 layers, 20.13 cm length and 8.29 cm width at
+  maturity. We transfer these to the envelope near silking, rounding to
+  ten bracts. Actual lengths and widths of the individual wraps vary.
+* [Wang et al. (2022), equation 3, figures 2–3 and table 1](https://doi.org/10.3390/plants11243515)
+  give logistic fits for **dehusked** ears. Evaluating the four control
+  curves at the approximate R1 observations gives a reference near
+  16 cm long and 21 mm across. The example uses length and radius ratios
+  of 0.80 and 0.58, yielding 16.10 cm and 20.88 mm. This combines sources
+  from different materials and is an illustrative reconstruction.
+
+Remove the `Ear` and `Panicle`
 tables and their provenance entries to reuse the models for a vegetative shoot.
 
 ### Oil palm and coconut
@@ -176,16 +198,33 @@ julia --project=. examples/profiles/meshes.jl maize oil cacao coffee
 RES=1200 SPP=192 julia --project="$RAY_PROJECT" examples/profiles/studio.jl maize oil cacao coffee
 ```
 
-[The growth example](growth.jl) advances a single maize plant to 125 successive
-times. It writes the time, emitted leaf count and event count to `growth.csv`
-and asserts that the final events match a direct simulation. The renderer
-locks the camera to the final frame. Playback slows down during ear and
-tassel expansion. The time axis has no conversion to calendar days.
+[The growth example](growth.jl) advances a single plant per profile to 125
+successive times. It writes the time, cumulative leaf count and event count
+to `growth.csv` for maize and `<name>_growth.csv` for each other species.
+It checks the final events and summary against direct generation. Each
+camera fits the complete trajectory once and stays fixed during growth.
+Playback slows down during ear and tassel expansion. Oil palm advances one
+plastochron per frame and starts with 21 emitted fronds. Coffee runs from
+0.5 to 3, cacao from 0.6 to 10. Cacao can intersect the floor during the
+first four frames, so the presentation starts at frame 5. The time axis
+has no conversion to calendar days. With no names, only maize is rendered.
 
 ```sh
-julia --project=. examples/profiles/growth.jl meshes
-RES=672 SPP=16 julia --project="$RAY_PROJECT" examples/profiles/growth.jl render
+julia --project=. examples/profiles/growth.jl meshes maize oil cacao coffee
+RES=672 SPP=16 julia --project="$RAY_PROJECT" examples/profiles/growth.jl render maize oil cacao coffee
 ```
 
 The PNG frames are written to `PROFILE_MESH_DIR` unless `DESTDIR` is set.
-Play them at 12 frames per second.
+Play them at 12 frames per second. To resume an interrupted render with
+unchanged meshes, view and sampling settings, set `FIRST_FRAME` to the
+first missing index (1–125). It applies to the first species in the command.
+Camera framing still uses all meshes. On Metal, run one renderer at a time.
+
+To package the frames as H.264 movies, use an environment containing
+`FFMPEG_jll`. [The encoder](encode.jl) writes one MP4 per species alongside
+the PNGs. It expects even image dimensions and adds a final hold so all
+four films have 143 frames, including the shorter cacao presentation.
+
+```sh
+julia --project="$VIDEO_PROJECT" examples/profiles/encode.jl maize oil cacao coffee
+```

@@ -8,7 +8,9 @@
     @test "AMAPSim.AxillaryEar@1" in available_models(:Ear)
     @test "AMAPSim.TerminalPanicle@1" in available_models(:Panicle)
     @test describe_model(:AxillaryEar).organ == "Ear"
-    @test all(x -> x.origin in ("derived", "assumed"), inspect_profile(profile).parameters)
+    @test all(x -> x.origin in ("derived", "assumed", "transferred"), inspect_profile(profile).parameters)
+    @test_throws DomainError with_parameter(profile,"organs.Ear.ear.core_radius_ratio",1.01)
+    @test_throws DomainError with_parameter(profile,"organs.Ear.ear.silk_duration",0.)
     @test_throws ArgumentError with_parameter(profile,"organs.Ear.ear.ear_rank",18)
     @test_throws DomainError with_parameter(profile,"organs.Ear.ear.ear_duration",0.)
     @test_throws ArgumentError with_parameter(profile,"organs.Internode.culm.internode_lengths_m",[0.01])
@@ -29,9 +31,14 @@
     advance_to!(p, 8.5)
     intermediate = profile_geometry(p)
     @test organ(intermediate,:Ear)[:Expansion] ≈ 0.5
+    @test isempty(nodes(intermediate,:Silk))
     @test isempty(nodes(intermediate,:Panicle))
+    advance_to!(p, 9.84)
+    @test isempty(nodes(profile_geometry(p),:Silk))
     advance_to!(p, 9.9)
-    @test organ(profile_geometry(p),:Panicle)[:Expansion] ≈ 0.5
+    first_silks = profile_geometry(p)
+    @test organ(first_silks,:Panicle)[:Expansion] ≈ 0.5
+    @test 0 < organ(first_silks,:Silk)[:Expansion] < 1
     advance_to!(p, 10)
     events, snapshot = event_table(p), snapshot_table(p)
     tree = profile_geometry(p)
@@ -49,6 +56,25 @@
         @test all(x -> all(isfinite,x),coords(part))
     end
     @test organ(tree,:Ear)[:VisualBase] == stems[11][:VisualTip]
+    ear = organ(tree,:Ear)
+    @test norm(ear[:CoreBase]-ear[:VisualBase]) ≈ 5.
+    @test norm(ear[:CoreTip]-ear[:CoreBase]) ≈ 16.104
+    @test ear[:CoreDiameterCm] ≈ 2.088
+    @test norm(ear[:VisualTip]-ear[:CoreBase]) ≈ 20.13
+    axis = normalize(ear[:CoreTip]-ear[:CoreBase])
+    husks = coords(organ(tree,:Husk))
+    offsets = [v-ear[:CoreBase] for v in husks]
+    @test maximum(norm(cross(v,axis)) for v in offsets) < 1.86
+    @test maximum(dot(v,axis) for v in offsets) ≈ 20.13 atol=0.01
+    @test minimum(dot(v,axis) for v in offsets) < 0
+    @test length(coords(organ(first_silks,:Silk))) < length(coords(organ(tree,:Silk)))
+    @test organ(tree,:Silk)[:Expansion] ≈ 1
+    silks = coords(organ(tree,:Silk))
+    @test minimum(dot(v-ear[:CoreTip],axis) for v in silks) < 0
+    @test maximum(dot(v-ear[:VisualTip],axis) for v in silks) > 0
+    @test isempty(nodes(profile_geometry(with_parameter(p,"organs.Ear.ear.silk_count",0)),:Silk))
+    @test isempty(nodes(profile_geometry(with_parameter(p,"organs.Ear.ear.husk_count",0)),:Husk))
+    @test isempty(nodes(profile_geometry(with_parameter(p,"organs.Ear.ear.silk_delay",4.0)),:Silk))
     @test organ(tree,:Panicle)[:VisualBase] == stems[end][:VisualTip]
     @test organ(tree,:Panicle)[:Expansion] ≈ 1.
     @test all(i -> leaves[i][:VisualBase] == stems[i][:VisualTip], eachindex(stems))

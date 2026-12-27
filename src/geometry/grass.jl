@@ -33,11 +33,25 @@ function _register_grass!(r)
         ear_rank=count("Ear bearer rank counted from the base", typemax(Int)),
         ear_onset=onset("Ear appearance time, subject to bearer availability"),
         ear_duration=span("Time from ear appearance to final size"),
-        ear_length_m=measure("Length of the covered ear"),
-        ear_radius_m=measure("Maximum radius of the covered ear"),
+        ear_length_m=measure("Covered ear length beyond the shank"),
+        ear_radius_m=measure("Maximum radius of the enclosing husks"),
         ear_elevation_deg=angle("Ear inclination above horizontal", 0., 90.),
+        shank_length_m=ModelParameterSpec(Float64; unit="m", minimum=nextfloat(0.), default=0.05,
+            description="Length of the short axis bearing the husks"),
+        core_length_ratio=ModelParameterSpec(Float64; unit="fraction", minimum=0.01,maximum=1.,
+            default=0.8, description="Dehusked length divided by covered length"),
+        core_radius_ratio=ModelParameterSpec(Float64; unit="fraction", minimum=0.01, maximum=1.,
+            default=0.58, description="Dehusked radius divided by covered radius"),
         husk_count=count("Number of enclosing bracts", 32; lo=0),
+        husk_width_m=ModelParameterSpec(Float64; unit="m", minimum=nextfloat(0.), default=0.0829,
+            description="Unrolled width of a representative husk"),
         silk_count=count("Number of visible silk filaments", 512; lo=0),
+        silk_delay=ModelParameterSpec(Float64;unit="development_time",minimum=0.,default=2.47,
+            description="Time from ear onset to first visible silks"),
+        silk_duration=ModelParameterSpec(Float64;unit="development_time",minimum=nextfloat(0.),default=0.13,
+            description="Duration of silk emergence and elongation"),
+        silk_length_m=ModelParameterSpec(Float64;unit="m",minimum=nextfloat(0.),default=0.064,
+            description="Reference length of exposed silk"),
     ))
     _profile_model!(r, "AMAPSim.TerminalPanicle@1", ProfileModel{:panicle,:terminal}, (
         panicle_onset=onset("Earliest panicle appearance at the final internode"),
@@ -72,47 +86,101 @@ function _inflorescence_fraction(time, bearer, onset, duration)
     return age <= 0 ? 0. : expansion_fraction(ExpansionLaw(; duration), age)
 end
 
+# A husk is a sheathing leaf on a short axillary shoot. Its middle
+# wraps around the ear and its tapered margins overlap neighbouring husks.
+# The shared axial coordinate u starts where the shank meets the ear.
+function _husk_layers!(mesh, origin, d, x, y, len, radius, shank, width, count)
+    along, across = 26, 22
+    for j in 1:count
+        layer = (j-1)/max(1,count-1)
+        bottom = -(0.44-0.42layer)*shank/len
+        top = 1 - 0.19*(1-layer)^1.5
+        # The outer bracts alternate. Inner seams shift around the tip.
+        az = π*j + 0.55 + 0.74max(0,j-4)
+        for k in 0:along
+            u = bottom + (top-bottom)*k/along
+            swell = DG.smooth((u+0.46shank/len)/(0.26+0.46shank/len))
+            taper = 1-0.83*max(0.,(u-0.28)/0.72)^2.5
+            r = radius*(0.32+0.68swell)*taper*(0.988-0.15layer)
+            wrap = min(0.94π,0.5width/r) * (1-0.985DG.smooth((u-top+0.23)/0.23))
+            for l in 0:across
+                q = 2l/across-1
+                angle = az + q*wrap + 0.31u + 0.09sin(π*u+az)
+                veins = 0.008cospi(8q) + 0.012exp(-110q^2)
+                margin = 0.058abs(q)^8*DG.smooth(u)
+                p = origin + u*len*d + r*(1+veins+margin)*(cos(angle)*x+sin(angle)*y)
+                push!(mesh.points,DG.Point(p))
+                (l==0 || k==0) && continue
+                i = length(mesh.points)
+                a = i-across-2
+                push!(mesh.faces,DG.Face(a,a+1,i-1),DG.Face(i-1,a+1,i))
+            end
+        end
+    end
+end
+
+function _silks!(mesh, root, tip, d, x, y, radius, extent, phase, count, rng)
+    for j in 1:count
+        # Strand-specific delays retain the same order, length and curvature
+        # over successive frames, regardless of how many have emerged.
+        theta = 2.39996323j
+        radial = cos(theta)*x + sin(theta)*y
+        side = -sin(theta)*x + cos(theta)*y
+        delay = j==1 ? 0. : 0.46rand(rng)
+        growth = DG.smooth((phase-delay)/(1-delay))
+        len = extent*(0.64+0.52rand(rng))
+        spread = 0.08+0.32rand(rng)
+        sag = 0.35+0.54rand(rng)
+        start = tip + 0.1radius*sqrt(j/count)*radial
+        growth > 1e-4 || continue
+        path = [start + len*(u*d + spread*u^1.6*radial + 0.026u*sin(11u+theta)*side -
+                   sag*u^2.4*DG.UP) for u in range(0.,growth;length=11)]
+        # A continuous path from the ear inside the husks to the exposed
+        # part, even when the viewer looks straight through a distal seam.
+        pushfirst!(path,root + 0.026radius*radial)
+        DG.tube!(mesh,path,range(0.011radius,0.004radius;length=length(path));sides=4)
+    end
+end
+
 function _axillary_ear!(bearer, base, azimuth, e, time, seed)
     f = _inflorescence_fraction(time, bearer, e.ear_onset, e.ear_duration)
     f > 1e-8 || return
-    rng = stochastic_stream(seed, "ear/$(node_id(bearer))")
     len = 100 * e.ear_length_m * f
     radius = 100 * e.ear_radius_m * f
+    shank = 100 * e.shank_length_m * f
     d = DG.dir(azimuth, deg2rad(e.ear_elevation_deg))
-    # A tapered envelope, shank and overlapping spathes. All lengths are
-    # fractions of the profile's ear size, in the local frame at the axil.
+    x = DG.radial(azimuth + π/2)
+    y = LinearAlgebra.cross(d, x)
+    origin = base + shank*d
+    tip = origin + len*d
+    core_len, core_radius = len*e.core_length_ratio, radius*e.core_radius_ratio
     ear = DG.Mesh()
-    DG.rod!(ear, base, base + 0.22len*d, 0.33radius, 0.65radius)
-    DG.tube!(ear, [base + len*u*d for u in (0.05, 0.17, 0.36, 0.68, 0.90, 1.)],
-        radius .* [0.35, 0.83, 1., 0.91, 0.58, 0.09]; sides=16)
-    organ = DG.part!(bearer, :Ear, ear, :ear; source=node_id(bearer))
+    DG.rod!(ear, base, origin, 0.28radius, 0.39radius)
+    DG.tube!(ear, [origin + core_len*u*d for u in (0.,0.07,0.2,0.55,0.8,0.94,1.)],
+        core_radius .* [0.55,0.87,1.,0.97,0.84,0.59,0.03]; sides=16)
+    organ = DG.part!(bearer, :Ear, ear, :ear)
     organ[:Expansion] = f
     organ[:Rank] = e.ear_rank
     organ[:VisualBase] = base
-    organ[:VisualTip] = base + len*d
-    husks, silk = DG.Mesh(), DG.Mesh()
-    across = DG.radial(azimuth + π/2)
-    normal = LinearAlgebra.cross(d, across)
-    for j in 1:e.husk_count
-        a = 2π*j/e.husk_count
-        outward = cos(a)*across + sin(a)*normal
-        b = base + 0.44len*d + 0.80radius*outward
-        v = DG.unit(d + (0.18 + 0.28rand(rng))*outward)
-        DG.blade!(husks, b, atan(v[2],v[1]), asin(clamp(v[3], -1., 1.)),
-            len*(0.49 + 0.22rand(rng)), 1.65radius;
-            form=:grass, drop=0.23rand(rng), roll=0.5sin(a), phase=a, steps=14)
-    end
-    for j in 1:e.silk_count
-        a = 2.4j
-        outward = cos(a)*across + sin(a)*normal
-        tip = base + 0.96len*d
-        extension = len*(0.10 + 0.19rand(rng))
-        pts = [tip + extension*(u*d + (0.09+0.74u)*u*outward - 0.46u^3*DG.UP)
-               for u in (0., 0.35, 0.7, 1.)]
-        DG.tube!(silk, pts, radius .* [0.019, 0.017, 0.013, 0.006]; sides=4)
-    end
-    DG.part!(organ, :Husk, husks, :husk; source=node_id(bearer))
-    DG.part!(organ, :Silk, silk, :silk; source=node_id(bearer))
+    organ[:VisualTip] = tip
+    organ[:CoreBase] = origin
+    organ[:CoreTip] = origin + core_len*d
+    organ[:CoreDiameterCm] = 2core_radius
+    husks = DG.Mesh()
+    _husk_layers!(husks,origin,d,x,y,len,radius,shank,100 * e.husk_width_m*f,e.husk_count)
+    DG.part!(organ,:Husk,husks,:husk;source=node_id(bearer))
+
+    onset = max(e.ear_onset,bearer[:EmissionTime]) + e.silk_delay
+    phase = clamp((time-onset)/e.silk_duration,0.,1.)
+    phase > 0 && e.silk_count > 0 || return
+    silk = DG.Mesh()
+    rng = stochastic_stream(seed,"silk/$(node_id(bearer))")
+    # Start inside the tip so that the filaments are rooted even with no bracts.
+    outlet = e.husk_count==0 ? organ[:CoreTip] : tip
+    root = organ[:CoreTip] - 0.025core_len*d
+    _silks!(silk,root,outlet,d,x,y,radius,100 * e.silk_length_m*f,phase,e.silk_count,rng)
+    bundle = DG.part!(organ,:Silk,silk,:silk;source=node_id(bearer))
+    isnothing(bundle) || (bundle[:Expansion] = phase)
     return
 end
 

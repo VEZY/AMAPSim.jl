@@ -71,6 +71,7 @@ const pages = [
         "Part 2.1 — Botany to parameters" => "52-coffee-parameterization.md",
         "Part 2.2 — Run the model" => "51-coffee-example.md",
         "Part 2.3 — Validate growth and geometry" => "53-coffee-growth-and-geometry.md",
+        "Part 3 — Calibrate Rubi from leaves to wood" => "54-coffee-calibration.md",
     ],
     "Architecture and workflows" => [
         "Architecture topology" => "50-topology.md",

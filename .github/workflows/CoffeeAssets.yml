@@ -43,7 +43,7 @@ jobs:
           echo "Julia $JULIA_CPU_TARGET, OpenBLAS $OPENBLAS_CORETYPE" >> "$RUNNER_TEMP/amapsim-coffee/processor.txt"
       - uses: julia-actions/setup-julia@v3
         with:
-          version: "1.12.1"
+          version: "1.13.1"
       - uses: julia-actions/cache@v3
         with:
           save-always: false

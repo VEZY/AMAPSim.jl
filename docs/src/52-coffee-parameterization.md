@@ -211,6 +211,10 @@ and the basal diameter of the shipped PlantGeom Rubi specimen at their
 respective leaf areas. This is a two-point working allometry, not a measured
 coffee pipe-model exponent.
 
+How well does that stem equation transfer to a primary branch?
+[Compare the two-point fit with branch measurements](@ref rubi-calibration)
+and see why the initial diameter matters most on short shoots.
+
 The kernel is deterministic. If supported demand or coefficients should vary
 between plants, realize those values first with AMAPSim's ordinary
 `AttributeDistribution` or `GroupedAttributeDistribution` interface and a

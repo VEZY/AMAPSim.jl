@@ -1,0 +1,5 @@
+# Four field tables only. A local artifact until a dataset deposit and
+# redistribution terms have been confirmed. No automatic download.
+[rubi_s3]
+git-tree-sha1 = "813ea772e415babf48000843a7f11baca16ace37"
+lazy = true

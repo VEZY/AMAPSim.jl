@@ -236,6 +236,11 @@ describes the species, the internode interval contains cultivar means from one
 trial, and the phyllochron values describe adult axes in thermal time. They
 must not be pooled into one unlabelled “coffee variability” distribution.
 
+For the [thermal time example](@ref rubi-thermal-time), count one metamer
+per opposite leaf pair. [Rakočević and Matsunaga (2018)](https://doi.org/10.1093/aob/mcy042)
+estimated the phyllochron from the rate of metamer appearance, using a
+10.2 °C base. Keep that base with their estimates when comparing models.
+
 ### The Rubi time series used by this tutorial
 
 The most coherent dataset for the current example is Pérez-Molina's field

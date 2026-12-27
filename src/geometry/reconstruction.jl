@@ -2102,6 +2102,7 @@ function _build_geometry_view(
     parameters::Union{Nothing,AMAPSimParameters},
     light_direction,
     organ_prototypes::Union{Nothing,AbstractDict},
+    adjust_orientation! = nothing,
 )
     parameters === nothing || _resolve_bearer_deviation_random_draw!(scope, rng)
     view = Node(
@@ -2470,6 +2471,27 @@ function _build_geometry_view(
         ))
     end
 
+    # A response to a realised tangent may need a second placement. Reuse
+    # this step's topology, prototypes and draws, never last step's geometry.
+    place!() = _place_geometry_view!(view, prototypes, parameters,
+        light_direction, bending_specs, bearer_deviation_contexts)
+    place!()
+    if adjust_orientation! !== nothing && adjust_orientation!(view_by_bearer_position)
+        place!()
+    end
+    return (
+        view,
+        source_by_view,
+        bending_results,
+        frame_results,
+        realized_insertion_results,
+        light_direction_results,
+    )
+end
+
+function _place_geometry_view!(view, prototypes, parameters, light_direction,
+                               bending_specs, bearer_deviation_contexts)
+    # Each placement starts with fresh bending histories and bearer frames.
     source_bending_hook = if parameters === nothing
         _stored_gravity_bending_hook
     else
@@ -2518,15 +2540,7 @@ function _build_geometry_view(
     # BORDER runs before the source frame/bending hooks in PlantGeom. Apply
     # native radial placement afterwards, translating each view node once and
     # inheriting offsets through successors and nested lateral axes.
-    _apply_radial_attachments!(view, realized_frames)
-    return (
-        view,
-        source_by_view,
-        bending_results,
-        frame_results,
-        realized_insertion_results,
-        light_direction_results,
-    )
+    return _apply_radial_attachments!(view, realized_frames)
 end
 
 """
@@ -2623,7 +2637,13 @@ Parameter-free replay is then deterministic; calling without `parameters`
 before those values have been resolved raises an error instead of silently
 omitting the deviation.
 """
-function build_geometry!(
+build_geometry!(plant::Union{AMAPSimTopology,Node}; kwargs...) =
+    _build_geometry!(nothing, plant; kwargs...)
+
+# The private callback may change orientation on the temporary view only.
+# Return true to propagate rotations to descendants before copying geometry.
+function _build_geometry!(
+    adjust_orientation!,
     plant::Union{AMAPSimTopology,Node};
     internode_sides::Integer=8,
     cap_ends::Bool=false,
@@ -2664,6 +2684,7 @@ function build_geometry!(
         parameters,
         resolved_light_direction,
         organ_prototypes,
+        adjust_orientation!,
     )
     for (view_organ, source_organ) in source_by_view
         _leaf_geometry_scar(source_organ) && continue

@@ -25,14 +25,17 @@ const PROBE = GB.Mesh(
     GB.TriangleFace{Int}[(1,2,3), (1,3,4)],
 )
 
-function place!(tree)
+function _reconstruct!(tree, adjust_orientation! = nothing)
     # Keep Rubi's insertion, leaf shape, pitch and roll. Its separate upturn
     # distributes a total angle over the entire axis and would rebend old wood.
-    build_geometry!(tree; cap_ends=true,
+    AMAPSim._build_geometry!(adjust_orientation!, tree.topology;
+        parameters=tree.parameters, cap_ends=true,
         rng=AMAPSim.stochastic_stream(tree.seed, :coffee_geometry),
         organ_prototypes=Dict(:Leaf => Rubi.coffee_leaf_prototype()))
-    return Rubi.orient_leaf_laminae!(tree)
+    return tree
 end
+
+place!(tree) = Rubi.orient_leaf_laminae!(_reconstruct!(tree))
 
 function coffee(age, x_m; seed=Rubi.CANONICAL_SEED)
     tree = generate_plant(Rubi.coffee_parameters(); stage=age, seed, position=(100 * x_m, 0., 0.))
@@ -40,31 +43,38 @@ function coffee(age, x_m; seed=Rubi.CANONICAL_SEED)
     return place!(tree)
 end
 
-_tip(r) = (r.tip_x, r.tip_y, r.tip_z)
-_direction(r) = [r.direction_x, r.direction_y, r.direction_z]
-
 # An active apical Bud shares a Phytomer with its last wood product.
 # Distinct AMAPSim simulations can assign the very same ID to two buds.
 function apices(tree, plant)
     states = PSE.model_status(tree.model, tree.topology.plant).bud_states
-    nodes = Dict(MTG.node_id(n) => n for n in MTG.traverse(tree.topology.plant, identity))
     tips = NamedTuple[]
-    for r in geometry_table(tree)
-        r.organ_symbol === :Internode || continue
-        for bud in MTG.children(parent(nodes[r.organ_id]))
+    # Keep geometry_table's selection and stable order, but only compute
+    # coordinates for internodes carrying a live bud.
+    for node in AMAPSim._geometry_nodes(tree.topology)
+        PG.has_geometry(node) || throw(ArgumentError("organ $(MTG.node_id(node)) has no reconstructed geometry"))
+        MTG.symbol(node) === :Internode || continue
+        for bud in MTG.children(parent(node))
             MTG.symbol(bud) === :Bud || continue
             id = UInt64(MTG.node_id(bud))
             states[id].ended && continue
-            push!(tips, (; plant, bud_id=id, axis_id=r.axis_id, bearer_id=r.organ_id, tip_cm=_tip(r)))
+            axis = AMAPSim._ancestor_with_symbol(node, :Axis)
+            tip_cm = AMAPSim._geometry_coordinates(node, true).tip
+            push!(tips, (; plant, bud_id=id, axis_id=MTG.node_id(axis),
+                         bearer_id=MTG.node_id(node), tip_cm))
         end
     end
     return tips
 end
 
-function light_scene(plants, tips)
+function probe_position(tip)
+    x, y, z = tip.tip_cm
+    return (0.01x, 0.01y, 0.01z + 0.005)
+end
+
+function light_scene(plants, tips; domain=(-2., -2., 2., 2.))
     # The origin and all plant translations are already in the world meshes.
     # Convert cm to m once, at the entry to the light scene.
-    PG.make_scene(domain=(-2., -2., 2., 2.)) do builder
+    PG.make_scene(; domain) do builder
         serial = 0
         for (index, plant) in enumerate(plants), node in MTG.traverse(plant.topology.plant, identity)
             PG.has_geometry(node) || continue
@@ -74,9 +84,8 @@ function light_scene(plants, tips)
                 coffee_plant=index, coffee_organ=MTG.node_id(node))
         end
         for (i, tip) in enumerate(tips)
-            x, y, z = tip.tip_cm
             PG.add_object!(builder, PROBE; group="apex", type="Bud", id=i,
-                at=(0.01x, 0.01y, 0.01z + 0.005))
+                at=probe_position(tip))
         end
     end
 end
@@ -134,15 +143,19 @@ function _turn!(node, tangent, light_vector, sensitivity, max_turn)
     return angle
 end
 
-function _grow!(tree, plant, target, measurements, sensitivity, max_turn, elongation, response)
+function _grow!(tree, plant, target, measurements, sensitivity, max_turn, elongation, response;
+                finalize! = Rubi.finalize_coffee!)
     # Bud IDs persist through elongation. A branch born inside this interval
     # has no prior measurement and retains its botanical insertion angle.
     sampled = Dict(t.bud_id => t for t in measurements if t.plant == plant)
-    previous = length(event_table(tree))
+    # The trace is append-only for this plant. Read only new events instead
+    # of normalizing the complete history twice for each interval.
+    previous = length(PSE.model_status(tree.model, tree.topology.plant).event_trace)
     advance_to!(tree.simulation, target)
+    trace = PSE.model_status(tree.model, tree.topology.plant).event_trace
     increments = NamedTuple[]
-    for e in event_table(tree)[previous+1:end]
-        e.organ_symbol === :Internode || continue
+    for e in @view trace[previous+1:end]
+        get(e, :organ_symbol, nothing) === :Internode || continue
         # A deferred bud may catch up several nodes in one interval. Only its
         # first extension had a sensor. Later ones inherit the rotated frame.
         tip = pop!(sampled, e.bud_id, nothing)
@@ -169,26 +182,46 @@ function _grow!(tree, plant, target, measurements, sensitivity, max_turn, elonga
         end
         isempty(increments) || PG.bump_scene_version!(tree.topology.scene)
     end
-    Rubi.finalize_coffee!(tree, target)
-    place!(tree)
-    rows = Dict(r.organ_id => r for r in geometry_table(tree))
-    growth = NamedTuple[]
-    for (; e, tip, node, potential_cm, factor, vigor) in increments
-        r = rows[e.organ_id]
-        r.axis_id == tip.axis_id || error("apex changed axis")
-        r.axis_internode_index == rows[tip.bearer_id].axis_internode_index + 1 ||
-            error("more than one extension at this apex during the interval")
-        tangent = _direction(r)
-        angle = _turn!(node, tangent, tip.light_vector, sensitivity, max_turn)
-        push!(growth, (; plant, bud_id=tip.bud_id, axis_id=r.axis_id, organ_id=r.organ_id,
-            birth=e.time, par=get(tip, :par, nothing), par_total=tip.par_total,
-            light_vector=tip.light_vector, vigor, factor, potential_cm, length_cm=r.model_length,
-            tangent, angle))
+    finalize!(tree, target)
+    if isempty(increments)
+        # Older organs can still mature when no measured apex extends.
+        place!(tree)
+        return NamedTuple[]
     end
-    any(g -> !iszero(g.angle), growth) && place!(tree)
-    placed = Dict(r.organ_id => r for r in geometry_table(tree))
-    return [merge(g, (heading=_direction(placed[g.organ_id]), tip_cm=_tip(placed[g.organ_id])))
-            for g in growth]
+    # Measure tangents after bending and radial placement. Read all shoots
+    # in the same initial pose before propagating their turns to descendants.
+    growth = NamedTuple[]
+    rotations = Tuple{MTG.Node,MTG.Node}[]
+    function orient_shoots!(positions)
+        for (; e, tip, node, potential_cm, factor, vigor) in increments
+            rank = AMAPSim._internode_axis_index_value(node)
+            shoot = get(positions, (tip.axis_id, rank), nothing)
+            !isnothing(shoot) && shoot[:SourceNodeID] == e.organ_id || error("apex changed axis")
+            bearer = get(positions, (tip.axis_id, rank - 1), nothing)
+            !isnothing(bearer) && bearer[:SourceNodeID] == tip.bearer_id ||
+                error("more than one extension at this apex during the interval")
+            tangent = collect(AMAPSim._geometry_coordinates(shoot, true).direction)
+            angle = _turn!(shoot, tangent, tip.light_vector, sensitivity, max_turn)
+            iszero(angle) || push!(rotations, (node, shoot))
+            push!(growth, (; plant, bud_id=tip.bud_id, axis_id=tip.axis_id, organ_id=e.organ_id,
+                birth=e.time, par=get(tip, :par, nothing), par_total=tip.par_total,
+                light_vector=tip.light_vector, vigor, factor, potential_cm, length_cm=node[:Length],
+                tangent, angle))
+        end
+        return !isempty(rotations)
+    end
+    _reconstruct!(tree, orient_shoots!)
+    # Persist only after every bud has been validated and placed.
+    for (node, shoot) in rotations
+        for key in (:WorldAxisX, :WorldAxisY, :WorldAxisZ, :WorldAxisAngle)
+            node[key] = shoot[key]
+        end
+    end
+    Rubi.orient_leaf_laminae!(tree)
+    return map(growth, increments) do g, increment
+        pose = AMAPSim._geometry_coordinates(increment.node, true)
+        merge(g, (heading=collect(pose.direction), tip_cm=pose.tip))
+    end
 end
 
 """

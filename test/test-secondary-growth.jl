@@ -130,6 +130,24 @@
         branch_internode[:Width],
     )
 
+    # A custom law supplies a total section. Other ages still use the
+    # ordinary model, including demand passed through the fitted branch.
+    branch_leaf_organ[:EstimatedArea] = 4.0
+    custom(pa, primary, demand) = pa == 2 ? max(primary, demand / 2) : nothing
+    options = (demand_attribute=:EstimatedArea, woody_physiological_ages=(1, 2))
+    AMAPSim.apply_pipe_model!(scene; options..., section_law=custom, irreversible=false)
+    @test branch_internode[:PipeModelCrossSectionArea] == 2.0
+    @test trunk_base[:Width] ≈ diameter(1.0, 4.0)
+    branch_leaf_organ[:EstimatedArea] = 0.0
+    AMAPSim.apply_pipe_model!(scene; options..., section_law=custom)
+    @test branch_internode[:PipeModelCrossSectionArea] == 2.0
+    for bad in (-1.0, 0.0, Inf, NaN, true)
+        @test_throws DomainError AMAPSim.apply_pipe_model!(
+            scene; options..., section_law=(pa, a, d) -> bad,
+        )
+    end
+    @test branch_internode[:PipeModelCrossSectionArea] == 2.0
+
     # A missing initial age would silently reclassify this woody branch.
     branch[:InitialPhysiologicalAge] = missing
     @test_throws ArgumentError AMAPSim.apply_pipe_model!(

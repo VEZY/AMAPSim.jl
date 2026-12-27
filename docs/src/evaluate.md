@@ -40,6 +40,10 @@ mismatch in the number of developed secondary branches. Reproducing C++
 output tests implementation fidelity. Independent plants test biological
 predictions.
 
+For a worked case, [fit branch diameter on nine Rubi trees and predict
+the tenth](@ref rubi-calibration). Keeping all the branches of one tree
+together lets you test how well the relationship transfers between trees.
+
 Save your observation sheet, the workshop project, exported FPA, engine,
 revisions, time mapping and seed list together. See
 [run manifests and export](60-input-output.md) and [the parameter catalogue](catalogue.md).

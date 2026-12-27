@@ -16,12 +16,12 @@ AMAPSim = {path = "../.."}
 
 [compat]
 AMAPSim = "0.1"
-ArchimedLight = "0.4"
+ArchimedLight = "0.4.1"
 CSV = "0.10"
 CairoMakie = "0.15"
 Dates = "1"
 MultiScaleTreeGraph = "0.16"
-PlantGeom = "0.21"
+PlantGeom = "0.21.1"
 SHA = "0.7"
 TOML = "1"
 Tables = "1"

@@ -6,11 +6,14 @@ virtual developmental horizon, not days or calibrated biological time. Spatial
 coordinates retain the historical FPA length units (legacy centimetres); the
 viewer does not rescale the plant.
 
-Use the optional environment in this directory; GLMakie is not a core AMAPSim
-dependency. Start Julia through Kaimon with this project active and instantiate
-its dependencies. Run OpenGL calls on the main thread (`mt=true` in Kaimon):
+Start Julia 1.12 or later through Kaimon with this directory as the active
+project. The viewer uses this checkout of AMAPSim. Julia installs GLMakie
+and the coupled models from the General registry.
+Run OpenGL calls on the main thread (`mt=true` in Kaimon).
 
 ```julia
+import Pkg
+Pkg.instantiate()
 using AMAPSim
 include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "viewer.jl"))
 using .AMAPSimGrowthViewer
@@ -182,8 +185,7 @@ the limited reserves are 0.08 gC for Rauh and 0.01 gC for Merisier. Constructed
 organs have positive structural mass; partially constructed organs can also
 count as underfunded. These counts are not disjoint categories.
 
-The optional project pins the measured PlantSimEngine native-boundary revision
-until a registered release includes it. After updating this checkout, resolve
+The optional project uses PlantSimEngine 0.16. After updating this checkout, resolve
 and instantiate that project in a fresh Kaimon-controlled process before loading
 the viewer. A previously running viewer keeps its loaded code and dependencies.
 

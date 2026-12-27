@@ -202,6 +202,7 @@ function check_profile(profile; reserve=32.0, width=nothing)
                 # exchange accepted before that lifecycle removal.
                 leaf = prior.accepted_status
                 @test isfinite(leaf.A) && isfinite(leaf.carbon_step_gC)
+                @test isfinite(leaf.Gₗw) && leaf.Gₗw >= 0
                 carbon=leaf.A*record.area_m2*3600.0*12e-6
                 @test leaf.carbon_step_gC ≈ carbon
                 positive += max(carbon,0.0)
@@ -325,6 +326,13 @@ function check_two_plant_ownership_and_cut()
 end
 
 function check_surface_units_and_signed_integration()
+    @testset "A leaf without area clears both gas conductances" begin
+        model = Physiology.SurfaceFvcb(Fvcb())
+        @test keys(PlantSimEngine.outputs_(model)) == keys(PlantSimEngine.outputs_(model.model))
+        leaf = PlantSimEngine.Status(area_m2=0.0, A=11.0, Gₛ=0.1, Gₗw=0.16, Cᵢ=280.0)
+        PlantSimEngine.run!(model, leaf, nothing, nothing, nothing)
+        @test all(iszero, (leaf.A, leaf.Gₛ, leaf.Gₗw, leaf.Cᵢ))
+    end
     @testset "Surface conversion and signed interval integration are explicit" begin
         @test_throws ArgumentError Physiology.NativeSurfaceGeometry(
             metres_per_native_unit=0.0,leaf_width_per_native_diameter=2.0,

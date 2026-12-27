@@ -24,7 +24,21 @@ pour leurs hypothèses scientifiques. L'interface utilise ces mêmes objets.
 Le mode fidèle aux règles AMAPsim reste reproductible. Les améliorations sont
 des modèles ou options explicites, avec leurs propres validations.
 
-## Couplage du caféier Rubi au 23 décembre 2026
+## Couplage du caféier Rubi au 26 décembre 2026
+
+Les trois exemples de lumière utilisent désormais les versions de General.
+Avec ArchimedLight 0.4.1, PlantSimEngine 0.16.1 et PlantGeom 0.21.2, le
+calcul annuel reproduit à l’octet près le CSV de référence des 365 jours.
+Le comparateur et le caféier utilisent aussi PlantBiophysics 0.19.0.
+
+- [x] Vérifier sur Metal le [bilan foliaire de Rubi par lots](examples/ecophysiology/test/coffee_carbon_gpu.jl).
+  Sur six heures dont deux dans l’obscurité, le couvert passe de 206 à
+  318 feuilles. L’écart absolu maximal de réserve entre CPU et Metal est
+  inférieur à 3 × 10⁻⁸ g C par arbre. Seuls les échanges foliaires utilisent
+  le GPU dans cet essai. La projection lumineuse sur Metal est vérifiée
+  séparément.
+
+### Référence du 23 décembre 2026
 
 La [PR #19](https://github.com/VEZY/AMAPSim.jl/pull/19), qui reprend les
 deux commits de la [PR #18](https://github.com/VEZY/AMAPSim.jl/pull/18),
@@ -37,7 +51,7 @@ et [l’export Bonito](https://github.com/VEZY/AMAPSim.jl/actions/runs/512922628
 
 Les trois exemples qui calculent l’interception lumineuse ont été testés
 avec ArchimedLight 0.4.0 du registre General. Sous Julia 1.13.1, le
-[projet d’écophysiologie](examples/ecophysiology/Project.toml) utilise
+[projet d’écophysiologie](examples/ecophysiology/Project.toml) utilisait alors
 PlantGeom 0.21.0, PlantBiophysics 0.18.1 et PlantSimEngine `8df0ec976`.
 L’[exemple annuel](docs/src/58-yearly-light-coupling.md) emploie PlantGeom
 0.21.1 pour ses 365 jours et ses quatre états géométriques.
@@ -55,8 +69,42 @@ L’[exemple annuel](docs/src/58-yearly-light-coupling.md) emploie PlantGeom
   garde sa réserve et ses intentions différées. Les [tests](examples/ecophysiology/test/coffee_carbon.jl)
   vérifient les échanges foliaires signés, les paiements par organe, la reprise
   et l’effet de la nouvelle géométrie sur les feuilles du voisin au pas suivant.
-  Cette étape de COUP-3 et COUP-4 utilise des coûts fixes par organe et un
-  rapport illustratif entre heure et âge virtuel. Elle reste à calibrer.
+  La [PR #21](https://github.com/VEZY/AMAPSim.jl/pull/21) est intégrée à
+  `main` au commit `2be8a40`. Le scénario court utilise des coûts fixes
+  par organe et un rapport illustratif entre heure et âge virtuel.
+- [x] Proposer une [horloge thermique](examples/growth_demand/models.jl)
+  interchangeable avec le débit constant dans PlantSimEngine. Le
+  [profil Rubi](examples/ecophysiology/coffee_development.jl) relie les
+  degrés-jours au phyllochrone du tronc et permet de régler séparément
+  les branches primaires et secondaires. Les [exemples](docs/src/59-leaf-photosynthesis-and-allocation.md)
+  distinguent le développement potentiel journalier du bilan carbone horaire.
+  La base de 10 °C de [DynACof](https://doi.org/10.1016/j.envsoft.2019.104609)
+  et son emploi pour la croissance végétative de Rubi restent à éprouver.
+- [ ] Rapprocher les températures de la parcelle des six dates de récolte.
+  Estimer le nombre initial de métamères et distinguer le débourrement du
+  rythme d’émission sur chaque axe actif. Réserver des dates pour la validation.
+- [x] Relier la [demande en carbone](examples/ecophysiology/coffee_leaf_cost.jl)
+  à la surface supplémentaire du limbe. Le scénario de départ utilise la
+  surface foliaire spécifique et le coût de construction estimé chez Catuaí
+  en plein soleil ([Cavatte et al., 2012](https://doi.org/10.1093/jxb/ers027)).
+  Le tutoriel compare ces valeurs à celles de DynACof et à la surface
+  foliaire spécifique mesurée chez Rubi irrigué au stade S3.
+- [ ] Mesurer ou retrouver pour Rubi le coût de construction par unité
+  de masse sèche et l’évolution de la surface foliaire spécifique pendant
+  l’expansion. Tester la priorité donnée aux naissances avant l’expansion.
+- [x] Facturer [l’allongement et l’épaississement des entre-nœuds](examples/ecophysiology/coffee_wood_cost.jl)
+  sur le volume ajouté. Distinguer carbone incorporé et respiration de
+  croissance. Comparer les paiements aux dimensions reconstruites et
+  vérifier le rattrapage à âge constant.
+- [x] Ajuster le [diamètre des branches primaires](examples/ecophysiology/coffee_diameter.jl)
+  de Rubi à S3 en fonction de la surface foliaire portée. Vérifier la prédiction
+  en retirant un caféier à la fois et comparer les masses à densité constante.
+- [ ] Mesurer la décroissance du diamètre le long des axes et vérifier
+  les longueurs du tronc avant de généraliser la loi à d’autres récoltes.
+- [ ] Mesurer chez Rubi la masse sèche par volume frais sur les jeunes axes
+  et distinguer tronc et rameaux. Confronter la masse cumulée des axes aux
+  récoltes destructives à âge comparable. Tester le partage du carbone
+  entre limbes et bois et le coefficient de respiration repris de DynACof.
 - [ ] **Différé.** Après les prochaines versions de PlantSimEngine puis
   de PlantBiophysics, comparer les calculs par lots et sur GPU à la
   référence CPU. À travail identique, distinguer le coût du calcul
@@ -339,7 +387,7 @@ validation de performance, fusion, publication ou parité historique complète.
 | Interface | Partiel | L'éditeur Bonito gère scènes, templates et applications. GLMakie offre le rejeu par stades, la comparaison de deux réserves de carbone et l'édition de deux multiplicateurs FPA (longueur, diamètre) avec patch reproductible. L’atelier WGLMakie édite les lois FPA, compare les stades et affiche les surfaces des organes avec les deux moteurs. Le parcours botanique complet et sa qualification multiplateforme restent à réaliser. |
 | Validation et performance | Partiel | Douze fixtures synthétiques préservées et 26 cas mécanistes C++ indépendants, hachés et rejouables hors ligne ; tests, CI, documentation et benchmarks avec provenance. Parité globale et budgets temps réel restent ouverts. |
 | Dette de conception | Fait | Chantier local clôturé dans l'historique du projet : identité/statut, mutations MTG, contrats et migrations ont été traités. Ne pas rouvrir les anciens problèmes sans régression démontrée. |
-| Dépendances enregistrées | Partiel | La migration d’octobre reste documentée dans BASE-1. Le projet utilise désormais la révision `8df0ec976` de PlantSimEngine. Il reste à qualifier les versions enregistrées pour la [première publication](docs/src/92-release-checklist.md). |
+| Dépendances enregistrées | Partiel | La migration d’octobre reste documentée dans BASE-1. Le projet utilise PlantSimEngine 0.16 et PlantGeom 0.21.1 depuis General. Il reste à qualifier les versions enregistrées pour la [première publication](docs/src/92-release-checklist.md). |
 
 Références maintenues : [fonctionnalités](docs/src/90-supported-features.md),
 [validation](docs/src/70-validation.md), [API native](docs/src/12-native-quickstart.md),

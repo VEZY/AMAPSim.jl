@@ -7,7 +7,33 @@ and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
+AMAPSim now uses registered PlantSimEngine 0.16 and PlantGeom 0.21.1
+or later in the 0.21 series. The optional palm example uses XPalm 0.8.
+The light examples use registered ArchimedLight 0.4.1. The ecophysiology
+and interactive growth examples use PlantBiophysics 0.19 and PlantSimEngine
+0.16.1. Run `Pkg.instantiate()` in the example project to install them.
+
 ### Added
+
+- Run the Rubi example's leaf energy balance on a GPU by passing
+  `leaf_executor=PlantSimEngine.GPU(strict=true)` to `CoffeeCarbon.run_example`
+  after loading a GPU driver. CPU execution remains the default.
+
+- Fit primary branch diameters to irrigated Rubi at the third harvest with
+  `WoodConstruction(branch_diameter=:rubi_s3)`. Compare wood stocks across
+  the same trees. `apply_pipe_model!` now accepts a custom `section_law`.
+
+- Let Rubi internodes pay for elongation and thickening with
+  `CoffeeCarbon.WoodConstruction()`. Track new wood volume, dry mass,
+  structural carbon and growth respiration per internode.
+
+- Let Rubi coffee leaves pay for additional blade area with
+  `CoffeeCarbon.LeafConstruction()`. Track organ births and expansion
+  separately and feed the funded dimensions back to wood growth and light.
+
+- Drive Rubi development with air temperature in the optional PlantSimEngine
+  example. Compare daily metamer counts by branch order, set phyllochrons
+  separately and reuse the clock with hourly light and carbon exchange.
 
 - Couple two Rubi coffee trees in `examples/ecophysiology/coffee_carbon.jl`.
   The trees share a light calculation. Each pays for new leaves and
@@ -279,6 +305,9 @@ and this project adheres to [Semantic Versioning].
   or absolute budgets.
 
 ### Fixed
+
+- Keep the native photosynthesis model's outputs aligned with PlantBiophysics
+  0.19. A leaf with zero area now clears both CO₂ and water vapour conductance.
 
 - Apply source insertion modes 1 and 6 around the bearer normal rather than
   PlantGeom's generic secondary axis, initialize the primary axis with the

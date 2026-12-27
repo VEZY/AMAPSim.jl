@@ -11,22 +11,23 @@ demand and can be financed or deferred independently.
 
 The executable examples live in
 [`examples/ecophysiology`](https://github.com/VEZY/AMAPSim.jl/tree/main/examples/ecophysiology).
-They require the optional ecosystem dependencies declared in that directory's
-`Project.toml`, including Julia 1.12 or later for ArchimedLight 0.4. The code
-below uses plain Julia blocks because these dependencies are optional for the
-AMAPSim manual build. Start a Kaimon-controlled session with that example project
-to run it.
+Start Julia 1.12 or later with that directory as the active project.
+The example uses this checkout of AMAPSim and installs ArchimedLight 0.4.1,
+PlantBiophysics 0.19 and PlantSimEngine 0.16.1 or compatible patch releases
+from the General registry. Run the following once to install the dependencies.
 
-!!! compat "Native output histories require the corrected PlantSimEngine revision"
+```julia
+import Pkg
+Pkg.instantiate()
+```
 
-    The example project's `Project.toml` pins PlantSimEngine commit
-    `8df0ec97686893a883be5d156ee848938c97518d` from PR #247. It includes the merged
+!!! compat "Native output histories with PlantSimEngine 0.16"
+
+    The registered 0.16 series includes the
     [newborn retained-stream fix (#224)](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/224)
     and [manual-call membership correction (#225)](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/225).
-    The second correction keeps a named request's birth and removal boundaries
-    aligned with accepted manual publications. Registered PlantSimEngine 0.15.1
-    does not include these corrections. Use this example project to reproduce
-    the workflow below; the source pin is temporary until a corrected release.
+    Named requests now track birth and removal boundaries across accepted
+    manual publications. Use the example environment to reproduce this workflow.
 
 !!! warning "A bounded coupling prototype"
 
@@ -40,7 +41,7 @@ to run it.
 
 ## Drive a merisier from XPalm's daily thermal time
 
-The optional `examples/growth_demand/xpalm` project couples XPalm 0.7's
+The optional `examples/growth_demand/xpalm` project couples XPalm 0.8's
 `DailyDegreeDays` to an authentic Merisier FPA. In a Kaimon session for
 that project, try:
 
@@ -454,7 +455,8 @@ run `CoffeeCarbon.run_example(; neighbour_x_m=nothing, reserves_gC=(0.0,))`.
    The opening reserve plus net exchange equals construction cost plus
    closing reserve. A loss exceeding the available reserve stops the
    example. There is no borrowing between trees.
-4. A new internode costs 0.010 g C and a leaf costs 0.005 g C. The model
+4. In the fixed-cost control a new internode costs 0.010 g C and a leaf
+   costs 0.005 g C. The model
    charges the full amount once the organ is created. A deferred event
    keeps its original botanical date. Use the interval budget to find
    when it was paid. Existing organs are the opening stock.
@@ -481,6 +483,484 @@ cycle = CoffeeCarbon.run_example(; par=(400., 400., 0., 0., 400., 400.),
     reserves_gC=(0.50, 0.50))
 [(f.step, f.budgets[1].net_gC, f.budgets[1].reserve_gC) for f in cycle.frames]
 ```
+
+### Run the leaf energy balance on a GPU
+
+The two trees share one optical scene. At the start of each hour, the
+example converts each leaf's width from centimetres to metres and passes
+it to PlantBiophysics as the characteristic dimension `d`. Width stays
+fixed during that hour. PlantSimEngine can therefore group leaves from
+both trees for the same Monteith calculation, including the FvCB and
+Medlyn calls. It reads the updated widths after the next growth step.
+
+The default calculation runs on the CPU. To repeat the six hours above
+on Apple silicon, make Metal.jl available in the Julia environment and
+load it first. Only the leaf exchange moves to the GPU. ArchimedLight
+still calculates light for the whole canopy on the CPU.
+
+```julia
+import Metal, PlantSimEngine
+gpu_cycle = CoffeeCarbon.run_example(;
+    par=(400., 400., 0., 0., 400., 400.), reserves_gC=(0.50, 0.50),
+    leaf_executor=PlantSimEngine.GPU(Metal.MetalBackend(); strict=true))
+
+[(hour=a.step, cpu_gC=a.budgets[1].net_gC, gpu_gC=b.budgets[1].net_gC)
+ for (a, b) in zip(cycle.frames, gpu_cycle.frames)]
+```
+
+With `strict=true`, an hour without a GPU batch raises an error. Expect
+small rounding differences because the GPU uses single precision. Check
+that both trees still draw on their reserves during the two dark hours.
+
+### [How much light do neighbours take?](@id rubi-plantation)
+
+Place 25 copies of the same stage-2 Rubi tree on a square grid. Compare
+them with an isolated copy under the same sky. The isolated tree still
+shades its own leaves. The difference measures the extra shade from
+neighbours before growth changes the crowns.
+
+After loading `coffee_carbon.jl` [above](@ref rubi-carbon), run one hour
+at two spacings. Use an odd number of trees per side to keep a centre tree.
+
+```julia
+using Statistics
+side = 5  # Try 3 for a smaller scene
+dense = CoffeeCarbon.run_plantation(; side, spacing_m=0.5)
+wide = CoffeeCarbon.run_plantation(; side, spacing_m=1.0)
+
+function compare_trees(run)
+    trees = run.competition
+    (; leaves=length(first(run.frames).leaves),
+       shade_pct=100 * mean(t.shade for t in trees),
+       carbon_loss_pct=-100 * mean(t.net_change_gC for t in trees) / run.isolated.net_gC)
+end
+compare_trees.((dense, wide))
+```
+
+In the 5 × 5 reference run, each stand had 4,650 leaves. With the sun in the
+west at 45° elevation, moving the neighbours farther away reduced both
+losses. Percentages are per-tree means relative to the isolated tree.
+
+| Spacing | Fewer photons absorbed | Lower net carbon uptake |
+|---|---:|---:|
+| 0.50 m | 9.43% | 3.49% |
+| 1.00 m | 0.47% | 0.22% |
+
+Why do the percentages differ? A sunlit leaf near photosynthetic
+saturation can lose some light with little change in assimilation.
+The model also solves leaf temperature and stomatal conductance. It
+calculates net carbon exchange for each leaf before summing it per tree.
+
+To find the shaded trees, read each row from west to east. This matrix
+puts the northern row at the top. Each entry is a percentage.
+
+```julia
+shade = [100 * t.shade for t in dense.competition]
+round.(reverse(permutedims(reshape(shade, side, side)); dims=1); digits=1)
+```
+
+The centre tree lost about 12% of its absorbed photons. Check the
+calculation by summing photon flux density times leaf area. A straight
+average across leaves would give a small leaf the same weight as a large one.
+
+```julia
+centre = dense.competition[(side^2 + 1) ÷ 2]
+leaves = first(dense.frames).leaves
+absorbed = sum(l.aPPFD * l.area_m2 for l in leaves if l.plant == centre.plant)
+@assert absorbed ≈ centre.absorbed_umol_s
+@assert centre.shade ≈ 1 - absorbed / dense.isolated.absorbed_umol_s
+```
+
+The grid has open edges and uses 2 mm pixels. Set `pixel_size_m=0.001`
+to check the sensitivity to raster resolution. Use `hours=2` to see how
+growth changes the next scene. The `competition` table always describes
+the first hour. Later frames include growth feedback and separate carbon
+accounts. These illustrative spacings and a fixed sun angle cannot
+predict annual yield or an optimal planting density.
+
+To benchmark on Apple silicon, load Metal as above. The first call
+replays the measured light, sky fraction and width of every leaf with
+the same weather. The second rebuilds the trees and includes radiation,
+exchange and growth. Both compare CPU with GPU leaf exchange and keep
+host transfers in the timings. The isolated control is outside the timer.
+
+```julia
+include(joinpath(pkgdir(AMAPSim), "benchmark", "rubi_plantation.jl"))
+device = Metal.MetalBackend()
+RubiPlantationBenchmark.exchanges(first(dense.frames), device)
+RubiPlantationBenchmark.full_step(device; side)
+```
+
+## [When will the next pair of leaves appear?](@id rubi-thermal-time)
+
+Try a year of potential growth at two air temperatures. Load
+`coffee_carbon.jl` as [above](@ref rubi-carbon). The daily run only
+computes architecture, so you can explore a season without solving
+light interception or photosynthesis every hour.
+
+```julia
+profile = CoffeeCarbon.thermal_profile(; base_temperature_C=10., trunk=300.)
+cool = CoffeeCarbon.run_days(fill(20., 365); profile...)
+warm = CoffeeCarbon.run_days(fill(25., 365); profile...)
+slower = CoffeeCarbon.run_days(fill(25., 365);
+    CoffeeCarbon.thermal_profile(; primary=450., secondary=600.)...)
+
+for run in (cool, warm, slower)
+    d = last(run.days)
+    @show d.thermal_time d.stage d.trunk d.primary d.secondary
+end
+```
+
+The **phyllochron** is the thermal interval between successive visible
+metamers on an active axis. In coffee, a metamer carries a pair of opposite
+leaves. Count one internode per pair. The table counts all emitted internodes
+of each type, summed over the tree, with the same random seed in each run.
+
+| Air temperature | Thermal time (°C d) | Trunk | Primary branches | Secondary branches |
+|---|---:|---:|---:|---:|
+| 20 °C | 3,650 | 12 | 25 | 0 |
+| 25 °C | 5,475 | 18 | 110 | 8 |
+| 25 °C, slower branches | 5,475 | 18 | 56 | 0 |
+
+At 25 °C, each day adds 15 °C d above the chosen base. The first trunk
+metamer therefore appears after 20 days. At 20 °C it takes 30 days.
+The third run changes only lateral phyllochrons. Fewer primary metamers
+have formed by day 365, so fewer sites are available for secondary buds.
+Zero here means no secondary internode has appeared yet.
+
+### How the clock drives the plant
+
+For each interval the PlantSimEngine model `ThermalDevelopment` takes
+the mean air temperature `T` (°C) and duration in seconds. It adds
+`max(0, T - base_temperature_C) × duration_seconds / 86400` degree-days.
+Rubi produces eight potential trunk metamers per virtual stage. At the
+illustrative 300 °C d per metamer, one stage takes 2,400 °C d. The
+model supplies the change in stage through `development_increment`.
+Dates of bud break, dormancy and organ survival still follow the
+architectural rules.
+
+By default the primary and secondary branches keep their relative
+rhythms from the [Rubi profile](52-coffee-parameterization.md).
+To specify phyllochrons explicitly, `thermal_profile` changes the
+growth-unit frequency in memory for PA2 or PA3. Each unit contains
+three tests, so 450 °C d per metamer gives `2400 / (3 × 450)` units
+per stage. This mapping works because Rubi keeps each axis at a fixed
+physiological age (PA). The leaf program (PA4) and source FPA stay intact.
+
+To include light and carbon, supply hourly temperature and PAR together.
+Both plants use the same thermal increment. Each keeps its own initial
+stage and reserve.
+
+```julia
+stand = CoffeeCarbon.run_example(; profile..., temperature_C=(9., 25., 25., 10.),
+    par=(400., 400., 400., 400.), reserves_gC=(0.50, 0.50))
+[(f.thermal_time, f.ages, f.budgets[1].net_gC) for f in stand.frames]
+```
+
+The first and last hours add no thermal time. Leaves still exchange
+carbon. The two middle hours add 1.25 °C d in total, a small fraction
+of one phyllochron. Compare this with the accelerated clock used in
+the [short carbon experiment](@ref rubi-carbon).
+
+### Which parameters can we borrow from DynACof?
+
+[Vézy et al. (2020), equation 27](https://doi.org/10.1016/j.envsoft.2019.104609)
+use a daily canopy temperature threshold for reproductive development.
+The [DynACof.jl coffee parameters](https://github.com/VEZY/DynACof.jl/blob/v1.0.0/src/parameters_struct.jl#L116)
+set `MinTT` to 10 °C. Here we test this threshold on vegetative growth
+using air temperature. Applying the threshold hourly can give a different
+sum from applying it to the daily mean when the day crosses the threshold.
+
+**To calibrate Rubi**, match temperatures to tagged axes and estimate
+the slope of cumulative metamer count against accumulated degree-days
+while each axis grows. The reciprocal is the phyllochron. Record the
+delay before growth separately. [Rakočević and Matsunaga (2018)](https://doi.org/10.1093/aob/mcy042)
+used 10.2 °C and the mean of daily air temperature extremes on adult
+coffee trees. Compare estimates using the same base and sampling
+interval. The [six Rubi harvests](50-coffee-architecture-review.md)
+sampled different plants, already five months old at planting. These
+simulations start at virtual age zero with synthetic temperatures.
+
+## [How much carbon does an expanding blade need?](@id rubi-blade-cost)
+
+Start with the same two trees as in the [short experiment](@ref rubi-carbon).
+Give each 0.04 g C in reserve, then repeat with ample carbon. Keep the
+accelerated clock for this comparison so that you can see several births
+in four steps.
+
+```julia
+sun = CoffeeCarbon.LeafConstruction()
+limited = CoffeeCarbon.run_example(; leaf_construction=sun)
+funded = CoffeeCarbon.run_example(; leaf_construction=sun, reserves_gC=(10., 10.))
+
+for run in (limited, funded)
+    budget = first(run.frames).budgets[1]
+    @show budget.expansion_demand_gC budget.expansion_gC budget.reserve_gC
+end
+```
+
+In the first interval the young tree has no new organs. Its existing
+leaves would need about **0.170 g C** to reach their potential size.
+The reserve and photosynthesis together provide **0.073 g C**. Each
+expanding blade therefore gains about 43% of its potential increase in
+area. In the funded run every blade reaches its target. The two trees
+share the sky and keep separate accounts.
+
+### Follow the payment for one leaf
+
+```julia
+frame = first(limited.frames)
+leaf = first(r for r in frame.leaf_growth if r.plant == 1)
+@show leaf.organ_id leaf.opening_cm2 leaf.area_cm2 leaf.potential_cm2
+@show leaf.dry_mass_increment_g leaf.emergence_gC leaf.expansion_gC
+```
+
+1. The initial canopy is opening stock. A new leaf must first pay for
+   the smallest blade allowed by the Rubi profile. Its length is
+   `12 × 0.35 × 0.80 = 3.36` cm, or about 5.01 cm² using the
+   [Rubi allometry](50-coffee-architecture-review.md). The tree defers
+   the birth if it cannot pay. The short experiment still charges
+   0.010 g C for each new internode.
+2. After births, each active leaf requests the difference between
+   its potential area at this age and the area already paid for.
+   The remaining reserve covers the same fraction of each request.
+   A later carbon gain can fund the rest, even at the same developmental age.
+3. AMAPSim converts the funded area back to blade length, adjusts the petiole
+   and width, and then computes supporting wood and rebuilds the meshes.
+   ArchimedLight uses those meshes at the next interval. Fallen leaves
+   retain their historical area for wood growth and receive no more carbon.
+
+Use the pair `(plant, organ_id)` to follow a leaf across frames. The
+`leaf_growth` rows cover new leaves and requests for additional area.
+`birth_gC` includes the first payment for each leaf and internode.
+`construction_gC` adds `expansion_gC` to those birth payments.
+Keep enough reserve for dark intervals. The example stops when respiration
+would cause a negative balance.
+
+### Choose measured traits
+
+The **specific leaf area** (SLA) is one-sided blade area per unit of dry
+mass. For a gain of `ΔA` cm², dry mass increases by `0.1 × ΔA / SLA`
+grams when SLA is in m²/kg. Multiply by the carbon cost per gram of dry
+matter. This calculation uses blade area estimated from length.
+Light interception uses the triangle surface of the displayed organ.
+
+[Cavatte et al. (2012), figures 1b and 3a](https://doi.org/10.1093/jxb/ers027)
+measured SLA and estimated construction cost from leaf composition and
+calorimetry on Catuaí Vermelho IAC 44. The first two rows below are
+approximate readings from the bars for plants watered to field capacity.
+The light treatments describe acclimation over time. Keep these parameters
+fixed when hourly light changes.
+
+| Scenario | SLA (m²/kg dry matter) | Construction (g glucose/g dry matter) | Cost (g C/m²) |
+|---|---:|---:|---:|
+| Catuaí, full sun (HH–FC), default | 10.9 | 1.34 | 49.2 |
+| Catuaí, 15% sunlight (LL–FC) | 14.9 | 1.21 | 32.5 |
+| Irrigated Rubi SLA with the Catuaí sun cost | 9.6 | 1.34 | 55.8 |
+
+[Pérez-Molina (2018), table S1, pp. 51–52](https://locus.ufv.br/server/api/core/bitstreams/be1cdf4c-2e3c-433c-9aae-e91ee0bbc71c/content#page=60)
+reports an SLA of 9.6 ± 0.16 m²/kg for irrigated Rubi at S3. This is
+a whole-tree ratio. Using it for each expanding leaf and transferring
+the Catuaí construction cost are two hypotheses to test. The reported
+carbon fraction of 47.7% describes carbon retained in tissue.
+The glucose-equivalent cost already includes growth respiration.
+Multiplying that cost by a second respiration factor would charge it twice.
+
+Compare the cost of a 10 cm blade, then run with the thermal clock.
+
+```julia
+shade = CoffeeCarbon.LeafConstruction(; sla_m2_kg=14.9, cost_gC_gDM=1.21 * 72 / 180)
+rubi = CoffeeCarbon.LeafConstruction(; sla_m2_kg=9.6)
+area_cm2 = CoffeeCarbon.Rubi.rubi_leaf_area_cm2(10.)
+costs = [CoffeeCarbon.leaf_cost_gC(p, area_cm2) for p in (sun, shade, rubi)]
+
+stand = CoffeeCarbon.run_example(; CoffeeCarbon.thermal_profile()...,
+    leaf_construction=rubi, temperature_C=(9., 25.), par=(400., 400.))
+[(f.thermal_time, f.budgets[1].expansion_gC) for f in stand.frames]
+```
+
+The factor `72 / 180` converts grams of glucose to grams of carbon.
+The 10 cm blade costs about 0.174 g C using the sun treatment and
+0.197 g C using the Rubi SLA. In the coupled run, the initially funded
+canopy needs no additional area at 9 °C. At 25 °C the young tree spends
+about 0.00077 g C on expansion in one hour.
+
+For comparison, use the Caturra parameters from
+[DynACof, table 1](https://doi.org/10.1016/j.envsoft.2019.104609).
+
+```julia
+area_m2 = area_cm2 / 10_000
+dry_mass_g = 1000 * area_m2 / 10.97
+structural_gC = dry_mass_g * 0.463
+allocated_gC = structural_gC * 1.279
+```
+
+This gives 0.322 g of dry matter and 0.190 g C including growth
+respiration. The fixed 0.005 g C per leaf in the original demonstration
+remains available as a teaching control with `leaf_construction=nothing`.
+
+## [What does an internode cost as it grows?](@id rubi-wood-cost)
+
+A tree can spend carbon on wood without producing a single new internode.
+Use the [same two trees](@ref rubi-carbon) and let both leaves and wood
+draw from each tree's reserve.
+
+```julia
+wood = CoffeeCarbon.WoodConstruction()
+trees = CoffeeCarbon.run_example(; leaf_construction=CoffeeCarbon.LeafConstruction(),
+    wood_construction=wood)
+frame = first(trees.frames)
+b = frame.budgets[1]
+segments = filter(r -> r.plant == 1, frame.wood_growth)
+added_cm3 = sum(r.volume_cm3 - r.opening_volume_cm3 for r in segments)
+@show b.new_internodes added_cm3 b.wood_expansion_gC b.leaf_expansion_gC
+```
+
+With the accelerated clock, the young tree has **zero new internodes**
+in the first hour. Seven existing ones thicken. Their combined volume
+increases by **0.0661 cm³**. Of the 0.0733 g C available, wood uses
+0.0237 g C and blades use 0.0496 g C. These are demonstration results.
+To isolate the wood response, omit `leaf_construction` and keep the
+fixed fee for leaves.
+
+### From diameter to carbon
+
+Each internode is a truncated cone. Its basal diameter `B` equals the
+previous tip diameter **on the same axis**. The first internode of a
+branch starts with its own tip diameter `D`. For length `L` in cm the volume
+in cm³ is `π L (B² + B D + D²) / 12`. Recompute the whole volume when a
+diameter changes, including the adjoining internode's base.
+
+```julia
+segment = first(segments)
+@show segment.organ_id segment.length_cm segment.base_cm segment.tip_cm
+@show segment.dry_mass_increment_g segment.structural_gC segment.respiration_gC
+@show CoffeeCarbon.wood_cost_gC(wood, 1.0)
+```
+
+| Trait | Starting value | Evidence and transfer to Rubi |
+|---|---:|---|
+| `density_g_cm3` | 0.608 g dry matter/cm³ | [Pereira et al. (2014), Table I](https://doi.org/10.1590/0104776020142003833) measured oven-dry mass per saturated volume in mature Mundo Novo stems. We use geometric volume as a proxy for saturated volume. |
+| `carbon_fraction` | 0.4911 g C/g dry matter | [Marroquín Morales et al. (2024), Table 4](https://doi.org/10.29312/remexca.v15i2.3315) measured carbon in arabica trunk wood. We apply the same fraction to the whole internode, including young branches. |
+| `growth_multiplier` | 1.20 | [DynACof.jl v1.0.0](https://github.com/VEZY/DynACof.jl/blob/v1.0.0/src/parameters_struct.jl#L160) uses this coefficient for [resprout wood](https://github.com/VEZY/DynACof.jl/blob/v1.0.0/src/coffee.jl#L68). Its transfer to growing Rubi internodes is a hypothesis. |
+
+One additional cm³ gives 0.608 g dry matter, containing 0.299 g C.
+The example adds 20% of that carbon for growth respiration, bringing
+the total to **0.358 g C**. Set `growth_multiplier=1.0` to count only
+structural carbon. Keep the traits fixed within each run.
+
+### When carbon runs short
+
+1. The existing wood is opening stock. A new internode prepays 0.03387 cm³
+   instead of the fixed 0.010 g C fee. This common minimum comes from the
+   smallest Rubi axis (2.2 cm long, 0.28 cm diameter) at the 25% light
+   response floor. The prepaid length depends on the segment's actual
+   diameters. Revisit this minimum if you change the FPA dimensions.
+2. After births, the tree estimates the full demand of expanding blades
+   and wood. Blades receive their proportional share. The pipe model then
+   recalculates target diameters from the funded leaf areas, retaining the
+   historical contribution of fallen leaves.
+3. The remaining carbon pays for wood up to that revised target. One
+   fraction of the remaining length and diameter increments applies to
+   the whole tree, keeping joints continuous. The solver adjusts that
+   fraction until the volume added fits the budget. The next light
+   calculation sees the funded geometry. Deferred growth can resume at
+   the same developmental age.
+
+Track an internode by `(plant, organ_id)`. Its `emergence_gC` is already
+in `birth_gC`. Its `expansion_gC` covers the additional volume only.
+The sum equals `structural_gC + respiration_gC`. The two descriptions
+refer to the same payment. The split between sinks is experimental.
+A dark interval after reserve exhaustion stops the example because
+there is no provision for carbon debt or protected overnight reserves.
+
+### Check the standing mass against a harvest
+
+Use the [20 gallery seeds at horizon 3](53-coffee-growth-and-geometry.md)
+to check the conversion from geometry to mass separately from the
+carbon budget. This includes all wood already present at the harvest.
+
+```julia
+stocks = map(CoffeeCarbon.Rubi.ENSEMBLE_SEEDS) do seed
+    tree = CoffeeCarbon.Rubi.grow_coffee(3; seed).result
+    CoffeeCarbon.wood_inventory(tree, wood)
+end
+mean_volume_cm3 = sum(s.volume_cm3 for s in stocks) / length(stocks)
+mean_mass_g = sum(s.dry_mass_g for s in stocks) / length(stocks)
+primary_mass_g = sum(s.primary_dry_mass_g for s in stocks) / length(stocks)
+@show mean_volume_cm3 mean_mass_g primary_mass_g
+```
+
+The mean of 475.3 cm³ gives **289.0 g dry matter**. For irrigated Rubi at
+the third harvest (352 days after planting), [Pérez-Molina (2018), Table S1](https://locus.ufv.br/server/api/core/bitstreams/be1cdf4c-2e3c-433c-9aae-e91ee0bbc71c/content#page=59)
+reports **108.8 ± 8.95 g** of shoots per plant (mean ± SE, leaves weighed
+separately). The model estimate is **2.66 times** that mean. The gallery
+matches several organ counts at S3, yet its wood mass needs calibration.
+
+Keeping the same lengths and only the primary diameters gives about
+118.8 g. This diagnostic shows how strongly secondary growth affects
+the result. Before fitting a respiration coefficient, measure lengths,
+basal and tip diameters, fresh volume and dry mass by axis order and age.
+Check the radial growth law and the density transfer separately. Changing
+respiration alone cannot change the mass inferred from a given geometry.
+
+### [Fit the primary branches separately](@id rubi-branch-fit)
+
+[Compare the candidate curves](@ref rubi-calibration) before running
+this experiment. On the same trees a refitted additive section law
+and the diameter floor give very similar errors. Here we follow the
+diameter floor through the carbon calculation.
+
+How much wood does the model save if we change only the diameters of
+primary branches (PA2)? Use the same seeds and the same wood density.
+This comparison gives both trees their full potential dimensions.
+
+```julia
+fitted_wood = CoffeeCarbon.WoodConstruction(branch_diameter=:rubi_s3)
+areas_cm2 = [0, 100, 162, 500, 1000, 2000]
+@show CoffeeCarbon.rubi_branch_diameter_mm.(areas_cm2)
+
+fitted_stocks = map(CoffeeCarbon.Rubi.ENSEMBLE_SEEDS) do seed
+    tree = CoffeeCarbon.harvest_tree(fitted_wood; seed)
+    CoffeeCarbon.wood_inventory(tree, fitted_wood)
+end
+@show sum(s.dry_mass_g for s in fitted_stocks) / length(fitted_stocks)
+```
+
+For supported leaf area `S` in cm², the total diameter in mm is
+`max(1.45, 3.582806 * (S / 100)^0.2277475)`. The 1.45 mm floor replaces
+the gallery's 4.5 mm initial diameter. We never add the initial section
+again. The curve reaches 4 mm near 162 cm² and 6.05 mm at 1,000 cm².
+The trunk and secondary branches retain the gallery law.
+
+We fitted basal diameters from the first metamer of 237 primary branches
+on ten irrigated Rubi trees in the S3 OPF reconstructions. We excluded
+41 of 278 branches with a likely default diameter of 9 mm. We summed
+leaf area over each branch and all its descendants. Among 14 branches
+with two metamers the minimum was 1.45 mm and the median was 3.39 mm.
+We chose the minimum as a starting hypothesis. The number of metamers
+does not determine the diameter.
+
+We minimized squared errors in diameter, giving each tree equal weight.
+Refitting the two coefficients with one tree held out in turn gave an
+RMSE of 0.55 mm, compared with 0.91 mm for the original thickening term
+alone and 1.97 mm for the complete gallery law. This is an internal
+comparison at S3. The starting diameter and model family were selected
+with knowledge of these data.
+
+Across the 20 simulated trees the median primary branch base changed
+from 6.52 to 4.96 mm (observed median 5.00 mm). Mean standing wood mass
+fell from 289.0 to **218.7 g** at unchanged density. Applying a relationship
+between branch bases to successive internodes assumes a taper profile.
+The harvest observations also omit the area of leaves already lost.
+Test taper and trunk dimensions before inferring wood density from the
+remaining mass difference.
+
+To try this profile with a limited carbon supply, pass
+`wood_construction=fitted_wood` to `CoffeeCarbon.run_example`. PA2 now
+has the smallest cylinder at emergence. The common prepayment for **all**
+new internodes drops to 0.01362 cm³ (3.3 cm × 25% at 1.45 mm diameter).
+This can change which organs the plant can afford to produce.
 
 ## Two plants with overlapping source identifiers
 

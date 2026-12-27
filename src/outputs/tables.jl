@@ -298,14 +298,9 @@ function geometry_table(
     return _geometry_table(source; require_geometry, include_inactive)
 end
 
-function _geometry_table(
-    source;
-    require_geometry::Bool=true,
-    include_inactive::Bool=false,
-    legacy_element_ranks::Bool=false,
-)
+function _geometry_nodes(source; include_inactive::Bool=false)
     scope = _snapshot_scope(source)
-    scope_nodes = collect(traverse(scope, identity))
+    scope_nodes = traverse(scope, identity; type=typeof(scope))
     nodes = filter(scope_nodes) do node
         node_symbol = symbol(node)
         node_symbol in _DRAWABLE_PRODUCTS || return false
@@ -318,7 +313,16 @@ function _geometry_table(
         return organ_is_active(node) &&
                (axis === nothing || organ_is_active(axis))
     end
-    sort!(nodes; by=node_id)
+    return sort!(nodes; by=node_id)
+end
+
+function _geometry_table(
+    source;
+    require_geometry::Bool=true,
+    include_inactive::Bool=false,
+    legacy_element_ranks::Bool=false,
+)
+    nodes = _geometry_nodes(source; include_inactive)
     rows = map(nodes) do node
         plant = _snapshot_plant(node)
         plant === nothing && throw(ArgumentError(

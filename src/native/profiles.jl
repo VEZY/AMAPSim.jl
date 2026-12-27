@@ -229,9 +229,19 @@ function with_parameter(p::ProfiledPlant, path, value; kwargs...)
     return ProfiledPlant(with_parameter(p.profile, path, value; kwargs...), p.result, nothing)
 end
 
+"""
+    advance_to!(plant::ProfiledPlant, time)
+
+Advance the shared AMAPSim simulation. Reflect integer horizons in the
+legacy MTG Stage attribute. A fractional time has no exact legacy stage.
+The original generation request remains available as `plant.result.requested_stage`.
+"""
 function advance_to!(plant::ProfiledPlant, time)
     plant.frame = nothing
     advance_to!(plant.result.simulation, time)
+    root = plant.result.topology.plant
+    t = PlantSimEngine.model_status(plant.result.model, root).development_time
+    root[:Stage] = isinteger(t) && t < typemax(Int) ? Int(t) : nothing
     return plant
 end
 event_table(p::ProfiledPlant) = event_table(p.result)

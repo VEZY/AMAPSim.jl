@@ -110,11 +110,19 @@ end
 
     # A shared simulation invalidates geometry cached by another view.
     fresh = generate_plant(path;seed=2026)
+    advance_to!(fresh, 1.5)
+    @test isnothing(only(summary_table(fresh)).stage)
     @test advance_to!(fresh, 5.) === fresh
+    @test only(summary_table(fresh)).stage === 5
     second = with_parameter(fresh,field,dims)
     n = length(geometry_table(second))
     advance_to!(fresh,10.)
     @test length(geometry_table(second)) > n
+    @test second.result.requested_stage === 0
+    @test isequal(event_table(second),event_table(direct))
+    @test isequal(summary_table(second),summary_table(direct))
+    @test isequal(snapshot_table(second; attributes=(:Stage, :EmissionTime, :OrganState)),
+                  snapshot_table(direct; attributes=(:Stage, :EmissionTime, :OrganState)))
 end
 
 @testitem "Compound and simple leaves use existing botanical owners" begin

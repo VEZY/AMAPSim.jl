@@ -27,16 +27,50 @@ const G = CalibrationStand.GB
     @test_throws ArgumentError trial(3;spacing_cm=Inf)
     @test_throws ArgumentError trial(3;ppcm=NaN)
     @test_throws ArgumentError trial(3;ppcm=0.001)
+    for angle in (-0.1, 90., 95., Inf, NaN)
+        @test_throws ArgumentError trial(3;zenith_deg=angle)
+    end
+    @test_throws ArgumentError trial(3;azimuth_deg=Inf)
+    oblique = trial(54;zenith_deg=57.5,azimuth_deg=90)
+    @test oblique.positions_cm == s.positions_cm
+    @test oblique.azimuths_rad == s.azimuths_rad
+    @test oblique.shift_per_cm == (0.,-tand(57.5))
 end
 
 function rectangle(x,y,w=2,h=2,z=0)
     G.Mesh([G.Point3d(u,v,z) for (u,v) in ((x,y),(x+w,y),(x+w,y+h),(x,y+h))],
            [G.TriangleFace{Int}(1,2,3),G.TriangleFace{Int}(4,3,1)])
 end
-function aligned(n=1)
-    s = stand(n;rows=1,density_m2=100,spacing_cm=10,ppcm=4)
+function aligned(n=1; kw...)
+    s = stand(n;rows=1,density_m2=100,spacing_cm=10,ppcm=4,kw...)
     fill!(s.azimuths_rad,0)
     s
+end
+
+@testset "Parallel rays and projected unions across periodic boundaries" begin
+    elevated = rectangle(0,0,2,2,23)
+    levels = [rectangle(0,0),elevated]
+    top = add!(aligned(),1,levels)
+    @test top.mask == add!(aligned(zenith_deg=0,azimuth_deg=83),1,levels).mask
+    @test cover(top) == 4/100
+    @test cover(add!(aligned(zenith_deg=45),1,levels)) == 8/100
+    for (az,dx,dy) in ((0,-3,0),(90,0,-3),(-90,0,3),(180,3,0),(450,0,-3))
+        tilted = aligned(zenith_deg=45,azimuth_deg=az)
+        @test add!(tilted,1,[elevated]).mask == add!(aligned(),1,[rectangle(dx,dy)]).mask
+    end
+    # The displacement is in ground coordinates even for a rotated plant.
+    r = aligned(zenith_deg=45,azimuth_deg=90)
+    r.azimuths_rad[1] = π/2
+    @test add!(r,1,[elevated]).mask == add!(aligned(),1,[rectangle(-2,-3)]).mask
+    # A 2 × 4 cm upright plate has zero area from above and a 2 × 4 cm
+    # ground footprint at 45° across the plate. It also crosses a seam.
+    plate = G.Mesh([G.Point3d(u,-3,v) for (u,v) in ((0,0),(2,0),(2,4),(0,4))],
+                   [G.TriangleFace{Int}(1,2,3),G.TriangleFace{Int}(4,3,1)])
+    @test cover(add!(aligned(),1,[plate])) == 0
+    @test cover(add!(aligned(zenith_deg=45),1,[plate])) == 0
+    s = add!(aligned(zenith_deg=45,azimuth_deg=90),1,[plate])
+    @test cover(s) == 8/100
+    @test s.mask == add!(aligned(),1,[rectangle(0,-7,2,4)]).mask
 end
 
 @testset "Seams, overlapping heights and empty projections" begin
@@ -78,6 +112,12 @@ end
     @test t.mask == add!(aligned(),1,[rectangle(-2,0,1,2)]).mask
 end
 
+@testset "Grazing projections fail before enumerating unbounded copies" begin
+    mask = falses(12,12)
+    @test_throws ArgumentError CalibrationStand.periodic_triangle!(mask, (0.,0.), (2e7,0.), (2e7,12.))
+    @test !any(mask)
+end
+
 @testset "A profile scene in centimetres" begin
     src = joinpath(pkgdir(AMAPSim),"examples","profiles","maize.toml")
     plant = generate_plant(src;seed=2026)
@@ -87,5 +127,8 @@ end
     add!(s,1,scene)
     @test 0 < cover(s) < 1
     @test all(s.added)
+    side = stand(1;rows=1,density_m2=0.25,spacing_cm=200,ppcm=2,zenith_deg=57.5,azimuth_deg=90)
+    @test 0 < cover(add!(side,1,scene)) < 1
+    @test side.mask != s.mask
 end
 end

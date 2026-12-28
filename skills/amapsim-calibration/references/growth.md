@@ -42,4 +42,8 @@ A repeating interval between clusters can arise from successive determinate axes
 
 ## Thermal clocks on tillers
 
+First decode one whole family from the source. Distinguish the axillary leaf rank, the next sheath used for visibility, the array index and any rank-zero interpolation anchor. For example, an axis named Ti may attach to leaf i while its tip exits a tube measured at i + 1. Check both the mother ID and bearer rank on the simulated topology. A prophyll can require a separate basal convention. Never create an extra green leaf to shift an index.
+
+Trace the first internode, emitted leaf, scheduled tip, first nonzero blade, collar and stop on each axis. A field count can include the established main stems before any mesh appears. Record that observation rule separately. Changing a bearer may leave emergence unchanged when a later date still limits exposure. Recompute the trace after moving one date and check the effects on expansion duration, senescence, heading and visibility after arrest.
+
 Keep the source table's time origin, potential rank, ligule, stop, loss and complete senescence dates. Some sources specify the end of drying where a profile expects the start. State the assumed duration and count cases clipped by growth arrest. Align by potential final leaf number on each axis before pooling observations from the top. For every time series compare a production event, a visible tip and the field definition of active growth. Inspect an offset at rank zero separately. A good match of the final fertile count can conceal a shifted tillering peak.

@@ -11,6 +11,50 @@ developmental trajectory. Stage is an AMAPSim developmental coordinate.
 The four examples use separate camera framing. Heights cannot be compared
 across the panels. The ground and light sources exist only in the renderer.
 
+The [sympodial tomato](sympodium/README.md) shows how a terminal site
+passes growth to a lateral shoot. A cumulative rank controls leaf size on
+the apparent stem. A delayed cluster is attached only at an actual relay.
+
+## Measured grass leaves
+
+The three tillering culm models accept two optional Leaf tables. Use just
+one or both. Omitting both preserves the original rendering. This synthetic
+fragment belongs beside an existing `[templates.organs.Leaf.shape]`.
+
+```toml
+[templates.organs.Leaf.posture]
+model = "AMAPSim.RankedPosture@1"
+angles = [[1, 200, 55, 60, 65, -5, 0, 5],
+          [1, 500, 35, 40, 45, 10, 20, 30],
+          [2, 200, 30, 35, 40, 20, 30, 40]]
+
+[templates.organs.Leaf.outline]
+model = "AMAPSim.ExposedOutline@1"
+widths = [[0.6, 1.0, 0.8, 0.0], [0.7, 1.0, 0.6, 0.0]]
+dry_width_ratio = 0.5
+```
+
+Rank one is the last potential leaf on its own axis. Sort angle rows by
+rank then thermal date (°C d). The next six columns are the three quartiles
+of basal elevation above horizontal and the three quartiles of signed drop
+from base to tip, in degrees. Use three equal values for a fixed angle.
+The model interpolates each quartile between dates, holds endpoints and
+uses the nearest available rank (smaller rank on ties). A stable uniform
+draw per leaf and variable interpolates between quartiles and extends
+each side linearly to the tails, bounded by ±180°. This overrides the
+default insertion and drop, including their age corrections. Twist,
+azimuth and sweep still apply. The two angle distributions are independent.
+
+Each outline samples width at equal fractions of the fully expanded blade
+from base to tip, normalized to unit maximum. Lower ranks beyond the
+table reuse the last row. For an exposed fraction `f`, the visible
+interval is `[1-f,1]`. Drying narrows the distal fraction. The stock
+senescence date is the start of drying. Check the source convention.
+PlantGeom builds the mesh with the custom outline and constant camber.
+The built-in grass outline reduces camber toward the tip. Use
+[periodic stand cover](../../skills/amapsim-calibration/references/stand.md)
+to evaluate layout and projection separately from one-sided blade area.
+
 | Profile | Stage | What to look for with seed 2026 |
 | --- | ---: | --- |
 | [Maize](maize.toml) | 10 | 17 blades, one lateral ear and a terminal tassel |

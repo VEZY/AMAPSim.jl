@@ -1,0 +1,289 @@
+format = "AMAPSim.native_scene"
+schema_version = 2
+
+[[templates]]
+id = "tomato_relay"
+species = "solanum_lycopersicum"
+
+    [templates.architecture]
+    sha256 = "d86bdc6c0aefd780adb35f7f845e97046705a2dbfaf987f55e3f853df2cdc693"
+    source = "tomato.fpa"
+
+        [templates.architecture.products]
+        Lamina = "Leaf"
+
+    [templates.organs.Axis.branch]
+    branch_taper = 0.0
+    insertion_spread_deg = 0.0
+    model = "AMAPSim.BranchPosture@1"
+    pair_error_deg = 0.0
+    pipe_factor = 0.0
+    pipe_power = 1.0
+    secondary_upturn_deg = 0.0
+    trunk_sway_deg = 5.0
+    trunk_taper = 0.2857142857142857
+    trunk_turn_deg = 61.0
+    upturn_deg = 0.0
+    upturn_spread_deg = 0.0
+
+    [templates.organs.Axis.leader]
+    model = "AMAPSim.SympodialLeader@1"
+    relay_production = 1
+
+    [templates.organs.Cluster.cluster]
+    cluster_azimuth_deg = 0.0
+    cluster_delay = 0.15
+    cluster_step_deg = 137.507764
+    filling_time = 2.85
+    fruit_aspect = 0.92
+    fruit_count = 5
+    fruit_diameter_cm = 5.4
+    fruit_lag = 0.21
+    model = "AMAPSim.RelayCluster@1"
+    stalk_cm = 23.0
+
+    [templates.organs.Leaf.division]
+    leaflet_aspect = 0.553648544
+    leaflet_drop_deg = 42.0
+    leaflet_pairs = 3
+    leaflet_spread_deg = 69.0
+    model = "AMAPSim.DividedBlade@1"
+    terminal_share = 0.49176846423320564
+
+    [templates.organs.Leaf.shape]
+    area_fraction = 0.38
+    bend_deg = 33.0
+    blade_length_cm = 27.5465
+    blade_variation = 0.13
+    blade_width_cm = 27.093
+    expansion_time = 1.15
+    model = "AMAPSim.ExpandingBlade@1"
+    petiole_cm = 6.0
+
+    [templates.organs.Leaf.surface]
+    camber = -0.15
+    flush_pitch_deg = 41.0
+    flush_style = "green"
+    flush_time = 1.7
+    model = "AMAPSim.VeinedBlade@1"
+    outline = "point"
+    pitch_deg = -20.0
+    placement = "insertion"
+    roll_deg = 28.0
+    side_angle_deg = 0.0
+    spread_deg = 7.0
+    sweep_deg = 14.0
+    trunk_leaf_life = 0.0
+    wave = 0.105
+
+    [templates.organs.Leaf.transition]
+    length_scales = [0.35, 0.82, 1.0, 0.88]
+    model = "AMAPSim.RankTransition@1"
+    petiole_scales = [0.5, 0.8, 1.0, 0.95]
+    ranks = [1, 4, 9, 16]
+    rooted = false
+    width_scales = [0.32, 0.8, 1.0, 0.88]
+
+    [templates.provenance.area_fraction]
+    origin = "assumed"
+    source = "Hypothèses de montage géométrique."
+
+    [templates.provenance.bend_deg]
+    origin = "assumed"
+    source = "Hypothèses de montage géométrique."
+
+    [templates.provenance.blade_length_cm]
+    origin = "derived"
+    source = "Helios, PlantLibrary.cpp, lignes 6174 et 6187. Hypothèse de découpage du support à 6 cm."
+
+    [templates.provenance.blade_variation]
+    origin = "assumed"
+    source = "Scénario de déploiement sur l’horloge AMAPSim."
+
+    [templates.provenance.blade_width_cm]
+    origin = "derived"
+    source = "Helios, PlantLibrary.cpp, lignes 6174 et 6187. Hypothèse de découpage du support à 6 cm."
+
+    [templates.provenance.branch_taper]
+    origin = "assumed"
+    source = "Réglages neutres du modèle partagé."
+
+    [templates.provenance.camber]
+    origin = "assumed"
+    source = "Réglage visuel des folioles."
+
+    [templates.provenance.cluster_azimuth_deg]
+    origin = "assumed"
+    source = "Repère de la version à axe unique pour la comparaison."
+
+    [templates.provenance.cluster_delay]
+    origin = "assumed"
+    source = "Scénario de nouaison et de coloration."
+
+    [templates.provenance.cluster_step_deg]
+    origin = "assumed"
+    source = "Convention géométrique de la version à axe unique pour la comparaison."
+
+    [templates.provenance.expansion_time]
+    origin = "assumed"
+    source = "Scénario de déploiement sur l’horloge AMAPSim."
+
+    [templates.provenance.filling_time]
+    origin = "assumed"
+    source = "Scénario de nouaison et de coloration."
+
+    [templates.provenance.flush_pitch_deg]
+    origin = "assumed"
+    source = "Scénario de déploiement sur l’horloge AMAPSim."
+
+    [templates.provenance.flush_style]
+    origin = "assumed"
+    source = "Scénario de déploiement sur l’horloge AMAPSim."
+
+    [templates.provenance.flush_time]
+    origin = "assumed"
+    source = "Scénario de déploiement sur l’horloge AMAPSim."
+
+    [templates.provenance.fruit_aspect]
+    origin = "assumed"
+    source = "Gabarit de grappe proposé pour l’illustration."
+
+    [templates.provenance.fruit_count]
+    origin = "assumed"
+    source = "Gabarit de grappe proposé pour l’illustration."
+
+    [templates.provenance.fruit_diameter_cm]
+    origin = "assumed"
+    source = "Gabarit de grappe proposé pour l’illustration."
+
+    [templates.provenance.fruit_lag]
+    origin = "assumed"
+    source = "Scénario de nouaison et de coloration."
+
+    [templates.provenance.insertion_spread_deg]
+    origin = "assumed"
+    source = "Réglages neutres du modèle partagé."
+
+    [templates.provenance.leaflet_aspect]
+    origin = "transferred"
+    source = "Helios, PlantLibrary.cpp, lignes 6147 et 6181."
+
+    [templates.provenance.leaflet_drop_deg]
+    origin = "assumed"
+    source = "Hypothèses de montage géométrique."
+
+    [templates.provenance.leaflet_pairs]
+    origin = "transferred"
+    source = "Helios, PlantLibrary.cpp, lignes 6147 et 6181."
+
+    [templates.provenance.leaflet_spread_deg]
+    origin = "assumed"
+    source = "Hypothèses de montage géométrique."
+
+    [templates.provenance.length_scales]
+    origin = "assumed"
+    source = "Interpolation illustrative entre les rangs 1, 4, 9 et 16."
+
+    [templates.provenance.outline]
+    origin = "assumed"
+    source = "Réglage visuel des folioles."
+
+    [templates.provenance.pair_error_deg]
+    origin = "assumed"
+    source = "Réglages neutres du modèle partagé."
+
+    [templates.provenance.petiole_cm]
+    origin = "assumed"
+    source = "Hypothèses de montage géométrique."
+
+    [templates.provenance.petiole_scales]
+    origin = "assumed"
+    source = "Interpolation illustrative entre les rangs 1, 4, 9 et 16."
+
+    [templates.provenance.pipe_factor]
+    origin = "assumed"
+    source = "Hypothèse de tige palissée."
+
+    [templates.provenance.pipe_power]
+    origin = "assumed"
+    source = "Hypothèse de tige palissée."
+
+    [templates.provenance.pitch_deg]
+    origin = "assumed"
+    source = "Réglage visuel des folioles."
+
+    [templates.provenance.placement]
+    origin = "assumed"
+    source = "Réglage visuel des folioles."
+
+    [templates.provenance.ranks]
+    origin = "assumed"
+    source = "Interpolation illustrative entre les rangs 1, 4, 9 et 16."
+
+    [templates.provenance.relay_production]
+    origin = "derived"
+    source = "FPA, production Axes_PA2 récurrente au dernier rang de chaque axe. Thouet et al. (2008), fig. 1A."
+
+    [templates.provenance.roll_deg]
+    origin = "assumed"
+    source = "Réglage visuel des folioles."
+
+    [templates.provenance.rooted]
+    origin = "assumed"
+    source = "Interpolation illustrative entre les rangs 1, 4, 9 et 16."
+
+    [templates.provenance.secondary_upturn_deg]
+    origin = "assumed"
+    source = "Réglages neutres du modèle partagé."
+
+    [templates.provenance.side_angle_deg]
+    origin = "assumed"
+    source = "Réglages neutres du modèle partagé."
+
+    [templates.provenance.spread_deg]
+    origin = "assumed"
+    source = "Réglage visuel des folioles."
+
+    [templates.provenance.stalk_cm]
+    origin = "assumed"
+    source = "Gabarit de grappe proposé pour l’illustration."
+
+    [templates.provenance.sweep_deg]
+    origin = "assumed"
+    source = "Réglage visuel des folioles."
+
+    [templates.provenance.terminal_share]
+    origin = "derived"
+    source = "Helios, PlantLibrary.cpp, lignes 6174 et 6187. Hypothèse de découpage du support à 6 cm."
+
+    [templates.provenance.trunk_leaf_life]
+    origin = "assumed"
+    source = "Scénario de déploiement sur l’horloge AMAPSim."
+
+    [templates.provenance.trunk_sway_deg]
+    origin = "assumed"
+    source = "Hypothèse de tige palissée."
+
+    [templates.provenance.trunk_taper]
+    origin = "derived"
+    source = "Jonction du diamètre de base de 1,4 cm au premier relais de 1,0 cm. Valeurs illustratives."
+
+    [templates.provenance.trunk_turn_deg]
+    origin = "assumed"
+    source = "Hypothèse de tige palissée."
+
+    [templates.provenance.upturn_deg]
+    origin = "assumed"
+    source = "Réglages neutres du modèle partagé."
+
+    [templates.provenance.upturn_spread_deg]
+    origin = "assumed"
+    source = "Réglages neutres du modèle partagé."
+
+    [templates.provenance.wave]
+    origin = "assumed"
+    source = "Réglage visuel des folioles."
+
+    [templates.provenance.width_scales]
+    origin = "assumed"
+    source = "Interpolation illustrative entre les rangs 1, 4, 9 et 16."

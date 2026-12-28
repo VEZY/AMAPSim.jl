@@ -6,11 +6,12 @@
     # Deliberately reuse one unrelated 17-site axis with synthetic dimensions.
     # No species or ad hoc product name selects geometry.
     path = joinpath(pkgdir(AMAPSim),"examples","profiles","maize.toml")
-    function assembly(shape)
+    function assembly(shape;extras=Dict())
         doc = TOML.parsefile(path)
         t = only(doc["templates"])
         delete!(t,"provenance")
         t["organs"] = Dict("Leaf"=>Dict("shape"=>Dict(string(k)=>v for (k,v) in pairs(shape))))
+        merge!(t["organs"]["Leaf"],extras)
         io = IOBuffer()
         TOML.print(io,doc)
         return read_profile(seekstart(io);source=path)
@@ -63,6 +64,33 @@
     meshes(tree) = filter(PlantGeom.has_geometry,collect(MTG.traverse(tree,identity)))
     coords(n) = PlantGeom.GeometryBasics.coordinates(PlantGeom.refmesh_to_mesh(n))
     onepart(tree,sym) = only(n for n in meshes(tree) if MTG.symbol(n)==sym)
+    angles=[[1.,100.,40.,50.,60.,-15.,-10.,-5.],[1.,300.,60.,70.,80.,5.,10.,15.],
+            [2.,200.,30.,30.,30.,20.,20.,20.]]
+    tabulated=Dict("posture"=>Dict("model"=>"AMAPSim.RankedPosture@1","angles"=>angles),
+                   "outline"=>Dict("model"=>"AMAPSim.ExposedOutline@1","widths"=>[[1.,0.]],
+                                   "dry_width_ratio"=>0.5))
+    guided=assembly(grass;extras=tabulated)
+    @test AMAPSim._posture_at(angles,1,200.,0.,0.)==(60.,0.)
+    @test AMAPSim._posture_at(angles,1,0.,1.,-1.)==(60.,-15.)
+    @test AMAPSim._posture_at(angles,1,500.,-1.,1.)==(60.,15.)
+    @test AMAPSim._posture_at(angles,17,0.,0.,0.)==(30.,20.)
+    @test_throws ArgumentError assembly(sheaths;extras=tabulated)
+    @test_throws ArgumentError with_parameter(guided,"organs.Leaf.posture.angles",reverse(angles))
+    @test_throws ArgumentError with_parameter(guided,"organs.Leaf.posture.angles",angles[[1,1]])
+    @test_throws ArgumentError with_parameter(guided,"organs.Leaf.outline.widths",[[1.,0.,0.]])
+    @test_throws ArgumentError with_parameter(guided,"organs.Leaf.outline.widths",[[1.,-1.]])
+    @test_throws DomainError with_parameter(guided,"organs.Leaf.outline.dry_width_ratio",0.)
+    blades(p)=[n for n in meshes(profile_geometry(p)) if MTG.symbol(n)===:Leaf]
+    tuned=generate_plant(guided;seed=21)
+    for t in (2.,8.,16.)
+        advance_to!(tuned,t)
+        @test isequal(event_table(tuned),event_table(generate_plant(culm;seed=21,stage=Int(t))))
+        visible=blades(tuned)
+        @test !isempty(visible)
+        @test all(n->n[:Width]≈n[:Expansion]*(t==16 ? 0.5 : 1.),visible)
+        @test all(n->n[:BasalElevationDeg]==30. && n[:BladeDropDeg]==20.,
+                  filter(n->n[:BearerAxisInternodeIndex]<17,visible))
+    end
     for (profile,part,ref) in ((culm,:Spike,"TilleringCulm"),(rosette,:Hand,"SheathingRosette"))
         @test "AMAPSim.$ref@1" in available_models(:Leaf)
         p = generate_plant(profile; seed=2026)

@@ -2,7 +2,8 @@
 const _PROFILE_ORGANS = (shape=:Leaf, expansion=:Leaf, rachis=:Leaf, cohort=:Leaf,
                          surface=:Leaf, branch=:Axis, culm=:Internode,
                          ear=:Ear, panicle=:Panicle, bunch=:Infructescence,
-                         division=:Leaf, transition=:Leaf, cluster=:Cluster, head=:Head)
+                         division=:Leaf, transition=:Leaf, cluster=:Cluster, head=:Head,
+                         leader=:Axis, posture=:Leaf, outline=:Leaf)
 struct ProfileModel{Slot,Kind,P} <: AbstractProfileModel{Slot}
     values::P
 end
@@ -125,10 +126,15 @@ const _TilleringShape = Union{ProfileModel{:shape,:tillering},ProfileModel{:shap
 const _SheathingShape = Union{ProfileModel{:shape,:sheathing},ProfileModel{:shape,:pendant}}
 
 function _check_profile_models(models, shape)
-    if shape isa Union{_TilleringShape,_SheathingShape}
+    if shape isa _TilleringShape
+        all(k -> k in (:shape,:posture,:outline),keys(models)) ||
+            throw(ArgumentError("Only leaf posture and outline can accompany a tillering culm"))
+        _check_tillering(shape)
+        return _check_lamina_tables(models)
+    elseif shape isa _SheathingShape
         length(models) == 1 || throw(ArgumentError(
             "A complete axis assembly must be the only organ model in the profile"))
-        return shape isa _TilleringShape ? _check_tillering(shape) : _check_sheathing(shape)
+        return _check_sheathing(shape)
     end
     if shape isa ProfileModel{:shape,:pinnate}
         all(k -> k in (:shape,:expansion,:rachis,:cohort,:bunch), keys(models)) ||
@@ -150,7 +156,7 @@ function _check_profile_models(models, shape)
             _check_grass(models)
         end
     elseif shape isa ProfileModel{:shape,:foliage} || length(models)>1
-        all(k -> k in (:shape,:branch,:surface,:division,:transition,:cluster,:head),keys(models)) ||
+        all(k -> k in (:shape,:branch,:surface,:division,:transition,:cluster,:head,:leader),keys(models)) ||
             throw(ArgumentError("Branch posture and blade surface must be provided together"))
         _check_woody(models)
         _check_broadleaf_parts(models)

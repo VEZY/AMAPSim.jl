@@ -68,6 +68,8 @@ function _woody_prepare!(topology, plant)
     now = DG.time(plant)
     nodes = collect(traverse(topology.scene, identity))
     by_id = Dict(node_id(n) => n for n in nodes)
+    haskey(plant.profile.models,:leader) &&
+        _label_leader!(nodes,by_id,plant.profile.models.leader.relay_production)
     table = haskey(shape, :blade_cm)
     growth = table ? nothing : ExpansionLaw(duration=shape.expansion_time, initial=0.35)
     ages = Set{Int}()

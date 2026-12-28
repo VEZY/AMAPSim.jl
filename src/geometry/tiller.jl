@@ -46,7 +46,65 @@ function _register_tillering!(r)
         axis_stop_dd=series("End of vegetative expansion by class. Zero denotes a fertile culm","degC d"),
         axis_removal_dd=series("Loss of blades and sheaths per culm. Zero denotes retention","degC d"),
     ))
+    _profile_model!(r,"AMAPSim.RankedPosture@1",ProfileModel{:posture,:ranked},(
+        angles=series("Rows [top rank, thermal date, elevation Q25/Q50/Q75, drop Q25/Q50/Q75]","rank, degC d, deg"),
+    ))
+    _profile_model!(r,"AMAPSim.ExposedOutline@1",ProfileModel{:outline,:exposed},(
+        widths=series("Relative widths on a uniform base-to-tip grid, one row per top rank","ratio"),
+        dry_width_ratio=measure("Residual width of the dry distal portion","ratio";maximum=1.),
+    ))
     return r
+end
+
+function _check_lamina_tables(m)
+    number(x) = x isa Real && !(x isa Bool) && isfinite(x)
+    if haskey(m,:posture)
+        rows = m.posture.angles
+        isempty(rows) && throw(ArgumentError("Expected at least one posture observation"))
+        prev = (0,0.)
+        for r in rows
+            r isa AbstractVector && length(r)==8 && all(number,r) &&
+                isinteger(r[1]) && r[1]>=1 && r[2]>=0 && (r[1],r[2])>prev &&
+                -180<=r[3]<=r[4]<=r[5]<=180 && -180<=r[6]<=r[7]<=r[8]<=180 ||
+                throw(ArgumentError("Expected unique sorted top ranks and dates with ordered angle quartiles"))
+            prev=(r[1],r[2])
+        end
+    end
+    if haskey(m,:outline)
+        widths=m.outline.widths
+        isempty(widths) && throw(ArgumentError("Expected at least one blade outline"))
+        for r in widths
+            r isa AbstractVector && length(r)>=2 && all(x->number(x) && 0<=x<=1,r) &&
+                maximum(r)==1 && r[end-1]>0 ||
+                throw(ArgumentError("Provide widths in [0,1] with unit maximum and a positive penultimate sample"))
+        end
+    end
+    return
+end
+
+# Select the closest observed rank (prefer the upper one on ties), interpolate
+# within that rank only and hold the first/last observation outside the grid.
+function _posture_at(rows,rank,dd,u,v)
+    i=argmin(j->abs(rows[j][1]-rank),eachindex(rows))
+    k=rows[i][1]
+    while i<length(rows) && rows[i+1][1]==k && rows[i+1][2]<=dd
+        i+=1
+    end
+    a=rows[i]
+    b=i<length(rows) && rows[i+1][1]==k ? rows[i+1] : a
+    f=a===b ? 0. : clamp((dd-a[2])/(b[2]-a[2]),0.,1.)
+    q(j)=(1-f)*a[j]+f*b[j]
+    # Fixed quantile per organ. Extend each half IQR linearly to the tails.
+    angle(j,z)=q(j)+abs(z)*(q(z<0 ? j-1 : j+1)-q(j))
+    return clamp(angle(4,u),-180.,180.),clamp(angle(7,v),-180.,180.)
+end
+
+function _exposed_width(row,f,dry,ratio,t)
+    x=(1-f*(1-t))*(length(row)-1)
+    i=min(floor(Int,x)+1,length(row)-1)
+    u=x-(i-1)
+    width=(1-u)*row[i]+u*row[i+1]
+    return dry>0 && t>=1-dry ? ratio*width : width
 end
 
 function _check_tillering(shape)
@@ -201,7 +259,7 @@ function _tiller_spike!(stem,top,d,s,i,dd,available,detailed)
     return
 end
 
-function _tiller_leaf!(leaf,top,d,s,i,j,dd,start,seed,detailed,growth_dd)
+function _tiller_leaf!(leaf,top,d,s,i,j,dd,start,seed,detailed,growth_dd,models)
     stop = s.collar_dd[i][j]
     f = DG.smooth((growth_dd-start)/max(eps(),stop-start))
     f>1e-6 || return
@@ -221,16 +279,33 @@ function _tiller_leaf!(leaf,top,d,s,i,j,dd,start,seed,detailed,growth_dd)
     dd>=s.removal_dd[i][j] && return
     rng = stochastic_stream(seed,"tillering/$(node_id(leaf))")
     azimuth = leaf[:Phyllotaxy] + deg2rad(s.blade_plane_deg[i]+12*(2rand(rng)-1))
-    angle = (1-u)*s.basal_elevation_deg+u*s.apical_elevation_deg+8*(rand(rng)-0.5)
-    elevation = deg2rad((1-f)*84+f*angle)
-    drop = deg2rad(f*(s.blade_bend_deg*(1-0.44u)*(0.90+0.2rand(rng))+26dry))
+    if haskey(models,:posture)
+        angle,bend=_posture_at(models.posture.angles,n-j+1,dd,4rand(rng)-2,4rand(rng)-2)
+        elevation,drop=deg2rad(angle),deg2rad(bend)
+        leaf[:BasalElevationDeg],leaf[:BladeDropDeg]=angle,bend
+    else
+        angle = (1-u)*s.basal_elevation_deg+u*s.apical_elevation_deg+8*(rand(rng)-0.5)
+        elevation = deg2rad((1-f)*84+f*angle)
+        drop = deg2rad(f*(s.blade_bend_deg*(1-0.44u)*(0.90+0.2rand(rng))+26dry))
+    end
     roll = deg2rad(f*s.blade_twist_deg*(2rand(rng)-1))
     sweep = deg2rad(f*18*(2rand(rng)-1))
     blade = DG.Mesh()
     len,wid = 100s.lengths_m[i][j]*f,100s.widths_m[i][j]*sqrt(f)
+    steps=detailed ? 36 : 16
+    if haskey(models,:outline)
+        o=models.outline
+        row=o.widths[min(end,n-j+1)]
+        form=t->_exposed_width(row,f,dry,o.dry_width_ratio,t)
+        # PlantGeom normalizes by the sampled maximum. Keep the actual width
+        # of the exposed tip even if the widest part is still in the sheath.
+        wid=100s.widths_m[i][j]*maximum(k->form(k/steps),0:steps)
+    else
+        form=:grass
+    end
     path = DG.blade!(blade,collar,azimuth,elevation,len,wid;
-        form=:grass,drop,roll,sweep,phase=2π*rand(rng),camber=0.25,
-        wave=0.055,steps=detailed ? 36 : 16,across=detailed ? 4 : 2)
+        form,drop,roll,sweep,phase=2π*rand(rng),camber=0.25,
+        wave=0.055,steps,across=detailed ? 4 : 2)
     material = dry>0.32 ? :dry : f<0.7 ? :young : u<0.45 ? :old : :blade
     DG.attach!(leaf,blade,material)
     leaf[:Expansion] = f
@@ -298,7 +373,7 @@ function profile_geometry(shape::_TilleringShape,plant::ProfiledPlant;
         leaf = get(leaves,node_id(stem),nothing)
         if !isnothing(leaf) && organ_is_active(leaf)
             onset = max(start,leaf[:EmissionTime]*s.degree_days_per_unit)
-            _tiller_leaf!(leaf,top,d,s,i,j,dd,onset,plant.result.seed,detailed,growth_dd)
+            _tiller_leaf!(leaf,top,d,s,i,j,dd,onset,plant.result.seed,detailed,growth_dd,plant.profile.models)
         end
         iszero(stop) && j==length(s.lengths_m[i]) && _tiller_spike!(stem,top,d,s,i,dd,t,detailed)
     end

@@ -66,7 +66,7 @@ function _profile_models(t, registry, template)
     for (name, slots) in organs
         allowed = [String(k) for (k,v) in pairs(_PROFILE_ORGANS) if String(v)==name]
         _validate_toml_keys(slots, allowed, "organs.$name";
-            required=name=="Leaf" ? ("shape",) : allowed)
+            required=name=="Leaf" ? ("shape",) : name=="Axis" ? ("branch",) : allowed)
     end
     shape = nothing
     rows = Pair{Symbol,Any}[]
@@ -89,6 +89,13 @@ function _profile_models(t, registry, template)
     end
     models = (; rows...)
     _check_profile_models(models, shape)
+    if haskey(models,:leader)
+        i = models.leader.relay_production
+        prod = template.parameters.lateral_productions
+        i in eachindex(prod) && prod[i].organ_symbol === :Internode &&
+            all(pair -> last(pair)===:Internode,prod[i].by_initial_age) ||
+            throw(ArgumentError("relay_production must select an internode-producing lateral rule"))
+    end
     return models, shape
 end
 

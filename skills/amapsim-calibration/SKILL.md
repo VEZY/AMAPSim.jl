@@ -29,6 +29,8 @@ Deliver a usable species folder and a reasoned account of what the evidence supp
 
 ## Close the loop on every calibration
 
+For a continuing apparent stem, test whether axillary successors account for the observed rank sequence. Compare the [recurrent FPA example](../../examples/profiles/sympodium/README.md) with a single-axis control. For grasses, check [the posture and outline tables](../../examples/profiles/README.md#measured-grass-leaves), active axes and one-sided area before changing widths to match a photograph. Measure [periodic stand cover](references/stand.md) on the same population when field data exist. Keep separate seeds for individual variation and placement, paired across variants. Report the alternatives even when no variant wins on all responses.
+
 Write the report in the user's language. Include the observable target, sources, assumptions, effective values, units, uncertainty, evidence figures, residuals or visual alternatives, conditions held fixed, predictions, failures and the Julia replay command. For external image estimates cite the observation record. For local measurements include an overlay when permitted. Show each fitted law against data and identify its implementation or label it a candidate. Audit the dossier before calling it reviewed.
 
 Each iteration should identify what worked, what was missing, what was redundant and the smallest package change that would resolve an observed limitation. Keep species constants in profiles. Add generic developmental mechanisms to AMAPSim and reusable geometric or mechanical operators to PlantGeom only when justified. Preserve failed cases as tests where practical.

@@ -20,22 +20,43 @@ function _register_broadleaf_parts!(r)
         leaflet_spread_deg=angle("Angle of lateral leaflets from rachis in plan view"),
         leaflet_drop_deg=angle("Declination along a leaflet"),
     ))
-    _profile_model!(r,"AMAPSim.RankedCluster@1",ProfileModel{:cluster,:raceme},(
-        first_cluster_rank=count("First main-axis internode bearing a fruit cluster"),
-        rank_interval=count("Number of main-axis internodes between clusters"),
+    _profile_model!(r,"AMAPSim.SympodialLeader@1",ProfileModel{:leader,:sympodium},(
+        relay_production=count("Index of the lateral production taking over the leader"),
+    ))
+    raceme=(
         fruit_count=count("Number of fruits at full development",128),
         fruit_diameter_cm=positive("Mature fruit equatorial diameter"),
         fruit_aspect=positive("Fruit height divided by equatorial diameter","ratio"),
         stalk_cm=positive("Arc length of the supporting inflorescence axis"),
         cluster_delay=ModelParameterSpec(Float64;unit="development_time",minimum=0.,
-            description="Delay from internode emission to stalk emergence"),
+            description="Delay from bearer emission (or later relay birth) to stalk emergence"),
         filling_time=positive("Duration of fruit expansion","development_time"),
         fruit_lag=ModelParameterSpec(Float64;unit="development_time",minimum=0.,
             description="Interval between adjacent fruits"),
+    )
+    _profile_model!(r,"AMAPSim.RankedCluster@1",ProfileModel{:cluster,:raceme},(;
+        first_cluster_rank=count("First main-axis internode bearing a fruit cluster"),
+        rank_interval=count("Number of main-axis internodes between clusters"),
+        raceme...,
+    ))
+    orientation(label)=ModelParameterSpec(Float64;unit="deg",minimum=-360.,maximum=360.,description=label)
+    _profile_model!(r,"AMAPSim.RelayCluster@1",ProfileModel{:cluster,:relay},(;
+        cluster_azimuth_deg=orientation("First cluster direction from +X"),
+        cluster_step_deg=orientation("Azimuth change between consecutive sympodial units"),
+        raceme...,
     ))
 end
 
 function _check_broadleaf_parts(models)
+    relay = haskey(models,:leader)
+    if haskey(models,:cluster)
+        haskey(models.cluster,:cluster_step_deg)==relay ||
+            throw(ArgumentError("Use RelayCluster with SympodialLeader and RankedCluster otherwise"))
+    end
+    relay && haskey(models,:head) &&
+        throw(ArgumentError("A solitary terminal head cannot be used with a continuing leader"))
+    relay && haskey(models,:transition) && models.transition.rooted &&
+        throw(ArgumentError("Choose either a cumulative leader rank or a rooted transition"))
     if haskey(models,:transition)
         haskey(models.shape,:blade_length_cm) || throw(ArgumentError(
             "RankTransition requires ExpandingBlade to preserve measured SimpleLeaf lengths"))
@@ -55,9 +76,49 @@ function _check_broadleaf_parts(models)
     return nothing
 end
 
+# Read actual axis births from the development graph. Only this detached copy
+# receives leader ranks. A relay may exist before its first internode expands.
+function _label_leader!(nodes,by_id,production)
+    tips=Dict{Int,Int}()
+    successors=Dict{Int,Vector{Int}}()
+    axes=Dict{Int,Vector{eltype(nodes)}}()
+    for n in nodes
+        if symbol(n)===:Internode && !_is_runtime_scaffold(n)
+            ax=node_id(_mtg_owner_axis(n))
+            rank=_internode_axis_index_value(n)
+            tips[ax]=max(get(tips,ax,0),rank)
+            push!(get!(axes,ax,eltype(nodes)[]),n)
+        elseif symbol(n)===:Axis && n[:LateralProductionIndex]===production
+            parent_id=Int(n[:BearerAxisID])
+            push!(get!(successors,parent_id,Int[]),node_id(n))
+        end
+    end
+    for id in keys(axes)
+        isnothing(by_id[id][:BearerAxisID]) || continue
+        offset,unit=0,1
+        while haskey(axes,id)
+            for stem in axes[id]
+                stem[:LeaderRank]=offset+_internode_axis_index_value(stem)
+                stem[:LeaderUnit]=unit
+            end
+            haskey(successors,id) || break
+            length(successors[id])==1 || throw(ArgumentError("Ambiguous continuation on axis $id"))
+            child=by_id[only(successors[id])]
+            bearer=by_id[child[:BearerInternodeID]]
+            (_internode_axis_index_value(bearer)==tips[id] && node_id(_mtg_owner_axis(bearer))==id) ||
+                throw(ArgumentError("Relay on axis $id must attach at its last internode"))
+            bearer[:RelayAxisID]=node_id(child)
+            bearer[:RelayBirthTime]=child[:BirthTime]
+            offset+=tips[id]
+            unit+=1
+            id=node_id(child)
+        end
+    end
+end
+
 function _transition!(leaf,plant,bearer,by_id)
     t = plant.profile.models.transition
-    rank = leaf[:BearerAxisInternodeIndex]
+    rank = something(bearer[:LeaderRank],leaf[:BearerAxisInternodeIndex])
     if t.rooted
         # The recorded ID on a lateral internode points to the bearing axis.
         parent = bearer[:BearerInternodeID]
@@ -131,20 +192,28 @@ end
 function _broadleaf_clusters!(tree,plant)
     c=plant.profile.models.cluster
     now=DG.time(plant)
+    relay=haskey(plant.profile.models,:leader)
     owners=[n for n in traverse(tree,identity) if symbol(n)===:Internode &&
         !_is_runtime_scaffold(n) && !isnothing(n[:VisualTip]) &&
-        (isnothing(n[:BearerInternodeID]) || ismissing(n[:BearerInternodeID]))]
+        (relay ? !isnothing(n[:RelayAxisID]) :
+         (isnothing(n[:BearerInternodeID]) || ismissing(n[:BearerInternodeID])))]
     for stem in owners
-        rank=_internode_axis_index_value(stem)
-        i=rank-c.first_cluster_rank
-        i>=0 && i%c.rank_interval==0 || continue
-        age=now-stem[:EmissionTime]-c.cluster_delay
+        if relay
+            rank=stem[:LeaderRank]
+            az=deg2rad(c.cluster_azimuth_deg+(stem[:LeaderUnit]-1)*c.cluster_step_deg)
+            start=max(stem[:EmissionTime],stem[:RelayBirthTime])
+        else
+            rank=_internode_axis_index_value(stem)
+            i=rank-c.first_cluster_rank
+            i>=0 && i%c.rank_interval==0 || continue
+            az=deg2rad(137.507764*div(i,c.rank_interval))
+            start=stem[:EmissionTime]
+        end
+        age=now-start-c.cluster_delay
         age>0 || continue
         gain=DG.smooth(age/(0.30c.filling_time))
         gain>1e-4 || continue
         origin=stem[:VisualTip]
-        # An irrational azimuth step avoids stacking adjacent clusters.
-        az=deg2rad(137.507764*div(i,c.rank_interval))
         path=[origin]
         parts=2c.fruit_count
         for j=1:parts
@@ -158,6 +227,7 @@ function _broadleaf_clusters!(tree,plant)
         owner[:VisualBase]=origin
         owner[:VisualTip]=last(path)
         owner[:ClusterRank]=rank
+        relay && (owner[:RelayAxisID]=stem[:RelayAxisID])
         source=node_id(stem)
         for j=1:c.fruit_count
             t=(age-0.18c.filling_time-(j-1)*c.fruit_lag)/c.filling_time

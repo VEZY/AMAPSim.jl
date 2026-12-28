@@ -19,6 +19,32 @@ across the panels. The ground and light sources exist only in the renderer.
 | [Cacao](cacao.toml) | 10 | Four branches at the first fork, alternate leaves on lateral axes and a bronze flush |
 | [Coconut PB121](pb121.toml) | 10 | 98 emitted leaves and 19 retained fronds, using [coconut.fpa](coconut.fpa) |
 
+## Calibrate a new profile
+
+The [calibration skill](../../skills/amapsim-calibration/SKILL.md) covers field
+measurements, published coefficients, photographs and provisional visual models.
+The [PB121 example](../calibration/pb121/) runs a reproducible fit on the
+simulated crown and a separate conditional check using published treatment means.
+The matched frond area is an in-sample constraint. Examine the change in area
+at twice the leaflet resolution before transferring the exponent.
+
+Run from the package root. Set `PROJECT` to a Julia environment with this AMAPSim
+checkout, CairoMakie and [PlantGeom with bend_axis](https://github.com/VEZY/PlantGeom.jl/pull/193).
+Set `CASE` to an unused directory outside the package. The first call creates
+the case, leaving the example inputs untouched. Inspect `report.md` before
+recording a review. Re-running the case updates derived results only.
+
+```sh
+julia --project="$PROJECT" examples/calibration/pb121/calibrate.jl "$CASE"
+julia --project="$PROJECT" skills/amapsim-calibration/scripts/dossier.jl record "$CASE"
+julia --project="$PROJECT" skills/amapsim-calibration/scripts/dossier.jl check "$CASE"
+julia --project="$PROJECT" "$CASE/calibrate.jl"
+```
+
+For a different architecture, [start a fresh dossier](../../skills/amapsim-calibration/references/dossier.md).
+This workflow uses `inspect_profile` and an external evidence record. It adds
+no runtime dependency or new fields to the native profile schema.
+
 ## Grow and inspect a plant
 
 ```julia

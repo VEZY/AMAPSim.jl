@@ -1,0 +1,105 @@
+profile = "pb121.toml"
+report = "report.md"
+parent_fpa = "data/parent.fpa"
+scope = "Cocos nucifera PB121 · one adult crown after drought. All confidence levels concern this support only."
+access = "public"
+files = ["calibrate.jl","results/fit.csv","results/checks.csv","results/pb121.toml","results/coconut.fpa"]
+
+[[decision]]
+paths = ["architecture"]
+method = "assumed"
+confidence = "low"
+source = "AMAPSim examples/profiles/coconut.fpa, lines 20, 101, 116–123 and 360–367. See data/parent.fpa for all inherited settings."
+why = "Use a single unbranched axis with one Lamina production per site."
+limit = "The 137.5° divergence, fixed spacing, suppressed lateral shoots and compressed schedule to stage 10 are a display scenario. No daily prediction."
+evidence = []
+
+[[decision]]
+paths = ["organs.Leaf.shape.model"]
+method = "literature"
+confidence = "medium"
+source = "Dauzat & Eroy (1997), sections 2.2–2.3. See the references in the report."
+why = "Treat each frond as one leaf and distribute leaflets along its rachis."
+limit = "Proportional length and width use the package's sinusoidal profile. The end ratio is fixed in the implementation. Several profiles could match the same area."
+evidence = []
+
+[[decision]]
+paths = ["organs.Leaf.shape.petiole_length_m","organs.Leaf.shape.rachis_length_m","organs.Leaf.shape.leaflet_length_m","organs.Leaf.shape.leaflet_width_m","organs.Leaf.shape.stem_height_m","organs.Leaf.shape.stem_diameter_m"]
+method = "measured"
+confidence = "medium"
+source = "Mialet-Serra & Bonneau (2004), CORD, tables 5, 6, 8. PB121, Sumatra, K2Cl2, July 1995. doi:10.37833/cord.v20i02.387"
+why = "Use the treatment means as the size of the reference crown and its largest leaflet."
+limit = "Five trees. The reference diameter is at 1 m. The mesh changes diameter near the base and apex. These are imposed dimensions."
+evidence = ["data/traits.csv","fit.jl"]
+
+[[decision]]
+paths = ["organs.Leaf.shape.leaflets_per_side","organs.Leaf.shape.crown_size"]
+method = "derived"
+confidence = "medium"
+source = "Mialet-Serra & Bonneau (2004), CORD, tables 5, 6, 8. PB121, Sumatra, K2Cl2, July 1995. doi:10.37833/cord.v20i02.387"
+why = "Split the 220 leaflets equally and round 18.8 green fronds to 19."
+limit = "This removes variation and left–right differences. The 1996 leaf count describes another date."
+evidence = ["data/traits.csv","fit.jl"]
+
+[[decision]]
+paths = ["organs.Leaf.shape.sites"]
+method = "assumed"
+confidence = "low"
+source = "Mialet-Serra & Bonneau (2004), CORD, tables 5, 6, 8. PB121, Sumatra, K2Cl2, July 1995. doi:10.37833/cord.v20i02.387"
+why = "Approximate the number of sites by 17.5 openings per year over 5.6 years."
+limit = "Extrapolating the observed rate to establishment is speculative. Sites and retained green fronds have different denominators."
+evidence = ["data/traits.csv","fit.jl"]
+
+[[decision]]
+paths = ["organs.Leaf.shape.leaflet_exponent"]
+method = "fitted"
+confidence = "medium"
+source = "Mialet-Serra & Bonneau (2004), CORD, tables 5, 6, 8. PB121, Sumatra, K2Cl2, July 1995. doi:10.37833/cord.v20i02.387"
+why = "Fit leaflet outline to the mean one-sided triangle area of a frond at ranks 10 to 17."
+limit = "Seven segments per leaflet. Precision changes with discretisation. The mean alone cannot identify posture or relative leaflet position."
+evidence = ["data/traits.csv","fit.jl","figures/fit.png","results/fit.csv"]
+
+[[decision]]
+paths = ["organs.Leaf.shape.fold_deg","organs.Leaf.shape.droop_deg","organs.Leaf.shape.declination_deg"]
+method = "assumed"
+confidence = "low"
+source = "AMAPSim PB121 visual reference."
+why = "Fold the halves and open older ranks to separate the crown layers."
+limit = "Declination is from vertical. These values have no measured angular distribution here. Some leaflets can intersect the soil."
+evidence = []
+
+[[decision]]
+paths = ["organs.Leaf.expansion.model","organs.Leaf.expansion.duration","organs.Leaf.expansion.initial","organs.Leaf.expansion.opening_duration","organs.Leaf.expansion.opening_initial","organs.Leaf.expansion.opening_delay"]
+method = "assumed"
+confidence = "low"
+source = "AMAPSim expansion demonstration at internal stage 10."
+why = "Let unfolding and length change on separate time scales after emission."
+limit = "The initial fractions keep new organs visible. There is no measured expansion time series or conversion to days."
+evidence = []
+
+[[decision]]
+paths = ["organs.Leaf.rachis.model","organs.Leaf.rachis.mode","organs.Leaf.rachis.load_n_m"]
+method = "assumed"
+confidence = "low"
+source = "PlantGeom BendAxis, balanced mode used for the reference geometry."
+why = "Use a three-dimensional load response with an illustrative distributed load."
+limit = "The load cannot be inferred from surface area alone. We have no PB121 load or deflection measurements."
+evidence = []
+
+[[decision]]
+paths = ["organs.Leaf.rachis.twist_deg","organs.Leaf.rachis.rigidity_nm2"]
+method = "assumed"
+confidence = "low"
+source = "Comparison settings for the simpler bending modes."
+why = "Provide a trial twist and planar stiffness when comparing bending modes."
+limit = "Planar stiffness is inactive in the balanced fit. Spatial frames already carry the twist."
+evidence = []
+
+[[decision]]
+paths = ["organs.Leaf.rachis.elastic_modulus_pa","organs.Leaf.rachis.shear_modulus_pa","organs.Leaf.rachis.taper"]
+method = "transferred"
+confidence = "low"
+source = "XPalm.jl 101d03b2869d03cd205324eb4a09c800fdee0212, vpalm-parameter_file.yml, Elaeis guineensis."
+why = "Borrow elastic properties as a starting point for the mechanical solver."
+limit = "Different species and tissue. Compare measured sections and the loaded and unloaded rachis before using this for prediction."
+evidence = []

@@ -1,0 +1,32 @@
+# Choose evidence for a specific rule
+
+## A ladder of claims
+
+| Available support | Defensible result | Figure and check |
+| --- | --- | --- |
+| Repeated observations of individuals | Transition rates, lags, expansion or loss if the same site is identified | Show aligned trajectories, residuals by stage, unseen plants and a withheld age |
+| Destructive harvests or 3D reconstructions | Distributions by stage, rank and axis class | Keep cohorts separate. Cross-validate by plant. Compare chamber, treatment and site effects before transferring |
+| A published law or summary | Transfer within its stated domain, with explicit unit conversion | Cite authors, year, DOI or stable link, table, equation, sample, and the transformed target. Plot the source curve at the adopted values. Keep SE distinct from individual SD |
+| One or more photographs | Projected lengths, ratios, directions, counts or bounds | Annotate the original and the matching virtual view. See [photometry](photometry.md) |
+| Few traits, related species or a botanical description | Constrained prototype | Distinguish borrowed laws from species anchors. Show low, central and high scenarios at fixed camera and seed |
+| No species measurements or images | Illustrative architectural hypothesis | State the architectural analogue, assumed scale and unsupported choices. Show alternative postures and the observations that would change the design |
+
+Prefer primary datasets, existing local records and open sources. Search beyond the initial reference when research is in scope. Log unsuccessful searches briefly. Do not equate references to the same experiment with replication. Resolve conflicting sources by cultivar, treatment, age, definition and protocol before pooling. Save the original field names, units, filters, exclusions, extraction date and a checksum. A value from an OPF mesh, a recorded attribute and a field measurement can be three different quantities.
+
+For an unmeasured species, start with the fewest defensible rules. If only a relative shape is known, choose a clearly marked nominal scale, preserve dimensionless ratios, test ranges and give the result low confidence. Do not fabricate points, confidence intervals, stages or references. No-data mode still needs a decision record, a Makie figure and a rerunnable model. For incomplete material such as a single scion, report an axis analysis with explicit missing requirements instead of inventing a whole-plant profile.
+
+## Fit in biological coordinates
+
+- Define organ identity, order versus physiological age, rank origin and direction, degree versus radian, insertion relative to the local bearer versus elevation, blade versus petiole, diameter versus radius, single-face versus projected area. Keep zeros, missing observations, empty sites, pruning scars and unexpanded organs distinct.
+- Separate how many buds were eligible, initiated, emerged, elongated and retained. Count developed axes via unique owning axes of actual internodes. A missing rank attribute cannot establish absence. Reconcile those counts with denominators before optimising. Separate simulations of the same seed from replicated individuals.
+- Fit the simplest useful baseline. Test rank, age or cohort only when observed. Show sample sizes, fitted equation, uncertainty, residuals and failures by class. Estimate dependence between opposite shoots and between successive internodes. Preserve decussation when pair lengths differ. Rigidly jittering all leaves can hide the wrong mechanism.
+- Compare a shared model against stage-specific fits at common ranks. Missing overlapping ranks limit inference. A chronosequence does not identify individual growth. Do not map internal development time onto days without a clock test. Avoid inferring abscission from a single absent leaf.
+- In grafted cacao the local shoot can have a basal cataphyll zone and a foliage zone. Keep graft position and genotype separate. Compare the sum of zone lengths to the direct growth-unit estimate, since a product of fitted means ignores covariance. Leaf inclination, shoot angle, flowering cushion occurrence and pod production need separate evidence.
+
+## Validate what will be used
+
+Partition by individual first, then test transfer by age, treatment or site. If there are too few plants, use leave-one-plant-out where identifiable or say the test is in-sample. Preserve held-out groups when refitting. Report uncertainty at plant level. Compare free output with conditional output separately. A total can be right while its components are wrong.
+
+Show at least one plot on the **actual simulated geometry** when possible. Check the same support in the data and the view. Report triangulation settings, variation with resolution, leaf-area units, plant height, spread with and without foliage, occlusion and intersections. For an image sequence, hold the camera and scale fixed. For time differences preserve one simulation and persistent organ identity. Only compare reference photos with permission.
+
+Set confidence for the stated target, not for the species. Low covers untested assumptions, tenuous transfer or severe ambiguity. Medium can mean an identified estimate with limited sample or restricted transfer. High needs independent support in the declared domain. Explain the rating, failure conditions and the next observation that could overturn it.

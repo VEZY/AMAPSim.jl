@@ -2,6 +2,7 @@
 
 ## Extending profiles to mature plants
 
+* [Orientation, local rank and a census of woody branching orders](ranked-crown.md)
 * [Leaf turnover, flowering, fruit and scheduled axis removal](managed-trees.md)
 * [Basal shoots and terminal panicles](clustered-culms.md)
 * [Simple and compound foliage, aerial and underground pods](compound-blades.md)

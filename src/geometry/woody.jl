@@ -7,6 +7,19 @@ function _register_woody!(r)
                                                       maximum=hi, description=label)
     variation(label) = bounded("deg", label, 0., 90.)
     angle(label) = bounded("deg", label, -180., 180.)
+    column(unit,label) = ModelParameterSpec(AbstractVector; unit,description=label)
+    _profile_model!(r,"AMAPSim.RankedCrown@1",ProfileModel{:crown,:ranked},(
+        crown_ages=column("physiological_age","Physiological ages of lateral axes to orient"),
+        tip_inclination_deg=column("deg","Inclination from vertical at the tip of the bearer"),
+        basal_inclination_deg=column("deg","Inclination from vertical after the specified number of ranks"),
+        crown_rank_span=column("rank","Bearer internodes above the insertion needed to reach basal posture"),
+        extra_upturn_deg=column("deg","Additional net upturn after the full rank span"),
+        fan_angle_deg=column("deg","Horizontal divergence from local bearer, zero preserves FPA azimuth"),
+        azimuth_spread_deg=variation("Half range of persistent azimuth offsets shared within a whorl"),
+        divergence_spread_deg=ModelParameterSpec(Float64;unit="deg",minimum=0.,maximum=90.,default=0.,
+            description="Half range of cumulative deviations per bearer internode outside a fan"),
+        undulation_deg=variation("Amplitude of smooth changes in orientation along a branch"),
+    ))
     _profile_model!(r, "AMAPSim.FoliageSpray@1", ProfileModel{:spray,:twig}, (
         spray_age=ModelParameterSpec(Int;unit="physiological_age",minimum=1,description="Bearer age class of unresolved twigs"),
         spray_blades=ModelParameterSpec(Int;unit="count",minimum=2,maximum=64,description="Laminae per fully expanded twig"),
@@ -44,8 +57,8 @@ function _register_woody!(r)
     _profile_model!(r, "AMAPSim.VeinedBlade@1", ProfileModel{:surface,:broad}, (
         outline=ModelParameterSpec(Symbol; allowed=(:oval, :elliptic, :point),
             description="Normalised blade width profile"),
-        placement=ModelParameterSpec(Symbol; allowed=(:insertion, :alternate),
-            description="Use the FPA insertion frame or alternate along a lateral axis"),
+        placement=ModelParameterSpec(Symbol; allowed=(:insertion, :alternate, :opposed),
+            description="Use the FPA insertion frame, alternate, or orient opposing pairs on lateral axes"),
         side_angle_deg=bounded("deg", "Mean offset from the bearer azimuth for alternate leaves", 0., 180.),
         pitch_deg=angle("Pitch adjustment at petiole insertion"),
         spread_deg=variation("Half range of leaf pitch and azimuth variation"),
@@ -62,6 +75,20 @@ function _register_woody!(r)
 end
 
 function _check_woody(models)
+    if haskey(models,:crown)
+        c=models.crown
+        positive_integer(x)=x isa Integer && !(x isa Bool) && x>0
+        n=length(c.crown_ages)
+        n>0 && all(positive_integer,c.crown_ages) && allunique(c.crown_ages) ||
+            throw(ArgumentError("Supply unique positive crown ages"))
+        length(c.crown_rank_span)==n && all(positive_integer,c.crown_rank_span) ||
+            throw(ArgumentError("Supply one positive rank span per crown age"))
+        for (v,lo) in ((c.tip_inclination_deg,0),(c.basal_inclination_deg,0),
+                       (c.fan_angle_deg,0),(c.extra_upturn_deg,-180))
+            length(v)==n && all(x->x isa Real && !(x isa Bool) && lo<=x<=180,v) ||
+                throw(ArgumentError("Supply one valid angle per crown age"))
+        end
+    end
     if haskey(models,:spray)
         !haskey(models,:division) && haskey(models,:shape) && haskey(models.shape,:blade_length_cm) &&
             haskey(models,:branch) && iszero(models.branch.pipe_factor) ||
@@ -149,7 +176,7 @@ end
 
 # The native pass has already resolved FPA insertions, radial attachments and
 # dimensions. Preserve its length per internode, bending relative to that frame.
-function _woody_axis!(by_id, rows, plant, tips, azimuths)
+function _woody_axis!(by_id, rows, plant, tips, azimuths, groups, phases)
     s = plant.profile.models.branch
     surface = plant.profile.models.surface
     now = DG.time(plant)
@@ -172,6 +199,31 @@ function _woody_axis!(by_id, rows, plant, tips, azimuths)
         opposition = (basal[:WhorlSlot] == 1 ? -0.5 : 0.5)*deg2rad(s.pair_error_deg)*residual
     end
     n = length(rows)
+    # Rank is counted from the current apex of the *local* bearer. A
+    # physiological age identifies a type, not a topological branching order.
+    c = get(plant.profile.models,:crown,nothing)
+    j = main || isnothing(c) ? nothing : findfirst(==(pa),c.crown_ages)
+    elevation = az_shift = undulation = 0.
+    if !isnothing(j)
+        parent_rows = groups[basal[:BearerAxisID]]
+        rank = basal[:BearerAxisInternodeIndex]
+        below = last(parent_rows).axis_internode_index - rank
+        f = clamp(below / c.crown_rank_span[j],0.,1.)
+        inclination = (1-f)*c.tip_inclination_deg[j] + f*c.basal_inclination_deg[j]
+        elevation = deg2rad(90-inclination)
+        turn += deg2rad(f*c.extra_upturn_deg[j])
+        whorl = stochastic_stream(plant.result.seed,"view/crown/$bearer")
+        az_shift = deg2rad(c.azimuth_spread_deg*_woody_signed(whorl))
+        if c.fan_angle_deg[j] > 0
+            basal[:WhorlSize] <= 2 || throw(ArgumentError("A two-sided fan requires singles or pairs"))
+            side = isodd(rank + basal[:WhorlSlot]) ? -1 : 1
+            az_shift += azimuths[bearer] + side*deg2rad(c.fan_angle_deg[j]) -
+                        atan(first_row.direction_y,first_row.direction_x)
+        else
+            az_shift += get(phases,bearer,0.)
+        end
+        undulation = deg2rad(c.undulation_deg)
+    end
     previous_radius = first_row.base_width / 2
     for (i,r) in enumerate(rows)
         internode = by_id[r.organ_id]
@@ -180,6 +232,10 @@ function _woody_axis!(by_id, rows, plant, tips, azimuths)
         # Small non-planar deviations vary smoothly along one axis.
         az += 0.4*angle*sin(phase + 2π*u)
         el = asin(clamp(r.direction_z,-1.,1.)) + angle + u*turn
+        if !isnothing(j)
+            az += az_shift + undulation*sin(phase + 0.63*(i-1))
+            el = clamp(elevation + angle + u*turn + undulation*sin(0.47*(i-1))*cos(phase+0.14*i), -π/2,π/2)
+        end
         direction = DG.dir(az,el)
         if main && s.trunk_sway_deg > 0
             # A small rotating deflection in the plane normal to the FPA
@@ -212,8 +268,9 @@ function _blade_frame(leaf, r, origin, branch_azimuth, lateral, plant)
     # Keep the emerging blade at its initial pitch until the second half
     # of the flush, then gradually release it to the mature posture.
     hanging = fresh ? 1 - DG.smooth(max(0.,2age/s.flush_time - 1)) : 0.
-    if lateral && s.placement === :alternate
-        side = isodd(leaf[:BearerAxisInternodeIndex]) ? 1 : -1
+    if lateral && s.placement in (:alternate,:opposed)
+        slot = s.placement === :opposed ? leaf[:WhorlSlot] : leaf[:BearerAxisInternodeIndex]
+        side = isodd(slot) ? 1 : -1
         az = branch_azimuth + side*deg2rad(s.side_angle_deg)
         elevation = 0.
     else
@@ -263,6 +320,7 @@ function _woody_geometry!(tree, plant; foliage_detail=:full)
     tips = Dict{Int,DG.V}()
     azimuths = Dict{Int,Float64}()
     groups = Dict{Int,Vector{eltype(rows)}}()
+    phases = Dict{Int,Float64}()
     for r in rows
         r.organ_symbol === :Internode || continue
         push!(get!(groups,r.axis_id,eltype(rows)[]),r)
@@ -270,7 +328,17 @@ function _woody_geometry!(tree, plant; foliage_detail=:full)
     # Each bearer axis is created before the axes inserted on it.
     for id in sort!(collect(keys(groups)))
         axis = sort!(groups[id]; by=r -> r.axis_internode_index)
-        _woody_axis!(by_id,axis,plant,tips,azimuths)
+        if haskey(plant.profile.models,:crown) && plant.profile.models.crown.divergence_spread_deg > 0
+            # Integrate the divergence once per internode, including sites
+            # without a lateral axis. Opposite members share the same phase.
+            shift = 0.
+            for r in axis
+                rng = stochastic_stream(plant.result.seed,"view/divergence/$(r.organ_id)")
+                shift += deg2rad(plant.profile.models.crown.divergence_spread_deg*_woody_signed(rng))
+                phases[r.organ_id] = shift
+            end
+        end
+        _woody_axis!(by_id,axis,plant,tips,azimuths,groups,phases)
     end
     for r in rows
         r.organ_symbol === :Leaf || continue

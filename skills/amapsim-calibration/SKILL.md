@@ -9,6 +9,8 @@ Deliver a usable species folder and a reasoned account of what the evidence supp
 
 ## Start with the plant
 
+For woody plants beyond the juvenile stage, [audit adult axes](references/growth.md#adult-axes) before tuning the mesh. Use `scripts/orders.jl` to check the realised hierarchy and the limits of the growth clock.
+
 1. Locate the user's checkout, its active project, existing examples and data permissions. Find the closest **architecture** in `examples/profiles` or the user's dossiers. For a graft, separate rootstock, scion, axis identity and management history. A plagiotropic shoot can inform local rules without determining the seedling trunk or first fork.
 2. Describe the branching orders, growth units, meristem fate, delays, phyllotaxy and event clock. Identify one plot or measurement that would disprove the proposed architecture. Choose a first observable stage. Reserve whole individuals, sites or ages for testing before fitting when possible.
 3. Choose evidence **per decision**. Follow [evidence and tests](references/evidence.md). Prefer a platform's published trait table over remeasuring photographs. Verify units, definitions, missing observations, viewing directions and aggregation in the actual table. Distinguish model inputs from observations. A different cultivar can test plausibility, with its own limits.

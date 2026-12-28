@@ -112,3 +112,41 @@ blades separately. The grouped mesh is unsuitable for individual blade
 measurements. Check at least one adult rendering for bare axes, too few
 branch orders, crown overlap, repeat patterns and hidden fruit. Keep the
 failed control and the source of each change.
+
+## Adult axes
+
+Use [the woody census](../../../examples/profiles/ranked-crown.md) at a
+juvenile stage, a matched target and beyond the intended horizon.
+
+1. Cross-tabulate bearing order, initial physiological age and rank of
+   insertion. Count shoots with internodes separately from unexpanded buds,
+   leaf products, visible sites and displayed blades. Check whether terminal
+   wood actually emits leaves. Extending an FPA can require moving the leaf
+   product, changing its references and raising the depth limit.
+2. Match comparable individuals by a measured state such as trunk node
+   count or dominant height. Report which traits were used for matching.
+   Distinguish planted stands, isolated trees, grafts and cut stems. Include
+   a separate hypothesis for reiteration when a vertical relay can produce
+   another tier. Compare the first tier too. A changed FPA can consume
+   random draws differently even with the same seed.
+   Check angular gaps between members of a whorl on both the original axis
+   and the relay. The legacy plagiotropic insertion mode 2 uses bearer
+   rank at branching order 2 and above (zero-based). This can collapse
+   multiple members at one rank into the same heading. When the evidence
+   supports an absolute direction, test mode 4 on the relevant class.
+3. Compare leaf area and branch counts by order and by height, branch
+   length dispersion within trees, live crown base, paired azimuths and
+   inclinations. Specify the angle convention and distinguish measured
+   directions from reconstructed ones. Compare maximum projected spread
+   with that statistic in the observations. Mean width is a different target.
+4. Fit local rank and age effects separately when possible. Replay multiple
+   seeds and earlier ages. Keep unfavourable residuals. Record the last new
+   internode on the leader and each branch type, then test past the maximum.
+   Check the leader's length limit and each production's final rank separately.
+   Continued abscission after a hard production limit can empty the entire
+   crown. Bound the profile's advertised range and avoid interpreting that
+   result as natural self-pruning.
+5. Change the FPA for initiation and axis identity. Use the optional
+   ranked crown for posture. Compare events on identical FPAs to verify that
+   posture alone preserves topology. A group of blades on one site is a
+   rendering approximation and cannot validate the abundance of fine shoots.

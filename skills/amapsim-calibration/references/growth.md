@@ -20,19 +20,18 @@ For views constrained by a target date and an available site, use `CalibrationGr
 
 ## Replay the image grid
 
-Include the Julia helper in the active AMAPSim project. The callback runs on one growing individual. Keep only scalar measurements or detached copies. The helper checks the event table and summary around every observation and at the endpoint against direct growth. The independent replay uses the same seed. It tests the implementation, without validating the biological clock.
+The callback runs on one growing individual. Keep only scalar measurements or detached copies. AMAPSim checks the event table and summary around every observation and at the endpoint against direct growth. The independent replay uses the same seed. It tests the implementation, without validating the biological clock.
 
 ```julia
 using AMAPSim
-include(joinpath(pkgdir(AMAPSim),"skills","amapsim-calibration","scripts","growth.jl"))
 p = read_profile(joinpath(pkgdir(AMAPSim),"examples","profiles","maize.toml"))
 times = range(1.,10.; length=19)
-rows = CalibrationGrowth.trajectory(p,times; seed=2026) do i,plant
-    scene = profile_geometry(plant)
-    count(AMAPSim.PlantGeom.has_geometry, AMAPSim.MultiScaleTreeGraph.traverse(scene, identity))
+rows = profile_series(p,times; seed=2026) do i,plant
+    profile_dimensions(plant; azimuths=0:60:300)
 end
+@show last(rows).result.height_m last(rows).result.parts
 ```
 
-By default `row.age` remains in development units. Pass `ages=times .* conversion` or an independently documented age vector for an explicit clock. `row.leaves` is the simulator's `leaf_count`. The callback return is in `row.result`. With assemblies that label **every mesh** (TilleringCulm, SheathingRosette), call `CalibrationGrowth.contributors(plant,scene)` in the callback. It checks every source ID and counts each contributing botanical owner once, by symbol. Mixed native scenes may lack this metadata. Inspect their topology directly.
+By default `row.age` remains in development units. Pass `ages=times .* conversion` or an independently documented age vector for an explicit clock. `row.leaves` is the simulator's `leaf_count`. The callback return is in `row.result`. For an attribution audit, include `scripts/growth.jl` from the skill folder. With assemblies that label **every mesh** (TilleringCulm, SheathingRosette), call `CalibrationGrowth.contributors(plant,scene)` in the callback. It checks every source ID and counts each contributing botanical owner once, by symbol. Mixed native scenes may lack this metadata. Inspect their topology directly.
 
 Save the trace alongside the film with units in the headers. Check finite vertices, minimum z, constant framing over the full trajectory, first emergence, senescence and reproductive geometry. Use a single conversion to metres at export. Calibrate shadows only after checking contacts. Record seed, versions, camera, sample count, frame range, pauses and any crop or change in speed. Decode the final video and compare its frame count and key images to the trace. Keep the display clock tied to the same parameters that generated the meshes.

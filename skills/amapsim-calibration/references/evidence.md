@@ -7,13 +7,35 @@
 | Repeated observations of individuals | Transition rates, lags, expansion or loss if the same site is identified | Show aligned trajectories, residuals by stage, unseen plants and a withheld age |
 | Destructive harvests or 3D reconstructions | Distributions by stage, rank and axis class | Keep cohorts separate. Cross-validate by plant. Compare chamber, treatment and site effects before transferring |
 | A published law or summary | Transfer within its stated domain, with explicit unit conversion | Cite authors, year, DOI or stable link, table, equation, sample, and the transformed target. Plot the source curve at the adopted values. Keep SE distinct from individual SD |
-| One or more photographs | Projected lengths, ratios, directions, counts or bounds | Annotate the original and the matching virtual view. See [photometry](photometry.md) |
+| Agent or observer summaries of photographs | Projected lengths, ratios, directions, counts or bounds | Cite the source note and its uncertainty. A matching annotated view is optional. See [photometry](photometry.md) |
+| Automated phenotyping | Measured trait distributions at stated stages and viewpoints | Check the data dictionary against actual values. Compare measurements computed on the same support and show dispersion at each stage. |
+| Individual tables from another simulator | A tested transfer of model inputs | Match counts and identifiers, list rejected cases and keep a separate comparison against real observations. |
 | Few traits, related species or a botanical description | Constrained prototype | Distinguish borrowed laws from species anchors. Show low, central and high scenarios at fixed camera and seed |
 | No species measurements or images | Illustrative architectural hypothesis | State the architectural analogue, assumed scale and unsupported choices. Show alternative postures and the observations that would change the design |
 
 Prefer primary datasets, existing local records and open sources. Search beyond the initial reference when research is in scope. Log unsuccessful searches briefly. Do not equate references to the same experiment with replication. Resolve conflicting sources by cultivar, treatment, age, definition and protocol before pooling. Save the original field names, units, filters, exclusions, extraction date and a checksum. A value from an OPF mesh, a recorded attribute and a field measurement can be three different quantities.
 
 For an unmeasured species, start with the fewest defensible rules. If only a relative shape is known, choose a clearly marked nominal scale, preserve dimensionless ratios, test ranges and give the result low confidence. Do not fabricate points, confidence intervals, stages or references. No-data mode still needs a decision record, a Makie figure and a rerunnable model. For incomplete material such as a single scion, report an axis analysis with explicit missing requirements instead of inventing a whole-plant profile.
+
+## Check whether the example plant represents its cohort
+
+1. Start with one reproducible plant. Where individual records exist, rerun
+   the same pipeline on each usable architecture. Retain the identifiers,
+   failure reasons and denominators. A missing parent, reversed clock or
+   entire excluded group can bias an apparent agreement.
+2. Measure at least two complementary features. For example, projected width
+   divided by height describes the outline. The union of visible triangles
+   divided by the enclosing rectangle measures how much of it is occupied.
+   The same width can hide a large deficit in the area of leaves.
+3. Use a single definition and observation clock throughout. Separate the
+   ratio of mean measurements from the mean of per-view ratios. Group views
+   within a plant before comparing individuals. Label any mismatch between
+   simulated individuals, plant means and genotype means.
+4. Report a central interval, actual sample size and the fraction of cases
+   outside it at each stage. Check camera orientation and mesh resolution
+   before attributing the difference to organ size. A panel from another
+   trial is a plausibility check. Avoid tuning a cultivar to that panel
+   unless the transfer can be justified independently.
 
 ## Fit in biological coordinates
 

@@ -150,3 +150,37 @@ juvenile stage, a matched target and beyond the intended horizon.
    ranked crown for posture. Compare events on identical FPAs to verify that
    posture alone preserves topology. A group of blades on one site is a
    rendering approximation and cannot validate the abundance of fine shoots.
+
+## Branching by cohort
+
+1. Reconstruct the supporting chain from each child through its bearing
+   axis to the latter's insertion on its own parent. Distinguish that
+   rank from the site number on the bearer. Distinguish time since bearer
+   birth, physiological age, age of a site and whole-plant stage.
+2. Keep a denominator of all observed internodes, including empty sites.
+   Count eligible sites, initiated children, occupied sites, multiple
+   children per site and developed axes separately. Measure adjacent
+   occupied pairs within axes. For state persistence, control for local
+   gradients, individuals and actual boundaries of growth units if known.
+3. Identify which FPA transition is in use. Verify the starting state,
+   transition rows, positional resets, axillary count and per-slot
+   probability. A Markov chain can be effectively deterministic. Failure
+   to observe a branch does not identify a hidden state. At fixed
+   probability q per slot and m independent slots in an active state of
+   probability π, expected emissions are π m q and occupancy is
+   π (1 − (1 − q)^m), before later dormancy or losses.
+4. Fit a constant, an age effect, a rank effect and their combination with
+   matched dormancy. Compare persistent and independent states at the same
+   target marginal rate and number of slots. Use the existing
+   [bearer rule](../../../examples/profiles/bearer-branching.md) for
+   conditional emission. Check the FPA dormancy kernel before interpreting
+   a zero trial count. Positive test probability below one with zero
+   trials selects a geometric waiting law. Zero both probability and
+   trial count, and check other lags, for a no-wait control.
+5. Reserve entire trees or a stage before fitting. State which patterns
+   have already influenced the parent calibration. Re-run the complete
+   topology with new simulation seeds. Verify active branch counts,
+   insertion zones, secondary lengths, tertiary counts and foliage.
+   A total can be right when the upper and lower cohorts compensate.
+   Bootstrap trees within each stage, preserving all sites of a sampled
+   tree together. Report sensitivity to extreme individuals.

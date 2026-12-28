@@ -58,15 +58,28 @@ end
 
 function _profile_models(t, registry, template)
     haskey(t,"organs") || return NamedTuple(), nothing
-    any(p -> p.organ_symbol === :Leaf || :Leaf in values(p.by_initial_age),
-        template.parameters.lateral_productions) ||
-        throw(ArgumentError("organs.Leaf requires a Leaf production in the architecture"))
     organs = _validate_toml_keys(t["organs"], unique(String.(values(_PROFILE_ORGANS))),
-        "organs"; required=("Leaf",))
+        "organs"; required=())
+    # A purely developmental rule can be used without a geometry palette.
+    bare = length(organs)==1 && haskey(organs,"Axis") && organs["Axis"] isa AbstractDict &&
+           length(organs["Axis"])==1 && haskey(organs["Axis"],"branching")
+    if !bare
+        haskey(organs,"Leaf") || throw(ArgumentError("organs requires Leaf"))
+        any(p -> p.organ_symbol === :Leaf || :Leaf in values(p.by_initial_age),
+            template.parameters.lateral_productions) ||
+            throw(ArgumentError("organs.Leaf requires a Leaf production in the architecture"))
+    end
     for (name, slots) in organs
         allowed = [String(k) for (k,v) in pairs(_PROFILE_ORGANS) if String(v)==name]
-        _validate_toml_keys(slots, allowed, "organs.$name";
-            required=name=="Leaf" ? ("shape",) : name=="Axis" ? ("branch",) : allowed)
+        required = if name=="Leaf"
+            ("shape",)
+        elseif name=="Axis"
+            slots isa AbstractDict && length(slots)==1 && haskey(slots,"branching") ?
+                ("branching",) : ("branch",)
+        else
+            allowed
+        end
+        _validate_toml_keys(slots, allowed, "organs.$name"; required)
     end
     shape = nothing
     rows = Pair{Symbol,Any}[]
@@ -88,7 +101,10 @@ function _profile_models(t, registry, template)
         push!(rows, slot => record.parameters)
     end
     models = (; rows...)
-    _check_profile_models(models, shape)
+    if haskey(models, :branching)
+        _check_bearer_rule(BearerBranching(; models.branching...), template.parameters)
+    end
+    bare || _check_profile_models(Base.structdiff(models, NamedTuple{(:branching,)}), shape)
     if haskey(models,:leader)
         i = models.leader.relay_production
         prod = template.parameters.lateral_productions
@@ -227,13 +243,16 @@ ProfiledPlant(profile, result, frame) = ProfiledPlant(profile, result, frame, -1
 function generate_plant(p::PlantProfile; stage=0, seed=1, position=(0.,0.,0.), kwargs...)
     haskey(kwargs,:product_symbols) &&
         throw(ArgumentError("The profile already declares its product roles"))
+    haskey(kwargs,:branching) &&
+        throw(ArgumentError("Declare the branching rule on the profile"))
+    branching = haskey(p.models,:branching) ? BearerBranching(; p.models.branching...) : nothing
     if haskey(p.models,:management) && p.models.management.cuts_enabled && _generation_stage(stage)>0
-        initial = generate_plant(p.template.parameters; stage=0, seed, position, kwargs...)
+        initial = generate_plant(p.template.parameters; stage=0, seed, position, branching, kwargs...)
         result = GeneratedPlant(initial.parameters, initial.topology, initial.model,
                                 initial.simulation, Int(stage), initial.seed)
         return advance_to!(ProfiledPlant(p,result,nothing),stage)
     end
-    result = generate_plant(p.template.parameters; stage, seed, position, kwargs...)
+    result = generate_plant(p.template.parameters; stage, seed, position, branching, kwargs...)
     return ProfiledPlant(p, result, nothing)
 end
 
@@ -245,6 +264,8 @@ its random state. No development step is taken. Advancing either variant
 advances the shared simulation. Create independent plants for feedback studies.
 """
 function with_parameter(p::ProfiledPlant, path, value; kwargs...)
+    startswith(path,"organs.Axis.branching.") &&
+        throw(ArgumentError("Change branching on the profile and generate an independent plant"))
     startswith(path,"organs.Axis.management.") &&
         throw(ArgumentError("Change management on the profile and generate an independent plant"))
     return ProfiledPlant(with_parameter(p.profile, path, value; kwargs...), p.result, nothing)

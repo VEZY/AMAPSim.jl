@@ -1364,11 +1364,22 @@ function _markov_delayed_site_available(state::LegacyBranchingSiteState)
     )
 end
 
-function _foreach_emitted_axillary_slot!(
+# Preserve the four-argument dispatch used by historical random-tape
+# adapters. An unmodified slot must still pass through those adapters.
+function _foreach_emitted_axillary_slot!(emit, rng, lateral, age, factor)
+    isone(factor) && return _foreach_emitted_axillary_slot!(emit, rng, lateral, age)
+    return _sample_axillary_slots!(emit, rng, lateral, age, factor)
+end
+
+_foreach_emitted_axillary_slot!(emit, rng, lateral, age) =
+    _sample_axillary_slots!(emit, rng, lateral, age, 1.0)
+
+function _sample_axillary_slots!(
     emit_slot,
     rng,
     lateral,
     reference_age,
+    factor,
 )
     global_parameters = lateral.global_parameters
     requested_slot_count = _truncate_parameter_integer(
@@ -1383,6 +1394,7 @@ function _foreach_emitted_axillary_slot!(
         global_parameters.axillary_probability,
         reference_age,
     ))
+    occurrence_probability *= factor
     for slot in 1:requested_slot_count
         sample_bernoulli(rng, occurrence_probability) || continue
         emit_slot(slot, requested_slot_count)
@@ -1596,6 +1608,7 @@ function _plan_immediate_branches!(
             rng,
             lateral,
             bearer_reference_age,
+            _axillary_factor(status, lateral_index, bearer_axis, event_time),
         ) do slot, slot_count
             resolved = _resolve_child_axis_initialization(
                 status,
@@ -4059,6 +4072,7 @@ function _plan_delayed_branches!(
                 rng,
                 lateral,
                 plan.reference_age,
+                _axillary_factor(status, lateral_index, parent_axis, plan.theoretical_growth_unit_end_time),
             ) do slot, slot_count
                 # Legacy endGu() assigns the theoretical GU end to
                 # previousInstant before the delayed-branch scan.
@@ -4335,6 +4349,7 @@ function _plan_cycle_delayed_branches!(
                 rng,
                 lateral,
                 plan.reference_age,
+                _axillary_factor(status, lateral_index, parent_axis, plan.theoretical_growth_unit_end_time),
             ) do slot, slot_count
                 resolved = _resolve_child_axis_initialization(
                     status,
@@ -4648,6 +4663,7 @@ function _plan_traumatic_branches!(
                 rng,
                 lateral,
                 plan.reference_age,
+                _axillary_factor(status, lateral_index, parent_axis, birth_time),
             ) do slot, slot_count
                 resolved = _resolve_child_axis_initialization(
                     status,
@@ -5926,6 +5942,7 @@ struct _StatusInitializer{T<:Real}
     axis_category_specification::Any
     category_initiation_specification::Any
     rng_factory::Any
+    branching::Union{Nothing,BearerBranching}
 end
 
 # PSE prepares status from the declared model inputs, including scales that
@@ -6006,6 +6023,7 @@ function (initializer::_StatusInitializer{T})(node) where {T<:Real}
         initializer.axis_category_specification,
         initializer.category_initiation_specification,
         initializer.rng_factory,
+        initializer.branching,
     )
 end
 
@@ -6018,6 +6036,7 @@ function _initial_model_status(
     axis_category_specification=nothing,
     category_initiation_specification=nothing,
     rng_factory=nothing,
+    branching=nothing,
 ) where {T<:Real}
     _reject_mtg_runtime_status(node, "AMAPSim model status initialization")
     data = Dict{Symbol,Any}()
@@ -6062,6 +6081,9 @@ function _initial_model_status(
 
         if !isnothing(parameter_specification)
             parameters = _parameters_for_plant(parameter_specification, node)
+            if branching !== nothing
+                data[:bearer_branching] = _check_bearer_rule(branching, parameters)
+            end
             random_seed = _seed_for_plant(seed_specification, node)
             rng = isnothing(rng_factory) ? Xoshiro(random_seed) : rng_factory(random_seed)
             rng isa AbstractRNG || throw(ArgumentError(
@@ -6236,7 +6258,7 @@ end
 """
     build_model(source; development_increment, parameters=nothing, seed=0,
                 rng_factory=nothing,
-                axis_categories=nothing, category_initiation=nothing,
+                axis_categories=nothing, category_initiation=nothing, branching=nothing,
                 time_type=Float64,
                 applications=(), environment=nothing,
                 coordinate_plants=false, development_increment_source=nothing,
@@ -6319,6 +6341,7 @@ function build_model(
     rng_factory=nothing,
     axis_categories=nothing,
     category_initiation=nothing,
+    branching::Union{Nothing,BearerBranching}=nothing,
     time_type::Type{T}=Float64,
     applications=(),
     environment=nothing,
@@ -6330,6 +6353,8 @@ function build_model(
     development_increment_contract=nothing,
 ) where {T<:Real}
     scene_nodes = _validated_model_scene_preorder(scene)
+    !isnothing(branching) && isnothing(parameters) &&
+        throw(ArgumentError("Bearer branching requires architecture parameters"))
     _validate_parameterized_model_seed(scene_nodes, parameters)
     _validate_initial_axis_categories!(scene, axis_categories)
     isconcretetype(T) || throw(ArgumentError("time_type must be a concrete Real type"))
@@ -6392,6 +6417,7 @@ function build_model(
         axis_categories,
         category_initiation,
         rng_factory,
+        branching,
     )
     return PlantSimEngine.CompositeModel(
         scene;

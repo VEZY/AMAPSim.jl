@@ -4,7 +4,7 @@ const _PROFILE_ORGANS = (shape=:Leaf, expansion=:Leaf, rachis=:Leaf, cohort=:Lea
                          ear=:Ear, panicle=:Panicle, bunch=:Infructescence,
                          division=:Leaf, transition=:Leaf, cluster=:Cluster, head=:Head,
                          leader=:Axis, posture=:Leaf, outline=:Leaf, longevity=:Leaf, management=:Axis,
-                         bearing=:Axis, spray=:Leaf, crown=:Axis)
+                         bearing=:Axis, spray=:Leaf, crown=:Axis, branching=:Axis)
 struct ProfileModel{Slot,Kind,P} <: AbstractProfileModel{Slot}
     values::P
 end
@@ -28,6 +28,17 @@ function profile_registry()
     metres(label) = measure("m", label)
     angle(label) = measure("deg", label; minimum=-180.0, maximum=180.0)
     count(label, minimum=1) = ModelParameterSpec(Int; minimum, unit="count", description=label)
+    _profile_model!(r, "AMAPSim.BearerBranching@1", ProfileModel{:branching,:bearer}, (
+        branch_production=count("One-based lateral production index for branch emission"),
+        bearer_age_knots=ModelParameterSpec(AbstractVector; unit="development_time",
+            description="Local age of the bearing axis at the branch decision"),
+        bearer_age_factors=ModelParameterSpec(AbstractVector; unit="fraction",
+            description="Axillary probability multipliers at the local ages"),
+        bearer_rank_knots=ModelParameterSpec(AbstractVector; unit="rank",
+            description="Insertion rank of the bearer on its parent, zero for the main axis"),
+        bearer_rank_factors=ModelParameterSpec(AbstractVector; unit="fraction",
+            description="Axillary probability multipliers at the insertion ranks"),
+    ))
     series(label, unit) = ModelParameterSpec(AbstractVector; unit, description=label)
     _profile_model!(r, "AMAPSim.Expansion@1", ProfileModel{:expansion,:development}, (
         duration=measure("development_time", "Time to reach the final length"),

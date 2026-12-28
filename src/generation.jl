@@ -178,6 +178,8 @@ The optional `rng_factory(seed)` is forwarded to [`build_model`](@ref) before
 botanical initialization; omitting it preserves the standard `Xoshiro` stream.
 The optional `product_symbols` declarations use the same format as
 [`read_parameters`](@ref) and apply only to the generated plant.
+Use `branching=AMAPSim.BearerBranching(...)` to scale the axillary
+probability of one lateral production by local age and insertion rank.
 When passing an FPA path, `drawings` selects its companion DTA as in
 [`read_parameters`](@ref). Use a path for a separate table or `nothing`
 to skip lookup.
@@ -188,6 +190,7 @@ function generate_plant(
     seed = 1,
     product_symbols = nothing,
     rng_factory = nothing,
+    branching::Union{Nothing,BearerBranching} = nothing,
     position = (0.0, 0.0, 0.0),
     plant_index::Integer = 1,
     time_type::Type{T} = Float64,
@@ -207,6 +210,7 @@ function generate_plant(
         parameters,
         seed = normalized_seed,
         rng_factory,
+        branching,
         time_type = T,
         applications,
         environment,

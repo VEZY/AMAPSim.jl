@@ -461,6 +461,16 @@ function _manifest_plant(
     if status.amapsim_parameters isa AMAPSimParameters
         data["parameters"] = _manifest_parameter_source(status.amapsim_parameters)
     end
+    if hasproperty(status, :bearer_branching)
+        m = status.bearer_branching
+        data["bearer_branching"] = Dict(
+            "branch_production" => m.production,
+            "bearer_age_knots" => copy(m.age.positions),
+            "bearer_age_factors" => copy(m.age.values),
+            "bearer_rank_knots" => Int.(m.rank.positions),
+            "bearer_rank_factors" => copy(m.rank.values),
+        )
+    end
     if include_geometry
         data["geometry"] = _manifest_geometry(
             plant_node,

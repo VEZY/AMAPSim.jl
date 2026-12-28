@@ -24,7 +24,8 @@ profile = "species.toml"
 parent_fpa = "data/parent.fpa"
 scope = "One vegetative flush, side view"
 access = "private"
-files = ["report.md", "fit.jl"]
+report = "report.md"
+files = ["fit.jl"]
 
 [[decision]]
 paths = ["organs.Axis.branch.insertion_spread_deg"]

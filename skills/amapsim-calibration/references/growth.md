@@ -1,0 +1,38 @@
+# Growth films as calibration checks
+
+## Separate the clocks
+
+Record the clock origin, units, range and conversion in the profile and report. Identify whether a date is a site emission in AMAPSim, tip appearance, a collar, terminal emergence or harvest. A mean date for a phenological stage is a different observation from a visit at a fixed age. State the convention for months and the base temperature if known. Show any pre-observation extrapolation. Match the first and last emitted ranks of each axis against the dated records before choosing a film range.
+
+For each matched site put these quantities in a table.
+
+| Quantity | Check |
+| --- | --- |
+| Source axis, order, basal rank, leaf and bearer IDs | Confirm identities on the simulation tree before using visual parts. |
+| Earliest available time | Later of leaf and supporting internode emission times, converted to the observation clock. |
+| Target tip date, collar date and first non-empty mesh | Quantify delay due to a late site separately from the sampling interval and the chosen expansion law. |
+| Retained parts and loss | A remaining sheath is evidence of a source, even if the blade is gone. A dry blade is visible. Define functional status separately. |
+| Terminal organs | Check a frame just before and just after the terminal site. Record whether fruit number and timing are observed, imposed or generated. |
+
+Preserve zero-length compressed internodes. Sum internode lengths along the axis and add only the local sheath for a collar in an overlapping set. Use integrated lengths along curved organs, chord lengths for straight distances, and projected heights for height observations. Measure the pseudostem separately from the highest vertex. Never infer a unique emission clock from a functional leaf count alone.
+
+For views constrained by a target date and an available site, use `CalibrationGrowth.onset_lag(target, available; onset, first_seen)`. The helper resolves the contribution of the late site, any further modeled delay and the residual until the first non-empty sample. Sampling, coarse meshes and detection thresholds can all affect this last term. Pass `missing` if no sample is yet visible. Do not equate missing dates with zero.
+
+## Replay the image grid
+
+Include the Julia helper in the active AMAPSim project. The callback runs on one growing individual. Keep only scalar measurements or detached copies. The helper checks the event table and summary around every observation and at the endpoint against direct growth. The independent replay uses the same seed. It tests the implementation, without validating the biological clock.
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim),"skills","amapsim-calibration","scripts","growth.jl"))
+p = read_profile(joinpath(pkgdir(AMAPSim),"examples","profiles","maize.toml"))
+times = range(1.,10.; length=19)
+rows = CalibrationGrowth.trajectory(p,times; seed=2026) do i,plant
+    scene = profile_geometry(plant)
+    count(AMAPSim.PlantGeom.has_geometry, AMAPSim.MultiScaleTreeGraph.traverse(scene, identity))
+end
+```
+
+By default `row.age` remains in development units. Pass `ages=times .* conversion` or an independently documented age vector for an explicit clock. `row.leaves` is the simulator's `leaf_count`. The callback return is in `row.result`. With assemblies that label **every mesh** (TilleringCulm, SheathingRosette), call `CalibrationGrowth.contributors(plant,scene)` in the callback. It checks every source ID and counts each contributing botanical owner once, by symbol. Mixed native scenes may lack this metadata. Inspect their topology directly.
+
+Save the trace alongside the film with units in the headers. Check finite vertices, minimum z, constant framing over the full trajectory, first emergence, senescence and reproductive geometry. Use a single conversion to metres at export. Calibrate shadows only after checking contacts. Record seed, versions, camera, sample count, frame range, pauses and any crop or change in speed. Decode the final video and compare its frame count and key images to the trace. Keep the display clock tied to the same parameters that generated the meshes.

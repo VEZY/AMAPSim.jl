@@ -17,6 +17,26 @@ For an unmeasured species, start with the fewest defensible rules. If only a rel
 
 ## Fit in biological coordinates
 
+Before fitting, cross-check the units in table headers against the methods, abstract and numerical magnitudes. A girth mistaken for a diameter introduces a factor of π. Report conflicting values, explain the adopted field and retain the alternative. If published area closely follows a shape factor times blade length, width and leaf count, check for shared inputs before treating area as independent evidence.
+
+For a parameter table exported by another simulator, record the exact revision, plant and selection. Reconcile the original and selected counts of axes and ranks, including regressing axes. State which stages the selection changes. Holding out other rows of the simulator can test transfer inside that dataset. It provides no independent evidence of field accuracy.
+
+Length alone can leave a reproductive organ much too narrow. When a projected area is available, check the silhouette of the matching parts (e.g. exclude awns if specified). Take the union of projected triangles to avoid counting overlaps twice. If the orientation is unknown, sweep side views around the organ axis, give the range and repeat at finer resolution. A width scale fitted to mean projected area is a constraint. Reserve another organ or view for checking, and identify any shared target.
+
+Use [the Julia silhouette helper](../scripts/silhouette.jl) with world-space meshes from `PlantGeom.refmesh_to_mesh`. Pass orthogonal unit vectors, an origin and bounds padded in scene units. Example for parts of one organ in centimetres, using its axial direction as the vertical. Increase the window if clipping is reported.
+
+```julia
+using LinearAlgebra
+include(joinpath(pkgdir(AMAPSim),"skills","amapsim-calibration","scripts","silhouette.jl"))
+meshes = AMAPSim.PlantGeom.refmesh_to_mesh.(parts)
+vertical = normalize(tip-base)
+horizontal = normalize(cross(vertical,view_direction))
+result = CalibrationSilhouette.silhouette(meshes; origin=base, horizontal, vertical,
+    xlim=(-2,2), ylim=(-1,9), pixels_per_unit=100)
+```
+
+Here `result.area` is in cm². Plot `result.mask` with Makie and a data aspect ratio of one. With unknown orientation, disclose the rule for averaging projections, including angular steps. This helper implements orthographic projection only. For field photographs with perspective, see [photometry](photometry.md).
+
 - Define organ identity, order versus physiological age, rank origin and direction, degree versus radian, insertion relative to the local bearer versus elevation, blade versus petiole, diameter versus radius, single-face versus projected area. Keep zeros, missing observations, empty sites, pruning scars and unexpanded organs distinct.
 - Separate how many buds were eligible, initiated, emerged, elongated and retained. Count developed axes via unique owning axes of actual internodes. A missing rank attribute cannot establish absence. Reconcile those counts with denominators before optimising. Separate simulations of the same seed from replicated individuals.
 - Fit the simplest useful baseline. Test rank, age or cohort only when observed. Show sample sizes, fitted equation, uncertainty, residuals and failures by class. Estimate dependence between opposite shoots and between successive internodes. Preserve decussation when pair lengths differ. Rigidly jittering all leaves can hide the wrong mechanism.

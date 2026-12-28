@@ -283,6 +283,8 @@ different namespace is shown.
 | Architecture | Required slots and models | Optional slots and models |
 | --- | --- | --- |
 | Ranked blades | `Leaf.shape` → `RankedBlade` | `Internode.culm` → `RankedCulm`. With a culm, add `Ear.ear` → `AxillaryEar` and/or `Panicle.panicle` → `TerminalPanicle`. |
+| Tillering grasses | `Leaf.shape` → `TilleringCulm` | Complete assembly, including a terminal spike on each eligible culm. |
+| Single axis with overlapping sheaths | `Leaf.shape` → `SheathingRosette` | Complete assembly. Use an empty `fingers_per_hand` to omit the pendant cluster. |
 | Pinnate crown | `Leaf.shape` → `PinnateLeaf`, `Leaf.expansion` → `Expansion`, `Leaf.rachis` → `PlantGeom.BendAxis@1` | `Leaf.cohort` → `PinnateCohorts`, `Infructescence.bunch` → `AxillaryCluster` |
 | Expanding broad leaves | `Leaf.shape` → `ExpandingBlade`, `Axis.branch` → `BranchPosture`, `Leaf.surface` → `VeinedBlade` | None |
 | Observations at a single stage | `Leaf.shape` → `SimpleLeaf` | Add `Axis.branch` → `BranchPosture` and `Leaf.surface` → `VeinedBlade` together. |
@@ -295,6 +297,21 @@ geometry. Check axis order and units before reusing a table.
 
 * **Maize** counts blades and internodes from the base, starting at rank 1.
   The length and width arrays and the optional culm array share that order.
+* **Tillering grasses** use one row per physiological age. Within each row,
+  count sites from the base, including compressed internodes. Each blade
+  begins at the end of its own sheath. The four thermal dates per rank
+  describe tip visibility, collar, senescence and loss. A late FPA emission
+  can delay visibility. The terminal spike needs the last internode.
+  `spike_width_scale` changes the transverse dimensions of the spike and
+  keeps the axial length fixed. Specify projection angle and included parts
+  before using a measured side area to estimate this factor.
+* **Sheathing rosettes** have one leaf per site on a single axis. The
+  dimensions and functional leaf count share the same age grid in days.
+  The column grows from zero to the first observation, interpolates linearly
+  between observations and holds the last dimensions afterwards. Site
+  emissions still come from the FPA. A cluster needs the terminal site and
+  the shooting date. Removing the cluster from the view does not change
+  the FPA (use `profile_geometry(p; detailed=false)`).
 * **Oil palm** distinguishes insertion order from current crown rank. The
   height series starts at the oldest site. Cohort dimensions follow insertion
   order. The inclination series starts at the youngest rank. Coconut PB121
@@ -303,6 +320,15 @@ geometry. Check axis order and units before reusing a table.
   leaf placement, expansion and flush colour vary by profile. For observations
   at one stage, `SimpleLeaf` instead indexes length, area and retention by
   physiological age and rank counted from the apex.
+
+Both assemblies return a detached MTG in centimetres via
+`profile_geometry(p)`. For each mesh, `SourceID` identifies an existing
+botanical site in the simulation. One source can have many parts. For
+example a grass leaf may retain a sheath after the blade disappears.
+Use `describe_model("TilleringCulm")` or `describe_model("SheathingRosette")`
+for the registry contract. For both, a constant conversion factor maps
+development time to thermal time or days. Changing it changes the view.
+Revisit the timing in the FPA separately when recalibrating.
 
 ### Inspect, compare and save a variant
 

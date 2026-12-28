@@ -74,6 +74,8 @@ function profile_registry()
         seed_offset=ModelParameterSpec(Int; minimum=0, description="Offset for a separate retention stream"),
     ))
     _register_grass!(r)
+    _register_tillering!(r)
+    _register_sheathing!(r)
     _register_woody!(r)
     _register_cohorts!(r)
     return r
@@ -116,6 +118,11 @@ function _check_series(xs, name; probability=false)
 end
 
 function _check_profile_models(models, shape)
+    if shape isa Union{ProfileModel{:shape,:tillering},ProfileModel{:shape,:sheathing}}
+        length(models) == 1 || throw(ArgumentError(
+            "A complete axis assembly must be the only organ model in the profile"))
+        return shape isa ProfileModel{:shape,:tillering} ? _check_tillering(shape) : _check_sheathing(shape)
+    end
     if shape isa ProfileModel{:shape,:pinnate}
         all(k -> k in (:shape,:expansion,:rachis,:cohort,:bunch), keys(models)) ||
             throw(ArgumentError("Only expansion, rachis, cohort and bunch can accompany PinnateLeaf"))

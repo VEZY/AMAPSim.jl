@@ -12,6 +12,21 @@ const VIEWS = (maize=(-16,15), coffee=(34,16), cacao=(-63,10),
 
 function material_for(name, part)
     diffuse(c) = Hikari.Diffuse(color=Float32.(c))
+    if name === :banana
+        part === :finger && return diffuse((0.245,0.372,0.034))
+        part === :bract && return diffuse((0.245,0.009,0.047))
+        part === :tip && return diffuse((0.055,0.023,0.012))
+        part === :petiole && return diffuse((0.205,0.287,0.039))
+        part === :midrib && return diffuse((0.324,0.395,0.066))
+        part === :stem && return diffuse((0.245,0.283,0.051))
+    elseif name === :wheat
+        part === :stem && return diffuse((0.215,0.302,0.074))
+        part === :twig && return diffuse((0.088,0.156,0.021))
+        part === :spikelet && return diffuse((0.64,0.385,0.085))
+        part === :panicle && return diffuse((0.47,0.247,0.050))
+        part === :silk && return diffuse((0.82,0.534,0.164))
+        part === :dry && return diffuse((0.351,0.192,0.055))
+    end
     if part === :stem
         return diffuse(name === :maize ? (0.21,0.28,0.058) :
                       name in (:pb121,:oil) ? (0.20,0.12,0.062) : (0.116,0.057,0.024))
@@ -30,6 +45,8 @@ function material_for(name, part)
     part === :anther && return diffuse((0.70,0.33,0.049))
     part === :fruit && return diffuse((0.38,0.063,0.016))
     base = name === :maize ? (0.067,0.152,0.024) :
+           name === :banana ? (0.028,0.110,0.018) :
+           name === :wheat ? (0.068,0.173,0.048) :
            name === :coffee ? (0.036,0.096,0.023) :
            name === :cacao ? (0.032,0.097,0.016) : (0.058,0.126,0.017)
     r = if part === :young
@@ -107,13 +124,18 @@ function studio!(scene)
     panel(Vec3f(0.7,6,11),2.7f0,2.7f0,(1f0,0.98f0,0.85f0),31f0)
 end
 
-function portrait(name, backend, res, spp; view=VIEWS[name], style=name, camera=nothing)
+function portrait(name, backend, res, spp; view=VIEWS[name], style=name, camera=nothing,
+                  focus=nothing, magnification=1)
     res > 0 && spp > 0 || error("RES and SPP must be positive.")
+    isfinite(magnification) && magnification > 0 || error("Expected a positive magnification")
     destdir = get(ENV,"DESTDIR",CACHE)
     mkpath(destdir)
     dest = joinpath(destdir,"$name.png")
     meshes = deserialize(joinpath(CACHE,"$name.bin"))
     transform_point, target, d, v = isnothing(camera) ? framing(name,meshes,view) : camera
+    # A close-up keeps all meshes in the same lit studio. Focus is in metres
+    # before the studio transform, in the unrotated plant coordinate system.
+    isnothing(focus) || (target = Vec3f(transform_point(focus)))
     scene = Scene(;size=(res,res),lights=Makie.AbstractLight[Makie.AmbientLight(RGBf(0.31,0.36,0.43))])
     cam3d!(scene)
     studio!(scene)
@@ -127,12 +149,12 @@ function portrait(name, backend, res, spp; view=VIEWS[name], style=name, camera=
     cam.eyeposition[] = target+DISTANCE*d
     cam.lookat[] = target
     cam.upvector[] = v
-    cam.fov[] = rad2deg(2atan(FIELD/(2DISTANCE)))
+    cam.fov[] = rad2deg(2atan(FIELD/(2DISTANCE*Float32(magnification))))
     update_cam!(scene,cam)
     # Hardware traversal on Metal for high triangle counts.
     screen = RayMakie.Screen(scene;device=backend,hw_accel=true,samples=8,max_depth=4,
         exposure=1f0,tonemap=:aces,gamma=2.2f0,denoise=true,
-        denoise_config=Hikari.DenoiseConfig(iterations=2))
+        denoise_config=Hikari.DenoiseConfig(iterations=style===:wheat ? 1 : 2))
     try
         image = Makie.colorbuffer(screen; clear=true,samples=spp)
         @assert size(image) == (res,res)

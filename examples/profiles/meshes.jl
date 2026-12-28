@@ -33,8 +33,8 @@ function export_mesh(name; profiles=@__DIR__(), stage=EXAMPLES[name][1],
     return export_mesh(name, plant; destination)
 end
 
-function export_mesh(name, plant; destination=CACHE)
-    mtg = profile_geometry(plant)
+function export_mesh(name, plant; destination=CACHE, scene=profile_geometry(plant))
+    mtg = scene
     pinnate = haskey(plant.profile.models,:rachis)
     factor = pinnate ? 1.0 : 0.01   # Convert native cm to m
     crown = pinnate ? plant.profile.models.shape.crown_size : 0
@@ -65,6 +65,7 @@ function export_mesh(name, plant; destination=CACHE)
     mkpath(destination)
     serialize(joinpath(destination,"$name.bin"), meshes)
     flush(stdout)
+    return bounds
 end
 
 if abspath(PROGRAM_FILE) == @__FILE__

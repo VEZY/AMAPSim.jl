@@ -1,0 +1,82 @@
+@testitem "Detached axes are driven by their botanical sites" begin
+    using TOML
+    import MultiScaleTreeGraph as MTG
+    import PlantGeom
+    # Deliberately reuse one unrelated 17-site axis with synthetic dimensions.
+    # No species or ad hoc product name selects geometry.
+    path = joinpath(pkgdir(AMAPSim),"examples","profiles","maize.toml")
+    function assembly(shape)
+        doc = TOML.parsefile(path)
+        t = only(doc["templates"])
+        delete!(t,"provenance")
+        t["organs"] = Dict("Leaf"=>Dict("shape"=>Dict(string(k)=>v for (k,v) in pairs(shape))))
+        io = IOBuffer()
+        TOML.print(io,doc)
+        return read_profile(seekstart(io);source=path)
+    end
+    ranks(v) = [fill(v,17)]
+    culm = assembly((
+        model="AMAPSim.TilleringCulm@1",degree_days_per_unit=100.,
+        lengths_m=ranks(0.10),widths_m=ranks(0.01),sheath_m=ranks(0.04),
+        sheath_diameter_m=ranks(0.005),internode_m=[[0.;fill(0.01,16)]],
+        internode_diameter_m=[[0.;fill(0.003,16)]],
+        emergence_dd=[collect(0.:30.:480.)],collar_dd=[collect(70.:30.:550.)],
+        senescence_dd=ranks(1500.),removal_dd=ranks(1700.),
+        axis_azimuth_deg=[0.],axis_lean_deg=[0.],blade_plane_deg=[15.],
+        basal_elevation_deg=30.,apical_elevation_deg=60.,blade_bend_deg=60.,
+        blade_twist_deg=12.,peduncle_m=0.1,peduncle_diameter_m=0.003,
+        spike_m=0.04,awned_spike_m=0.05,heading_delay_dd=20.,
+        heading_duration_dd=30.,grain_fill_end_dd=980.,spikelets=6
+    ))
+    rosette = assembly(Dict(
+        "model"=>"AMAPSim.SheathingRosette@1","days_per_unit"=>10.,
+        "ages_days"=>[30.,100.],"heights_m"=>[0.2,1.5],"girths_m"=>[0.1,0.3],
+        "lengths_m"=>[0.3,1.],"widths_m"=>[0.15,0.30],"petioles_m"=>[0.1,0.2],
+        "functional_leaves"=>[3.,6.],"opening_days"=>5.,
+        "young_deg"=>70.,"old_deg"=>11.,"bend_deg"=>70.,"outline_power"=>0.35,
+        "tear_deg"=>20.,"terminal_rank"=>17,"shooting_day"=>20.,
+        "cluster_deg"=>0.,"peduncle_m"=>0.3,"hand_spacing_m"=>0.08,
+        "fingers_per_hand"=>[10,8],"finger_length_m"=>0.14,"finger_girth_m"=>0.08,
+        "bud_length_m"=>0.12,"bud_girth_m"=>0.18))
+    key = "organs.Leaf.shape."
+    @test_throws DomainError with_parameter(culm,key*"spike_width_scale",0.)
+    @test_throws ArgumentError with_parameter(culm,key*"awned_spike_m",0.01)
+    @test_throws ArgumentError with_parameter(culm,key*"widths_m",[[0.01]])
+    @test_throws ArgumentError with_parameter(culm,key*"removal_dd",ranks(1200.))
+    @test_throws ArgumentError with_parameter(rosette,key*"ages_days",[30.,30.])
+    @test_throws ArgumentError with_parameter(rosette,key*"girths_m",[0.1])
+    @test_throws ArgumentError with_parameter(rosette,key*"fingers_per_hand",[0])
+    meshes(tree) = filter(PlantGeom.has_geometry,collect(MTG.traverse(tree,identity)))
+    for (profile,part,ref) in ((culm,:Spike,"TilleringCulm"),(rosette,:Hand,"SheathingRosette"))
+        @test "AMAPSim.$ref@1" in available_models(:Leaf)
+        p = generate_plant(profile; seed=2026)
+        advance_to!(p,7.)
+        @test !any(n->MTG.symbol(n)==part,meshes(profile_geometry(p)))
+        advance_to!(p,10.)
+        events = event_table(p)
+        tree = profile_geometry(p)
+        ids = Set(n.node_id for n in snapshot_table(p))
+        @test all(n->n[:SourceID] in ids,meshes(tree))
+        @test count(n->MTG.symbol(n)==part,meshes(tree)) == (part==:Spike ? 1 : 2)
+        if part==:Spike
+            @test p.profile.models.shape.spike_width_scale == 1.
+            function spike_points(scene)
+                n = only(n for n in meshes(scene) if MTG.symbol(n)==:Spikelet)
+                PlantGeom.GeometryBasics.coordinates(PlantGeom.refmesh_to_mesh(n))
+            end
+            # The synthetic carrier is upright. Width can change without
+            # changing the axial length or creating new botanical sites.
+            a = spike_points(tree)
+            wide = with_parameter(p,key*"spike_width_scale",1.5)
+            b = spike_points(profile_geometry(wide))
+            @test last.(a) ≈ last.(b)
+            extent(xs) = maximum(first,xs)-minimum(first,xs)
+            @test extent(b) ≈ 1.5*extent(a) rtol=1e-5
+        end
+        @test !isempty(meshes(profile_geometry(p;detailed=false)))
+        @test_throws ArgumentError profile_geometry(p;bending=:planar)
+        @test_throws ArgumentError build_geometry!(p)
+        @test isequal(events,event_table(p))
+        @test isequal(events,event_table(generate_plant(profile;stage=10,seed=2026)))
+    end
+end

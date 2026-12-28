@@ -126,6 +126,7 @@ const palette = Dict(
     :dry=>(0.74,0.58,0.31), :midrib=>(0.55,0.65,0.23), :node=>(0.38,0.47,0.16),
     :ear=>(0.64,0.70,0.21), :husk=>(0.51,0.65,0.16), :silk=>(0.93,0.79,0.44),
     :panicle=>(0.70,0.62,0.27), :spikelet=>(0.78,0.60,0.23), :anther=>(0.80,0.40,0.09),
+    :finger=>(0.57,0.70,0.12), :bract=>(0.57,0.09,0.24), :tip=>(0.24,0.14,0.08),
     :shoot=>(0.72,0.33,0.17), :fiber=>(0.44,0.29,0.16), :fruit=>(0.61,0.20,0.06))
 function attach!(node,m,material::Symbol; source=MTG.node_id(node))
     isempty(m.faces) && return nothing

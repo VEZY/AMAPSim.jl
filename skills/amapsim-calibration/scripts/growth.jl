@@ -36,45 +36,7 @@ function contributors(plant, scene)
     counts
 end
 
-function check_clock(times, ages)
-    length(times) == length(ages) && !isempty(times) ||
-        throw(ArgumentError("Provide one age per development time"))
-    for xs in (times, ages)
-        all(x->x isa Real && isfinite(x),xs) && all(>(0),diff(xs)) ||
-            throw(ArgumentError("A sequence requires strictly increasing, finite coordinates"))
-    end
-    first(times) >= 0 || throw(ArgumentError("Negative development time"))
-end
-
-"""
-    trajectory(observe, profile, times; ages=times, seed=2026)
-
-Advance one individual. The observation receives (frame, plant) and returns
-measurements for that frame. Save copies of values, never the live plant.
-The caller supplies the observation clock and documents its units and origin.
-Replay the endpoint independently and check the full event trace and summary.
-"""
-function trajectory(observe, profile, times; ages=times, seed=2026)
-    check_clock(times, ages)
-    p = generate_plant(profile; seed)
-    rows = map(eachindex(times)) do i
-        advance_to!(p, times[i])
-        events = event_table(p)
-        state = only(summary_table(p))
-        result = observe(i, p)
-        isequal(events,event_table(p)) && isequal(state,only(summary_table(p))) ||
-            error("Observation changed development at frame $i")
-        (; frame=i, time=times[i], age=ages[i], leaves=state.leaf_count,
-           events=length(events), result)
-    end
-    t = last(times)
-    ref = if isinteger(t)
-        generate_plant(profile; seed, stage=Int(t))
-    else
-        advance_to!(generate_plant(profile; seed), t)
-    end
-    isequal(event_table(p),event_table(ref)) && isequal(summary_table(p),summary_table(ref)) ||
-        error("The sampled trajectory disagrees with direct growth at $t")
-    rows
-end
+# Existing dossier entry points delegate to the public engine API.
+const check_clock = AMAPSim._check_series_clock
+const trajectory = AMAPSim.profile_series
 end

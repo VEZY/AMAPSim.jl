@@ -119,7 +119,17 @@ function audit(dir)
         end
         evidence = get(d,"evidence",String[])
         evidence isa Vector || error("evidence must be a list of relative files")
-        if method in ("image","fitted")
+        workflow = get(d,"workflow","local")
+        workflow in ("local","external") || error("Unknown workflow for $paths")
+        if workflow == "external"
+            method == "image" || error("Only an image observation may use the external workflow")
+            for key in ("stage","observable","uncertainty")
+                required(d,key)
+            end
+            any(f -> startswith(f,"data/") &&
+                lowercase(splitext(f)[2]) in (".csv",".toml",".tsv",".md",".txt"),evidence) ||
+                error("An external observation needs a measurement or source note in data/ for $paths")
+        elseif method in ("image","fitted")
             any(f->lowercase(splitext(f)[2]) in (".png",".jpg",".jpeg",".svg",".pdf"),evidence) ||
                 error("A fit or image needs a figure for $paths")
             any(f->endswith(f,".jl"),evidence) || error("Missing Julia analysis for $paths")
@@ -167,6 +177,9 @@ function appendix(io,dir; title="Decision record")
     for d in a.spec["decision"]
         println(io,"### ",d["why"],"\n\n**",d["method"]," · ",d["confidence"],"** — ",d["source"],"\n")
         println(io,d["limit"],"\n")
+        if get(d,"workflow","local") == "external"
+            println(io,d["stage"]," · ",d["observable"]," · ",d["uncertainty"],"\n")
+        end
         for k in d["paths"]
             e=a.entries[k]
             value=length(e.value)>145 ? "["*k*"]("*a.spec["profile"]*")" : "`"*e.value*"`"

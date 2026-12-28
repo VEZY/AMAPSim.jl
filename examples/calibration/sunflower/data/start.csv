@@ -1,0 +1,10 @@
+cultivar,years,table,trait,unit,mean,usage
+Start,2011-2013,2,height,cm,165.4,axis_length_budget
+Start,2011-2013,2,leaves,count,32,rank_limit
+Start,2011-2013,2,blade_width,cm,20.3,reference_size
+Start,2011-2013,2,blade_length,cm,21,reference_size
+Start,2011-2013,2,petiole_length,cm,14.5,reference_size
+Start,2011-2013,3,knot_distance,cm,6.2,diagnostic_only
+Start,2011-2013,3,stem_diameter,mm,28.2,base_diameter
+Start,2011-2013,3,head_diameter,cm,23.5,reference_disc
+Start,2011-2013,3,branches,count,0,unbranched

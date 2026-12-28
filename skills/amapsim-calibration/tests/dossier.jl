@@ -40,6 +40,19 @@ const D = CalibrationDossier
             d["method"]="fitted"
             save()
             @test_throws ErrorException D.audit(dir)
+            merge!(d,Dict("workflow"=>"external","stage"=>"juvenile","observable"=>"projected W/H",
+                          "uncertainty"=>"0.4 to 0.6","evidence"=>["data/fixture.csv"]))
+            save()
+            @test_throws ErrorException D.audit(dir)
+            d["method"]="image"
+            save()
+            @test haskey(D.audit(dir).hashes,"data/fixture.csv")
+            d["uncertainty"]=""
+            save()
+            @test_throws ErrorException D.audit(dir)
+            delete!(d,"workflow")
+            save()
+            @test_throws ErrorException D.audit(dir)
             d["method"]="assumed"
             save()
             parent=joinpath(dir,"data","parent.fpa")

@@ -108,12 +108,15 @@ include("geometry/expansion.jl")
 include("geometry/secondary_growth.jl")
 include("native/leaf_models.jl")
 include("native/profiles.jl")
+include("native/series.jl")
 include("geometry/profile_geometry.jl")
 include("geometry/details.jl")
 include("geometry/grass.jl")
 include("geometry/tiller.jl")
 include("geometry/sheaths.jl")
 include("geometry/woody.jl")
+include("geometry/broadleaf_parts.jl")
+include("geometry/head.jl")
 include("geometry/cohorts.jl")
 include("geometry/pinnate.jl")
 include("modeling.jl")
@@ -148,6 +151,8 @@ export AMAPSimParameters,
     describe_model,
     available_models,
     profile_geometry,
+    profile_series,
+    profile_dimensions,
     profile_editor,
     editor_profile,
     Plant,

@@ -1,0 +1,14 @@
+profile="sunflower.toml"
+title="Tournesol"
+seed=2026
+start=0.24
+stop=10.0
+frames=72
+view=[8,7]
+part="Capitulum"
+label="Capitules"
+[palette]
+ray=[1.0,0.54,0.015]
+floret=[0.07,0.017,0.003]
+pollen=[0.75,0.24,0.015]
+stem=[0.15,0.255,0.035]

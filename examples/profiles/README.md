@@ -274,3 +274,85 @@ four films have 143 frames, including the shorter cacao presentation.
 ```sh
 julia --project="$VIDEO_PROJECT" examples/profiles/encode.jl maize oil cacao coffee
 ```
+
+## One workflow for different species
+
+The [sunflower dossier](../calibration/sunflower/rapport.md) is a complete
+example with its [architecture](../calibration/sunflower/sunflower.fpa),
+[organ models](../calibration/sunflower/sunflower.toml), published adult
+dimensions, assumptions and decision ledger. Its time coordinate is illustrative.
+
+Run this example from the AMAPSim checkout with Julia 1.11 or newer after
+`julia --project=. -e 'using Pkg; Pkg.instantiate()'`. Assembled organ views need
+the [PlantGeom mesh builder](https://github.com/VEZY/PlantGeom.jl/pull/195).
+Its revision is pinned in this project's sources while it is under review.
+In a separate Julia project select that revision there as well, or use matching
+local checkouts with `Pkg.develop`. Palm mechanics and the automatic ground
+preview have their own PlantGeom branches linked above.
+
+```julia
+using AMAPSim
+folder = joinpath(pkgdir(AMAPSim), "examples", "calibration", "sunflower")
+profile = read_profile(joinpath(folder,"sunflower.toml"))
+rows = profile_series(profile, [1.0, 4.0, 7.0, 8.0, 10.0]; seed=2026) do _, plant
+    profile_dimensions(plant)
+end
+@show last(rows).leaves last(rows).result.parts last(rows).result.height_m
+```
+
+This individual emits 32 sites and carries one visible capitulum at the end.
+The last internode is about 1.65 m above the ground. The tips of the rays
+can rise above 1.86 m. Compare heights using the same measurement landmarks.
+`profile_series` advances one individual, checks that observation preserves
+its events and summary, and replays the endpoint independently. Save values
+in the callback. A returned live plant would keep changing.
+
+### Choose an assembly
+
+| Profile slot | Model | Interpretation |
+|---|---|---|
+| Leaf.transition | `AMAPSim.RankTransition@1` | Interpolate leaf, width and petiole multipliers from local or main-axis insertion ranks. |
+| Leaf.division | `AMAPSim.DividedBlade@1` | Generate paired leaflets and a terminal leaflet from one existing leaf. |
+| Cluster.cluster | `AMAPSim.RankedCluster@1` | Attach a cluster at selected internodes and stagger the filling of individual fruits. |
+| Head.head | `AMAPSim.RadiateHead@1` | Require the declared final main-axis rank before growing a peduncle, receptacle, bracts and florets. |
+| Leaf.shape | `AMAPSim.MixedCulm@1` | Describe fertile and regressing culms using axis-specific stop and loss times. A surviving shoot can retain a structural anchor. |
+
+Use `describe_model` to see bounds and units. Branching and leaf emission
+belong to AMAPSim. A visible fruit or capitulum here is a display rule
+attached to a bearer. It does not schedule an independent reproductive event.
+PlantGeom's `OrganMeshBuilder` supplies surfaces. A separate PlantGeom program
+can reuse `add_tube!`, `add_lamina!` and `add_ellipsoid!` directly.
+
+For distant views of dense simple foliage try
+`profile_geometry(plant; foliage_detail=:canopy)`. This option samples six
+sections along each blade and one per half width and omits the raised vein.
+Use full meshes for close-ups and check resolution effects before interpreting
+area, light interception or silhouette differences.
+
+### Render the same series
+
+Copy the [series settings](../calibration/sunflower/series.toml), profile and
+FPA into a writable case folder. Change the profile filename, clock, title,
+material colors and the visible part to count. The profile alone remains
+sufficient to simulate a plant. Settings in `series.toml` are for the example
+driver. It accepts multiple directories and contains no species dispatch.
+
+```sh
+CASE=examples/calibration/sunflower
+julia --project=. examples/profiles/series.jl meshes "$CASE"
+julia --project="$RAY" examples/profiles/series.jl render "$CASE"
+julia --project="$PLOTS" examples/profiles/series.jl finish "$CASE"
+```
+
+Use a RayMakie and Hikari project as described above for `RAY`. `PLOTS`
+provides CairoMakie and FFMPEG_jll. Run all passes from the same directory
+and with the same Julia version. The default cache is `build/series`. Set
+`SERIES_CACHE` to a trusted local directory to override it. Always rerun all
+passes after changing the implementation. They replace results in the case
+folder. A new review requires comparing them to the previous run.
+
+The first pass writes metric dimensions in `results/series.csv`. The second
+uses one fixed camera per plant, an opaque floor and studio lighting. Check
+minimum z for hidden vertices. The last pass exports `figures/growth.png`
+and a checked 12 fps MP4 with a 15-frame hold. All stages in the film come
+from the AMAPSim trajectory. The renderer consumes serialized local meshes.

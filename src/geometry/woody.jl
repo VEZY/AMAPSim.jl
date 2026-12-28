@@ -99,6 +99,7 @@ function _woody_prepare!(topology, plant)
             n[:PetioleLength] = petiole
             n[:EstimatedLeafAreaCm2] = organ_is_active(n) ? shape.area_fraction * blade * width : 0.
         end
+        haskey(plant.profile.models,:transition) && _transition!(n,plant,bearer,by_id)
     end
     if branch.pipe_factor > 0 && !isempty(ages)
         # Supported demand is the realised leaf area in this profile. Use
@@ -167,8 +168,8 @@ function _woody_axis!(by_id, rows, plant, tips, azimuths)
     end
 end
 
-function _woody_leaf!(leaf, r, origin, branch_azimuth, lateral, plant)
-    shape, s = plant.profile.models.shape, plant.profile.models.surface
+function _blade_frame(leaf, r, origin, branch_azimuth, lateral, plant)
+    s = plant.profile.models.surface
     age = leaf[:LeafAge]
     rng = stochastic_stream(plant.result.seed, "view/blade/$(r.organ_id)")
     fresh = age < s.flush_time
@@ -187,6 +188,13 @@ function _woody_leaf!(leaf, r, origin, branch_azimuth, lateral, plant)
     pitch = s.pitch_deg + s.spread_deg*_woody_signed(rng) + hanging*s.flush_pitch_deg
     elevation = clamp(elevation + deg2rad(pitch), -π/2, π/2)
     blade_base = origin + leaf[:PetioleLength]*DG.dir(az,elevation)
+    return az, elevation, blade_base, fresh, rng
+end
+
+function _woody_leaf!(leaf, r, origin, branch_azimuth, lateral, plant; foliage_detail=:full)
+    canopy = foliage_detail === :canopy
+    shape, s = plant.profile.models.shape, plant.profile.models.surface
+    az, elevation, blade_base, fresh, rng = _blade_frame(leaf,r,origin,branch_azimuth,lateral,plant)
     width = leaf[:Width]
     petiole = DG.Mesh()
     DG.rod!(petiole,origin,blade_base,0.017width,0.012width; sides=5)
@@ -198,19 +206,22 @@ function _woody_leaf!(leaf, r, origin, branch_azimuth, lateral, plant)
         drop=deg2rad(shape.bend_deg * (1 + 0.29*_woody_signed(rng))),
         roll=deg2rad(s.roll_deg * _woody_signed(rng)),
         sweep=deg2rad(s.sweep_deg * _woody_signed(rng)),
-        phase=2π*rand(rng), camber=s.camber, wave=s.wave, steps=18, across=4)
-    vein = DG.Mesh()
-    DG.tube!(vein,midrib,range(0.012width, 0.001width; length=length(midrib)); sides=4)
+        phase=2π*rand(rng), camber=s.camber, wave=s.wave,
+        steps=canopy ? 6 : 18, across=canopy ? 1 : 4)
     color = fresh ? (s.flush_style === :bronze ? :shoot : :young) :
         (rand(rng) < 0.32 ? :old : :blade)
     DG.attach!(leaf,lamina,color)
     DG.part!(leaf,:Petiole,petiole,:petiole)
-    DG.part!(leaf,:Midrib,vein,:midrib)
+    if !canopy
+        vein = DG.Mesh()
+        DG.tube!(vein,midrib,range(0.012width, 0.001width; length=length(midrib)); sides=4)
+        DG.part!(leaf,:Midrib,vein,:midrib)
+    end
     leaf[:VisualBase] = origin
     leaf[:VisualTip] = last(midrib)
 end
 
-function _woody_geometry!(tree, plant)
+function _woody_geometry!(tree, plant; foliage_detail=:full)
     rows = geometry_table(tree)
     by_id = Dict(node_id(n) => n for n in traverse(tree, identity))
     tips = Dict{Int,DG.V}()
@@ -230,7 +241,13 @@ function _woody_geometry!(tree, plant)
         leaf = by_id[r.organ_id]
         id = leaf[:BearerInternodeID]
         lateral = by_id[id][:PhysiologicalAge] > 1
-        _woody_leaf!(leaf,r,tips[id],azimuths[id],lateral,plant)
+        if haskey(plant.profile.models,:division)
+            _divided_leaf!(leaf,r,tips[id],azimuths[id],lateral,plant)
+        else
+            _woody_leaf!(leaf,r,tips[id],azimuths[id],lateral,plant; foliage_detail)
+        end
     end
+    haskey(plant.profile.models,:cluster) && _broadleaf_clusters!(tree,plant)
+    haskey(plant.profile.models,:head) && _terminal_head!(rows,by_id,plant)
     return tree
 end

@@ -50,6 +50,9 @@
     # A standalone environment does not inherit the package's [sources].
     @test get(extension_project["sources"], "PlantSimEngine", nothing) ==
           get(get(project, "sources", Dict()), "PlantSimEngine", nothing)
+    for env in (extension_project, docs_project)
+        @test env["sources"]["PlantGeom"] == project["sources"]["PlantGeom"]
+    end
     docs_preferences = TOML.parsefile(
         joinpath(pkgdir(AMAPSim), "docs", "LocalPreferences.toml"),
     )
@@ -134,9 +137,11 @@
         :describe_model,
         :editor_profile,
         :inspect_profile,
+        :profile_dimensions,
         :profile_editor,
         :profile_geometry,
         :profile_registry,
+        :profile_series,
         :read_profile,
         :validate_profile,
         :with_parameter,

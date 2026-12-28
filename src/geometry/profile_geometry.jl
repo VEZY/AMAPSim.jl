@@ -90,13 +90,22 @@ end
 Build a new visual tree from the current state without advancing growth.
 A visual tree can be passed to PlantGeom. Native organ dimensions use cm.
 Specialized compound leaves can supply a detached assembly.
+For simple broad leaves, `foliage_detail=:canopy` reduces blade tessellation
+and omits the raised midrib in distant views. The default is `:full`.
 """
 function profile_geometry(plant::ProfiledPlant; bending=nothing, kwargs...)
     return profile_geometry(plant.profile.shape, plant; bending, kwargs...)
 end
 
-function profile_geometry(shape, plant::ProfiledPlant; bending=nothing, detailed=true, kwargs...)
+function profile_geometry(shape, plant::ProfiledPlant; bending=nothing, detailed=true,
+                          foliage_detail=:full, kwargs...)
     isnothing(bending) || throw(ArgumentError("This leaf does not support a bending override"))
+    foliage_detail in (:full,:canopy) || throw(ArgumentError("Use :canopy or :full for foliage_detail"))
+    if foliage_detail === :canopy
+        models = plant.profile.models
+        detailed && haskey(models,:branch) && !haskey(models,:division) ||
+            throw(ArgumentError("The canopy approximation requires simple broad leaves"))
+    end
     build_geometry!(plant; kwargs...)
     scene = plant.frame.scene
     models = plant.profile.models
@@ -104,7 +113,7 @@ function profile_geometry(shape, plant::ProfiledPlant; bending=nothing, detailed
         # A visual part must never enter the export topology or event trace.
         scene = deepcopy(scene)
         haskey(models,:culm) && _grass_geometry!(scene,plant)
-        haskey(models,:branch) && _woody_geometry!(scene,plant)
+        haskey(models,:branch) && _woody_geometry!(scene,plant; foliage_detail)
         PlantGeom.bump_scene_version!(scene)
     end
     return scene

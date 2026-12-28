@@ -1,7 +1,8 @@
 # Parameter schemas belong to the registry so CLI, editor and Julia agree.
 const _PROFILE_ORGANS = (shape=:Leaf, expansion=:Leaf, rachis=:Leaf, cohort=:Leaf,
                          surface=:Leaf, branch=:Axis, culm=:Internode,
-                         ear=:Ear, panicle=:Panicle, bunch=:Infructescence)
+                         ear=:Ear, panicle=:Panicle, bunch=:Infructescence,
+                         division=:Leaf, transition=:Leaf, cluster=:Cluster, head=:Head)
 struct ProfileModel{Slot,Kind,P} <: AbstractProfileModel{Slot}
     values::P
 end
@@ -77,6 +78,8 @@ function profile_registry()
     _register_tillering!(r)
     _register_sheathing!(r)
     _register_woody!(r)
+    _register_broadleaf_parts!(r)
+    _register_head!(r)
     _register_cohorts!(r)
     return r
 end
@@ -117,7 +120,8 @@ function _check_series(xs, name; probability=false)
     end
 end
 
-const _TilleringShape = Union{ProfileModel{:shape,:tillering},ProfileModel{:shape,:nodding}}
+const _TilleringShape = Union{ProfileModel{:shape,:tillering},ProfileModel{:shape,:nodding},
+                               ProfileModel{:shape,:mixed_culm}}
 const _SheathingShape = Union{ProfileModel{:shape,:sheathing},ProfileModel{:shape,:pendant}}
 
 function _check_profile_models(models, shape)
@@ -146,9 +150,11 @@ function _check_profile_models(models, shape)
             _check_grass(models)
         end
     elseif shape isa ProfileModel{:shape,:foliage} || length(models)>1
-        Set(keys(models)) == Set((:shape,:branch,:surface)) ||
+        all(k -> k in (:shape,:branch,:surface,:division,:transition,:cluster,:head),keys(models)) ||
             throw(ArgumentError("Branch posture and blade surface must be provided together"))
         _check_woody(models)
+        _check_broadleaf_parts(models)
+        haskey(models, :head) && _check_head(models)
     end
     s = models.shape
     if shape isa ProfileModel{:shape,:ranked}

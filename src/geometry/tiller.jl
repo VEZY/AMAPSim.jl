@@ -37,9 +37,14 @@ function _register_tillering!(r)
             description="Alternating spikelets per terminal spike"),
     )
     _profile_model!(r,"AMAPSim.TilleringCulm@1",ProfileModel{:shape,:tillering},common)
-    _profile_model!(r,"AMAPSim.NoddingCulm@1",ProfileModel{:shape,:nodding},(;common...,
+    nodding = (;common...,
         spike_bend_deg=ModelParameterSpec(Float64;unit="deg",minimum=0.,maximum=65.,default=0.,
             description="Final outward rotation of the spike from the peduncle"),
+    )
+    _profile_model!(r,"AMAPSim.NoddingCulm@1",ProfileModel{:shape,:nodding},nodding)
+    _profile_model!(r,"AMAPSim.MixedCulm@1",ProfileModel{:shape,:mixed_culm},(;nodding...,
+        axis_stop_dd=series("End of vegetative expansion by class. Zero denotes a fertile culm","degC d"),
+        axis_removal_dd=series("Loss of blades and sheaths per culm. Zero denotes retention","degC d"),
     ))
     return r
 end
@@ -48,6 +53,12 @@ function _check_tillering(shape)
     s = shape.values
     n = length(s.lengths_m)
     n > 0 || throw(ArgumentError("A tillering culm needs at least one class"))
+    for key in (:axis_stop_dd,:axis_removal_dd)
+        haskey(s,key) || continue
+        x=s[key]
+        length(x)==n && all(v -> v isa Real && !(v isa Bool) && isfinite(v) && v>=0,x) ||
+            throw(ArgumentError("Expected one finite non-negative $key per class"))
+    end
     for (name,limit,low) in ((:axis_azimuth_deg,360.,-360.),
             (:axis_lean_deg,75.,0.),(:blade_plane_deg,360.,-360.))
         x = s[name]
@@ -73,13 +84,23 @@ function _check_tillering(shape)
     for i in 1:n
         issorted(s.emergence_dd[i]) && issorted(s.collar_dd[i]) ||
             throw(ArgumentError("Unordered emergence or ligulation in class $i"))
-        if get(s,:spike_bend_deg,0.)>0
+        stop,loss = _culm_clocks(s,i)
+        if stop>0
+            stop>first(s.emergence_dd[i]) || throw(ArgumentError(
+                "Expansion stops before the first tip in class $i"))
+        end
+        iszero(loss) || loss>max(stop,first(s.emergence_dd[i])) || throw(ArgumentError(
+            "Culm removal must follow first emergence and growth arrest in class $i"))
+        if iszero(stop) && get(s,:spike_bend_deg,0.)>0
             last(s.collar_dd[i])+s.heading_delay_dd+s.heading_duration_dd < s.grain_fill_end_dd ||
                 throw(ArgumentError("Spike bending requires grain_fill_end_dd after heading in class $i"))
         end
         for j in eachindex(s.lengths_m[i])
-            s.emergence_dd[i][j] < s.collar_dd[i][j] <= s.senescence_dd[i][j] <
-                s.removal_dd[i][j] || throw(ArgumentError("Inconsistent dates at class $i rank $j"))
+            # A regressing tiller may senesce without reaching its potential collar.
+            onset,collar = s.emergence_dd[i][j],s.collar_dd[i][j]
+            finish = iszero(stop) ? collar : max(onset,min(stop,collar))
+            onset < collar && finish <= s.senescence_dd[i][j] < s.removal_dd[i][j] ||
+                throw(ArgumentError("Inconsistent dates at class $i rank $j"))
             s.internode_m[i][j]==0 || s.internode_diameter_m[i][j]>0 ||
                 throw(ArgumentError("Missing internode diameter at class $i rank $j"))
         end
@@ -87,6 +108,8 @@ function _check_tillering(shape)
     s.awned_spike_m>=s.spike_m || throw(ArgumentError("Awns cannot shorten the spike"))
     return
 end
+
+_culm_clocks(s,i) = haskey(s,:axis_stop_dd) ? (s.axis_stop_dd[i],s.axis_removal_dd[i]) : (0.,0.)
 
 # For a side-on view, scaling the two transverse coordinates multiplies
 # the projected area by the same factor. Preserve the longitudinal coordinate
@@ -178,9 +201,9 @@ function _tiller_spike!(stem,top,d,s,i,dd,available,detailed)
     return
 end
 
-function _tiller_leaf!(leaf,top,d,s,i,j,dd,start,seed,detailed)
+function _tiller_leaf!(leaf,top,d,s,i,j,dd,start,seed,detailed,growth_dd)
     stop = s.collar_dd[i][j]
-    f = DG.smooth((dd-start)/max(eps(),stop-start))
+    f = DG.smooth((growth_dd-start)/max(eps(),stop-start))
     f>1e-6 || return
     n = length(s.lengths_m[i])
     u = (j-1)/max(1,n-1)
@@ -246,6 +269,8 @@ function profile_geometry(shape::_TilleringShape,plant::ProfiledPlant;
         i,j = Int(stem[:PhysiologicalAge]),_axis_internode_index(stem,0)
         i in eachindex(s.lengths_m) && j in eachindex(s.lengths_m[i]) ||
             throw(ArgumentError("Missing culm class $i or rank $j"))
+        stop,loss = _culm_clocks(s,i)
+        growth_dd = iszero(stop) ? dd : min(dd,stop)
         base = if j>1
             tips[node_id(axis)]
         elseif !isnothing(stem[:BearerInternodeID])
@@ -256,7 +281,7 @@ function profile_geometry(shape::_TilleringShape,plant::ProfiledPlant;
         d = DG.dir(deg2rad(s.axis_azimuth_deg[i]),deg2rad(90-s.axis_lean_deg[i]))
         t = stem[:EmissionTime]*s.degree_days_per_unit
         start = max(t,s.emergence_dd[i][j])
-        f = DG.smooth((dd-start)/max(eps(),s.collar_dd[i][j]-start))
+        f = DG.smooth((growth_dd-start)/max(eps(),s.collar_dd[i][j]-start))
         len = 100s.internode_m[i][j]*f
         top = base + len*d
         tips[node_id(axis)] = tips[node_id(stem)] = top
@@ -267,12 +292,15 @@ function profile_geometry(shape::_TilleringShape,plant::ProfiledPlant;
             DG.rod!(stalk,base,top,r,0.98r;sides=10)
             DG.attach!(stem,stalk,dd>=s.senescence_dd[i][j] ? :dry : :twig)
         end
+        # A regressing culm may carry fertile tillers. Keep the stalk and
+        # attachment sites even when the last leaf and sheath are gone.
+        loss>0 && dd>=loss && continue
         leaf = get(leaves,node_id(stem),nothing)
         if !isnothing(leaf) && organ_is_active(leaf)
             onset = max(start,leaf[:EmissionTime]*s.degree_days_per_unit)
-            _tiller_leaf!(leaf,top,d,s,i,j,dd,onset,plant.result.seed,detailed)
+            _tiller_leaf!(leaf,top,d,s,i,j,dd,onset,plant.result.seed,detailed,growth_dd)
         end
-        j==length(s.lengths_m[i]) && _tiller_spike!(stem,top,d,s,i,dd,t,detailed)
+        iszero(stop) && j==length(s.lengths_m[i]) && _tiller_spike!(stem,top,d,s,i,dd,t,detailed)
     end
     PlantGeom.bump_scene_version!(scene)
     return scene

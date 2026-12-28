@@ -37,7 +37,17 @@ limit = "A single projection cannot identify 3D insertion. Check a second view."
 evidence = ["data/marks.toml", "figures/overlay.png", "fit.jl"]
 ```
 
-Use access `private`, `restricted` or `public` and methods `measured`, `derived`, `fitted`, `literature`, `image`, `transferred` or `assumed`. Use confidence `low`, `medium` or `high`. For fitted and image rules cite data or an access record under `data/`, a Julia script and a figure. Include all relied-on files in `evidence` or `files`, with paths relative to the dossier. This includes the raw image when authorised. Access is metadata, not permission to publish.
+Use access `private`, `restricted` or `public` and methods `measured`, `derived`, `fitted`, `literature`, `image`, `transferred` or `assumed`. Use confidence `low`, `medium` or `high`. For fitted and locally measured image rules cite data or an access record under `data/`, a Julia script and a figure. Include relied-on local files in `evidence` or `files`, with paths relative to the dossier. Access metadata grants no permission to publish.
+
+For observations made elsewhere by an agent or person, keep `method = "image"` and use the following fields in the decision alongside `paths`, `source`, `why`, `limit` and `confidence`. These illustrative values refer to one observation. The source note can be a short Markdown document. No photo collection is required.
+
+```toml
+workflow = "external"
+stage = "First flowering"
+observable = "Side view, width / height = 0.55"
+uncertainty = "0.48 to 0.65 across plausible viewpoints"
+evidence = ["data/observations.csv"]
+```
 
 ```sh
 julia --project="$PROJECT" "$S/dossier.jl" record "$CASE"

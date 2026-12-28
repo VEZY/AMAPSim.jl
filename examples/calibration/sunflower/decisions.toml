@@ -1,0 +1,123 @@
+profile = "sunflower.toml"
+report = "rapport.md"
+parent_fpa = "data/parent.fpa"
+access = "public"
+scope = "Tournesol Start, démonstration d’architecture contrainte par le gabarit de l’adulte"
+files = ["series.toml","data/start.csv","portrait.png","figures/growth.png"]
+
+[[decision]]
+paths = ["architecture"]
+method = "transferred"
+confidence = "medium"
+source = "Rîșnoveanu et al., Romanian Agricultural Research 36, 2019, p. 102, Start, moyenne 2011–2013. Tableaux 2 et 3."
+why = "Le FPA reprend la tige sans branches, ses 32 sites et son diamètre basal"
+limit = "Chaque entre-nœud de 5,16875 cm utilise 1/32 de la hauteur moyenne. La distance publiée de 6,2 cm demeure un contrôle discordant. La divergence uniforme de 137,5° et l’inclinaison initiale sont des hypothèses."
+evidence = ["data/start.csv"]
+
+[[decision]]
+paths = ["architecture.line.20"]
+method = "assumed"
+confidence = "low"
+source = "Comparaison du FPA retenu au parent. Le rythme de l’axe principal est porté à 1/7."
+why = "Émettre le dernier support à t = 7 pour voir l’ouverture du capitule"
+limit = "Le même nombre de sites est émis plus tôt. Aucune correspondance jours ou temps thermique."
+evidence = []
+
+[[decision]]
+paths = ["organs.Leaf.shape.blade_length_cm","organs.Leaf.shape.blade_width_cm","organs.Leaf.shape.petiole_cm"]
+method = "transferred"
+confidence = "medium"
+source = "Rîșnoveanu et al., Romanian Agricultural Research 36, 2019, p. 102, Start, moyenne 2011–2013. Tableau 2."
+why = "Utiliser les dimensions de Start comme gabarit d’une feuille développée"
+limit = "Rang de mesure incertain. Les dimensions totales par rang varient et la moyenne simulée peut être différente."
+evidence = ["data/start.csv"]
+
+[[decision]]
+paths = ["organs.Leaf.transition.model","organs.Leaf.transition.ranks","organs.Leaf.transition.length_scales","organs.Leaf.transition.width_scales","organs.Leaf.transition.petiole_scales","organs.Leaf.transition.rooted"]
+method = "assumed"
+confidence = "low"
+source = "Hypothèse de gradient avec les plus grandes feuilles au milieu de l’axe."
+why = "Décrire les petites feuilles basales et terminales par interpolation"
+limit = "Les six points de chaque courbe sont des réglages visuels. Le rang de chaque insertion est local à l’axe."
+evidence = []
+
+[[decision]]
+paths = ["organs.Leaf.shape.model","organs.Leaf.shape.blade_variation","organs.Leaf.shape.expansion_time","organs.Leaf.shape.bend_deg","organs.Leaf.shape.area_fraction"]
+method = "assumed"
+confidence = "low"
+source = "Choix visuel de croissance individuelle avec modèle ExpandingBlade."
+why = "Déployer les limbes avec une variabilité modérée autour du gabarit"
+limit = "Le facteur d’aire n’est pas un contrôle de surface maillée. L’expansion et les courbures restent à mesurer."
+evidence = []
+
+[[decision]]
+paths = ["organs.Leaf.surface.model","organs.Leaf.surface.pitch_deg","organs.Leaf.surface.spread_deg","organs.Leaf.surface.roll_deg","organs.Leaf.surface.sweep_deg","organs.Leaf.surface.camber","organs.Leaf.surface.wave","organs.Leaf.surface.outline","organs.Leaf.surface.placement","organs.Leaf.surface.side_angle_deg"]
+method = "assumed"
+confidence = "low"
+source = "Réglage visuel sur la vue de profil. La feuille utilise le repère du FPA."
+why = "Donner un contour large et pointu et un port irrégulier aux limbes"
+limit = "La nervure et les ondulations relèvent du rendu. Le décalage d’alternance est inactif pour le placement retenu."
+evidence = []
+
+[[decision]]
+paths = ["organs.Leaf.surface.flush_time","organs.Leaf.surface.flush_style","organs.Leaf.surface.flush_pitch_deg","organs.Leaf.surface.trunk_leaf_life"]
+method = "assumed"
+confidence = "low"
+source = "Convention visuelle de jeunesse et de persistance."
+why = "Distinguer les feuilles en expansion et conserver tous les limbes"
+limit = "Aucune date mesurée de sénescence ou de chute."
+evidence = []
+
+[[decision]]
+paths = ["organs.Axis.branch.model","organs.Axis.branch.trunk_sway_deg","organs.Axis.branch.trunk_taper","organs.Axis.branch.trunk_turn_deg"]
+method = "assumed"
+confidence = "low"
+source = "Hypothèse visuelle de tige dressée."
+why = "Orienter et effiler la tige sur les entre-nœuds successifs"
+limit = "L’effilement et la déviation ne résultent pas d’un calcul de charge."
+evidence = []
+
+[[decision]]
+paths = ["organs.Axis.branch.branch_taper","organs.Axis.branch.insertion_spread_deg","organs.Axis.branch.pair_error_deg","organs.Axis.branch.pipe_factor","organs.Axis.branch.pipe_power","organs.Axis.branch.secondary_upturn_deg","organs.Axis.branch.upturn_deg","organs.Axis.branch.upturn_spread_deg"]
+method = "assumed"
+confidence = "low"
+source = "Modèle de port réutilisé avec demande secondaire désactivée."
+why = "Conserver les réglages sans effet sur cet axe unique"
+limit = "Ne pas transférer ces valeurs à un tournesol ramifié."
+evidence = []
+
+[[decision]]
+paths = ["organs.Head.head.terminal_rank"]
+method = "derived"
+confidence = "medium"
+source = "Rîșnoveanu et al., Romanian Agricultural Research 36, 2019, p. 102, Start, moyenne 2011–2013. Tableau 2. Un seul axe, un site par feuille."
+why = "Faire porter le capitule par le dernier site foliaire"
+limit = "Le support découle de la convention architecturale. Le méristème floral n’est pas simulé."
+evidence = ["data/start.csv"]
+
+[[decision]]
+paths = ["organs.Head.head.disc_diameter_cm"]
+method = "transferred"
+confidence = "medium"
+source = "Rîșnoveanu et al., Romanian Agricultural Research 36, 2019, p. 102, Start, moyenne 2011–2013. Tableau 3."
+why = "Prendre le diamètre publié comme diamètre du disque"
+limit = "Le texte du tableau ne tranche pas l’inclusion des ligules. Avec elles le diamètre total est plus grand."
+evidence = ["data/start.csv"]
+
+[[decision]]
+paths = ["organs.Head.head.model","organs.Head.head.head_delay","organs.Head.head.head_duration","organs.Head.head.head_azimuth_deg","organs.Head.head.head_tilt_deg","organs.Head.head.neck_length_cm"]
+method = "assumed"
+confidence = "low"
+source = "Scénario illustratif centré sur l’ouverture du capitule."
+why = "Courber progressivement le col au-dessus du dernier support"
+limit = "Pas de suivi solaire, de durée calendaire ni de mécanique du pédoncule."
+evidence = []
+
+[[decision]]
+paths = ["organs.Head.head.floret_count","organs.Head.head.ray_length_cm","organs.Head.head.ray_width_cm","organs.Head.head.ray_count"]
+method = "assumed"
+confidence = "low"
+source = "Densité visuelle du disque et de la couronne jaune."
+why = "Échantillonner le disque et sa bordure pour le rendu"
+limit = "Le nombre de points n’est pas un comptage de fleurs ni de graines. Aucun rendement ne peut en être déduit."
+evidence = []

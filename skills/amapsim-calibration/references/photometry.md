@@ -5,7 +5,22 @@ view to a photograph taken from a known direction. Keep measurements of real
 plants and renders in separate series. A render can test the annotation method.
 It cannot validate the profile that produced it.
 
-## Record landmarks
+## Start with the observer's summary
+
+The agent or observer can work outside the repository. Accept a table or
+note giving the source, stage, cultivar if known, scale or ratio, view,
+uncertainty and role in the decision. Use the external observation workflow
+in [the dossier](dossier.md). A qualitative observation supports an assumption.
+A fitted relationship still requires a Julia fit and an evaluation figure.
+
+For platform data, check whether heights, widths and mask areas are per
+view, plant or genotype. The ratio of means can differ from a mean ratio.
+Match the sampled azimuths. Opposite orthographic views have identical
+outlines, so six camera positions need not be six independent observations.
+Flag impossible ranges before fitting. Do not equate thermal and calendar
+time without a conversion or explicitly labelled stage correspondence.
+
+## Optional local landmark analysis
 
 Use one TOML file per image. Keep the unmodified image if permissions allow.
 Otherwise record a retrievable reference with its checksum and access terms.

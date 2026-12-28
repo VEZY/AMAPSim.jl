@@ -1,5 +1,14 @@
 # Experimental plant profiles
 
+## Extending profiles to mature plants
+
+* [Leaf turnover, flowering, fruit and scheduled axis removal](managed-trees.md)
+* [Basal shoots and terminal panicles](clustered-culms.md)
+* [Simple and compound foliage, aerial and underground pods](compound-blades.md)
+* [Spines and pendant fruit clusters](pendant-bunches.md)
+
+## Profile inputs
+
 Each TOML file selects organ models and records where the parameters came
 from. Keep the referenced FPA beside it. The FPA controls which sites appear,
 when they appear and how they branch. These files are constructed scenarios.

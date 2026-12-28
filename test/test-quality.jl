@@ -141,6 +141,8 @@
         :profile_editor,
         :profile_geometry,
         :profile_parts,
+        :prune_axis!,
+        :management_table,
         :profile_registry,
         :profile_series,
         :read_profile,

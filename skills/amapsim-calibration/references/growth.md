@@ -78,3 +78,29 @@ Keep the source table's time origin, potential rank, ligule, stop, loss and comp
 2. On the mesh, record the first midrib segment and the collar-to-tip chord separately. Project each into the plane normal to the local axis, then into the horizontal plane. Compare the signed component along the expected phyllotactic plane and the unsigned angle between projected vectors. Report small spans and the number of eligible pairs. A curved tip can cross the culm plane even when the base emerges on the intended side.
 3. For a table of paired profiles use [DeployingPosture](../../../examples/profiles/README.md#following-an-emerging-blade). Estimate the directions together on a common arc-length grid. Independent extrapolation of marginal elevation and drop can reverse an insertion through the vertical. Document frame, units and any bounds. Audit which rank and date were actually used on regressing tillers. The number of formed leaves can be smaller than the potential number.
 4. Check the outlet of the enclosing sheath, physical sheath tip, ligule time and first visible tip separately. Before adjusting size, compare canopy cover, tissue area and projected inclination using the same cohorts. State the minimum projected span and the selection of digitised leaves. Keep other seasons and transferred rank rules explicit. Hold out entire plants when fitting a distribution. Reusing the same experiment for measurement and fitting reduces the strength of the check.
+
+## Maturity and management
+
+Choose an observable endpoint before fitting. Separate full fruit dimensions,
+colour, viable seeds, a harvest date, a threshold girth and a mature crown.
+Report the last observed stage when extrapolating beyond it. Distinguish height
+of a plant from that of the measured organ and fruit count from yield.
+For below-ground organs inspect a section or turn the ground off. Check how
+far the stalk can reach and how large each fruit is when first visible.
+
+For perennial crops, record the parent axis, rank, whorl position and age at
+each cut. Preserve an untreated replay with the same FPA and seed. Compare a
+sample just before and just after the cut and a later stage. For programmed
+cuts, compare direct growth to a stepped replay with the exact dates omitted.
+Check event cancellation and that the removed subtree never reappears. Report
+the surviving cohort ages. Distinguish preprogrammed shoot emergence from
+activation by injury. Shared seeds do not guarantee paired draws after the
+event sequence diverges. Test the reproductive stage at cutting too.
+
+Measure the base of the living crown, retained limbs and branch lengths in
+addition to total height. Test a delay after axis end separately from a light
+or competition mechanism. For foliage sprays count FPA sites and displayed
+blades separately. The grouped mesh is unsuitable for individual blade
+measurements. Check at least one adult rendering for bare axes, too few
+branch orders, crown overlap, repeat patterns and hidden fruit. Keep the
+failed control and the source of each change.

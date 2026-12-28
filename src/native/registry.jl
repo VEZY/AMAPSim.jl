@@ -2,7 +2,7 @@ struct _NoModelParameterDefault end
 const _NO_MODEL_PARAMETER_DEFAULT = _NoModelParameterDefault()
 
 # Separate from simulation processes and initiation rules. These models
-# describe the geometry of an already emitted product.
+# describe emitted products or explicitly scheduled interventions on them.
 abstract type AbstractProfileModel{Slot} end
 
 """

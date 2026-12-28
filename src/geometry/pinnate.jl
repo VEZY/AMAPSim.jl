@@ -48,7 +48,8 @@ function state(plant)
     unfolding = ExpansionLaw(duration=e.opening_duration, initial=e.opening_initial,
                              delay=e.opening_delay)
     stem = ExpansionLaw(duration=0.30*10/(s.sites+0.35), initial=0.08)
-    c, _ = crown_parameters(plant.profile.models)
+    c, taper = crown_parameters(plant.profile.models)
+    spinose = haskey(taper,:spine_pairs)
     function height(i)
         i==0 && return 0.
         isnothing(c) && return s.stem_height_m*i/s.sites
@@ -65,15 +66,21 @@ function state(plant)
     start(f) = max(wood[bases[f.attr_BearerInternodeID]].attr_EmissionTime, f.attr_EmissionTime)
     latest = maximum((Int(f.attr_BearerAxisInternodeIndex) for f in leaves
         if start(f)+e.opening_delay <= time); init=0)
+    # Increasing the retained count by at most one per opening avoids
+    # restoring a discarded leaf as a juvenile crown gains capacity.
+    retained = spinose ? clamp(round(Int,latest*taper.retention_rate),2,s.crown_size) : s.crown_size
+    mature = spinose ? taper.mature_site : 0.65*s.sites
     fronds = map(leaves) do f
         site = Int(f.attr_BearerAxisInternodeIndex)
         rank = max(0, latest-site+1)
-        u = clamp((rank-1)/(s.crown_size-1),0.,1.)
+        u = clamp((rank-1)/(retained-1),0.,1.)
         age = max(0.,time-start(f))
         growth = expansion_fraction(elongation,age)
         opening = expansion_fraction(unfolding,age)
         # Size and juvenile posture belong to the cohort, not its current rank.
-        scale = 0.08+0.92*smooth(site/(0.65*s.sites))
+        # A steep juvenile rise followed by saturation is used for crowns
+        # with persistent petiole bases and cohort-dependent retention.
+        scale = 0.08+0.92*(spinose ? sqrt(min(1.,site/mature)) : smooth(site/mature))
         posture = 0.68+0.32*smooth(site/(0.30*s.sites))
         angle = 9+s.declination_deg*u^0.78
         base_angle, tip_angle = deg2rad(0.8angle)*posture, deg2rad(angle)*posture
@@ -98,11 +105,12 @@ function state(plant)
         h = z[bases[bearer]+1]
         origin = h*UP+stem_radius(s,length(wood),h,last(z))*radial(azimuth)
         (; id=f.node_id,bearer,site,rank,u,growth,opening,scale,origin,azimuth,
+           opening_time=start(f)+e.opening_delay,
            base_angle,tip_angle,cohort,pairs,extra_load,
            petiole=growth*(s.petiole_length_m*scale)*relative,
            rachis=growth*(s.rachis_length_m*scale)*relative)
     end
-    return (; time,z,fronds,source=MTG.node_id(result.topology.plant))
+    return (; time,z,fronds,retained,source=MTG.node_id(result.topology.plant))
 end
 
 function path(origin,a,angles,len)
@@ -287,6 +295,9 @@ function frond(s, r, f, mode; sections=36, leaflet_segments=7, cohort=nothing, t
             alpha = deg2rad((71-15x-26x^5+2.6sin(2.31j+phase))*f.opening)
             beta = deg2rad(12-13x+5.1sin(2.03j-phase))
             drop = deg2rad((88-27x+6cos(0.52j+phase))*f.opening)
+            if haskey(taper,:spine_pairs)
+                drop = deg2rad(taper.pinna_drop_deg*(1+0.12cos(0.52j+phase))*f.opening)
+            end
             if !isnothing(cohort)
                 c = cohort
                 bins = length(c.upper_frequency)
@@ -308,8 +319,75 @@ function frond(s, r, f, mode; sections=36, leaflet_segments=7, cohort=nothing, t
     return petiole, rachis, geometry(:Leaflets,f.id,points,faces,(0.25,0.49,0.12))
 end
 
+function _spines!(owner, f, taper)
+    a = radial(f.azimuth)
+    lat = cross(UP,a)
+    base = path(f.origin,a,range(f.base_angle,f.tip_angle; length=9),f.petiole)
+    spines = DG.Mesh()
+    for j in 1:taper.spine_pairs
+        x = (j-0.5)/taper.spine_pairs
+        t = 0.08+0.9x
+        k = 1+floor(Int,8t)
+        p = base[k]+(8t-k+1)*(base[k+1]-base[k])
+        axis = unit(base[k+1]-base[k])
+        len = ((1-x)*taper.basal_spine_m+x*taper.distal_spine_m)*f.growth*f.scale
+        for side in (-1,1)
+            d = unit(axis+side*(0.6+x)*lat+0.25cross(axis,lat))
+            DG.rod!(spines,p,p+len*d,0.044len,0.001len; sides=4)
+        end
+    end
+    n = DG.part!(owner,:Spines,spines,:petiole; source=f.id)
+    n[:SpinePairs] = taper.spine_pairs
+end
+
+# These are display parts of the subtending internode. The rank clock
+# starts at the actual opening of the corresponding younger leaf.
+function _pendant!(owner, f, e, b)
+    f.site >= b.first_site && mod(f.site-b.first_site,b.bunch_interval)==0 || return
+    index = searchsortedfirst(e.fronds,(site=f.site+b.first_rank-1,); by=x->x.site)
+    index <= length(e.fronds) || return
+    onset = e.fronds[index].opening_time
+    u = smooth((e.time-onset)/b.bunch_duration)
+    u>1e-6 || return
+    stems,fruit = DG.Mesh(),DG.Mesh()
+    spread = f.scale*sqrt(u)
+    reach = b.stalk_reach_m*spread
+    axis = radial(f.azimuth+0.38)
+    path = [f.origin+reach*(t*axis+(1.05t-1.10t^2)*UP) for t in 0.:0.125:1.]
+    DG.tube!(stems,path,range(0.04reach,0.022reach;length=9))
+    root = last(path)
+    size = f.scale*u
+    # Keep dense clusters lightweight. Spend more of the mesh budget on
+    # individual fruit surfaces in clusters with only a few large fruits.
+    sides,rings = b.strands*b.fruits_per_strand<=24 ? (20,14) : (8,6)
+    for i in 1:b.strands
+        az = 2.39996323i+f.azimuth
+        v = radial(az)
+        radius = b.cluster_radius_m*sqrt((i-0.5)/b.strands)
+        drop = b.strand_drop_m*(0.9+0.1sin(2.7i))
+        point(t) = root+spread*(radius*(1-(1-t)^4)*v-drop*t*UP)
+        arm = [point(t) for t in 0:0.125:1]
+        DG.tube!(stems,arm,spread*min(0.008,0.12b.fruit_radius_m);sides=5)
+        for j in 1:b.fruits_per_strand
+            t = 1-0.65*(b.fruits_per_strand-j)/b.fruits_per_strand
+            k = min(8,1+floor(Int,8t))
+            p = arm[k]+(8t-k+1)*(arm[k+1]-arm[k])
+            d = unit((isodd(j) ? 0.4 : -0.4)*v-UP)
+            len = size*b.fruit_length_m
+            DG.ellipsoid!(fruit,p+0.5len*d,d,len,size*b.fruit_radius_m;sides,rings)
+        end
+    end
+    cluster = DG.part!(owner,:Infructescence,stems,:fiber;source=f.bearer)
+    cluster[:VisibleFrom] = onset
+    cluster[:Expansion] = u
+    mat = u<0.7 ? :young : b.fruit_material
+    n = DG.part!(cluster,:Fruit,fruit,mat;source=f.bearer)
+    n[:FruitCount] = b.strands*b.fruits_per_strand
+end
+
 function _cluster!(owner, f, e, bunch, s)
     bunch.first_rank<=f.rank<=bunch.last_rank || return
+    haskey(bunch,:strands) && return _pendant!(owner,f,e,bunch)
     mod(f.site-1,bunch.bunch_interval)==0 || return
     u = smooth((e.time-bunch.bunch_onset)/bunch.bunch_duration)*
         smooth((f.rank-bunch.first_rank+1)/max(1,0.12s.crown_size))*f.scale
@@ -345,7 +423,7 @@ function build(plant; bending=nothing, sections=36, leaflet_segments=7)
     length(e.z) == 1 && return root
     owners = Dict{Int,typeof(root)}()
     for (i,f) in enumerate(e.fronds)
-        f.rank <= s.crown_size || continue
+        f.rank <= e.retained || continue
         owners[f.id] = MTG.Node(root,MTG.NodeMTG(:+,:Leaf,i,2),
             Dict{Symbol,Any}(:SourceID=>f.id, :BearerID=>f.bearer, :Rank=>f.rank,
                 :Expansion=>f.growth, :Opening=>f.opening, :Insertion=>f.site))
@@ -355,17 +433,19 @@ function build(plant; bending=nothing, sections=36, leaflet_segments=7)
     trunk = MTG.Node(root,MTG.NodeMTG(:/,:Stem,1,2),Dict{Symbol,Any}(:geometry=>stem,:SourceID=>e.source))
     cohort, taper = crown_parameters(plant.profile.models)
     bunch = get(plant.profile.models,:bunch,nothing)
+    stub_ratio = !isnothing(cohort) ? cohort.stub_ratio : get(taper,:stub_ratio,0.)
     stubs = DG.Mesh()
     for f in e.fronds
-        if !isnothing(cohort) && cohort.stub_ratio>0 && f.rank>s.crown_size
+        if stub_ratio>0 && f.rank>e.retained
             a = radial(f.azimuth)
             radius = stem_radius(s,length(e.z)-1,f.origin[3],last(e.z))
             DG.rod!(stubs,f.origin-0.24radius*a,
-                f.origin+cohort.stub_ratio*radius*(a+0.75UP),0.38radius,0.26radius;sides=6)
+                f.origin+stub_ratio*radius*(a+0.75UP),0.38radius,0.26radius;sides=6)
         end
         haskey(owners,f.id) || continue
         parts = frond(s,r,f,mode; sections,leaflet_segments,cohort,taper)
         owners[f.id][:LeafletPairs] = f.pairs
+        haskey(taper,:spine_pairs) && _spines!(owners[f.id],f,taper)
         isnothing(bunch) || _cluster!(owners[f.id],f,e,bunch,s)
         for (name,geom) in zip((:Petiole,:Rachis,:Leaflets),parts)
             MTG.Node(owners[f.id],MTG.NodeMTG(:/,name,1,3),

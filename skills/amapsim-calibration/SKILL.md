@@ -29,6 +29,11 @@ Deliver a usable species folder and a reasoned account of what the evidence supp
 
 ## Close the loop on every calibration
 
+For a claim of maturity or a management scenario, [define the endpoint and
+replay the intervention](references/growth.md#maturity-and-management). Include
+the terminal meristem state, visible reproductive stage or production criterion,
+and compare kept versus removed axes on the same initial architecture.
+
 Before inferring a size or emergence law, [match the organ sample](references/growth.md#match-the-organ-sample).
 Use `profile_parts` to link surfaces to emitted sites. Check the original
 workbook's counts and a second measurement before applying a sampling rule.

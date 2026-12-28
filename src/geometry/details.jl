@@ -32,6 +32,8 @@ end
 
 # Diffuse display colors for Makie. Renderers can use :Material independently.
 const palette = Dict(
+    :petal=>(1.,0.965,0.84), :redfruit=>(0.78,0.045,0.025), :goldfruit=>(0.91,0.48,0.055),
+    :unripe=>(0.38,0.56,0.11),
     :ray=>(1.,0.74,0.06), :floret=>(0.33,0.14,0.03), :pollen=>(0.89,0.44,0.06),
     :stem=>(0.38,0.25,0.14), :twig=>(0.36,0.47,0.17), :petiole=>(0.46,0.56,0.18),
     :blade=>(0.20,0.42,0.12), :old=>(0.17,0.32,0.10), :young=>(0.53,0.68,0.20),

@@ -9,6 +9,17 @@ function _register_cohorts!(r)
         end_length_ratio=ratio("Relative leaflet length at the ends of the rachis"),
         end_width_ratio=ratio("Relative leaflet width at the ends of the rachis"),
     ))
+    _profile_model!(r,"AMAPSim.SpinoseCrown@1",ProfileModel{:cohort,:spinose},(
+        end_length_ratio=ratio("Relative leaflet length at the ends of the rachis"),
+        end_width_ratio=ratio("Relative leaflet width at the ends of the rachis"),
+        spine_pairs=number("Spine pairs along a petiole"),
+        basal_spine_m=positive("Length of basal spines","m"),
+        distal_spine_m=positive("Length of distal spines","m"),
+        stub_ratio=ratio("Length of retained petiole bases relative to stem radius"),
+        pinna_drop_deg=positive("Typical leaflet drop at full opening","deg"),
+        mature_site=number("Insertion of the first full-sized cohort"),
+        retention_rate=ratio("Fronds retained per opening until the mature crown is full"),
+    ))
     _profile_model!(r,"AMAPSim.PinnateCohorts@1",ProfileModel{:cohort,:grouped},(
         height_profile=series("Cumulative relative stem heights by insertion, oldest first"),
         rachis_profile=series("Relative mature rachis lengths by insertion, oldest first"),
@@ -30,6 +41,22 @@ function _register_cohorts!(r)
         pinna_drop_deg=positive("Typical leaflet drop at full opening","deg"),
         stub_ratio=ratio("Length of retained petiole bases relative to stem radius"),
     ))
+    _profile_model!(r,"AMAPSim.PendantCluster@1",ProfileModel{:bunch,:pendant},(
+        first_rank=number("First rank at which the cluster starts to develop"),
+        last_rank=number("Last retained cluster rank"),
+        first_site=number("First insertion supporting a cluster, from the base"),
+        bunch_interval=number("Distance between reproductive insertions"),
+        bunch_duration=positive("Time from first eligible rank to full fruit size","development_time"),
+        stalk_reach_m=positive("Horizontal reach of the curved fruit stalk","m"),
+        cluster_radius_m=positive("Outer radius of the fruit-bearing strands","m"),
+        strand_drop_m=positive("Vertical distance to the longest strand tip","m"),
+        strands=ModelParameterSpec(Int; minimum=1,maximum=160,unit="count",description="Retained strands"),
+        fruits_per_strand=ModelParameterSpec(Int; minimum=1,maximum=64,unit="count",description="Fruits on each strand"),
+        fruit_length_m=positive("Length of a full-sized fruit","m"),
+        fruit_radius_m=positive("Equatorial fruit radius","m"),
+        fruit_material=ModelParameterSpec(Symbol; allowed=(:fruit,:husk,:fiber,:pollen),
+            description="Display material of a full-sized fruit"),
+    ))
     _profile_model!(r,"AMAPSim.AxillaryCluster@1",ProfileModel{:bunch,:cluster},(
         first_rank=number("First frond rank with a fruit cluster"),
         last_rank=number("Last frond rank with a fruit cluster"),
@@ -45,6 +72,10 @@ end
 
 function _check_cohort(models)
     c = models.cohort
+    if haskey(c,:spine_pairs)
+        c.retention_rate > 0 || throw(ArgumentError("A positive retention rate is required"))
+        c.pinna_drop_deg <= 180 || throw(ArgumentError("Leaflet drop cannot exceed 180 degrees"))
+    end
     haskey(c,:end_length_ratio) && return  # Both ratios are checked by the registry.
     for name in (:height_profile,:rachis_profile,:fresh_masses_kg,:inclination_profile,
                  :join_profile,:length_profile,:width_profile,:density_profile)

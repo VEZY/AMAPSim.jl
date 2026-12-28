@@ -44,6 +44,10 @@ function material_for(name, part)
     part === :spikelet && return diffuse((0.46,0.29,0.064))
     part === :anther && return diffuse((0.70,0.33,0.049))
     part === :fruit && return diffuse((0.38,0.063,0.016))
+    part === :petal && return diffuse((0.89,0.85,0.73))
+    part === :redfruit && return diffuse((0.55,0.009,0.005))
+    part === :goldfruit && return diffuse((0.66,0.215,0.009))
+    part === :unripe && return diffuse((0.093,0.178,0.016))
     base = name === :maize ? (0.067,0.152,0.024) :
            name === :banana ? (0.028,0.110,0.018) :
            name === :wheat ? (0.068,0.173,0.048) :

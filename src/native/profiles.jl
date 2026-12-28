@@ -227,6 +227,12 @@ ProfiledPlant(profile, result, frame) = ProfiledPlant(profile, result, frame, -1
 function generate_plant(p::PlantProfile; stage=0, seed=1, position=(0.,0.,0.), kwargs...)
     haskey(kwargs,:product_symbols) &&
         throw(ArgumentError("The profile already declares its product roles"))
+    if haskey(p.models,:management) && p.models.management.cuts_enabled && _generation_stage(stage)>0
+        initial = generate_plant(p.template.parameters; stage=0, seed, position, kwargs...)
+        result = GeneratedPlant(initial.parameters, initial.topology, initial.model,
+                                initial.simulation, Int(stage), initial.seed)
+        return advance_to!(ProfiledPlant(p,result,nothing),stage)
+    end
     result = generate_plant(p.template.parameters; stage, seed, position, kwargs...)
     return ProfiledPlant(p, result, nothing)
 end
@@ -239,6 +245,8 @@ its random state. No development step is taken. Advancing either variant
 advances the shared simulation. Create independent plants for feedback studies.
 """
 function with_parameter(p::ProfiledPlant, path, value; kwargs...)
+    startswith(path,"organs.Axis.management.") &&
+        throw(ArgumentError("Change management on the profile and generate an independent plant"))
     return ProfiledPlant(with_parameter(p.profile, path, value; kwargs...), p.result, nothing)
 end
 
@@ -251,6 +259,7 @@ The original generation request remains available as `plant.result.requested_sta
 """
 function advance_to!(plant::ProfiledPlant, time)
     plant.frame = nothing
+    haskey(plant.profile.models,:management) && _scheduled_cuts!(plant,time)
     advance_to!(plant.result.simulation, time)
     root = plant.result.topology.plant
     t = PlantSimEngine.model_status(plant.result.model, root).development_time

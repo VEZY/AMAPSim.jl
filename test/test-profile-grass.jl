@@ -107,3 +107,64 @@
     @test isempty(nodes(plain,:Ear)) && isempty(nodes(plain,:Panicle))
     @test paths == midrib.(sort(nodes(plain,:Leaf); by=n -> n[:BearerAxisInternodeIndex]))
 end
+
+@testitem "Culm rank from branched FPA and grain fill on the terminal site" begin
+    import MultiScaleTreeGraph as MTG
+    import PlantGeom
+    using TOML, LinearAlgebra
+    root = joinpath(pkgdir(AMAPSim),"examples","profiles")
+    doc = TOML.parsefile(joinpath(root,"maize.toml"))
+    t = only(doc["templates"])
+    delete!(t,"provenance")
+    delete!(t["organs"],"Ear")
+    c = t["organs"]["Internode"]["culm"]
+    merge!(c,Dict("model"=>"AMAPSim.ClusteredCulm@1","tiller_lean_deg"=>15.,
+          "tiller_spread_deg"=>135.,"tiller_scale"=>0.9,"retained_blades"=>6))
+    pan = t["organs"]["Panicle"]["panicle"]
+    merge!(pan,Dict("model"=>"AMAPSim.GrainPanicle@1","panicle_onset"=>0.,
+          "panicle_duration"=>0.08,"panicle_bend_deg"=>110.,"branch_spread_deg"=>26.,
+          "grain_length_m"=>.009,"grain_width_m"=>.003,"grain_fill_duration"=>.11,
+          "panicle_branches"=>6,"spikelets_per_branch"=>10))
+    mktempdir() do folder
+        # A lateral produced at the second internode, with the same plastochron
+        # as its parent. The two shoots terminate at local ranks 17 and 15.
+        src = readlines(joinpath(root,"maize.fpa"))
+        src[20] = "0 4 1 0.1020588235 2 0.5783333333 3 0.4666666667 4 200"
+        src[118] = src[119] = "0 4 1 1 2 0 3 0 4 0"
+        src[120] = "0 4 1 2 2 99 3 99 4 99"
+        src[121] = "0 4 1 2 2 0 3 0 4 0"
+        write(joinpath(folder,"maize.fpa"),join(src,"\n")*"\n")
+        delete!(t["architecture"],"sha256")
+        profile = read_profile(IOBuffer(sprint(io->TOML.print(io,doc)));source=joinpath(folder,"test.toml"))
+        @test_throws DomainError with_parameter(profile,"organs.Panicle.panicle.grain_fill_duration",0.)
+        @test_throws ArgumentError with_parameter(profile,"organs.Internode.culm.retained_blades",18)
+        p = generate_plant(profile; stage=9,seed=2026)
+        advance_to!(p,9.6)
+        parts(sc,s) = filter(x->MTG.symbol(x)===s && PlantGeom.has_geometry(x),collect(MTG.traverse(sc,identity)))
+        @test isempty(parts(profile_geometry(p),:Panicle))
+        advance_to!(p,9.92)
+        heads = parts(profile_geometry(p),:Panicle)
+        @test length(heads)==2 && all(h->0<h[:GrainFill]<1,heads)
+        advance_to!(p,10)
+        before = event_table(p)
+        scene = profile_geometry(p)
+        stems = Dict(MTG.node_id(x)=>x for x in parts(scene,:Internode))
+        @test length(stems)==32
+        @test length(parts(scene,:Leaf))==12
+        @test length(parts(scene,:Midrib))==12
+        grains = parts(scene,:Grain)
+        @test length(grains)==2
+        @test all(x->x[:GrainFill]==1 && x[:Instances]==70, grains)
+        for h in parts(scene,:Panicle)
+            source = stems[h[:SourceID]]
+            @test source[:CulmRank]==17
+            @test h[:VisualBase]==source[:VisualTip]
+            @test norm(h[:VisualTip]-h[:VisualBase]) < 100pan["panicle_length_m"]
+        end
+        first_tiller = only(x for x in values(stems) if x[:PhysiologicalAge]==2 &&
+            x[:CulmRank]==3)
+        @test first_tiller[:VisualBase]==stems[first_tiller[:BearerInternodeID]][:VisualTip]
+        @test isequal(event_table(p),before)
+        @test length(profile_parts(p;scene))==count(PlantGeom.has_geometry,MTG.traverse(scene,identity))
+    end
+end

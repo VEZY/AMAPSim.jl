@@ -12,13 +12,44 @@ function _register_broadleaf_parts!(r)
         rooted=ModelParameterSpec(Bool;default=false,
             description="Use the attachment rank on the main axis for all laterals"),
     ))
-    _profile_model!(r,"AMAPSim.DividedBlade@1",ProfileModel{:division,:pinnate},(
+    pairs=(
         leaflet_pairs=count("Opposite pairs of lateral leaflets",64),
-        terminal_share=ModelParameterSpec(Float64;unit="fraction", minimum=0.01, maximum=0.99,
-            description="Fraction of blade length occupied by the terminal leaflet"),
         leaflet_aspect=positive("Leaflet width divided by length","ratio"),
         leaflet_spread_deg=angle("Angle of lateral leaflets from rachis in plan view"),
         leaflet_drop_deg=angle("Declination along a leaflet"),
+    )
+    _profile_model!(r,"AMAPSim.DividedBlade@1",ProfileModel{:division,:pinnate},(;
+        pairs...,
+        terminal_share=ModelParameterSpec(Float64;unit="fraction", minimum=0.01, maximum=0.99,
+            description="Fraction of blade length occupied by the terminal leaflet"),
+    ))
+    _profile_model!(r,"AMAPSim.DividedBlade@2",ProfileModel{:division,:paired},(;
+        pairs...,
+        rachis_share=ModelParameterSpec(Float64;unit="fraction", minimum=0.01, maximum=0.99,
+            description="Rachis length relative to blade length, excluding petiole"),
+        terminal_leaflet=ModelParameterSpec(Bool;description="Add an unpaired leaflet of the remaining length"),
+        simple_nodes=ModelParameterSpec(Int;unit="count",minimum=0,default=0,
+            description="Keep simple leaves through this main-axis rank, zero disables"),
+    ))
+    time(label)=ModelParameterSpec(Float64;unit="development_time",minimum=0.,description=label)
+    _profile_model!(r,"AMAPSim.PodSet@1",ProfileModel{:cluster,:pods},(
+        bearer_age=count("Physiological age class of bearing internodes"),
+        first_cluster_rank=count("First eligible local rank"),
+        last_cluster_rank=count("Last eligible local rank"),
+        fruit_count=count("Potential pods per bearing node",64),
+        first_bloom=time("Earliest flowering time on the plant clock"),
+        bloom_lag=time("Minimum age of the bearer at flowering"),
+        bloom_duration=positive("Time from flower opening to stalk extension","development_time"),
+        stalk_time=positive("Time for pedicel or peg growth","development_time"),
+        stalk_cm=positive("Pedicel length or maximum peg reach"),
+        burial_cm=ModelParameterSpec(Float64;unit="cm",minimum=0.,
+            description="Depth of pod axis below z=0. Zero gives hanging pods"),
+        burial_spread_cm=ModelParameterSpec(Float64;unit="cm",minimum=0.,default=0.,
+            description="Half range of uniform variation in burial depth by site"),
+        filling_time=positive("Duration of pod expansion","development_time"),
+        pod_length_cm=positive("Mature pod length"),
+        pod_width_cm=positive("Maximum mature pod width"),
+        seed_count=count("Swollen segments per pod",16),
     ))
     _profile_model!(r,"AMAPSim.SympodialLeader@1",ProfileModel{:leader,:sympodium},(
         relay_production=count("Index of the lateral production taking over the leader"),
@@ -51,7 +82,15 @@ function _check_broadleaf_parts(models)
     relay = haskey(models,:leader)
     if haskey(models,:cluster)
         haskey(models.cluster,:cluster_step_deg)==relay ||
-            throw(ArgumentError("Use RelayCluster with SympodialLeader and RankedCluster otherwise"))
+            throw(ArgumentError("Only RelayCluster can accompany a SympodialLeader"))
+        c=models.cluster
+        if haskey(c,:pod_length_cm)
+            c.first_cluster_rank<=c.last_cluster_rank ||
+                throw(ArgumentError("Invalid local rank interval for pods"))
+            (c.burial_cm==0 && c.burial_spread_cm==0) ||
+                c.burial_cm-c.burial_spread_cm>c.pod_width_cm/2 ||
+                throw(ArgumentError("Buried pods require clearance for the entire mature pod"))
+        end
     end
     relay && haskey(models,:head) &&
         throw(ArgumentError("A solitary terminal head cannot be used with a continuing leader"))
@@ -144,6 +183,12 @@ end
 # One botanical leaf carries the complete lamina mesh, even when divided.
 function _divided_leaf!(leaf,r,origin,branch_azimuth,lateral,plant)
     shape,s,d=plant.profile.models.shape,plant.profile.models.surface,plant.profile.models.division
+    extended=haskey(d,:terminal_leaflet)
+    if extended && !lateral && leaf[:BearerAxisInternodeIndex]<=d.simple_nodes
+        _woody_leaf!(leaf,r,origin,branch_azimuth,lateral,plant)
+        leaf[:LeafletCount]=1
+        return
+    end
     az,el,base,fresh,rng=_blade_frame(leaf,r,origin,branch_azimuth,lateral,plant)
     rachis,blades,veins=DG.Mesh(),DG.Mesh(),DG.Mesh()
     len=leaf[:LeafBladeLength]
@@ -152,8 +197,10 @@ function _divided_leaf!(leaf,r,origin,branch_azimuth,lateral,plant)
     DG.rod!(rachis,origin,base,1.3radius,radius;sides=6)
     # LeafBladeLength spans the rachis and terminal leaflet. Width is the
     # nominal span between tips for straight laterals at 90 degrees.
+    terminal=!extended || d.terminal_leaflet
+    share=extended ? d.rachis_share : 1-d.terminal_share
     parts=2d.leaflet_pairs+1
-    step=len*(1-d.terminal_share)/parts
+    step=len*share/parts
     path=[base]
     for i=1:parts
         push!(path,last(path)+step*DG.dir(az,el-turn*(i-0.5)/parts))
@@ -169,7 +216,7 @@ function _divided_leaf!(leaf,r,origin,branch_azimuth,lateral,plant)
         return last(rib)
     end
     for i=1:d.leaflet_pairs
-        j=2i-1
+        j=terminal ? 2i-1 : (i==d.leaflet_pairs ? parts : 2i-1)
         L=0.5leaf[:Width]*(0.78+0.22sinpi(j/parts))
         for sign in (-1,1)
             a=az+sign*deg2rad(d.leaflet_spread_deg+5*_woody_signed(rng))
@@ -177,20 +224,25 @@ function _divided_leaf!(leaf,r,origin,branch_azimuth,lateral,plant)
             add!(path[j+1],a,b,L)
         end
     end
-    tip=add!(last(path),az,el-turn,d.terminal_share*len)
+    tip=last(path)
+    if terminal
+        length_ratio=extended ? 1-share : d.terminal_share
+        tip=add!(tip,az,el-turn,length_ratio*len)
+    end
     color=fresh ? (s.flush_style===:bronze ? :shoot : :young) : (rand(rng)<0.32 ? :old : :blade)
     DG.attach!(leaf,blades,color)
     DG.part!(leaf,:Petiole,rachis,:petiole)
     DG.part!(leaf,:Midrib,veins,:midrib)
     leaf[:VisualBase]=origin
     leaf[:VisualTip]=tip
-    leaf[:LeafletCount]=parts
+    leaf[:LeafletCount]=2d.leaflet_pairs+Int(terminal)
 end
 
 # Fruit positions are visual subdivisions of an existing bearing internode.
 # They do not modify initiation, topology or the simulation random stream.
 function _broadleaf_clusters!(tree,plant)
     c=plant.profile.models.cluster
+    haskey(c,:pod_length_cm) && return _pod_sets!(tree,plant,c)
     now=DG.time(plant)
     relay=haskey(plant.profile.models,:leader)
     owners=[n for n in traverse(tree,identity) if symbol(n)===:Internode &&
@@ -252,4 +304,90 @@ function _broadleaf_clusters!(tree,plant)
             body[:VisualTip]=q-diameter*c.fruit_aspect*DG.UP
         end
     end
+end
+
+# The common pod model uses attached visual parts. An aerial ovary hangs from
+# a pedicel. A geocarpic ovary must first be carried into the soil by a peg.
+# The soil plane is z = 0 in the untransformed plant reference frame.
+function _pod_sets!(tree,plant,c)
+    now=DG.time(plant)
+    stems=[n for n in traverse(tree,identity) if symbol(n)===:Internode &&
+        !_is_runtime_scaffold(n) && !isnothing(n[:VisualTip]) &&
+        n[:PhysiologicalAge]==c.bearer_age]
+    for stem in stems
+        rank=_internode_axis_index_value(stem)
+        c.first_cluster_rank<=rank<=c.last_cluster_rank || continue
+        age=now-max(c.first_bloom,stem[:EmissionTime]+c.bloom_lag)
+        age>0 || continue
+        origin=stem[:VisualTip]
+        axis=origin-stem[:VisualBase]
+        bearing=abs(axis[1])+abs(axis[2])<1e-8 ? 0. : atan(axis[2],axis[1])
+        for i in 1:c.fruit_count
+            radial=c.burial_cm>0 && abs(origin[1])+abs(origin[2])>1e-8
+            az=radial ? atan(origin[2],origin[1]) : bearing+deg2rad(137.507764rank)
+            az+=deg2rad(45*(i-0.5*(c.fruit_count+1)))
+            depth=c.burial_cm
+            if c.burial_spread_cm>0
+                rng=stochastic_stream(plant.result.seed,"view/pods/$(node_id(stem))/$i")
+                depth+=c.burial_spread_cm*(2rand(rng)-1)
+            end
+            _pod_site!(stem,origin,az,age,c,depth)
+        end
+    end
+end
+
+function _pod_site!(stem,origin,az,age,c,depth)
+    buried=c.burial_cm>0
+    side=DG.radial(az)
+    # The bearing height and the arc length limit whether a pod can set.
+    h=origin[3]+depth
+    offset=min(c.pod_width_cm*1.6,0.5c.stalk_cm)
+    distance=buried ? hypot(h,offset) : c.stalk_cm
+    direction=buried ? (offset*side-h*DG.UP)/distance : DG.dir(az,-0.36)
+    if age<c.bloom_duration
+        petals=DG.Mesh()
+        width=c.pod_width_cm
+        length=buried ? offset : c.stalk_cm
+        center=origin+length*side
+        DG.rod!(petals,origin,center,0.045width,0.042width;sides=5)
+        for (a,e,size) in ((0.,1.15,0.65),(-0.88,0.37,0.48),(0.88,0.37,0.48),(0.,-0.20,0.43))
+            u=DG.dir(az+a,e)
+            DG.ellipsoid!(petals,center+0.45width*size*u,u,width*size,0.22width;sides=7,rings=4)
+        end
+        DG.part!(stem,:Flower,petals,buried ? :ray : :silk)
+        return
+    end
+    duration=age-c.bloom_duration
+    progress=DG.smooth(duration/c.stalk_time)
+    progress>1e-5 || return
+    extension=min(c.stalk_cm,distance)*progress
+    base=origin+extension*direction
+    stalk=DG.Mesh()
+    DG.rod!(stalk,origin,base,0.059c.pod_width_cm,0.038c.pod_width_cm;sides=6)
+    support=DG.part!(stem,buried ? :Peg : :Pedicel,stalk,:twig)
+    support[:VisualBase]=origin
+    support[:VisualTip]=base
+    distance<=c.stalk_cm || return
+    fill=DG.smooth((duration-c.stalk_time)/c.filling_time)
+    fill>1e-4 || return
+    body=DG.Mesh()
+    # The ovary turns horizontally only after reaching the target depth.
+    n=8c.seed_count
+    path=DG.V[base]
+    radii=Float64[]
+    for k=0:n
+        f=k/n
+        if k>0
+            d=buried ? side : DG.dir(az,-0.98-0.60f)
+            push!(path,last(path)+(c.pod_length_cm*fill/n)*d)
+        end
+        bulge=0.76+0.24sinpi(c.seed_count*f)^2
+        taper=min(1.,0.06+7min(f,1-f))
+        push!(radii,0.5c.pod_width_cm*fill*taper*bulge)
+    end
+    DG.tube!(body,path,radii;sides=10)
+    pod=DG.part!(support,:Fruit,body,fill>=1 ? :dry : buried ? :silk : :husk;source=node_id(stem))
+    pod[:VisualBase]=base
+    pod[:VisualTip]=last(path)
+    pod[:Expansion]=fill
 end

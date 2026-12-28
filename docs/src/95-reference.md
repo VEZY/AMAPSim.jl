@@ -2,6 +2,9 @@
 
 ## Contents
 
+For managed profiles, use [`prune_axis!`](@ref) to remove a living lateral axis and
+[`management_table`](@ref) to inspect the cut history.
+
 ```@contents
 Pages = ["95-reference.md"]
 ```

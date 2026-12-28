@@ -7,6 +7,18 @@ function _register_woody!(r)
                                                       maximum=hi, description=label)
     variation(label) = bounded("deg", label, 0., 90.)
     angle(label) = bounded("deg", label, -180., 180.)
+    _profile_model!(r, "AMAPSim.FoliageSpray@1", ProfileModel{:spray,:twig}, (
+        spray_age=ModelParameterSpec(Int;unit="physiological_age",minimum=1,description="Bearer age class of unresolved twigs"),
+        spray_blades=ModelParameterSpec(Int;unit="count",minimum=2,maximum=64,description="Laminae per fully expanded twig"),
+        spray_length_cm=positive("cm","Length of a fully expanded twig"),
+        spray_turn_deg=angle("Phyllotactic step of successive blades on the twig"),
+    ))
+    _profile_model!(r, "AMAPSim.LeafLongevity@1", ProfileModel{:longevity,:age}, (
+        leaf_lifetimes=ModelParameterSpec(AbstractVector; unit="development_time",
+            description="Leaf life by bearer physiological age, last value extended, zero for indefinite"),
+        leaf_fall_time=nonnegative("development_time","Onset of whole-plant leaf fall, zero disables it"),
+        leaf_fall_duration=nonnegative("development_time","Uniform spread of whole-plant leaf fall"),
+    ))
     _profile_model!(r, "AMAPSim.ExpandingBlade@1", ProfileModel{:shape,:foliage}, (
         blade_length_cm=positive("cm", "Mature blade length along the midrib"),
         blade_width_cm=positive("cm", "Mature maximum width"),
@@ -50,6 +62,16 @@ function _register_woody!(r)
 end
 
 function _check_woody(models)
+    if haskey(models,:spray)
+        !haskey(models,:division) && haskey(models,:shape) && haskey(models.shape,:blade_length_cm) &&
+            haskey(models,:branch) && iszero(models.branch.pipe_factor) ||
+            throw(ArgumentError("Foliage sprays require expanding, simple blades and prescribed stem dimensions"))
+    end
+    if haskey(models, :longevity)
+        lives = models.longevity.leaf_lifetimes
+        !isempty(lives) && all(x -> x isa Real && !(x isa Bool) && isfinite(x) && x >= 0, lives) ||
+            throw(ArgumentError("leaf_lifetimes must supply finite, nonnegative durations"))
+    end
     all(k -> haskey(models, k), (:shape, :surface, :branch)) ||
         throw(ArgumentError("Broadleaf profiles require Leaf.shape, Leaf.surface and Axis.branch"))
     haskey(models.shape, :blade_cm) || haskey(models.shape, :blade_length_cm) ||
@@ -84,6 +106,18 @@ function _woody_prepare!(topology, plant)
         n[:LeafAge] = age
         if surface.trunk_leaf_life > 0 && bearer[:PhysiologicalAge] == 1 && age > surface.trunk_leaf_life
             n[:OrganState] = :abscised
+        end
+        if haskey(plant.profile.models, :longevity)
+            l = plant.profile.models.longevity
+            pa = Int(bearer[:PhysiologicalAge])
+            life = l.leaf_lifetimes[clamp(pa,1,length(l.leaf_lifetimes))]
+            seasonal = l.leaf_fall_time > 0 && now >= l.leaf_fall_time &&
+                now >= l.leaf_fall_time + l.leaf_fall_duration *
+                    rand(stochastic_stream(plant.result.seed, "view/fall/$(node_id(n))"))
+            if seasonal || (life > 0 && age >= life)
+                n[:OrganState] = :abscised
+                n[:EstimatedLeafAreaCm2] = 0.
+            end
         end
         if table
             # Preserve the measured length and the retention mask of SimpleLeaf.
@@ -243,13 +277,46 @@ function _woody_geometry!(tree, plant; foliage_detail=:full)
         leaf = by_id[r.organ_id]
         id = leaf[:BearerInternodeID]
         lateral = by_id[id][:PhysiologicalAge] > 1
-        if haskey(plant.profile.models,:division)
+        if haskey(plant.profile.models,:spray) && by_id[id][:PhysiologicalAge] == plant.profile.models.spray.spray_age
+            _foliage_spray!(leaf,r,tips[id],azimuths[id],lateral,plant)
+        elseif haskey(plant.profile.models,:division)
             _divided_leaf!(leaf,r,tips[id],azimuths[id],lateral,plant)
         else
             _woody_leaf!(leaf,r,tips[id],azimuths[id],lateral,plant; foliage_detail)
         end
     end
     haskey(plant.profile.models,:cluster) && _broadleaf_clusters!(tree,plant)
+    haskey(plant.profile.models,:bearing) && _wood_bearing!(rows,by_id,plant)
     haskey(plant.profile.models,:head) && _terminal_head!(rows,by_id,plant)
     return tree
+end
+
+# An explicit display approximation for a terminal leafy shoot. A single
+# FPA site owns the whole spray. No extra sites or buds enter the simulation.
+function _foliage_spray!(leaf,r,origin,branch_azimuth,lateral,plant)
+    m=plant.profile.models
+    c=m.spray
+    s=m.surface
+    az,el,_,fresh,rng=_blade_frame(leaf,r,origin,branch_azimuth,lateral,plant)
+    g=clamp(leaf[:LeafAge]/m.shape.expansion_time,0.,1.)
+    n=1+floor(Int,(c.spray_blades-1)*g)
+    len=c.spray_length_cm*(0.15+0.85g)
+    direction=DG.dir(az,clamp(el+0.45,-1.3,1.3))
+    tip=origin+len*direction
+    twig,leaves=DG.Mesh(),DG.Mesh()
+    DG.rod!(twig,origin,tip,0.008len,0.002len;sides=5)
+    phase=2π*rand(rng)
+    for i in 1:n
+        x=origin+(0.15+0.85i/n)*len*direction
+        a=phase+deg2rad(c.spray_turn_deg)*i
+        b=deg2rad(s.pitch_deg+s.spread_deg*_woody_signed(rng))
+        DG.blade!(leaves,x,a,b,leaf[:LeafBladeLength],leaf[:Width];form=s.outline,
+            drop=deg2rad(m.shape.bend_deg),roll=deg2rad(s.roll_deg*_woody_signed(rng)),
+            camber=s.camber,wave=s.wave,phase=2π*rand(rng),steps=5,across=1)
+    end
+    DG.attach!(leaf,leaves,fresh ? :young : (rand(rng)<0.35 ? :old : :blade))
+    DG.part!(leaf,:Twig,twig,:twig)
+    leaf[:DisplayedBladeCount]=n
+    leaf[:VisualBase]=origin
+    leaf[:VisualTip]=tip
 end

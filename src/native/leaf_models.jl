@@ -3,7 +3,8 @@ const _PROFILE_ORGANS = (shape=:Leaf, expansion=:Leaf, rachis=:Leaf, cohort=:Lea
                          surface=:Leaf, branch=:Axis, culm=:Internode,
                          ear=:Ear, panicle=:Panicle, bunch=:Infructescence,
                          division=:Leaf, transition=:Leaf, cluster=:Cluster, head=:Head,
-                         leader=:Axis, posture=:Leaf, outline=:Leaf)
+                         leader=:Axis, posture=:Leaf, outline=:Leaf, longevity=:Leaf, management=:Axis,
+                         bearing=:Axis, spray=:Leaf)
 struct ProfileModel{Slot,Kind,P} <: AbstractProfileModel{Slot}
     values::P
 end
@@ -79,6 +80,8 @@ function profile_registry()
     _register_tillering!(r)
     _register_sheathing!(r)
     _register_woody!(r)
+    _register_management!(r)
+    _register_bearing!(r)
     _register_broadleaf_parts!(r)
     _register_head!(r)
     _register_cohorts!(r)
@@ -156,8 +159,10 @@ function _check_profile_models(models, shape)
             _check_grass(models)
         end
     elseif shape isa ProfileModel{:shape,:foliage} || length(models)>1
-        all(k -> k in (:shape,:branch,:surface,:division,:transition,:cluster,:head,:leader),keys(models)) ||
+        all(k -> k in (:shape,:branch,:surface,:division,:transition,:cluster,:head,:leader,:longevity,:management,:bearing,:spray),keys(models)) ||
             throw(ArgumentError("Branch posture and blade surface must be provided together"))
+        haskey(models,:bearing) && _check_bearing(models)
+        haskey(models,:management) && _check_management(models.management)
         _check_woody(models)
         _check_broadleaf_parts(models)
         haskey(models, :head) && _check_head(models)

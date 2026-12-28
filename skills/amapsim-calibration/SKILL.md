@@ -29,6 +29,11 @@ Deliver a usable species folder and a reasoned account of what the evidence supp
 
 ## Close the loop on every calibration
 
+Before inferring a size or emergence law, [match the organ sample](references/growth.md#match-the-organ-sample).
+Use `profile_parts` to link surfaces to emitted sites. Check the original
+workbook's counts and a second measurement before applying a sampling rule.
+Report a conditional fit with imposed ranks separately from a free prediction.
+
 When a shoot group contributes excess area, [trace the source of each branch](references/growth.md#transferred-branch-cohorts) before reducing its frequency or dimensions. Check donor identity, incomplete rank tables and exposed length at arrest against counts and leaf stages.
 
 When checking senescence, [separate expansion arrest, drying and loss](references/growth.md#green-area-and-physical-loss). Compare total and green area on the same cohorts. Recheck cover at independent viewing angles before adopting an area correction.

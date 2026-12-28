@@ -140,6 +140,7 @@
         :profile_dimensions,
         :profile_editor,
         :profile_geometry,
+        :profile_parts,
         :profile_registry,
         :profile_series,
         :read_profile,

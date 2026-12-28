@@ -119,6 +119,7 @@ include("geometry/broadleaf_parts.jl")
 include("geometry/head.jl")
 include("geometry/cohorts.jl")
 include("geometry/pinnate.jl")
+include("outputs/profile_parts.jl")
 include("modeling.jl")
 
 export AMAPSimParameters,
@@ -153,6 +154,7 @@ export AMAPSimParameters,
     profile_geometry,
     profile_series,
     profile_dimensions,
+    profile_parts,
     profile_editor,
     editor_profile,
     Plant,

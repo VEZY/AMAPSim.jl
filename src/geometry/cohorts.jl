@@ -5,6 +5,10 @@ function _register_cohorts!(r)
     positive(label,unit="1") = ModelParameterSpec(Float64;minimum=nextfloat(0.),unit,description=label)
     ratio(label) = ModelParameterSpec(Float64;minimum=0.,maximum=1.,unit="fraction",description=label)
     number(label) = ModelParameterSpec(Int; minimum=1,maximum=1024,unit="count",description=label)
+    _profile_model!(r,"AMAPSim.UniformCrown@1",ProfileModel{:cohort,:uniform},(
+        end_length_ratio=ratio("Relative leaflet length at the ends of the rachis"),
+        end_width_ratio=ratio("Relative leaflet width at the ends of the rachis"),
+    ))
     _profile_model!(r,"AMAPSim.PinnateCohorts@1",ProfileModel{:cohort,:grouped},(
         height_profile=series("Cumulative relative stem heights by insertion, oldest first"),
         rachis_profile=series("Relative mature rachis lengths by insertion, oldest first"),
@@ -41,6 +45,7 @@ end
 
 function _check_cohort(models)
     c = models.cohort
+    haskey(c,:end_length_ratio) && return  # Both ratios are checked by the registry.
     for name in (:height_profile,:rachis_profile,:fresh_masses_kg,:inclination_profile,
                  :join_profile,:length_profile,:width_profile,:density_profile)
         _check_series(c[name],String(name))

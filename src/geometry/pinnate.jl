@@ -12,7 +12,14 @@ const V = GB.Vec{3,Float64}
 const Point = GB.Point{3,Float64}
 const Face = GB.TriangleFace{Int}
 const UP = V(0,0,1)
-const END_RATIO = 0.374006  # Relative size of the first and last leaflets.
+# Keep the earlier surface and moment arms for unparameterised profiles.
+const LEGACY_TAPER = (end_length_ratio=0.374006, end_width_ratio=0.374006)
+
+function crown_parameters(models)
+    c = get(models, :cohort, nothing)
+    uniform = !isnothing(c) && haskey(c, :end_length_ratio)
+    return uniform ? (nothing, c) : (c, LEGACY_TAPER)
+end
 
 unit(v) = v / norm(v)
 radial(a) = V(cos(a),sin(a),0)
@@ -41,7 +48,7 @@ function state(plant)
     unfolding = ExpansionLaw(duration=e.opening_duration, initial=e.opening_initial,
                              delay=e.opening_delay)
     stem = ExpansionLaw(duration=0.30*10/(s.sites+0.35), initial=0.08)
-    c = get(plant.profile.models,:cohort,nothing)
+    c, _ = crown_parameters(plant.profile.models)
     function height(i)
         i==0 && return 0.
         isnothing(c) && return s.stem_height_m*i/s.sites
@@ -137,7 +144,7 @@ end
 # Five stations and mass fractions from PalmStudio/XPalm.jl 101d03b (MIT),
 # src/vpalm/architecture/compute_properties_rachis.jl. Material properties
 # and total load are supplied by the active profile in Pa and N/m.
-function spatial(f, s, r, mode)
+function spatial(f, s, r, mode, taper=LEGACY_TAPER)
     u = [1e-7, 0.336231351023383, 0.672462702046766, 0.836231351023383, 1.]
     stem = [0.,0.648524097435024,0.277401814695433,0.0601164171693578,0.0139576707001849]
     side = [0.,0.0658151279405379,0.201957451540734,0.105263443497354,0.0475385258600695]
@@ -149,7 +156,8 @@ function spatial(f, s, r, mode)
     ratio(t) = t < x ? 0.522+t*(1.5789-0.522)/x : 1.5789+(1.0053-1.5789)*(t-x)/(1-x)
     height = (0.014*f.rachis*0.522).*(1 .+ r.taper.*u.^3)
     mid = 0.5.*(u.+[0.;u[1:4]])
-    arm = 0.1*s.leaflet_length_m*f.scale*f.growth.*(END_RATIO .+ (1-END_RATIO).*sinpi.(mid))
+    k = taper.end_length_ratio
+    arm = 0.1*s.leaflet_length_m*f.scale*f.growth.*(k .+ (1-k).*sinpi.(mid))
     f.rank < 3 && fill!(arm,1e-8)
     return PlantGeom.bend_axis(points; sections=1:5,width=height./ratio.(u),height,
         mass=mass.*stem,mass_right=mass.*side,mass_left=mass.*side,lever_arm=arm,
@@ -215,13 +223,13 @@ function _relative(x,profile,exponent)
     return 1 - (1-edge)*(abs(x-peak)/span)^exponent
 end
 
-function frond(s, r, f, mode; sections=36, leaflet_segments=7, cohort=nothing)
+function frond(s, r, f, mode; sections=36, leaflet_segments=7, cohort=nothing, taper=LEGACY_TAPER)
     a = radial(f.azimuth)
     lat = cross(UP,a)
     world(v) = v[1]*a+v[2]*lat+v[3]*UP
     base = path(f.origin,a,range(f.base_angle,f.tip_angle; length=9),f.petiole)
     if mode in (:vpalm, :balanced)
-        q = spatial(f,s,r,mode)
+        q = spatial(f,s,r,mode,taper)
         n = length(q.points)-1
         axis = [last(base)+world(point) for point in q.points]
         sides = [world(frame[:,2]) for frame in q.frames]
@@ -244,10 +252,13 @@ function frond(s, r, f, mode; sections=36, leaflet_segments=7, cohort=nothing)
     faces = sizehint!(Face[],8*leaflet_segments*count)
     for j in 1:count
         x = (j-0.5)/count
-        factor = END_RATIO+(1-END_RATIO)*sinpi(x)/(isodd(count) ? 1. : cospi(0.5/count))
-        len = s.leaflet_length_m*factor*f.scale*f.growth
-        width = s.leaflet_width_m*factor*f.scale*f.growth
-        if !isnothing(cohort)
+        if isnothing(cohort)
+            # Normalise at the largest *sampled* leaflet, also for even counts.
+            denom = isodd(count) ? 1. : cospi(0.5/count)
+            aₗ, aᵥ = taper.end_length_ratio, taper.end_width_ratio
+            len = s.leaflet_length_m*(aₗ+(1-aₗ)*sinpi(x)/denom)*f.scale*f.growth
+            width = s.leaflet_width_m*(aᵥ+(1-aᵥ)*sinpi(x)/denom)*f.scale*f.growth
+        else
             c = cohort
             x += (1-mod(j-1,3))*c.group_offset/count
             x = (1+c.spacing_shape)*x^2/(1+c.spacing_shape*x^2)
@@ -342,7 +353,7 @@ function build(plant; bending=nothing, sections=36, leaflet_segments=7)
     radii = [stem_radius(s,length(e.z)-1,h,last(e.z)) for h in e.z]
     stem = tube(:Stem,0,[h*UP for h in e.z],radii,fill(V(1,0,0),length(e.z)); resolution=16)
     trunk = MTG.Node(root,MTG.NodeMTG(:/,:Stem,1,2),Dict{Symbol,Any}(:geometry=>stem,:SourceID=>e.source))
-    cohort = get(plant.profile.models,:cohort,nothing)
+    cohort, taper = crown_parameters(plant.profile.models)
     bunch = get(plant.profile.models,:bunch,nothing)
     stubs = DG.Mesh()
     for f in e.fronds
@@ -353,7 +364,7 @@ function build(plant; bending=nothing, sections=36, leaflet_segments=7)
                 f.origin+cohort.stub_ratio*radius*(a+0.75UP),0.38radius,0.26radius;sides=6)
         end
         haskey(owners,f.id) || continue
-        parts = frond(s,r,f,mode; sections,leaflet_segments,cohort)
+        parts = frond(s,r,f,mode; sections,leaflet_segments,cohort,taper)
         owners[f.id][:LeafletPairs] = f.pairs
         isnothing(bunch) || _cluster!(owners[f.id],f,e,bunch,s)
         for (name,geom) in zip((:Petiole,:Rachis,:Leaflets),parts)

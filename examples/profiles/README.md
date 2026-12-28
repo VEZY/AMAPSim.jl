@@ -421,6 +421,50 @@ can rise above 1.86 m. Compare heights using the same measurement landmarks.
 its events and summary, and replays the endpoint independently. Save values
 in the callback. A returned live plant would keep changing.
 
+### Match visible parts to their botanical sources
+
+Read both measurements from the same scene. On the sunflower above, each
+leaf has a blade, a petiole and a raised midrib. Count a leaf site once
+and sum just the blade triangles for its area.
+
+```julia
+plant = generate_plant(profile; stage=10, seed=2026)
+scene = profile_geometry(plant)
+parts = profile_parts(plant; scene)
+sites = unique(r.source_id for r in parts if r.source_symbol === :Leaf)
+blade_area_m2 = sum(r.area_m2 for r in parts if r.part === :Leaf)
+@assert length(sites) == profile_dimensions(plant; scene).parts[:Leaf] == 32
+```
+
+Each row gives the visual `node_id` and `part`, the botanical `source_id`
+and `source_symbol`, whether the link was explicit (`explicit_source`), and
+the total mesh area in m². Native views use centimetres and pinnate crowns
+use metres. The conversion is automatic. In sheathing rosettes select
+`:Blade`, in pinnate crowns `:Leaflets`. Dry tissue remains part of the
+mesh. Use the individual profile's definition of a functional leaf when
+comparing with field observations.
+
+### Taper along a pinnate frond
+
+For fronds with a common distribution of leaflet sizes, the optional
+`Leaf.cohort` model in [pb121.toml](pb121.toml) separates two ratios.
+
+```toml
+[templates.organs.Leaf.cohort]
+model = "AMAPSim.UniformCrown@1"
+end_length_ratio = 0.374006
+end_width_ratio = 0.374006
+```
+
+These are relative sizes at the two ends of the continuous rachis profile.
+The first and last pairs are sampled half a spacing inside the ends. Both
+ratios range from zero to one. The largest sampled pair keeps the dimensions
+defined in `Leaf.shape`. Changing length also changes the lever arms used
+by spatial bending. The prescribed total load is independent of leaflet area.
+The two values above reproduce the earlier PB121 calibration. Omitting
+`Leaf.cohort` preserves this legacy behaviour. Use `PinnateCohorts` instead
+when individual cohorts have measured sizes, masses and spacing.
+
 ### Choose an assembly
 
 | Profile slot | Model | Interpretation |

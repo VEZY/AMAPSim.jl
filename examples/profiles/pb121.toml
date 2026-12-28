@@ -27,6 +27,11 @@ stem_height_m = 2.475
 stem_diameter_m = 0.280
 sites = 98
 
+[templates.organs.Leaf.cohort]
+model = "AMAPSim.UniformCrown@1"
+end_length_ratio = 0.374006
+end_width_ratio = 0.374006
+
 [templates.organs.Leaf.expansion]
 model = "AMAPSim.Expansion@1"
 duration = 0.18
@@ -46,6 +51,8 @@ shear_modulus_pa = 68202388.0878693
 taper = -0.934263209088339
 
 [templates.provenance]
+end_length_ratio = { origin = "fitted", source = "PB121 K2Cl2 area constraint, shared taper for length and width. Mialet-Serra & Bonneau (2004), doi:10.37833/cord.v20i02.387" }
+end_width_ratio = { origin = "assumed", source = "Same taper as length in the absence of a measured width series" }
 crown_size = { origin = "derived", source = "Mialet-Serra & Bonneau (2004), 220 / 2 ou 18,8 arrondi" }
 declination_deg = { origin = "assumed", source = "Scénario de visualisation PB121" }
 droop_deg = { origin = "assumed", source = "Scénario de visualisation PB121" }

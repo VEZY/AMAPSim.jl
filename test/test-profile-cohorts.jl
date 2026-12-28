@@ -48,3 +48,33 @@
     @test isequal(event_table(p),events)
     @test isequal(snapshot_table(p),snapshot)
 end
+
+@testitem "Uniform crowns separate leaflet length and width taper" begin
+    using TOML
+    file = joinpath(pkgdir(AMAPSim),"examples","profiles","pb121.toml")
+    doc = TOML.parsefile(file)
+    original = read_profile(file)
+    @test "AMAPSim.UniformCrown@1" in available_models(:Leaf)
+    template = only(doc["templates"])
+    delete!(template["organs"]["Leaf"], "cohort")
+    for key in ("end_width_ratio", "end_length_ratio")
+        delete!(template["provenance"], key)
+    end
+    legacy = read_profile(IOBuffer(sprint(io -> TOML.print(io,doc))); source=file)
+    plant(profile) = generate_plant(profile; stage=4, seed=2026)
+    parts(p) = profile_parts(p; scene=profile_geometry(p; bending=:prescribed))
+    p = plant(original)
+    ref = parts(p)
+    @test ref == parts(plant(legacy))
+    for key in ("end_width_ratio", "end_length_ratio")
+        path = "organs.Leaf.cohort." * key
+        @test_throws DomainError with_parameter(original, path, -0.01)
+        @test_throws DomainError with_parameter(original, path, 1.01)
+        q = plant(with_parameter(original, path, 0.9))
+        @test isequal(event_table(p),event_table(q))
+        rows = parts(q)
+        @test sum(r.area_m2 for r in rows if r.part === :Leaflets) >
+              sum(r.area_m2 for r in ref if r.part === :Leaflets)
+        @test filter(r -> r.part !== :Leaflets, rows) == filter(r -> r.part !== :Leaflets, ref)
+    end
+end

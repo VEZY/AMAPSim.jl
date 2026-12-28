@@ -97,6 +97,14 @@ the surviving cohort ages. Distinguish preprogrammed shoot emergence from
 activation by injury. Shared seeds do not guarantee paired draws after the
 event sequence diverges. Test the reproductive stage at cutting too.
 
+Repeat a rank-based intervention over several seeds. Keep the matched
+untreated value, number of selected axes, remaining stem ages and final
+leaf area for each pair. A rule can match several bearers. Equal numbers of
+cuts can remove very different fractions of a crown. Report the median and
+range of within-pair changes as sensitivity to the simulation seed. To
+attribute a loss to excision, measure the selected subtrees at the cut
+before comparing later growth. Keep these tests separate from field validation.
+
 Measure the base of the living crown, retained limbs and branch lengths in
 addition to total height. Test a delay after axis end separately from a light
 or competition mechanism. For foliage sprays count FPA sites and displayed

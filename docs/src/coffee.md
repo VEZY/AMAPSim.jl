@@ -38,7 +38,8 @@ direction of a shoot and what sets its length.
 
 ## Reproduce the final view's geometry
 
-From the checkout's root Julia environment run the example in a fresh session.
+[Install the coffee example dependencies](@ref coffee-example-setup), then
+run this in a fresh Julia session with the same environment.
 
 ```julia
 using AMAPSim

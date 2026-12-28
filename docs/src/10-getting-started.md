@@ -1,5 +1,8 @@
 # [Getting started](@id getting-started)
 
+[Install AMAPSim](@ref install-amapsim) once in your Julia environment
+before running the examples below.
+
 AMAPSim currently exposes the composable library layers needed to read legacy
 parameters, construct one or more plants, run the architecture model through
 PlantSimEngine, inspect the result, reconstruct geometry, and write MTG or OPF

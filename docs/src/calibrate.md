@@ -74,8 +74,8 @@ three flushes. We set aside plant D and use only A, B and C to fit the model.
 
 ## Run the result in Julia
 
-[Set up the project](first-plant.md) once. Run the following blocks in order
-with the repository project active. A version 2 FPA file stores growth and
+[Install AMAPSim](@ref install-amapsim) once. Run the following blocks in
+order in the same Julia environment. A version 2 FPA file stores growth and
 geometry rules. A seed selects one individual. The exercise uses
 deterministic rules so you can check each change by hand.
 
@@ -89,7 +89,7 @@ length(geometry_table(plant))
 ```
 
 Expect **seven** internodes. Now reconstruct the fit from the measurements.
-If you prefer editing controls, open the [local workshop](first-plant.md),
+If you prefer editing controls, open the [local workshop](@ref first-plant-workshop),
 choose **Julia architecture (PlantSimEngine)**, seed 1 and stage 3. Use
 **Skeleton** and **Open FPA or project** for the files below.
 

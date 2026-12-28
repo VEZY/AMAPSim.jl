@@ -99,7 +99,7 @@ The eight whole stages and seeds 1–100 illustrate an architectural model.
 They do not establish the parameters of any particular species.
 
 To reproduce the last stage at the original settings in the historical
-Julia engine, run this from the repository project.
+Julia engine, [install AMAPSim](@ref install-amapsim) and run this example.
 
 ```julia
 using AMAPSim

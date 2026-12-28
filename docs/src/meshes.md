@@ -117,8 +117,9 @@ leaf = reference_mesh(:bipinnate; bend=18, twist=8,
 leaf.name
 ```
 
-Try a tree blade on the [coffee example](coffee.md) in a fresh session
-with the root project active. Its model produces actual `:Leaf` nodes.
+[Install the coffee example dependencies](@ref coffee-example-setup), then
+try a tree blade on the [coffee example](coffee.md) in a fresh Julia session
+with the same environment. Its model produces actual `:Leaf` nodes.
 The example below keeps the simulated organs and substitutes a simple
 blade for the measured coffee outline.
 

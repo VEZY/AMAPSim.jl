@@ -21,20 +21,31 @@ The image is an original vector projection generated from the realized
 PlantGeom transformations for seed `2026`. It is reproducible from
 [`examples/coffee/run.jl`](https://github.com/VEZY/AMAPSim.jl/blob/main/examples/coffee/run.jl).
 
-## Run the complete example
+## [Set up the coffee example](@id coffee-example-setup)
 
-Start a Kaimon-controlled Julia session with `examples/coffee` as its project,
-then run:
+[Install AMAPSim](@ref install-amapsim), then add the packages the coffee
+script imports directly. Run this once in the same Julia environment.
 
 ```julia
-include("run.jl")
-result = main()
+import Pkg
+Pkg.add(["Distributions", "MultiScaleTreeGraph", "PlantGeom", "PlantSimEngine", "Tables"])
 ```
 
-For a quick run without the reviewed render set:
+## Run the complete example
+
+In a fresh Julia session with that environment, load the script from the
+installed package. Choose a writable folder for your results.
 
 ```julia
-include("run.jl")
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "examples", "coffee", "run.jl"))
+result = main(output_dir=joinpath(pwd(), "coffee-results"))
+```
+
+For a quick check without rendering the figures, replace the last line with
+the following call.
+
+```julia
 result = main(smoke=true, render=false, output_dir=mktempdir())
 ```
 

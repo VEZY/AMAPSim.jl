@@ -8,14 +8,20 @@ WGLMakie with a local WebGL-capable browser.
 
 ## Start the example
 
-Start a Julia 1.12 or later session with `examples/reference_axis` as the
-active project and working directory. Instantiate the environment the first
-time, then start the server.
+In Julia 1.12 or later, install AMAPSim and the two workshop packages once.
+Skip the AMAPSim line if it is already installed in your environment.
 
 ```julia
-using Pkg
-Pkg.instantiate()
-include("run.jl")
+import Pkg
+Pkg.add(url="https://github.com/VEZY/AMAPSim.jl.git")
+Pkg.add(["Bonito", "WGLMakie"])
+```
+
+Start the server from any folder in the same Julia environment.
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "examples", "reference_axis", "run.jl"))
 server = serve_reference_axis()
 ```
 
@@ -39,8 +45,9 @@ laws, physiological-age names and any assigned roles. **Restore previous documen
 
 ![Founder settings and the conditional probabilities for two to five cycles in a growth unit](growth-cycles.png)
 
-In a Julia session with AMAPSim, load the saved project to supply the edited
-parameters and botanical roles to the native PlantSimEngine adapter.
+The optional native adapter also needs PlantSimEngine. Add it once with
+`import Pkg` and `Pkg.add("PlantSimEngine")`. Load the saved project to
+supply the edited parameters and botanical roles to the adapter.
 
 ```julia
 using AMAPSim

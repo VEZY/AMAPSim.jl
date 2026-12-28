@@ -189,22 +189,36 @@ abrupt. Check the scene update dates before interpreting a jump as growth.
 ## Run the annual example
 
 The table, plot and video come from the same run with ArchimedLight 0.4.0
-and PlantGeom 0.21.1. Start Julia 1.12 or later in `examples/yearly_light`
-with that directory as the active project. Write to a separate directory
-to keep the reviewed files intact. The example now installs ArchimedLight
-from the General registry, starting at version 0.4.1.
+and PlantGeom 0.21.1. The current example uses ArchimedLight 0.4.1 or later
+in the 0.4 series. [Install AMAPSim](@ref install-amapsim) in Julia 1.12
+or later.
+
+The annual run records a checksum of its own `Manifest.toml`. Use a
+temporary copy of the installed package so Julia can create that file
+alongside the script and keep its relative dependencies intact.
 
 ```julia
-using Pkg
+import Pkg
+using AMAPSim
+work = joinpath(mktempdir(), "AMAPSim")
+cp(pkgdir(AMAPSim), work)
+example = joinpath(work, "examples", "yearly_light")
+Pkg.activate(example)
 Pkg.instantiate()
-include("run.jl")
-main(output_dir=mktempdir())
 ```
 
-For a quick four-date API, geometry, and video check:
+Load the script in the same session. Write the results to a folder
+you want to keep.
 
 ```julia
-include("run.jl")
+include(joinpath(example, "run.jl"))
+main(output_dir=joinpath(pwd(), "yearly-light-results"))
+```
+
+For a quick four-date check including video, replace the last line with
+the following call.
+
+```julia
 main(smoke=true, render_video=true, output_dir=mktempdir())
 ```
 

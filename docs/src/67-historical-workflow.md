@@ -7,14 +7,8 @@ This page tracks the controls needed to reproduce that workflow in Julia.
 
 ## Try a reference-axis edit
 
-With the `examples/reference_axis` project active in Julia, load the example
-and start its local server. The default FPA is a merisier.
-
-```julia
-using AMAPSim
-include(joinpath(pkgdir(AMAPSim), "examples", "reference_axis", "run.jl"))
-server = serve_reference_axis()
-```
+[Start the reference-axis workshop](@ref first-plant-workshop) in Julia.
+The default FPA is a merisier.
 
 Open the address printed by Julia. Under **Control ages**, select a diameter
 cell to open its curve at that physiological age. Click a control point on

@@ -6,31 +6,24 @@ back to the stem that supports it (its **bearer**). Then
 [reconstruct the history of a shoot](read-coffee.md) or follow the steps
 below to run AMAPSim in Julia.
 
-## Set up the project once
+## [Install AMAPSim](@id install-amapsim)
 
-The examples use the development checkout and its pinned PlantSimEngine
-revision. With Git and Julia 1.12 or later installed, run these commands
-in a terminal. If you already have this checkout, start in its root folder
-and use only the last command.
-
-```sh
-git clone https://github.com/VEZY/AMAPSim.jl.git
-cd AMAPSim.jl
-julia --project=.
-```
-
-At the Julia prompt, install the project dependencies.
+Open Julia 1.12 or later. Run this once in the Julia environment you want
+to use for the tutorial. Julia's package manager fetches the development
+version of AMAPSim from GitHub and installs its dependencies.
 
 ```julia
 import Pkg
-Pkg.instantiate()
+Pkg.add(url="https://github.com/VEZY/AMAPSim.jl.git")
 ```
 
 ## Run one individual
 
-The version 2 FPA file contains growth rules. For this first run, leave
-them unchanged. Set the stage to 1 and use a fixed seed so you can repeat
-the run. Ask for geometry after growth finishes.
+The wild cherry's version 2 FPA file contains its growth rules.
+`pkgdir(AMAPSim)` locates the installed package and `joinpath` builds the
+path to the file from there. You can run the example from any folder.
+Start at stage 1 with a fixed seed so you can repeat the run. Ask for
+geometry after growth finishes.
 
 ```@example first
 using AMAPSim
@@ -59,22 +52,21 @@ the same seed. For a permanent copy use `write_plant("cherry.opf", tree)`
 after reconstruction. An OPF stores the scene. Keep the parameters, seed and
 engine to rerun development.
 
-## Draw and change a plant
+## [Draw and change a plant](@id first-plant-workshop)
 
-Keep your first session open. From the repository root in a second
-terminal, start the workshop environment. It includes Bonito and WGLMakie.
-
-```sh
-cd examples/reference_axis
-julia --project=.
-```
-
-Run the following at the new Julia prompt.
+The interactive workshop needs two extra packages. Install them once in
+the Julia environment where you [installed AMAPSim](@ref install-amapsim).
 
 ```julia
 import Pkg
-Pkg.instantiate()
-include("run.jl")
+Pkg.add(["Bonito", "WGLMakie"])
+```
+
+You can start the workshop in the same Julia session.
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "examples", "reference_axis", "run.jl"))
 server = serve_reference_axis()
 ```
 

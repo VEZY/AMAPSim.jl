@@ -62,7 +62,8 @@ with **Compare with starting model**. Look for 24 leaf segments. Follow rank
 11 of the trunk to rank 6 of the short shoot to locate the difference.
 
 The animation uses the developmental engine in `dev/native/native.jl`.
-Reproduce the last interactive stage from the root project. Use 6 for the last recorded frame.
+After [installing AMAPSim](@ref install-amapsim), run this example to
+reproduce the last interactive stage. Use 6 for the last recorded frame.
 
 ```julia
 using AMAPSim

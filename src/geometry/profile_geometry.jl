@@ -57,8 +57,7 @@ function build_geometry!(p::ProfiledPlant; kwargs...)
     if isnothing(shape)
         build_geometry!(topology; parameters=p.result.parameters, kwargs...)
     else
-        shape isa Union{ProfileModel{:shape,:pinnate},ProfileModel{:shape,:tillering},
-                        ProfileModel{:shape,:sheathing}} && throw(ArgumentError(
+        shape isa Union{ProfileModel{:shape,:pinnate},_TilleringShape,_SheathingShape} && throw(ArgumentError(
             "This profile uses a detached assembly. Use profile_geometry instead of native OPF."))
         haskey(kwargs,:organ_prototypes) && throw(ArgumentError(
             "The leaf model already defines its prototype"))

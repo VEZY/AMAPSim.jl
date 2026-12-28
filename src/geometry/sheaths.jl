@@ -4,7 +4,7 @@ function _register_sheathing!(r)
     series(label, unit="m") = ModelParameterSpec(AbstractVector; unit, description=label)
     value(label, unit="m"; lo=nextfloat(0.), hi=typemax(Float32)) =
         ModelParameterSpec(Float64; unit, description=label, minimum=lo, maximum=hi)
-    _profile_model!(r, "AMAPSim.SheathingRosette@1", ProfileModel{:shape,:sheathing}, (
+    common = (
         days_per_unit=value("Days per unit of development time","d"),
         ages_days=series("Strictly increasing observation ages","d"),
         heights_m=series("Sheath column height at each age"),
@@ -29,6 +29,11 @@ function _register_sheathing!(r)
         finger_girth_m=value("Maximum fruit circumference"),
         bud_length_m=value("Terminal bud length"),
         bud_girth_m=value("Terminal bud circumference"),
+    )
+    _profile_model!(r, "AMAPSim.SheathingRosette@1", ProfileModel{:shape,:sheathing}, common)
+    _profile_model!(r, "AMAPSim.PendantRosette@1", ProfileModel{:shape,:pendant}, (;common...,
+        bare_rachis_m=ModelParameterSpec(Float64; unit="m", minimum=0., default=0.,
+            description="Additional exposed rachis beyond the last tier at the final age"),
     ))
 end
 
@@ -201,9 +206,12 @@ function terminal!(root,src,s,e,day,birth)
     n = length(s.fingers_per_hand)
     spacing = 100s.hand_spacing_m*smooth((t-0.07)/0.43)
     down = dir(a,-pi/2+0.10)
-    bottom = last(ped)+(n+1)*spacing*down
+    extra = 100get(s,:bare_rachis_m,0.)*smooth(t)
+    bottom = last(ped)+((n+1)*spacing+extra)*down
     DG.rod!(stalk,last(ped),bottom,r*1.17extension,r*0.46extension;sides=9)
     owner = DG.part!(root,:Infructescence,stalk,:node;source=src)
+    owner[:BudBase] = bottom
+    owner[:LastHandBase] = nothing
     for (i,count) in enumerate(s.fingers_per_hand)
         fraction = (i-1)/n
         gain = smooth((t-0.10-0.19fraction)/(0.8-0.12fraction))
@@ -227,6 +235,7 @@ function terminal!(root,src,s,e,day,birth)
         end
         h = DG.part!(owner,:Hand,hand,:finger;source=src)
         h[:FruitCount] = count
+        owner[:LastHandBase] = parent
     end
     DG.part!(owner,:Style,tips,:tip;source=src)
     # Pointed male bud with outer curling bracts.
@@ -239,7 +248,9 @@ function terminal!(root,src,s,e,day,birth)
         DG.blade!(bracts,bottom+0.06len*down,a+j*2pi/3,-0.87,0.55len,1.35radius;
                   form=:point,drop=-1.85,camber=0.36,steps=14)
     end
-    DG.part!(owner,:MaleBud,bracts,:bract;source=src)
+    bud = DG.part!(owner,:MaleBud,bracts,:bract;source=src)
+    bud[:BudTip] = bottom+len*down
+    return bud
 end
 
 function build(plant; sections=56, detailed=true)
@@ -281,7 +292,7 @@ function build(plant; sections=56, detailed=true)
 end
 end
 
-function profile_geometry(::ProfileModel{:shape,:sheathing},plant::ProfiledPlant; bending=nothing, kwargs...)
-    isnothing(bending) || throw(ArgumentError("SheathingRosette does not support a bending override"))
+function profile_geometry(::_SheathingShape,plant::ProfiledPlant; bending=nothing, kwargs...)
+    isnothing(bending) || throw(ArgumentError("Sheathing rosettes do not support a bending override"))
     return SheathingGeometry.build(plant;kwargs...)
 end

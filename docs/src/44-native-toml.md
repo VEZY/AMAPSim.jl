@@ -283,8 +283,8 @@ different namespace is shown.
 | Architecture | Required slots and models | Optional slots and models |
 | --- | --- | --- |
 | Ranked blades | `Leaf.shape` → `RankedBlade` | `Internode.culm` → `RankedCulm`. With a culm, add `Ear.ear` → `AxillaryEar` and/or `Panicle.panicle` → `TerminalPanicle`. |
-| Tillering grasses | `Leaf.shape` → `TilleringCulm` | Complete assembly, including a terminal spike on each eligible culm. |
-| Single axis with overlapping sheaths | `Leaf.shape` → `SheathingRosette` | Complete assembly. Use an empty `fingers_per_hand` to omit the pendant cluster. |
+| Tillering grasses | `Leaf.shape` → `TilleringCulm` or `NoddingCulm` | Complete assembly, including a terminal spike on each eligible culm. |
+| Single axis with overlapping sheaths | `Leaf.shape` → `SheathingRosette` or `PendantRosette` | Complete assembly. Use an empty `fingers_per_hand` to omit the pendant cluster. |
 | Pinnate crown | `Leaf.shape` → `PinnateLeaf`, `Leaf.expansion` → `Expansion`, `Leaf.rachis` → `PlantGeom.BendAxis@1` | `Leaf.cohort` → `PinnateCohorts`, `Infructescence.bunch` → `AxillaryCluster` |
 | Expanding broad leaves | `Leaf.shape` → `ExpandingBlade`, `Axis.branch` → `BranchPosture`, `Leaf.surface` → `VeinedBlade` | None |
 | Observations at a single stage | `Leaf.shape` → `SimpleLeaf` | Add `Axis.branch` → `BranchPosture` and `Leaf.surface` → `VeinedBlade` together. |
@@ -305,6 +305,16 @@ geometry. Check axis order and units before reusing a table.
   `spike_width_scale` changes the transverse dimensions of the spike and
   keeps the axial length fixed. Specify projection angle and included parts
   before using a measured side area to estimate this factor.
+  `AMAPSim.NoddingCulm@1` extends `AMAPSim.TilleringCulm@1` with
+  `spike_bend_deg` (0–65°, default 0). The whole spike rotates outwards
+  in the culm's azimuthal plane about its base. The peduncle stays fixed.
+  The angle relative to the peduncle increases smoothly from zero at full
+  heading to the chosen value at `grain_fill_end_dd`. For a positive angle,
+  this date must follow full heading in each class. Full heading occurs
+  `heading_duration_dd` after the later of final internode emission and
+  final collar date plus `heading_delay_dd`. On the `Spike` node,
+  `VisualBase`, `VisualTip` and `AwnTip` mark the base and the axial tips
+  without and with awns.
 * **Sheathing rosettes** have one leaf per site on a single axis. The
   dimensions and functional leaf count share the same age grid in days.
   The column grows from zero to the first observation, interpolates linearly
@@ -312,6 +322,15 @@ geometry. Check axis order and units before reusing a table.
   emissions still come from the FPA. A cluster needs the terminal site and
   the shooting date. Removing the cluster from the view does not change
   the FPA (use `profile_geometry(p; detailed=false)`).
+  `AMAPSim.PendantRosette@1` extends `AMAPSim.SheathingRosette@1` with
+  `bare_rachis_m` (non-negative, default 0). This additional length grows
+  smoothly from zero at the later of terminal site availability and
+  `shooting_day` to its full value at the last observation age. It moves only
+  the male bud along the rachis. The final distance from the last hand to
+  the bud is `hand_spacing_m + bare_rachis_m`. On `Infructescence`,
+  `LastHandBase` marks the insertion of the last visible hand (`nothing`
+  before any hand appears) and `BudBase` marks the base of the bud.
+  `MaleBud` carries its axial tip, `BudTip`.
 * **Oil palm** distinguishes insertion order from current crown rank. The
   height series starts at the oldest site. Cohort dimensions follow insertion
   order. The inclination series starts at the youngest rank. Coconut PB121
@@ -322,7 +341,10 @@ geometry. Check axis order and units before reusing a table.
   physiological age and rank counted from the apex.
 
 Both assemblies return a detached MTG in centimetres via
-`profile_geometry(p)`. For each mesh, `SourceID` identifies an existing
+`profile_geometry(p)`. Both extensions use the same smooth progression
+`u²(3 − 2u)`, where `u` is the elapsed fraction of the interval clamped to
+[0, 1]. Setting the new parameter to zero reproduces the original meshes.
+For each mesh, `SourceID` identifies an existing
 botanical site in the simulation. One source can have many parts. For
 example a grass leaf may retain a sheath after the blade disappears.
 Use `describe_model("TilleringCulm")` or `describe_model("SheathingRosette")`

@@ -4,7 +4,7 @@ function _register_tillering!(r)
     series(label,unit="m") = ModelParameterSpec(AbstractVector; unit,description=label)
     measure(label,unit="m";minimum=nextfloat(0.),maximum=nothing) =
         ModelParameterSpec(Float64;unit,minimum,maximum,description=label)
-    _profile_model!(r,"AMAPSim.TilleringCulm@1",ProfileModel{:shape,:tillering},(
+    common = (
         degree_days_per_unit=measure("Thermal time per development unit","degC d"),
         lengths_m=series("Mature blade lengths by axis class and basal rank"),
         widths_m=series("Maximum blade widths by class and rank"),
@@ -35,6 +35,11 @@ function _register_tillering!(r)
         grain_fill_end_dd=measure("Date of dry spike colouring","degC d"),
         spikelets=ModelParameterSpec(Int;unit="count",minimum=2,maximum=128,
             description="Alternating spikelets per terminal spike"),
+    )
+    _profile_model!(r,"AMAPSim.TilleringCulm@1",ProfileModel{:shape,:tillering},common)
+    _profile_model!(r,"AMAPSim.NoddingCulm@1",ProfileModel{:shape,:nodding},(;common...,
+        spike_bend_deg=ModelParameterSpec(Float64;unit="deg",minimum=0.,maximum=65.,default=0.,
+            description="Final outward rotation of the spike from the peduncle"),
     ))
     return r
 end
@@ -68,6 +73,10 @@ function _check_tillering(shape)
     for i in 1:n
         issorted(s.emergence_dd[i]) && issorted(s.collar_dd[i]) ||
             throw(ArgumentError("Unordered emergence or ligulation in class $i"))
+        if get(s,:spike_bend_deg,0.)>0
+            last(s.collar_dd[i])+s.heading_delay_dd+s.heading_duration_dd < s.grain_fill_end_dd ||
+                throw(ArgumentError("Spike bending requires grain_fill_end_dd after heading in class $i"))
+        end
         for j in eachindex(s.lengths_m[i])
             s.emergence_dd[i][j] < s.collar_dd[i][j] <= s.senescence_dd[i][j] <
                 s.removal_dd[i][j] || throw(ArgumentError("Inconsistent dates at class $i rank $j"))
@@ -95,6 +104,10 @@ end
 function _tiller_spike!(stem,top,d,s,i,dd,available,detailed)
     flag = last(s.collar_dd[i])
     onset = max(available,flag+s.heading_delay_dd)
+    full = onset+s.heading_duration_dd
+    bend = get(s,:spike_bend_deg,0.)
+    bend>0 && full>=s.grain_fill_end_dd &&
+        throw(ArgumentError("Late emission leaves no time for spike bending in class $i"))
     dd>onset || return
     f = DG.smooth((dd-onset)/s.heading_duration_dd)
     g = DG.smooth((dd-onset-s.heading_duration_dd)/s.heading_duration_dd)
@@ -109,12 +122,6 @@ function _tiller_spike!(stem,top,d,s,i,dd,available,detailed)
     DG.part!(stem,:Peduncle,strawpart,straw ? :dry : :twig)
     rachis = DG.Mesh()
     DG.rod!(rachis,base,base+len*d,0.78r*f,0.13r*f;sides=8)
-    _tiller_width!(rachis,base,d,s.spike_width_scale)
-    organ = DG.part!(stem,:Spike,rachis,straw ? :panicle : :ear)
-    organ[:Expansion] = f
-    organ[:VisualBase] = base
-    organ[:VisualTip] = base + len*d
-    organ[:AwnTip] = base + (100s.awned_spike_m*f)*d
     florets,bracts,awns = DG.Mesh(),DG.Mesh(),DG.Mesh()
     x = DG.unit(LinearAlgebra.cross(d,DG.radial(deg2rad(s.blade_plane_deg[i]))))
     y = LinearAlgebra.cross(d,x)
@@ -143,9 +150,27 @@ function _tiller_spike!(stem,top,d,s,i,dd,available,detailed)
             DG.rod!(awns,tip,endpt,0.0028len,0.00042len;sides=4)
         end
     end
-    for mesh in (florets,bracts,awns)
+    parts = (rachis,florets,bracts,awns)
+    for mesh in parts
         _tiller_width!(mesh,base,d,s.spike_width_scale)
     end
+    # Rotate the completed meshes together to preserve twist and all joins,
+    # including the tube frames of individual florets and awns.
+    if bend>0 && dd>full
+        angle = bend*DG.smooth((dd-full)/(s.grain_fill_end_dd-full))
+        axis = DG.radial(deg2rad(s.axis_azimuth_deg[i])+π/2)
+        sn,cs = sincos(deg2rad(angle))
+        rotate(v) = cs*v + sn*LinearAlgebra.cross(axis,v) + (1-cs)*LinearAlgebra.dot(axis,v)*axis
+        for mesh in parts, (j,p) in pairs(mesh.points)
+            mesh.points[j] = DG.Point(base+rotate(DG.V(p)-base))
+        end
+        d = rotate(d)
+    end
+    organ = DG.part!(stem,:Spike,rachis,straw ? :panicle : :ear)
+    organ[:Expansion] = f
+    organ[:VisualBase] = base
+    organ[:VisualTip] = base + len*d
+    organ[:AwnTip] = base + (100s.awned_spike_m*f)*d
     source = node_id(stem)
     DG.part!(organ,:Spikelet,florets,straw ? :spikelet : :ear;source)
     DG.part!(organ,:Glume,bracts,straw ? :panicle : :husk;source)
@@ -202,10 +227,10 @@ function _tiller_leaf!(leaf,top,d,s,i,j,dd,start,seed,detailed)
     return
 end
 
-function profile_geometry(shape::ProfileModel{:shape,:tillering},plant::ProfiledPlant;
+function profile_geometry(shape::_TilleringShape,plant::ProfiledPlant;
                           bending=nothing,detailed=true,kwargs...)
     isnothing(bending) && isempty(kwargs) ||
-        throw(ArgumentError("TilleringCulm supports only the detailed keyword"))
+        throw(ArgumentError("Tillering culms support only the detailed keyword"))
     scene = deepcopy(plant.result.topology.scene)
     nodes = collect(traverse(scene, identity))
     stems = filter(n -> symbol(n)===:Internode && !_is_runtime_scaffold(n),nodes)

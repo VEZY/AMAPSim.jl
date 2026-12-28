@@ -83,3 +83,80 @@ data. For a law inferred from several stages, plot the digitized values and
 fitted curve alongside representative marked images. Report the sample size
 in individuals, the stage interval and any extrapolation. A point measurement
 on a single view supports an assumption at that stage.
+
+## Compare a growth series
+
+1. Make a row for every camera, subject, stage and organ. Include the source URL,
+   access terms, original dimensions and hash, crop in original coordinates, visible
+   landmarks, occlusion flags, stage evidence, cultivar, growing conditions and role.
+   A sequence of destructive samples differs from a time series on one plant. Keep
+   the source calendar separate from the model clock. Match a visible transition,
+   then perturb the selected model age and report how the conclusion changes.
+2. Check EXIF orientation, pixel aspect and the transform of photos placed in a
+   PDF. A layout can stretch a panel differently along its two axes. Recover the
+   embedded image or a verified isotropic export, and point on that file. Keep
+   attribution, permission and modification notes for every derivative. If a tip
+   is clipped, its span is a lower bound. If a neighbour covers the base, use a
+   visible local segment or another view. Prefer an original measurements table
+   over a low-resolution illustration. Keep summary ratios and individual
+   measurements distinct.
+3. Pick one observable and its support before searching parameters. A height
+   measured from the ground, a full bounding box, and an envelope restricted to
+   fruits can all differ. Exclude the same attachments from both views. Use a
+   fixed camera for before/after renders. Label separately reframed vignettes.
+   Use multiple camera directions for unknown poses. State whether predictions
+   are medians, means, or ratios of means. A 2D fit usually leaves several
+   combinations of shape, count, stage and camera pose plausible.
+4. Reserve a plant, plot or source before fitting. If identity is ambiguous,
+   group conservatively and state which identities could overlap. Multiple ears
+   on one stem or different views of a plant are correlated. Report the number
+   of groups and per-observation residuals, plus the same error on a baseline.
+   Other cultivars and sites test transfer. A match on one organ or one date
+   gives no evidence about the rest of the trajectory. Check the first and last
+   dates, sensitivity to pointing and camera, and any parameter at a grid edge.
+   Do not promote a change that relies solely on a chosen pose or makes a second
+   stage worse without investigating. Keep tentative transfers as named variants.
+
+### Small Julia example
+
+```julia
+include("skills/amapsim-calibration/scripts/photo_comparison.jl")
+const PC = PhotoComparison
+rows = [(group="pot1", role="fit"), (group="pot2", role="check")]
+@assert PC.check_split(rows) == 1
+# One-based coordinates in the original image, y down.
+box = PC.extent([15,20], [45,30], [35,14], [42,24]; radius=1)
+observed = box.hw                  # value, lower, upper for height / width
+angle = PC.turn([20,62], [22,30], [32,12]; radius=2)
+mesh_vertices = [(0.,0.,0.), (1.,2.,3.), (0.,2.,0.)]
+predicted = [PC.projected(mesh_vertices, PC.camera(a,0)).hw.value for a=0:15:165]
+```
+
+`turn` takes three **successive** points. Use a point on the supporting organ
+below the junction, the junction, and the tip. This differs from the forward
+axis reference in `Photometry.measure`. The two extreme projected angles are
+unsigned. Check direction separately. `camera` is orthographic and z-up. The
+first angle rotates the image x axis in the horizontal plane. The second tilts
+the camera above the ground. A half turn suffices for unsigned spans or turns
+at zero elevation. At nonzero elevation, sample a full turn unless the observed
+pose restricts the range. Use explicit perspective calibration for close views
+with substantial depth. Run `julia skills/amapsim-calibration/tests/photo_comparison.jl`.
+
+### When the photographed organs were chosen for visibility
+
+Selecting the two outermost organs favours near-profile views. A median over
+all azimuths can bias a fitted angle upwards. Try `PC.register` on a separate
+part of the image. For example, register the bearing of two supporting axes
+before measuring their distal bends. Hold the distal landmarks out of the
+camera search. Compare the registered projection with the all-azimuth result.
+Keep the residuals of the supporting axes and the view convention. Multiple
+poses can have the same residual. The search returns the first minimizer in
+the supplied order. Large residuals can indicate an architectural mismatch.
+If the check set informed a change to the protocol, label the comparison
+exploratory and seek new individuals before claiming an independent test.
+
+```julia
+supports = [[(0,0,0), (1,0,1)], [(0,0,0), (0,1,1)]]
+pose = PC.register(supports, [0.,45.])
+project = PC.camera(pose.angle)
+```

@@ -117,11 +117,14 @@ function _check_series(xs, name; probability=false)
     end
 end
 
+const _TilleringShape = Union{ProfileModel{:shape,:tillering},ProfileModel{:shape,:nodding}}
+const _SheathingShape = Union{ProfileModel{:shape,:sheathing},ProfileModel{:shape,:pendant}}
+
 function _check_profile_models(models, shape)
-    if shape isa Union{ProfileModel{:shape,:tillering},ProfileModel{:shape,:sheathing}}
+    if shape isa Union{_TilleringShape,_SheathingShape}
         length(models) == 1 || throw(ArgumentError(
             "A complete axis assembly must be the only organ model in the profile"))
-        return shape isa ProfileModel{:shape,:tillering} ? _check_tillering(shape) : _check_sheathing(shape)
+        return shape isa _TilleringShape ? _check_tillering(shape) : _check_sheathing(shape)
     end
     if shape isa ProfileModel{:shape,:pinnate}
         all(k -> k in (:shape,:expansion,:rachis,:cohort,:bunch), keys(models)) ||

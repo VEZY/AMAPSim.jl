@@ -1,5 +1,6 @@
 @testitem "Detached axes are driven by their botanical sites" begin
     using TOML
+    using LinearAlgebra: norm
     import MultiScaleTreeGraph as MTG
     import PlantGeom
     # Deliberately reuse one unrelated 17-site axis with synthetic dimensions.
@@ -15,7 +16,7 @@
         return read_profile(seekstart(io);source=path)
     end
     ranks(v) = [fill(v,17)]
-    culm = assembly((
+    grass = (
         model="AMAPSim.TilleringCulm@1",degree_days_per_unit=100.,
         lengths_m=ranks(0.10),widths_m=ranks(0.01),sheath_m=ranks(0.04),
         sheath_diameter_m=ranks(0.005),internode_m=[[0.;fill(0.01,16)]],
@@ -27,8 +28,8 @@
         blade_twist_deg=12.,peduncle_m=0.1,peduncle_diameter_m=0.003,
         spike_m=0.04,awned_spike_m=0.05,heading_delay_dd=20.,
         heading_duration_dd=30.,grain_fill_end_dd=980.,spikelets=6
-    ))
-    rosette = assembly(Dict(
+    )
+    sheaths = Dict(
         "model"=>"AMAPSim.SheathingRosette@1","days_per_unit"=>10.,
         "ages_days"=>[30.,100.],"heights_m"=>[0.2,1.5],"girths_m"=>[0.1,0.3],
         "lengths_m"=>[0.3,1.],"widths_m"=>[0.15,0.30],"petioles_m"=>[0.1,0.2],
@@ -37,8 +38,21 @@
         "tear_deg"=>20.,"terminal_rank"=>17,"shooting_day"=>20.,
         "cluster_deg"=>0.,"peduncle_m"=>0.3,"hand_spacing_m"=>0.08,
         "fingers_per_hand"=>[10,8],"finger_length_m"=>0.14,"finger_girth_m"=>0.08,
-        "bud_length_m"=>0.12,"bud_girth_m"=>0.18))
+        "bud_length_m"=>0.12,"bud_girth_m"=>0.18)
+    culm = assembly(grass)
+    rosette = assembly(sheaths)
+    nodding = assembly((;grass...,model="AMAPSim.NoddingCulm@1"))
+    pendant = assembly(merge(sheaths, Dict("model"=>"AMAPSim.PendantRosette@1")))
     key = "organs.Leaf.shape."
+    @test !haskey(culm.models.shape,:spike_bend_deg)
+    @test !haskey(rosette.models.shape,:bare_rachis_m)
+    @test nodding.models.shape.spike_bend_deg == 0.
+    @test pendant.models.shape.bare_rachis_m == 0.
+    @test_throws DomainError with_parameter(nodding,key*"spike_bend_deg",65.01)
+    @test_throws DomainError with_parameter(nodding,key*"spike_bend_deg",-1.)
+    @test_throws DomainError with_parameter(pendant,key*"bare_rachis_m",-0.1)
+    @test_throws ArgumentError with_parameter(with_parameter(nodding,key*"spike_bend_deg",25.),
+        key*"grain_fill_end_dd",600.)
     @test_throws DomainError with_parameter(culm,key*"spike_width_scale",0.)
     @test_throws ArgumentError with_parameter(culm,key*"awned_spike_m",0.01)
     @test_throws ArgumentError with_parameter(culm,key*"widths_m",[[0.01]])
@@ -47,6 +61,8 @@
     @test_throws ArgumentError with_parameter(rosette,key*"girths_m",[0.1])
     @test_throws ArgumentError with_parameter(rosette,key*"fingers_per_hand",[0])
     meshes(tree) = filter(PlantGeom.has_geometry,collect(MTG.traverse(tree,identity)))
+    coords(n) = PlantGeom.GeometryBasics.coordinates(PlantGeom.refmesh_to_mesh(n))
+    onepart(tree,sym) = only(n for n in meshes(tree) if MTG.symbol(n)==sym)
     for (profile,part,ref) in ((culm,:Spike,"TilleringCulm"),(rosette,:Hand,"SheathingRosette"))
         @test "AMAPSim.$ref@1" in available_models(:Leaf)
         p = generate_plant(profile; seed=2026)
@@ -78,5 +94,54 @@
         @test_throws ArgumentError build_geometry!(p)
         @test isequal(events,event_table(p))
         @test isequal(events,event_table(generate_plant(profile;stage=10,seed=2026)))
+        # Opting into either model with its zero default leaves every mesh intact.
+        alt = part==:Spike ? nodding : pendant
+        other = generate_plant(alt;stage=10,seed=2026)
+        @test isequal(events,event_table(other))
+        @test coords.(meshes(profile_geometry(other))) == coords.(meshes(tree))
+    end
+    # Place both new clocks after the last FPA emission (before stage 10).
+    # Full heading at 1100 degree-days, final angle at 1300. Rotate every
+    # vertex about the base, including awns and the scaled spikelet surfaces.
+    upright = assembly((;grass...,model="AMAPSim.NoddingCulm@1",heading_delay_dd=520.,
+        grain_fill_end_dd=1300.,spike_width_scale=1.5))
+    p = generate_plant(upright;seed=2026)
+    bent = with_parameter(p,key*"spike_bend_deg",30.)
+    for (time,angle) in ((11.,0.),(11.5,4.6875),(12.,15.),(13.,30.))
+        advance_to!(p,time)
+        a,b = profile_geometry(p),profile_geometry(bent)
+        x,y = onepart(a,:Spike),onepart(b,:Spike)
+        base = x[:VisualBase]
+        @test y[:VisualBase] == base
+        @test coords(onepart(a,:Peduncle)) == coords(onepart(b,:Peduncle))
+        c,s = cosd(angle),sind(angle)
+        rot = [c 0 s; 0 1 0; -s 0 c]
+        for attr in (:VisualTip,:AwnTip)
+            @test y[attr]-base ≈ rot*(x[attr]-base)
+        end
+        for sym in (:Spike,:Spikelet,:Glume,:Awn)
+            xs,ys = coords(onepart(a,sym)),coords(onepart(b,sym))
+            @test length(xs)==length(ys)>0
+            @test all(isapprox(v-base,rot*(u-base);atol=1e-5) for (u,v) in zip(xs,ys))
+        end
+    end
+    cluster = with_parameter(with_parameter(pendant,key*"ages_days",[30.,120.]),
+        key*"shooting_day",100.)
+    q = generate_plant(cluster;seed=2026)
+    longer = with_parameter(q,key*"bare_rachis_m",0.30)
+    for (time,extra) in ((11.,15.),(11.5,25.3125),(12.,30.))
+        advance_to!(q,time)
+        a,b = profile_geometry(q),profile_geometry(longer)
+        x,y = onepart(a,:Infructescence),onepart(b,:Infructescence)
+        @test x[:LastHandBase] == y[:LastHandBase]
+        @test norm(y[:BudBase]-y[:LastHandBase]) ≈ 8+extra
+        hands(tree) = [coords(n) for n in meshes(tree) if MTG.symbol(n)==:Hand]
+        @test hands(a) == hands(b)
+        before,after = onepart(a,:MaleBud),onepart(b,:MaleBud)
+        delta = y[:BudBase]-x[:BudBase]
+        @test norm(delta) ≈ extra
+        @test norm(after[:BudTip]-y[:BudBase]) ≈ 12.
+        @test after[:BudTip]-before[:BudTip] ≈ delta
+        @test all(isapprox(v-u,delta;atol=1e-5) for (u,v) in zip(coords(before),coords(after)))
     end
 end

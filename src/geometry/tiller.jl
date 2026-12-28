@@ -62,9 +62,13 @@ function _register_tillering!(r)
         local_frame=ModelParameterSpec(Bool;default=true,
             description="Read elevation and azimuth in the upright frame rotated onto the culm"),
     ))
-    _profile_model!(r,"AMAPSim.ExposedOutline@1",ProfileModel{:outline,:exposed},(
+    contour = (
         widths=series("Relative widths on a uniform base-to-tip grid, one row per top rank","ratio"),
         dry_width_ratio=measure("Residual width of the dry distal portion","ratio";maximum=1.),
+    )
+    _profile_model!(r,"AMAPSim.ExposedOutline@1",ProfileModel{:outline,:exposed},contour)
+    _profile_model!(r,"AMAPSim.SenescingOutline@1",ProfileModel{:outline,:senescing},(;contour...,
+        dry_fronts=series("Ordered [class, basal rank, date, dry fraction, ...] after senescence onset, ending at 1","rank, degC d, ratio"),
     ))
     return r
 end
@@ -106,6 +110,25 @@ function _check_lamina_tables(m)
             r isa AbstractVector && length(r)>=2 && all(x->number(x) && 0<=x<=1,r) &&
                 maximum(r)==1 && r[end-1]>0 ||
                 throw(ArgumentError("Provide widths in [0,1] with unit maximum and a positive penultimate sample"))
+        end
+        if haskey(m.outline,:dry_fronts)
+            rows=m.outline.dry_fronts
+            dates=m.shape.senescence_dd
+            length(rows)==sum(length,dates) || throw(ArgumentError("Expected a drying curve for every blade"))
+            k=0
+            for i in eachindex(dates), j in eachindex(dates[i])
+                k+=1
+                row=rows[k]
+                row isa AbstractVector && iseven(length(row)) && length(row)>=4 &&
+                    all(number,row) && row[1]==i && row[2]==j && last(row)==1 ||
+                    throw(ArgumentError("Expected class $i, rank $j and date/fraction pairs ending at 1"))
+                t,p=dates[i][j],0.
+                for l in 3:2:length(row)
+                    row[l]>t && p<=row[l+1]<=1 ||
+                        throw(ArgumentError("Drying dates must increase after onset and dry fractions cannot decrease"))
+                    t,p=row[l],row[l+1]
+                end
+            end
         end
     end
     return
@@ -325,13 +348,31 @@ function _tiller_spike!(stem,top,d,s,i,dd,available,detailed)
     return
 end
 
+# The front travels from tip to base in exposed length coordinates. Its
+# thermal clock keeps running after extension stops. Loss is a separate event.
+function _blade_dry_fraction(models,s,i,j,dd)
+    onset=s.senescence_dd[i][j]
+    if !haskey(models,:outline) || !haskey(models.outline,:dry_fronts)
+        return DG.smooth((dd-onset)/(s.collar_dd[i][j]-s.emergence_dd[i][j]))
+    end
+    dd<=onset && return 0.
+    offset=sum(k->length(s.lengths_m[k]),1:i-1;init=0)
+    row=models.outline.dry_fronts[offset+j]
+    t,p=onset,0.
+    for k in 3:2:length(row)
+        dd<=row[k] && return p+(row[k+1]-p)*(dd-t)/(row[k]-t)
+        t,p=row[k],row[k+1]
+    end
+    return 1.
+end
+
 function _tiller_leaf!(leaf,top,d,s,i,j,dd,start,seed,detailed,growth_dd,models,tubes,axis_id)
     stop = s.collar_dd[i][j]
     f = DG.smooth((growth_dd-start)/max(eps(),stop-start))
     f>1e-6 || return
     n = length(s.lengths_m[i])
     u = (j-1)/max(1,n-1)
-    dry = DG.smooth((dd-s.senescence_dd[i][j])/(stop-s.emergence_dd[i][j]))
+    dry = _blade_dry_fraction(models,s,i,j,dd)
     # Sheaths overlap, including at a compressed node. Slight taper avoids
     # coincident surfaces for sheaths of equal diameter sharing the same base.
     h = 100s.sheath_m[i][j]*f
@@ -398,8 +439,13 @@ function _tiller_leaf!(leaf,top,d,s,i,j,dd,start,seed,detailed,growth_dd,models,
         wave=0.055,steps,across=detailed ? 4 : 2)
     deploying && models.posture.local_frame &&
         _tilt_blade!(blade,path,collar,s.axis_azimuth_deg[i],s.axis_lean_deg[i])
-    material = dry>0.32 ? :dry : f<0.7 ? :young : u<0.45 ? :old : :blade
+    fresh = f<0.7 ? :young : u<0.45 ? :old : :blade
+    material = dry>0.32 ? :dry : fresh
     DG.attach!(leaf,blade,material)
+    if haskey(models,:outline) && haskey(models.outline,:dry_fronts)
+        leaf[:BladeSteps] = steps
+        leaf[:GreenMaterial] = fresh
+    end
     leaf[:Expansion] = f
     leaf[:Senescence] = dry
     leaf[:VisualBase] = collar

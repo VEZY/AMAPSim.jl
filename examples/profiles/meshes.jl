@@ -27,6 +27,31 @@ function material(n, crown)
     return :stem
 end
 
+# The material boundary is rounded to a section in the render only. Both
+# parts share the same boundary vertices. Each triangle is exported once.
+function export_blade!(meshes,m,steps,green_fraction,green_material,factor)
+    points = GB.coordinates(m)
+    @assert length(points) % (steps+1) == 0
+    stride = length(points) ÷ (steps+1)
+    split = round(Int,steps*green_fraction)*stride
+    for (mat,first,last) in ((green_material,0,split),(:dry,split,steps*stride))
+        first==last && continue
+        g = get!(empty_mesh,meshes,mat)
+        offset = length(g.points) - first
+        for i in first+1:last+stride
+            p = points[i]
+            @assert all(isfinite,p)
+            push!(g.points,ntuple(j -> Float32(factor*p[j]),3))
+        end
+        for f in GB.faces(m)
+            lo,hi = extrema(Int,f)
+            @assert (hi-1) ÷ stride == (lo-1) ÷ stride + 1
+            first < lo <= last || continue
+            push!(g.faces,ntuple(j -> offset+Int(f[j]),3))
+        end
+    end
+end
+
 function export_mesh(name; profiles=@__DIR__(), stage=EXAMPLES[name][1],
                      seed=EXAMPLES[name][2], destination=CACHE)
     plant = generate_plant(joinpath(profiles,"$name.toml"); stage, seed)
@@ -44,8 +69,13 @@ function export_mesh(name, plant; destination=CACHE, scene=profile_geometry(plan
         PlantGeom.has_geometry(n) || continue
         sym = MTG.symbol(n)
         nb[sym] = get(nb,sym,0)+1
-        g = get!(empty_mesh, meshes, material(n, crown))
         m = PlantGeom.refmesh_to_mesh(n)
+        steps = get(MTG.node_attributes(n), :BladeSteps, nothing)
+        if sym === :Leaf && !isnothing(steps)
+            export_blade!(meshes,m,steps,1-n[:Senescence],n[:GreenMaterial],factor)
+            continue
+        end
+        g = get!(empty_mesh, meshes, material(n, crown))
         offset = length(g.points)
         for p in GB.coordinates(m)
             @assert all(isfinite,p)

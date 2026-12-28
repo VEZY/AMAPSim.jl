@@ -55,6 +55,31 @@ The built-in grass outline reduces camber toward the tip. Use
 [periodic stand cover](../../skills/amapsim-calibration/references/stand.md)
 to evaluate layout and projection separately from one-sided blade area.
 
+### Tracking a drying tip
+
+For culms, `AMAPSim.SenescingOutline@1` extends the exposed outline with
+a separate clock for tip drying. This example assumes a single class with
+two blades, with `senescence_dd = [[700, 810]]` in the shape.
+
+```toml
+[templates.organs.Leaf.outline]
+model = "AMAPSim.SenescingOutline@1"
+widths = [[0.6, 1.0, 0.0]]
+dry_width_ratio = 0.5
+dry_fronts = [[1, 1, 750, 0.2, 850, 1], [1, 2, 930, 1]]
+```
+
+Provide one row per blade in class and basal rank order. The first two
+numbers identify the class and rank. Each remaining pair gives a thermal
+date after onset and the dry fraction of **exposed length** from the tip.
+The fraction increases linearly between knots, starting from zero at onset
+and ending at one. Time keeps passing after extension stops. A fully dry
+blade remains present until its own removal date or the loss of the culm.
+Blade loss preserves the sheath and attachment sites. The example studio
+rounds the colour boundary to a mesh section. For measurement, [clip the
+triangles at the continuous front](../../skills/amapsim-calibration/scripts/lamina.jl).
+Existing `ExposedOutline` profiles retain their original drying duration.
+
 ### Following an emerging blade
 
 Replace the posture block with this example for a single culm class. It

@@ -29,6 +29,8 @@ Deliver a usable species folder and a reasoned account of what the evidence supp
 
 ## Close the loop on every calibration
 
+When checking senescence, [separate expansion arrest, drying and loss](references/growth.md#green-area-and-physical-loss). Compare total and green area on the same cohorts. Recheck cover at independent viewing angles before adopting an area correction.
+
 When consecutive leaves appear to emerge on one side, [trace the blade in the culm frame](references/growth.md#check-both-ends-of-each-blade). Check signed emergence, orientation of the developed tip and the camera view separately before changing phyllotaxy.
 
 For an apparent phase error, [audit competing observations](references/evidence.md#diagnose-projections-with-multiple-observables) before fitting a delay. Check [borne ranks and first exposure](references/growth.md#thermal-clocks-on-tillers). Preserve the earlier profile and test the proposed correction against variables excluded from fitting.

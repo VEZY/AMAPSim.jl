@@ -81,6 +81,31 @@
     @test_throws ArgumentError with_parameter(guided,"organs.Leaf.outline.widths",[[1.,-1.]])
     @test_throws DomainError with_parameter(guided,"organs.Leaf.outline.dry_width_ratio",0.)
     blades(p)=[n for n in meshes(profile_geometry(p)) if MTG.symbol(n)===:Leaf]
+    @testset "Drying continues after arrest without losing the bearer" begin
+        rows=[[1.,j,1550.,.25,1650.,1.] for j in 1:17]
+        timed=Dict("outline"=>Dict("model"=>"AMAPSim.SenescingOutline@1",
+            "widths"=>[[1.,1.,0.]],"dry_width_ratio"=>0.5,"dry_fronts"=>rows))
+        stopped=(;grass...,model="AMAPSim.MixedCulm@1",axis_stop_dd=[600.],
+            axis_removal_dd=[1680.],spike_bend_deg=0.)
+        prof=assembly(stopped;extras=timed)
+        p=generate_plant(prof;seed=21)
+        for (t,f) in ((15.,0.),(15.5,.25),(16.,.625),(16.5,1.))
+            advance_to!(p,t)
+            leaves=blades(p)
+            @test !isempty(leaves) && all(n->n[:Senescence]≈f,leaves)
+            @test all(n->n[:Expansion]≈1,leaves)
+            @test all(n->n[:BladeSteps]==36 && n[:GreenMaterial] in (:old,:blade),leaves)
+        end
+        advance_to!(p,17.)
+        @test isempty(blades(p))
+        @test isequal(event_table(p),event_table(generate_plant(assembly(stopped);seed=21,stage=17)))
+        for bad in (rows[1:end-1],reverse(rows),vcat(rows[1:1],rows[1:end-1]),
+                    [[1.,1.,1500.,1.]],[[1.,1.,1550.,0.5,1540.,1.]],
+                    [[1.,1.,1550.,.5,1560.,.2,1650.,1.]],[[1.,1.,1650.,.9]])
+            x=length(bad)==1 ? vcat(bad,rows[2:end]) : bad
+            @test_throws ArgumentError with_parameter(prof,"organs.Leaf.outline.dry_fronts",x)
+        end
+    end
     @testset "Paired trajectories, sheath outlet and tilted frames" begin
         tables = [[1.,100.,30.,-10.,50.,20.], [1.,300.,50.,10.,70.,40.]]
         posture=Dict("model"=>"AMAPSim.DeployingPosture@1",

@@ -29,6 +29,8 @@ Deliver a usable species folder and a reasoned account of what the evidence supp
 
 ## Close the loop on every calibration
 
+When a shoot group contributes excess area, [trace the source of each branch](references/growth.md#transferred-branch-cohorts) before reducing its frequency or dimensions. Check donor identity, incomplete rank tables and exposed length at arrest against counts and leaf stages.
+
 When checking senescence, [separate expansion arrest, drying and loss](references/growth.md#green-area-and-physical-loss). Compare total and green area on the same cohorts. Recheck cover at independent viewing angles before adopting an area correction.
 
 When consecutive leaves appear to emerge on one side, [trace the blade in the culm frame](references/growth.md#check-both-ends-of-each-blade). Check signed emergence, orientation of the developed tip and the camera view separately before changing phyllotaxy.

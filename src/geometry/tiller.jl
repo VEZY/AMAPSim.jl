@@ -49,6 +49,19 @@ function _register_tillering!(r)
     _profile_model!(r,"AMAPSim.RankedPosture@1",ProfileModel{:posture,:ranked},(
         angles=series("Rows [top rank, thermal date, elevation Q25/Q50/Q75, drop Q25/Q50/Q75]","rank, degC d, deg"),
     ))
+    _profile_model!(r,"AMAPSim.DeployingPosture@1",ProfileModel{:posture,:deploying},(
+        directions=series("Rows [top rank, date, base, tip, ...] of paired tangent elevations at equally spaced quantiles","rank, degC d, deg"),
+        rank_offset=series("Unproduced distal ranks per class for posture lookup only","rank"),
+        opening_fraction=measure("Exposed fraction at which the blade reaches the tabulated posture. Zero disables unfolding","ratio";minimum=0.,maximum=1.),
+        azimuth_spread_deg=ModelParameterSpec(Float64;unit="deg",minimum=0.,maximum=90.,default=12.,
+            description="Half-range of the uniform basal deviation around emitted phyllotaxy"),
+        sweep_deg=ModelParameterSpec(Float64;unit="deg",minimum=0.,maximum=180.,default=18.,
+            description="Half-range of the terminal azimuth change along the blade"),
+        sheath_exit=ModelParameterSpec(Bool;default=true,
+            description="Expose a new blade at the enclosing sheath on the same culm"),
+        local_frame=ModelParameterSpec(Bool;default=true,
+            description="Read elevation and azimuth in the upright frame rotated onto the culm"),
+    ))
     _profile_model!(r,"AMAPSim.ExposedOutline@1",ProfileModel{:outline,:exposed},(
         widths=series("Relative widths on a uniform base-to-tip grid, one row per top rank","ratio"),
         dry_width_ratio=measure("Residual width of the dry distal portion","ratio";maximum=1.),
@@ -58,7 +71,23 @@ end
 
 function _check_lamina_tables(m)
     number(x) = x isa Real && !(x isa Bool) && isfinite(x)
-    if haskey(m,:posture)
+    if haskey(m,:posture) && haskey(m.posture,:directions)
+        p=m.posture
+        length(p.rank_offset)==length(m.shape.lengths_m) &&
+            all(x->number(x) && isinteger(x) && x>=0,p.rank_offset) ||
+            throw(ArgumentError("Expected one nonnegative integer posture rank offset per class"))
+        rows=p.directions
+        isempty(rows) && throw(ArgumentError("Expected at least one pair of blade directions"))
+        prev=(0,0.)
+        for r in rows
+            r isa AbstractVector && length(r)>=4 && iseven(length(r)) &&
+                length(r)==length(first(rows)) && all(number,r) &&
+                isinteger(r[1]) && r[1]>=1 && r[2]>=0 && (r[1],r[2])>prev &&
+                all(j->-90<r[j]<90 && -180<=r[j+1]<=180,3:2:length(r)) ||
+                throw(ArgumentError("Expected sorted rank/date rows of paired base (-90,90) and tip [-180,180] elevations"))
+            prev=(r[1],r[2])
+        end
+    elseif haskey(m,:posture)
         rows = m.posture.angles
         isempty(rows) && throw(ArgumentError("Expected at least one posture observation"))
         prev = (0,0.)
@@ -84,7 +113,7 @@ end
 
 # Select the closest observed rank (prefer the upper one on ties), interpolate
 # within that rank only and hold the first/last observation outside the grid.
-function _posture_at(rows,rank,dd,u,v)
+function _posture_bracket(rows,rank,dd)
     i=argmin(j->abs(rows[j][1]-rank),eachindex(rows))
     k=rows[i][1]
     while i<length(rows) && rows[i+1][1]==k && rows[i+1][2]<=dd
@@ -93,10 +122,47 @@ function _posture_at(rows,rank,dd,u,v)
     a=rows[i]
     b=i<length(rows) && rows[i+1][1]==k ? rows[i+1] : a
     f=a===b ? 0. : clamp((dd-a[2])/(b[2]-a[2]),0.,1.)
+    return a,b,f
+end
+
+function _posture_at(rows,rank,dd,u,v)
+    a,b,f=_posture_bracket(rows,rank,dd)
     q(j)=(1-f)*a[j]+f*b[j]
     # Fixed quantile per organ. Extend each half IQR linearly to the tails.
     angle(j,z)=q(j)+abs(z)*(q(z<0 ? j-1 : j+1)-q(j))
     return clamp(angle(4,u),-180.,180.),clamp(angle(7,v),-180.,180.)
+end
+
+# Draw a single persistent coordinate along a family of paired directions.
+# Interpolating two marginal distributions independently breaks curvature.
+function _deploying_angles(p,rank,dd,q,expansion)
+    a,b,w=_posture_bracket(p.directions,rank,dd)
+    lastpair=div(length(a)-4,2)
+    z=q*lastpair
+    i=floor(Int,z)
+    j=3+2i
+    k=3+2min(i+1,lastpair)
+    at(r,l)=r[j+l]+(z-i)*(r[k+l]-r[j+l])
+    angle(l)=(1-w)*at(a,l)+w*at(b,l)
+    opening=p.opening_fraction==0 ? 1. : DG.smooth(expansion/p.opening_fraction)
+    base=angle(0)
+    return 90+opening*(base-90),opening*(base-angle(1))
+end
+
+# A rigid tilt preserves the full blade, including its mesh normals and rib.
+function _tilt_blade!(blade,path,origin,azimuth,lean)
+    iszero(lean) && return
+    axis=DG.radial(deg2rad(azimuth)+π/2)
+    sn,cs=sincos(deg2rad(lean))
+    function point(p)
+        v=DG.V(p)-origin
+        origin+cs*v+sn*LinearAlgebra.cross(axis,v)+(1-cs)*LinearAlgebra.dot(axis,v)*axis
+    end
+    for k in eachindex(blade.points)
+        blade.points[k]=DG.Point(point(blade.points[k]))
+    end
+    map!(point,path,path)
+    return
 end
 
 function _exposed_width(row,f,dry,ratio,t)
@@ -259,7 +325,7 @@ function _tiller_spike!(stem,top,d,s,i,dd,available,detailed)
     return
 end
 
-function _tiller_leaf!(leaf,top,d,s,i,j,dd,start,seed,detailed,growth_dd,models)
+function _tiller_leaf!(leaf,top,d,s,i,j,dd,start,seed,detailed,growth_dd,models,tubes,axis_id)
     stop = s.collar_dd[i][j]
     f = DG.smooth((growth_dd-start)/max(eps(),stop-start))
     f>1e-6 || return
@@ -276,10 +342,34 @@ function _tiller_leaf!(leaf,top,d,s,i,j,dd,start,seed,detailed,growth_dd,models)
     sleeve = DG.part!(leaf,:Sheath,cylinder,dry>0.62 ? :dry : :twig)
     sleeve[:VisualBase] = top
     sleeve[:VisualTip] = collar
+    deploying=haskey(models,:posture) && haskey(models.posture,:directions)
+    if deploying && models.posture.sheath_exit
+        # A compressed node may lie deep inside several older sheaths. Only
+        # the exposed blade starts at the outlet. Its own sheath stays attached
+        # to its true node. A shorter mature sheath opens out of the tube.
+        axial=LinearAlgebra.dot(top,d)
+        previous=get(tubes,axis_id,axial)
+        tubes[axis_id]=max(previous,axial+h)
+        exit=clamp(previous-axial,h,100s.sheath_m[i][j])
+        leaf[:SheathTip]=collar
+        leaf[:EnclosedDepth]=exit-h
+        collar=top+exit*d
+    end
     dd>=s.removal_dd[i][j] && return
     rng = stochastic_stream(seed,"tillering/$(node_id(leaf))")
-    azimuth = leaf[:Phyllotaxy] + deg2rad(s.blade_plane_deg[i]+12*(2rand(rng)-1))
-    if haskey(models,:posture)
+    spread = deploying ? models.posture.azimuth_spread_deg : 12.
+    azimuth = leaf[:Phyllotaxy] + deg2rad(s.blade_plane_deg[i]+spread*(2rand(rng)-1))
+    if deploying
+        p=models.posture
+        q=rand(rng)
+        rand(rng) # Preserve the sweep, twist and wave draws of RankedPosture.
+        rank=n-j+1+p.rank_offset[i]
+        angle,bend=_deploying_angles(p,rank,dd,q,f)
+        elevation,drop=deg2rad(angle),deg2rad(bend)
+        leaf[:BasalElevationDeg],leaf[:BladeDropDeg]=angle,bend
+        leaf[:PostureRank]=rank
+        leaf[:BladeAzimuthRad]=mod(azimuth,2π)
+    elseif haskey(models,:posture)
         angle,bend=_posture_at(models.posture.angles,n-j+1,dd,4rand(rng)-2,4rand(rng)-2)
         elevation,drop=deg2rad(angle),deg2rad(bend)
         leaf[:BasalElevationDeg],leaf[:BladeDropDeg]=angle,bend
@@ -289,7 +379,7 @@ function _tiller_leaf!(leaf,top,d,s,i,j,dd,start,seed,detailed,growth_dd,models)
         drop = deg2rad(f*(s.blade_bend_deg*(1-0.44u)*(0.90+0.2rand(rng))+26dry))
     end
     roll = deg2rad(f*s.blade_twist_deg*(2rand(rng)-1))
-    sweep = deg2rad(f*18*(2rand(rng)-1))
+    sweep = deg2rad(f*(deploying ? models.posture.sweep_deg : 18.)*(2rand(rng)-1))
     blade = DG.Mesh()
     len,wid = 100s.lengths_m[i][j]*f,100s.widths_m[i][j]*sqrt(f)
     steps=detailed ? 36 : 16
@@ -306,6 +396,8 @@ function _tiller_leaf!(leaf,top,d,s,i,j,dd,start,seed,detailed,growth_dd,models)
     path = DG.blade!(blade,collar,azimuth,elevation,len,wid;
         form,drop,roll,sweep,phase=2π*rand(rng),camber=0.25,
         wave=0.055,steps,across=detailed ? 4 : 2)
+    deploying && models.posture.local_frame &&
+        _tilt_blade!(blade,path,collar,s.axis_azimuth_deg[i],s.axis_lean_deg[i])
     material = dry>0.32 ? :dry : f<0.7 ? :young : u<0.45 ? :old : :blade
     DG.attach!(leaf,blade,material)
     leaf[:Expansion] = f
@@ -319,6 +411,7 @@ function _tiller_leaf!(leaf,top,d,s,i,j,dd,start,seed,detailed,growth_dd,models)
     rib = DG.Mesh()
     DG.tube!(rib,path,range(0.019wid,0.001wid;length=length(path));sides=5)
     DG.part!(leaf,:Midrib,rib,material===:dry ? :dry : :midrib)
+    deploying && models.posture.sheath_exit && f<1 && return
     ring = DG.Mesh()
     DG.rod!(ring,collar-0.12r*d,collar+0.20r*d,1.08r,1.02r;sides=12)
     DG.part!(leaf,:Collar,ring,material===:dry ? :dry : :node)
@@ -338,6 +431,7 @@ function profile_geometry(shape::_TilleringShape,plant::ProfiledPlant;
     # Process each bearer before its successors and laterals. Each new axis
     # starts at its actual bearing node, including compressed basal ranks.
     tips = Dict{Int,DG.V}()
+    tubes = Dict{Int,Float64}()
     sort!(stems;by=node_id)
     for stem in stems
         axis = _mtg_owner_axis(stem)
@@ -373,7 +467,7 @@ function profile_geometry(shape::_TilleringShape,plant::ProfiledPlant;
         leaf = get(leaves,node_id(stem),nothing)
         if !isnothing(leaf) && organ_is_active(leaf)
             onset = max(start,leaf[:EmissionTime]*s.degree_days_per_unit)
-            _tiller_leaf!(leaf,top,d,s,i,j,dd,onset,plant.result.seed,detailed,growth_dd,plant.profile.models)
+            _tiller_leaf!(leaf,top,d,s,i,j,dd,onset,plant.result.seed,detailed,growth_dd,plant.profile.models,tubes,node_id(axis))
         end
         iszero(stop) && j==length(s.lengths_m[i]) && _tiller_spike!(stem,top,d,s,i,dd,t,detailed)
     end

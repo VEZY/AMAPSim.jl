@@ -55,6 +55,51 @@ The built-in grass outline reduces camber toward the tip. Use
 [periodic stand cover](../../skills/amapsim-calibration/references/stand.md)
 to evaluate layout and projection separately from one-sided blade area.
 
+### Following an emerging blade
+
+Replace the posture block with this example for a single culm class. It
+works with or without the outline table. Keep the existing FPA and shape.
+
+```toml
+[templates.organs.Leaf.posture]
+model = "AMAPSim.DeployingPosture@1"
+directions = [[1, 200, 45, -5, 65, 20], [1, 500, 35, -20, 50, 5]]
+rank_offset = [0]
+opening_fraction = 0.6
+sheath_exit = true
+local_frame = true
+azimuth_spread_deg = 12.0
+sweep_deg = 18.0
+```
+
+Each row contains a top rank, thermal date and one or more **paired**
+base and terminal tangent elevations above horizontal in degrees. Use the
+same number and ordering of pairs throughout. A fixed per-leaf draw selects
+a position on the evenly spaced pairs. It interpolates within each date,
+then between dates. One pair gives a fixed curve. The rank lookup follows
+the same nearest-rank and endpoint conventions as RankedPosture. Supply
+one nonnegative integer offset per culm class. This increases the top rank
+used for posture when a culm stops early. It leaves the blade outline,
+sizes, calendar, FPA and event stream intact.
+
+The base elevation lies strictly between −90° and 90°. The terminal
+tangent may turn back. The two angular half-ranges give uniform variation
+around the emitted phyllotaxy plus the blade plane offset, and the change
+of azimuth along the midrib at full expansion. The example uses the defaults.
+With a local frame, the entire curved blade tilts with its culm. With
+`local_frame = false` angles refer to world axes. At the specified exposed
+fraction the blade reaches its assigned posture, starting parallel to the
+vertical of its frame. Use zero to skip that interpolation.
+
+With `sheath_exit = true` a blade emerges from the highest older sheath
+on its own axis, limited by its mature sheath length. The sheath retains
+its own growth trajectory. The leaf records `SheathTip`, `EnclosedDepth`,
+`VisualBase`, `VisualTip`, `PostureRank` and `BladeAzimuthRad` on the detached
+scene. The collar ring appears at full expansion. This approximation omits
+the enclosing tube of the parent culm at the first leaf of a tiller.
+The [calibration protocol](../../skills/amapsim-calibration/references/growth.md)
+describes separate checks of the insertion, tip and projected canopy.
+
 | Profile | Stage | What to look for with seed 2026 |
 | --- | ---: | --- |
 | [Maize](maize.toml) | 10 | 17 blades, one lateral ear and a terminal tassel |

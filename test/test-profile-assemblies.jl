@@ -81,6 +81,65 @@
     @test_throws ArgumentError with_parameter(guided,"organs.Leaf.outline.widths",[[1.,-1.]])
     @test_throws DomainError with_parameter(guided,"organs.Leaf.outline.dry_width_ratio",0.)
     blades(p)=[n for n in meshes(profile_geometry(p)) if MTG.symbol(n)===:Leaf]
+    @testset "Paired trajectories, sheath outlet and tilted frames" begin
+        tables = [[1.,100.,30.,-10.,50.,20.], [1.,300.,50.,10.,70.,40.]]
+        posture=Dict("model"=>"AMAPSim.DeployingPosture@1",
+            "directions"=>tables,"rank_offset"=>[2],"opening_fraction"=>0.6)
+        compact=(;grass...,axis_lean_deg=[23.],internode_m=ranks(0.),
+                 emergence_dd=[collect(0.:65.:1040.)],collar_dd=[collect(150.:65.:1190.)])
+        dep=assembly(compact;extras=Dict("posture"=>posture))
+        pk="organs.Leaf.posture."
+        @test "AMAPSim.DeployingPosture@1" in available_models(:Leaf)
+        @test AMAPSim._deploying_angles(dep.models.posture,1,200.,.5,1.)==(50.,35.)
+        @test AMAPSim._deploying_angles(dep.models.posture,1,200.,.5,.3)==(70.,17.5)
+        @test AMAPSim._deploying_angles(dep.models.posture,1,0.,1.,1.)==(50.,30.)
+        @test AMAPSim._deploying_angles(dep.models.posture,1,500.,0.,1.)==(50.,40.)
+        for bad in (reverse(tables),[tables[1],tables[1]],[[1,0,90,0]],[[1,0,0,181]],
+                    [[1,0,45,10,5]],[tables[1],[1.,300.,30.,10.]])
+            @test_throws ArgumentError with_parameter(dep,pk*"directions",bad)
+        end
+        for bad in ([-1],[0.2],[1,1])
+            @test_throws ArgumentError with_parameter(dep,pk*"rank_offset",bad)
+        end
+        @test_throws DomainError with_parameter(dep,pk*"opening_fraction",1.01)
+        @test_throws DomainError with_parameter(dep,pk*"azimuth_spread_deg",91.)
+        @test_throws DomainError with_parameter(dep,pk*"sweep_deg",-2.)
+        @test dep.models.posture.azimuth_spread_deg==12.
+        @test dep.models.posture.sweep_deg==18.
+        plant=generate_plant(dep;seed=21,stage=2)
+        before=event_table(plant)
+        leaves=sort(blades(plant);by=n->n[:BearerAxisInternodeIndex])
+        @test length(leaves)>=2
+        firstblade,nextblade=leaves[1:2]
+        @test firstblade[:PostureRank]==19
+        @test nextblade[:EnclosedDepth]>0
+        @test firstblade[:VisualBase]≈nextblade[:VisualBase]
+        @test norm(nextblade[:VisualBase]-nextblade[:SheathTip])≈nextblade[:EnclosedDepth]
+        unshifted=blades(with_parameter(plant,pk*"sheath_exit",false))
+        bare=only(x for x in unshifted if MTG.node_id(x)==MTG.node_id(nextblade))
+        @test bare[:VisualBase]≈nextblade[:SheathTip]
+        @test bare[:Expansion]==nextblade[:Expansion]
+        @test bare[:Length]==nextblade[:Length]
+        fixed=blades(with_parameter(plant,pk*"azimuth_spread_deg",0.))
+        @test all(n->n[:BladeAzimuthRad]≈mod(n[:Phyllotaxy]+deg2rad(15),2π),fixed)
+        @test all(n->n[:VisualBase]≈coords(n)[5] && n[:VisualTip]≈coords(n)[end-4],leaves)
+        flat=blades(with_parameter(plant,pk*"local_frame",false))
+        for leaf in leaves
+            other=only(x for x in flat if MTG.node_id(x)==MTG.node_id(leaf))
+            v=other[:VisualTip]-other[:VisualBase]
+            @test leaf[:VisualTip]-leaf[:VisualBase]≈
+                [cosd(23)*v[1]+sind(23)*v[3],v[2],cosd(23)*v[3]-sind(23)*v[1]]
+            @test leaf[:BladeAzimuthRad]==other[:BladeAzimuthRad]
+        end
+        @test isequal(event_table(plant),before)
+        @test isequal(before,event_table(generate_plant(assembly(compact);seed=21,stage=2)))
+        advance_to!(plant,5.)
+        later=blades(plant)
+        for n in leaves
+            x=only(y for y in later if MTG.node_id(y)==MTG.node_id(n))
+            @test n[:BladeAzimuthRad]==x[:BladeAzimuthRad]
+        end
+    end
     tuned=generate_plant(guided;seed=21)
     for t in (2.,8.,16.)
         advance_to!(tuned,t)

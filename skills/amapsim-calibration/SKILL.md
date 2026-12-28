@@ -29,6 +29,8 @@ Deliver a usable species folder and a reasoned account of what the evidence supp
 
 ## Close the loop on every calibration
 
+When consecutive leaves appear to emerge on one side, [trace the blade in the culm frame](references/growth.md#check-both-ends-of-each-blade). Check signed emergence, orientation of the developed tip and the camera view separately before changing phyllotaxy.
+
 For an apparent phase error, [audit competing observations](references/evidence.md#diagnose-projections-with-multiple-observables) before fitting a delay. Check [borne ranks and first exposure](references/growth.md#thermal-clocks-on-tillers). Preserve the earlier profile and test the proposed correction against variables excluded from fitting.
 
 For a continuing apparent stem, test whether axillary successors account for the observed rank sequence. Compare the [recurrent FPA example](../../examples/profiles/sympodium/README.md) with a single-axis control. For grasses, check [the posture and outline tables](../../examples/profiles/README.md#measured-grass-leaves), active axes and one-sided area before changing widths to match a photograph. Measure [periodic stand cover](references/stand.md) on the same population when field data exist. Keep separate seeds for individual variation and placement, paired across variants. Report the alternatives even when no variant wins on all responses.

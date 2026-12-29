@@ -317,3 +317,38 @@ juvenile stage, a matched target and beyond the intended horizon.
    per site. Then check area per blade and triangulation with identical
    leaf IDs. Test changes to one rule at a time on the same seeds. Retain
    errors by stage, especially when errors on two orders cancel.
+
+## Foliage on arrested axes
+
+1. Audit field annotations on very short axes. Keep unexpanded buds,
+   missing lengths, explicitly bare shoots and dead apices separate. Report
+   the full denominator and repeat the calculation without ambiguous axes.
+   Record whether a site is counted from the base or the tip and whether
+   the terminal site is zero or one. Check this convention at every harvest.
+   If nearly every lateral sits on consecutive basal sites, check original
+   field labels, gaps, pair ordering and reconstruction flags. An ordinal
+   identifier can look like an insertion rank. Flag uncertain positions,
+   refit without the suspect harvest and keep its counts separate.
+2. Cross-tabulate time since last emission, tip status and remaining blades.
+   Track the delay from initiation to the first site separately. An empty
+   leaf record cannot establish apex death, wood loss or leaf replacement.
+   A one-time census cannot date any of those events.
+3. Compare a fixed lifetime, newer local sites, newer sites on the parent
+   and a higher reference with `LeafLongevity@3`. Pick the reference on
+   training trees. Plot leaf occupancy from the tip by axis length. Test
+   monotonicity on dated simulations, including young axes on old branches.
+   Inspect what happens if both axes stop. A good fit to censuses need not
+   give a realistic lifespan beyond the observed stages.
+4. Evaluate both the region before the first green blade on the parent and
+   a fixed insertion window independent of foliage. Separate changes in
+   the number of eligible sites, occupied sites, axes per occupied site,
+   sites per axis and green blades per site. Compare the observed support
+   with freely simulated branches at the same main-axis stage.
+5. Hold out entire trees or harvests. Resample trees and pair simulation
+   seeds. Report site and axis dependence separately. Match retained leaf
+   IDs to generated scenes and compare event histories before attributing
+   a change to survival. Changing branching may shift subsequent draws
+   even with the same seed. Check several stages and the whole crown.
+   If a tip effect seems necessary, use information available at emission.
+   Switching groups when the current axis crosses a length threshold can
+   bring fallen leaves back. Check terminal gaps as well as mean occupancy.

@@ -14,6 +14,7 @@ For lateral emissions, [separate eligibility, dormancy and multiplicity](referen
 For clustered shoots, [compare variation among plants, axes and shared insertions](references/growth.md#individual-variation-in-branching). Test sensitivity to individual plants before inferring a vigor effect.
 Before sharing effects between traits, [separate the number of bearers, their growth and local allometry](references/growth.md#growth-of-the-bearing-axis).
 For a bare stem or open lower crown, [check first insertion, posture and leaf retention](references/growth.md#lower-crown) on the same support before removing branches.
+When laterals stop growing, [check foliage by distance from the tip](references/growth.md#foliage-on-arrested-axes) and compare age, local rank and ancestor rank at fixed insertion sites.
 
 1. Locate the user's checkout, its active project, existing examples and data permissions. Find the closest **architecture** in `examples/profiles` or the user's dossiers. For a graft, separate rootstock, scion, axis identity and management history. A plagiotropic shoot can inform local rules without determining the seedling trunk or first fork.
 2. Describe the branching orders, growth units, meristem fate, delays, phyllotaxy and event clock. Identify one plot or measurement that would disprove the proposed architecture. Choose a first observable stage. Reserve whole individuals, sites or ages for testing before fitting when possible.

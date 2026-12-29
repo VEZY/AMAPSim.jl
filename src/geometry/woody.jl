@@ -40,7 +40,7 @@ function _register_woody!(r)
         leaf_fall_duration=nonnegative("development_time","Uniform spread of whole-plant leaf fall"),
     )
     _profile_model!(r, "AMAPSim.LeafLongevity@1", ProfileModel{:longevity,:age}, longevity)
-    _profile_model!(r, "AMAPSim.LeafLongevity@2", ProfileModel{:longevity,:ranked}, (;
+    ranked = (;
         longevity...,
         retention_ages=column("physiological_age","Bearer classes with rank-dependent leaf survival"),
         retention_midpoints=column("rank","Local newer internodes at half retention before parent correction"),
@@ -49,6 +49,11 @@ function _register_woody!(r)
         parent_rank_weights=column("1","Equivalent local internodes per additional parent internode"),
         shared_site_fractions=column("fraction","Unconditional fraction sharing a draw just within one site"),
         shared_axis_fractions=column("fraction","Fraction of axes sharing a single retention draw across sites"),
+    )
+    _profile_model!(r, "AMAPSim.LeafLongevity@2", ProfileModel{:longevity,:ranked}, ranked)
+    _profile_model!(r, "AMAPSim.LeafLongevity@3", ProfileModel{:longevity,:ancestor}, (;
+        ranked...,
+        retention_ancestor_levels=column("count","Bearer links to the reference axis per class, 1 for parent, 2 for grandparent"),
     ))
     _profile_model!(r, "AMAPSim.ExpandingBlade@1", ProfileModel{:shape,:foliage}, (
         blade_length_cm=positive("cm", "Mature blade length along the midrib"),
@@ -154,6 +159,12 @@ function _check_ranked_retention(models)
         throw(ArgumentError("Supply unique positive physiological ages for leaf retention"))
     haskey(models,:shape) && haskey(models.shape,:blade_length_cm) ||
         throw(ArgumentError("Ranked leaf retention requires expanding blades"))
+    if haskey(l,:retention_ancestor_levels)
+        levels = l.retention_ancestor_levels
+        length(levels) == length(classes) &&
+            all(x -> x isa Integer && !(x isa Bool) && x > 0, levels) ||
+            throw(ArgumentError("Supply one positive integer ancestor level per retention age"))
+    end
     for v in (l.retention_midpoints, l.retention_scales, l.parent_rank_lags,
               l.parent_rank_weights, l.shared_site_fractions, l.shared_axis_fractions)
         length(v)==length(classes) &&
@@ -174,15 +185,26 @@ function _ranked_retention(l, j, newer, parent_newer)
     return inv(1 + exp((depth - l.retention_midpoints[j]) / l.retention_scales[j]))
 end
 
+# Count from the attachment on the chosen ancestor. A missing ancestor
+# contributes no additional age, as for the main axis in version 2.
+function _ancestor_newer(axis, by_id, levels)
+    for level in 1:levels
+        parent = get(MultiScaleTreeGraph.node_attributes(axis), :BearerAxisID, nothing)
+        parent isa Integer || return 0
+        bearer = by_id[parent]
+        level == levels && return bearer[:PhytomerCount] - axis[:BearerAxisInternodeIndex]
+        axis = bearer
+    end
+    return 0
+end
+
 function _keep_ranked_leaf(l, pa, seed, leaf, by_id)
     j = findfirst(==(pa), l.retention_ages)
     isnothing(j) && return true
     axis = by_id[leaf[:BearerAxisID]]
     newer = axis[:PhytomerCount] - leaf[:BearerAxisInternodeIndex]
-    parent = get(MultiScaleTreeGraph.node_attributes(axis), :BearerAxisID, nothing)
-    parent_newer = parent isa Integer ?
-        by_id[parent][:PhytomerCount] - axis[:BearerAxisInternodeIndex] : 0
-    p = _ranked_retention(l, j, newer, parent_newer)
+    levels = haskey(l,:retention_ancestor_levels) ? l.retention_ancestor_levels[j] : 1
+    p = _ranked_retention(l, j, newer, _ancestor_newer(axis, by_id, levels))
     # Mixture weights are unconditional. First assign whole axes, then
     # eligible sites on the remaining axes. All alternatives have marginal p.
     weight = l.shared_axis_fractions[j]

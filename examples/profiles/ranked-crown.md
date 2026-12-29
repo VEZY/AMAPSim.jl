@@ -118,3 +118,39 @@ The detached scene updates visible area and the geometry using that area.
 The event history, architectural leaf count and growth random stream are
 unchanged. Measure displayed leaves in the scene. The trajectory of an
 individual quantile cannot be inferred from cross-sectional inventories.
+
+## Following a higher axis
+
+When a lateral stops producing sites, a higher axis may still grow. To
+use the primary's attachment on the main stem as the reference for a
+secondary's leaves, replace the entire longevity table above with this
+illustrative example. It assumes primary and secondary classes 2 and 3.
+
+```toml
+[templates.organs.Leaf.longevity]
+model = "AMAPSim.LeafLongevity@3"
+leaf_lifetimes = [0.0]
+leaf_fall_time = 0.0
+leaf_fall_duration = 0.0
+retention_ages = [2, 3]
+retention_ancestor_levels = [1, 2]
+retention_midpoints = [4.0, 6.0]
+retention_scales = [2.0, 2.0]
+parent_rank_lags = [5, 8]
+parent_rank_weights = [0.5, 0.25]
+shared_axis_fractions = [0.3, 0.2]
+shared_site_fractions = [0.4, 0.3]
+```
+
+Each level counts one link from the leaf-bearing axis towards the root.
+Use one positive integer per entry in `retention_ages`. All ones reproduce
+version 2. At level 2, count newer internodes on the grandparent above the
+parent's attachment. Ignore the intervening axis length. A missing ancestor
+contributes zero. The local count always refers to the leaf-bearing axis.
+
+For example, a primary starting at site 10 of a 26-site main stem gives
+16 newer sites. A secondary leaf with four newer local sites has depth
+`4 + 0.25 * max(0, 16 - 8) = 6`, hence 50% retention. A newly formed
+secondary low on that same stem also inherits this position effect.
+If both reference and local axes stop, depth stays constant. This rule
+alone cannot simulate a time-dependent loss during a resting period.

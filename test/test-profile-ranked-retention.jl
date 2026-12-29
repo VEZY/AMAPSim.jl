@@ -3,6 +3,7 @@
     import MultiScaleTreeGraph as M
     @test "AMAPSim.RankedCrown@2" in available_models(:Axis)
     @test "AMAPSim.LeafLongevity@2" in available_models(:Leaf)
+    @test "AMAPSim.LeafLongevity@3" in available_models(:Leaf)
     for (name,t) in (("coffee",3),("cacao",10))
         path=joinpath(pkgdir(AMAPSim),"examples","profiles",name*".toml")
         doc=TOML.parsefile(path)
@@ -88,7 +89,60 @@
             valid+=1
         end
         @test valid>0
+        # A first-level reference reproduces v2, even in a different
+        # template. Check actual insertion ranks across two bearer links.
+        l3=organs["Leaf"]["longevity"]
+        l3["model"]="AMAPSim.LeafLongevity@3"
+        l3["retention_ancestor_levels"]=[1]
+        v3=read_profile(IOBuffer(sprint(io->TOML.print(io,doc)));source=path)
+        parameter=leaf*"retention_ancestor_levels"
+        for invalid in ([0],[-1],[1.0],[true],[1,2],Int[])
+            @test_throws ArgumentError with_parameter(v3,parameter,invalid)
+        end
+        @test snapshot(generate_plant(v3;stage=t,seed=2026)).green==final.green
+        higher=with_parameter(v3,parameter,[2])
+        roundtrip=read_profile(seekstart(write_profile(IOBuffer(),higher));source=path)
+        @test inspect_profile(roundtrip)==inspect_profile(higher)
+        @test all(AMAPSim._ancestor_newer(byid[i],byid,100)==0 for i in keys(axes))
         if name=="coffee"
+            h=with_parameter(higher,leaf*"retention_ages",[3])
+            y=generate_plant(h;seed=2026)
+            advance_to!(y,t-0.5)
+            start=snapshot(y)
+            advance_to!(y,t)
+            finish=snapshot(y)
+            @test isequal(event_table(y),event_table(x))
+            @test finish.green==snapshot(generate_plant(h;stage=t,seed=2026)).green
+            @test all(v || !get(finish.green,i,false) for (i,v) in start.green)
+            tested=0
+            for id in keys(axes)
+                a=byid[id]
+                a[:InitialPhysiologicalAge]==3 || continue
+                bearer=byid[a[:BearerAxisID]]
+                parent=bearer[:BearerAxisID]
+                @test AMAPSim._ancestor_newer(a,byid,1)==bearer[:PhytomerCount]-a[:BearerAxisInternodeIndex]
+                @test AMAPSim._ancestor_newer(a,byid,2)==length(axes[parent])-bearer[:BearerAxisInternodeIndex]
+                @test AMAPSim._ancestor_newer(a,byid,3)==0
+                tested+=1
+            end
+            @test tested>0
+            # With all other sources of loss disabled, a very steep
+            # response separates the tip insertion from all older ranks.
+            steep=with_parameter(h,leaf*"retention_midpoints",[100.])
+            steep=with_parameter(steep,leaf*"parent_rank_lags",[0.])
+            steep=with_parameter(steep,leaf*"parent_rank_weights",[1000.])
+            steep=with_parameter(steep,leaf*"retention_scales",[0.001])
+            masked=snapshot(generate_plant(steep;stage=t,seed=2026)).green
+            counted=0
+            for (id,visible) in masked
+                a=byid[byid[id][:BearerAxisID]]
+                a[:InitialPhysiologicalAge]==3 || continue
+                primary=byid[a[:BearerAxisID]]
+                main=byid[primary[:BearerAxisID]]
+                @test visible==(main[:PhytomerCount]==primary[:BearerAxisInternodeIndex])
+                counted+=1
+            end
+            @test counted>0
             fixed=with_parameter(p,leaf*"shared_site_fractions",[0.])
             whole=with_parameter(fixed,leaf*"shared_axis_fractions",[1.])
             group=snapshot(generate_plant(whole;stage=t,seed=2026))

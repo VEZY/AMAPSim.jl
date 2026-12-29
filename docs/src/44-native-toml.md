@@ -286,10 +286,13 @@ five. For external inputs and site allometry see
 
 For woody profiles, `AMAPSim.RankedCrown@2` adjusts inclination with parent
 size and terminal lift with axis length. `AMAPSim.LeafLongevity@2` can
-correlate visible leaf survival across leaves on a site or axis. These
-optional rules act in the detailed profile scene. Their version 1 defaults
-remain available. See `examples/profiles/ranked-crown.md` for the two tables,
-units and a worked example.
+correlate visible leaf survival across leaves on a site or axis. With
+`AMAPSim.LeafLongevity@3`, supply one positive integer in
+`retention_ancestor_levels` per retention class. A value of 1 uses the
+parent as in version 2. A value of 2 counts sites on the grandparent above
+the parent's attachment. A missing reference contributes zero. These rules
+affect the profile scene and preserve architectural events. Version 1
+remains available. See `examples/profiles/ranked-crown.md` for examples.
 
 For a geometry palette, the architecture must supply a `Leaf` production
 and the profile must define `Leaf.shape`. The table below lists

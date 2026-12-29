@@ -424,3 +424,41 @@ interpreting changes in crown area as leaf production or loss.
    envelope and stalk separately. Distinguish unfolded width from external
    diameter. Perturb one input at a time and test overlap across sections
    before inferring the number of layers from a side view.
+
+## Successive units and local expansion
+
+1. Tabulate the ancestor growth unit, the internode's local site and the
+   age since physical emission separately. Count sites on each axis at
+   each visit, including defoliated sites. An internode and its two leaves
+   count once when estimating a stem mean. For a joint leaf analysis show
+   how requiring retained blades changes that sample. Flag invalid lengths.
+   Preserve tree identity and resample trees with their complete axes.
+2. Fit potential size on mature positions and inspect residuals by stage,
+   unit and position within the unit. When only cross sections exist,
+   ratios of mean lengths at increasing distances from the apex are a
+   provisional rank curve. They confound expansion with changing potential
+   size. Reserve a stage or plants before estimation and record previous
+   uses. Do not infer a duration from static ranks alone.
+3. For single expanding blades, compare the original profile with a
+   rank-only `Axis.coordination` and at least one independently motivated
+   elapsed-time scenario. Reuse existing cohort fractions. Check growing
+   and stopped tips separately. A time floor affects every tip. Compare
+   tip and interior dimensions, whole-axis length, petiole placement,
+   live area by order, mesh area and stand LAI on the same support.
+   Follow stable organ IDs across visits. If a length decreases, inspect
+   the FPA target and the expansion fraction separately.
+4. For a change across flushes, count actual `GrowthUnitIndex` values
+   before changing `Axis.growth`. Check the FPA cap, site count and
+   terminal fate. In `AxisGrowth@2` separate rate, mean length and
+   between-axis dispersion. Test a permanent effect, its removal one
+   unit earlier or later and the original profile. Pair random draws
+   within a model. When the stochastic stream changes, quantify that
+   contribution separately. A shared axis residual is a statistical
+   hypothesis even if an external driver is available.
+5. For dimensions alone verify event equality, repeated views, unchanged
+   live lengths for detached expansion and conserved insertion geometry.
+   For a rate change report the first divergent event, the first passage
+   through a common size, and the fates of laterals beyond the old stop.
+   Keep the reference available when improvement in one target comes at
+   the expense of another. See `examples/profiles/coordination.md` and
+   `examples/profiles/axis-units.md`.

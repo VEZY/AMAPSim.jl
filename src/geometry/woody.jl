@@ -1,6 +1,7 @@
 # Profile views use centimetres throughout. The botanical MTG and its random
 # streams are read-only. The first pass assigns dimensions on the detached copy.
 function _register_woody!(r)
+    _register_coordination!(r)
     positive(unit, label) = ModelParameterSpec(Float64; unit, minimum=nextfloat(0.0), description=label)
     nonnegative(unit, label) = ModelParameterSpec(Float64; unit, minimum=0., description=label)
     bounded(unit, label, lo, hi) = ModelParameterSpec(Float64; unit, minimum=lo,
@@ -148,6 +149,7 @@ function _check_woody(models)
         throw(ArgumentError("Broadleaf profiles require Leaf.shape, Leaf.surface and Axis.branch"))
     haskey(models.shape, :blade_cm) || haskey(models.shape, :blade_length_cm) ||
         throw(ArgumentError("VeinedBlade requires SimpleLeaf or ExpandingBlade"))
+    haskey(models,:coordination) && _check_coordination(models)
     if haskey(models.surface, :area_match_ages)
         classes = models.surface.area_match_ages
         !isempty(classes) && allunique(classes) &&
@@ -245,6 +247,10 @@ function _woody_prepare!(topology, plant)
     table = haskey(shape, :blade_cm)
     growth = table ? nothing : ExpansionLaw(duration=shape.expansion_time, initial=0.35)
     transition = haskey(plant.profile.models,:transition) ? plant.profile.models.transition : nothing
+    coupling = get(plant.profile.models, :coordination, nothing)
+    if !isnothing(coupling)
+        _coordinate_stems!(nodes, by_id, coupling, now)
+    end
     ages = Set{Int}()
     for n in nodes
         if symbol(n) === :Internode && !_is_runtime_scaffold(n)
@@ -277,7 +283,9 @@ function _woody_prepare!(topology, plant)
             n[:PetioleLength] = n[:Length] - n[:LeafBladeLength]
         else
             rng = _woody_stream(plant, node_id(n))
-            g = expansion_fraction(growth, age)
+            coordinated = !isnothing(coupling) && bearer[:PhysiologicalAge] in coupling.expansion_ages
+            g = coordinated ? _coordinate_leaf!(n, bearer, coupling, transition, by_id, now) :
+                              expansion_fraction(growth, age)
             variation = 1 + shape.blade_variation*_woody_signed(rng)
             longitudinal = g*variation
             blade = shape.blade_length_cm*longitudinal
@@ -287,7 +295,7 @@ function _woody_prepare!(topology, plant)
             if !isnothing(transition) && haskey(transition,:cohort_ages) &&
                     bearer[:PhysiologicalAge] in transition.cohort_ages
                 n[:PetioleLength] = petiole
-                _cohort_blade!(n,transition,by_id,variation*scale)
+                _cohort_blade!(n,transition,by_id,variation*scale,coordinated ? g : nothing)
             else
                 blade *= scale
                 width *= scale

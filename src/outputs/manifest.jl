@@ -494,6 +494,12 @@ function _manifest_plant(
             "blade_log_sd" => g.blade_log_sd,
             "blade_elasticity" => g.blade_elasticity,
         )
+        if !isnothing(g.unit_lengths)
+            lengths = g.unit_lengths
+            data["axis_growth"]["length_unit_knots"] = Int.(lengths.factors.positions)
+            data["axis_growth"]["length_unit_factors"] = copy(lengths.factors.values)
+            data["axis_growth"]["axis_length_log_sd"] = copy(lengths.log_sd.values)
+        end
         if haskey(MultiScaleTreeGraph.node_attributes(plant_node), :AxisSignalLog)
             data["axis_signal_log"] = [
                 Dict("time" => row.time, "axis_id" => row.axis_id,

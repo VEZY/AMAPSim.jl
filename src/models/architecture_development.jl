@@ -2272,7 +2272,8 @@ function _materialize_apical_test!(
         parent_axis_attributes = MultiScaleTreeGraph.node_attributes(parent_axis)
         attributes[:PhysiologicalAge] = _axis_initial_physiological_age(parent_axis)
         state.organ_symbol === :Internode &&
-            _growth_at_emission!(attributes, status, parent_axis, main_site.axis_internode_index)
+            _growth_at_emission!(attributes, status, parent_axis,
+                                 main_site.axis_internode_index, state.growth_unit_index)
         for name in (
             :BirthTime,
             :LateralProductionIndex,

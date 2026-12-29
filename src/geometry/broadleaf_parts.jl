@@ -164,22 +164,23 @@ end
 
 # These ranks never depend on the current tip of the parent. Growth of a
 # parent cannot change the mature length assigned to an existing leaf.
-function _cohort_length(t, rank, site, newer)
+function _cohort_length(t, rank, site, newer, fraction=nothing)
     xs=t.cohort_ranks
     i=clamp(searchsortedlast(xs,rank),1,length(xs))
     j=min(i+1,length(xs))
     f=i==j ? 0. : clamp((rank-xs[i])/(xs[j]-xs[i]),0.,1.)
     mature=(1-f)*t.cohort_lengths_cm[i]+f*t.cohort_lengths_cm[j]
     basal=site<=length(t.basal_scales) ? t.basal_scales[site] : 1.
-    return mature*basal*t.expansion_by_rank[min(newer+1,length(t.expansion_by_rank))]
+    g = isnothing(fraction) ? t.expansion_by_rank[min(newer+1,length(t.expansion_by_rank))] : fraction
+    return mature*basal*g
 end
 
-function _cohort_blade!(leaf, t, by_id, variation)
+function _cohort_blade!(leaf, t, by_id, variation, fraction=nothing)
     axis=by_id[leaf[:BearerAxisID]]
     site=leaf[:BearerAxisInternodeIndex]
     insertion=get(MultiScaleTreeGraph.node_attributes(axis),:BearerAxisInternodeIndex,nothing)
     rank=insertion isa Integer && insertion>0 ? insertion+site-1 : site
-    blade=variation*_cohort_length(t,rank,site,axis[:PhytomerCount]-site)
+    blade=variation*_cohort_length(t,rank,site,axis[:PhytomerCount]-site,fraction)
     area=blade*(t.area_linear_cm+t.area_quadratic*blade)
     width=(t.area_linear_cm+t.area_quadratic*blade)/t.cohort_area_fraction
     leaf[:TransitionRank]=rank

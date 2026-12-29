@@ -17,6 +17,7 @@ For a bare stem or open lower crown, [check first insertion, posture and leaf re
 When laterals stop growing, [check foliage by distance from the tip](references/growth.md#foliage-on-arrested-axes) and compare age, local rank and ancestor rank at fixed insertion sites.
 For a leaf area discrepancy, [audit blade dimensions and triangle areas](references/growth.md#blade-dimensions-and-triangle-areas) before tuning emergence, survival or blade size.
 When changing growth rules, [check phase, persistence and renewal](references/growth.md#phase-persistence-and-renewal) at fixed time and again at comparable architecture.
+For successive flushes, [separate the unit, site and elapsed clocks](references/growth.md#successive-units-and-local-expansion) before fitting organ dimensions.
 
 1. Locate the user's checkout, its active project, existing examples and data permissions. Find the closest **architecture** in `examples/profiles` or the user's dossiers. For a graft, separate rootstock, scion, axis identity and management history. A plagiotropic shoot can inform local rules without determining the seedling trunk or first fork.
 2. Describe the branching orders, growth units, meristem fate, delays, phyllotaxy and event clock. Identify one plot or measurement that would disprove the proposed architecture. Choose a first observable stage. Reserve whole individuals, sites or ages for testing before fitting when possible.

@@ -4,7 +4,8 @@ const _PROFILE_ORGANS = (shape=:Leaf, expansion=:Leaf, rachis=:Leaf, cohort=:Lea
                          ear=:Ear, panicle=:Panicle, bunch=:Infructescence,
                          division=:Leaf, transition=:Leaf, cluster=:Cluster, head=:Head,
                          leader=:Axis, posture=:Leaf, outline=:Leaf, longevity=:Leaf, management=:Axis,
-                         bearing=:Axis, spray=:Leaf, crown=:Axis, branching=:Axis, growth=:Axis)
+                         bearing=:Axis, spray=:Leaf, crown=:Axis, branching=:Axis, growth=:Axis,
+                         coordination=:Axis)
 struct ProfileModel{Slot,Kind,P} <: AbstractProfileModel{Slot}
     values::P
 end
@@ -42,7 +43,7 @@ function profile_registry()
     _profile_model!(r, "AMAPSim.BearerBranching@1", ProfileModel{:branching,:bearer}, bearer)
     series(label, unit) = ModelParameterSpec(AbstractVector; unit, description=label)
     response(label) = ModelParameterSpec(Float64; unit="1", description=label, default=0.)
-    _profile_model!(r, "AMAPSim.AxisGrowth@1", ProfileModel{:growth,:axis}, (
+    growth = (
         growth_age=count("Initial physiological age of target axes"),
         growth_unit_knots=series("Growth unit indices, starting at unit 2", "rank"),
         growth_rate_factors=series("Rhythm relative to FPA initialization", "fraction"),
@@ -53,6 +54,13 @@ function profile_registry()
         length_log_sd=measure("1", "Within-axis log length residual SD"; minimum=0., default=0.),
         blade_log_sd=measure("1", "Independent log blade area residual SD per site"; minimum=0., default=0.),
         blade_elasticity=response("Log blade area response to local log length residual"),
+    )
+    _profile_model!(r, "AMAPSim.AxisGrowth@1", ProfileModel{:growth,:axis}, growth)
+    _profile_model!(r, "AMAPSim.AxisGrowth@2", ProfileModel{:growth,:units}, (;
+        growth...,
+        length_unit_knots=series("Growth unit indices for internode length, starting at unit 1", "rank"),
+        length_unit_factors=series("Mean length relative to FPA per growth unit", "fraction"),
+        axis_length_log_sd=series("Log length SD shared by axis, evaluated per growth unit", "1"),
     ))
     site = (;
         bearer...,
@@ -199,7 +207,7 @@ function _check_profile_models(models, shape)
             _check_grass(models)
         end
     elseif shape isa ProfileModel{:shape,:foliage} || length(models)>1
-        all(k -> k in (:shape,:branch,:surface,:division,:transition,:cluster,:head,:leader,:longevity,:management,:bearing,:spray,:crown),keys(models)) ||
+        all(k -> k in (:shape,:branch,:surface,:division,:transition,:cluster,:head,:leader,:longevity,:management,:bearing,:spray,:crown,:coordination),keys(models)) ||
             throw(ArgumentError("Branch posture and blade surface must be provided together"))
         haskey(models,:bearing) && _check_bearing(models)
         haskey(models,:management) && _check_management(models.management)

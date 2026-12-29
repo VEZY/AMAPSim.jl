@@ -284,6 +284,11 @@ the initial rhythm through unit two and reduce it linearly to 60% by unit
 five. For external inputs and site allometry see
 `examples/profiles/axis-growth.md`. Change development rules before generation.
 
+`AMAPSim.AxisGrowth@2` also sets the mean internode length multiplier
+and the magnitude of a shared axis effect by local growth unit, starting
+with unit one. Earlier internodes retain their multipliers when the axis
+enters a new unit. See `examples/profiles/axis-units.md`.
+
 For woody profiles, `AMAPSim.RankedCrown@2` adjusts inclination with parent
 size and terminal lift with axis length. `AMAPSim.LeafLongevity@2` can
 correlate visible leaf survival across leaves on a site or axis. With
@@ -297,11 +302,18 @@ remains available. See `examples/profiles/ranked-crown.md` for examples.
 With `AMAPSim.CohortBlade@1`, a simple blade can reach a different mature
 length according to the attachment site of its axis and its own site.
 The number of newer local sites controls expansion for the selected
-physiological ages. A stopped axis also stops expanding its blades.
+physiological ages. With rank alone a stopped axis also stops expanding its blades.
 The model estimates one-sided area from length and infers width from both.
 Setting `match_mesh_area = true` requires a PlantGeom version supporting
 the `target_area` keyword on `add_lamina!`. See the worked example in
 `examples/profiles/ranked-crown.md` for units and assumptions.
+
+Use `Axis.coordination` with `AMAPSim.CoordinatedExpansion@1` for simple
+expanding blades. The detached scene applies separate expansion fractions
+to the internode and to its leaves using the same count of newer local
+sites. Optional durations let both finish expanding on a stopped axis.
+The model reuses any applicable cohort fractions. See
+`examples/profiles/coordination.md` for a complete example.
 
 To match the estimated area of simple blades independently of their
 expansion rule, use `AMAPSim.AreaMatchedBlade@1`. Supply `area_match_ages` as
@@ -321,7 +333,7 @@ different namespace is shown.
 | Tillering grasses | `Leaf.shape` → `TilleringCulm` or `NoddingCulm` | Complete assembly, including a terminal spike on each eligible culm. |
 | Single axis with overlapping sheaths | `Leaf.shape` → `SheathingRosette` or `PendantRosette` | Complete assembly. Use an empty `fingers_per_hand` to omit the pendant cluster. |
 | Pinnate crown | `Leaf.shape` → `PinnateLeaf`, `Leaf.expansion` → `Expansion`, `Leaf.rachis` → `PlantGeom.BendAxis@1` | `Leaf.cohort` → `PinnateCohorts`, `Infructescence.bunch` → `AxillaryCluster` |
-| Expanding broad leaves | `Leaf.shape` → `ExpandingBlade`, `Axis.branch` → `BranchPosture`, `Leaf.surface` → `VeinedBlade` | `Leaf.transition` → `RankTransition` or `CohortBlade` |
+| Expanding broad leaves | `Leaf.shape` → `ExpandingBlade`, `Axis.branch` → `BranchPosture`, `Leaf.surface` → `VeinedBlade` | `Leaf.transition` → `RankTransition` or `CohortBlade`, `Axis.coordination` → `CoordinatedExpansion` |
 | Observations at a single stage | `Leaf.shape` → `SimpleLeaf` | Add `Axis.branch` → `BranchPosture` and `Leaf.surface` → `VeinedBlade` together. |
 
 Use `registered_models(profile_registry())` to inspect the full

@@ -275,3 +275,45 @@ juvenile stage, a matched target and beyond the intended horizon.
    terminal diameter, remaining leaf area or terminal branch count
    cannot establish past carbon availability. A future assimilation model
    needs a separate carbon budget and longitudinal validation.
+
+## Lower crown
+
+1. Match cultivar, site, treatment, management and sampling windows across
+   publications and archives. Cross-check totals and identifiers. Overlapping
+   cohorts count once. Distinguish bearing nodes from axes, including opposite
+   pairs, and specify whether the apex has rank zero or one.
+2. Check internode length by rank from both ends, first branch rank and
+   height, total path length and basal diameter. Flag imputed lengths,
+   interpolated taper and vertical stems imposed by reconstruction. Use FPA
+   expansion, position and diameter functions first. Verify their actual
+   outputs, reset following classes and disable duplicate scene taper.
+3. Separate inclination of the first segment, chord and tip. State the
+   reference frame, age, parent size, branch length and height stratum.
+   For an empirical length response, compare the simple rank rule against
+   `RankedCrown@2`. Distinguish a reconstruction convention from measured
+   curvature. Reserve independent trees or a harvest for checking.
+4. Separate bare basal sites, internal gaps, terminal loss, fully bare axes
+   and missing observations. Report direct leaves separately from descendant
+   foliage. Compare the number of sites, occupied pairs, solitary blades and
+   area per blade. Check whether measured area uses the same convention as
+   estimated and triangulated area. Compute LAI only with documented ground
+   area. Avoid inferring abscission or axis death dates from one inventory.
+5. For `LeafLongevity@2`, check marginal survival, within-site dependence
+   and between-site dependence separately. Test fixed quantiles across
+   snapshots. Replay on observed supports, then simulate complete plants
+   with matched seeds. Compare secondary counts, fruit load and event tables
+   as well as silhouette. Attribute changes to the correct layer. See
+   [worked examples](../../../examples/profiles/ranked-crown.md).
+6. For external checks match the observation unit before aggregating.
+   Keep external genotypes and treatments separate. A cumulative mortality
+   over an interval needs an at-risk denominator and a time scale. For a
+   constant hazard the probability per equal step is `1-(1-P)^(1/n)`.
+   Never apply the full cumulative fraction at each growth event.
+   The proportion of dead apices can fall as new axes appear. It estimates
+   prevalence in an open population. Record whether the wood remains and
+   whether living axes were sampled preferentially.
+7. Diagnose a leaf area deficit in sequence by branching order. Decompose
+   the count into axes per tree, sites per axis and occupied leaf positions
+   per site. Then check area per blade and triangulation with identical
+   leaf IDs. Test changes to one rule at a time on the same seeds. Retain
+   errors by stage, especially when errors on two orders cancel.

@@ -8,7 +8,7 @@ function _register_woody!(r)
     variation(label) = bounded("deg", label, 0., 90.)
     angle(label) = bounded("deg", label, -180., 180.)
     column(unit,label) = ModelParameterSpec(AbstractVector; unit,description=label)
-    _profile_model!(r,"AMAPSim.RankedCrown@1",ProfileModel{:crown,:ranked},(
+    crown = (
         crown_ages=column("physiological_age","Physiological ages of lateral axes to orient"),
         tip_inclination_deg=column("deg","Inclination from vertical at the tip of the bearer"),
         basal_inclination_deg=column("deg","Inclination from vertical after the specified number of ranks"),
@@ -19,6 +19,13 @@ function _register_woody!(r)
         divergence_spread_deg=ModelParameterSpec(Float64;unit="deg",minimum=0.,maximum=90.,default=0.,
             description="Half range of cumulative deviations per bearer internode outside a fan"),
         undulation_deg=variation("Amplitude of smooth changes in orientation along a branch"),
+    )
+    _profile_model!(r,"AMAPSim.RankedCrown@1",ProfileModel{:crown,:ranked},crown)
+    _profile_model!(r,"AMAPSim.RankedCrown@2",ProfileModel{:crown,:size},(;
+        crown...,
+        crown_size_knots=column("count","Two internode counts on the parent, from juvenile to mature posture"),
+        juvenile_inclination_offsets_deg=column("deg","Initial offset from mature inclination per crown class"),
+        length_upturn_deg_m2=column("deg/m^2","Terminal lift per squared axis length weighted by sine of inclination"),
     ))
     _profile_model!(r, "AMAPSim.FoliageSpray@1", ProfileModel{:spray,:twig}, (
         spray_age=ModelParameterSpec(Int;unit="physiological_age",minimum=1,description="Bearer age class of unresolved twigs"),
@@ -26,11 +33,22 @@ function _register_woody!(r)
         spray_length_cm=positive("cm","Length of a fully expanded twig"),
         spray_turn_deg=angle("Phyllotactic step of successive blades on the twig"),
     ))
-    _profile_model!(r, "AMAPSim.LeafLongevity@1", ProfileModel{:longevity,:age}, (
+    longevity = (
         leaf_lifetimes=ModelParameterSpec(AbstractVector; unit="development_time",
             description="Leaf life by bearer physiological age, last value extended, zero for indefinite"),
         leaf_fall_time=nonnegative("development_time","Onset of whole-plant leaf fall, zero disables it"),
         leaf_fall_duration=nonnegative("development_time","Uniform spread of whole-plant leaf fall"),
+    )
+    _profile_model!(r, "AMAPSim.LeafLongevity@1", ProfileModel{:longevity,:age}, longevity)
+    _profile_model!(r, "AMAPSim.LeafLongevity@2", ProfileModel{:longevity,:ranked}, (;
+        longevity...,
+        retention_ages=column("physiological_age","Bearer classes with rank-dependent leaf survival"),
+        retention_midpoints=column("rank","Local newer internodes at half retention before parent correction"),
+        retention_scales=column("rank","Positive logistic scales in local internodes"),
+        parent_rank_lags=column("rank","Newer internodes on parent before parent correction begins"),
+        parent_rank_weights=column("1","Equivalent local internodes per additional parent internode"),
+        shared_site_fractions=column("fraction","Unconditional fraction sharing a draw just within one site"),
+        shared_axis_fractions=column("fraction","Fraction of axes sharing a single retention draw across sites"),
     ))
     _profile_model!(r, "AMAPSim.ExpandingBlade@1", ProfileModel{:shape,:foliage}, (
         blade_length_cm=positive("cm", "Mature blade length along the midrib"),
@@ -88,6 +106,19 @@ function _check_woody(models)
             length(v)==n && all(x->x isa Real && !(x isa Bool) && lo<=x<=180,v) ||
                 throw(ArgumentError("Supply one valid angle per crown age"))
         end
+        if haskey(c,:crown_size_knots)
+            knots = c.crown_size_knots
+            length(knots)==2 && all(positive_integer,knots) && knots[1]<knots[2] ||
+                throw(ArgumentError("Supply two increasing positive crown size knots"))
+            offsets, lift = c.juvenile_inclination_offsets_deg, c.length_upturn_deg_m2
+            length(offsets)==n && length(lift)==n &&
+                all(x -> x isa Real && !(x isa Bool) && isfinite(x), offsets) &&
+                all(x -> x isa Real && !(x isa Bool) && isfinite(x) && x >= 0, lift) ||
+                throw(ArgumentError("Supply one finite offset and nonnegative lift coefficient per crown class"))
+            all(0 <= v[i]+offsets[i] <= 180 for v in (c.tip_inclination_deg,c.basal_inclination_deg)
+                for i in eachindex(offsets)) ||
+                throw(ArgumentError("Juvenile inclinations must lie between 0 and 180 degrees"))
+        end
     end
     if haskey(models,:spray)
         !haskey(models,:division) && haskey(models,:shape) && haskey(models.shape,:blade_length_cm) &&
@@ -98,6 +129,9 @@ function _check_woody(models)
         lives = models.longevity.leaf_lifetimes
         !isempty(lives) && all(x -> x isa Real && !(x isa Bool) && isfinite(x) && x >= 0, lives) ||
             throw(ArgumentError("leaf_lifetimes must supply finite, nonnegative durations"))
+        if haskey(models.longevity, :retention_ages)
+            _check_ranked_retention(models)
+        end
     end
     all(k -> haskey(models, k), (:shape, :surface, :branch)) ||
         throw(ArgumentError("Broadleaf profiles require Leaf.shape, Leaf.surface and Axis.branch"))
@@ -111,6 +145,57 @@ end
 # One visual stream per organ. Removing a leaf must not change its neighbours.
 _woody_stream(p, id) = stochastic_stream(p.result.seed, "view/organ/$id")
 _woody_signed(rng) = 2rand(rng) - 1
+
+function _check_ranked_retention(models)
+    l = models.longevity
+    classes = l.retention_ages
+    !isempty(classes) && allunique(classes) &&
+        all(x -> x isa Integer && !(x isa Bool) && x > 0, classes) ||
+        throw(ArgumentError("Supply unique positive physiological ages for leaf retention"))
+    haskey(models,:shape) && haskey(models.shape,:blade_length_cm) ||
+        throw(ArgumentError("Ranked leaf retention requires expanding blades"))
+    for v in (l.retention_midpoints, l.retention_scales, l.parent_rank_lags,
+              l.parent_rank_weights, l.shared_site_fractions, l.shared_axis_fractions)
+        length(v)==length(classes) &&
+            all(x -> x isa Real && !(x isa Bool) && isfinite(x) && x >= 0, v) ||
+            throw(ArgumentError("Supply one finite nonnegative retention parameter per age"))
+    end
+    all(>(0),l.retention_scales) && all(l.shared_site_fractions .+ l.shared_axis_fractions .<= 1) ||
+        throw(ArgumentError("Positive retention scales and shared fractions summing to at most one required"))
+    all(pa -> iszero(l.leaf_lifetimes[min(pa,end)]), classes) &&
+        !(1 in classes && haskey(models,:surface) && models.surface.trunk_leaf_life > 0) ||
+        throw(ArgumentError("Disable fixed lifetimes for classes using ranked retention"))
+end
+
+# Stored ranks count actual internodes. Both distances are nondecreasing on
+# growing axes, so a fixed quantile cannot turn a lost leaf green again.
+function _ranked_retention(l, j, newer, parent_newer)
+    depth = newer + l.parent_rank_weights[j] * max(0, parent_newer - l.parent_rank_lags[j])
+    return inv(1 + exp((depth - l.retention_midpoints[j]) / l.retention_scales[j]))
+end
+
+function _keep_ranked_leaf(l, pa, seed, leaf, by_id)
+    j = findfirst(==(pa), l.retention_ages)
+    isnothing(j) && return true
+    axis = by_id[leaf[:BearerAxisID]]
+    newer = axis[:PhytomerCount] - leaf[:BearerAxisInternodeIndex]
+    parent = get(MultiScaleTreeGraph.node_attributes(axis), :BearerAxisID, nothing)
+    parent_newer = parent isa Integer ?
+        by_id[parent][:PhytomerCount] - axis[:BearerAxisInternodeIndex] : 0
+    p = _ranked_retention(l, j, newer, parent_newer)
+    # Mixture weights are unconditional. First assign whole axes, then
+    # eligible sites on the remaining axes. All alternatives have marginal p.
+    weight = l.shared_axis_fractions[j]
+    if weight > 0
+        axis_rng = stochastic_stream(seed, "view/retention/axis/$(node_id(axis))")
+        rand(axis_rng) < weight && return rand(axis_rng) < p
+    end
+    site = leaf[:BearerInternodeID]
+    rng = stochastic_stream(seed, "view/retention/site/$site")
+    shared = rand(rng) < l.shared_site_fractions[j] / (1 - weight)
+    quantile = shared ? rand(rng) : rand(stochastic_stream(seed, "view/retention/leaf/$(node_id(leaf))"))
+    return quantile < p
+end
 
 function _woody_prepare!(topology, plant)
     shape, branch, surface = plant.profile.models.shape, plant.profile.models.branch, plant.profile.models.surface
@@ -141,7 +226,8 @@ function _woody_prepare!(topology, plant)
             seasonal = l.leaf_fall_time > 0 && now >= l.leaf_fall_time &&
                 now >= l.leaf_fall_time + l.leaf_fall_duration *
                     rand(stochastic_stream(plant.result.seed, "view/fall/$(node_id(n))"))
-            if seasonal || (life > 0 && age >= life)
+            if seasonal || (life > 0 && age >= life) ||
+                (haskey(l,:retention_ages) && !_keep_ranked_leaf(l,pa,plant.result.seed,n,by_id))
                 n[:OrganState] = :abscised
                 n[:EstimatedLeafAreaCm2] = 0.
             end
@@ -177,6 +263,16 @@ function _woody_prepare!(topology, plant)
     return topology
 end
 
+function _crown_inclination(c, j, parent_count, below)
+    f = clamp(below / c.crown_rank_span[j],0.,1.)
+    inclination = (1-f)*c.tip_inclination_deg[j] + f*c.basal_inclination_deg[j]
+    if haskey(c,:crown_size_knots)
+        lo, hi = c.crown_size_knots
+        inclination += clamp((hi-parent_count)/(hi-lo),0.,1.) * c.juvenile_inclination_offsets_deg[j]
+    end
+    return inclination, f
+end
+
 # The native pass has already resolved FPA insertions, radial attachments and
 # dimensions. Preserve its length per internode, bending relative to that frame.
 function _woody_axis!(by_id, rows, plant, tips, azimuths, groups, phases)
@@ -210,11 +306,16 @@ function _woody_axis!(by_id, rows, plant, tips, azimuths, groups, phases)
     if !isnothing(j)
         parent_rows = groups[basal[:BearerAxisID]]
         rank = basal[:BearerAxisInternodeIndex]
-        below = last(parent_rows).axis_internode_index - rank
-        f = clamp(below / c.crown_rank_span[j],0.,1.)
-        inclination = (1-f)*c.tip_inclination_deg[j] + f*c.basal_inclination_deg[j]
+        parent_count = last(parent_rows).axis_internode_index
+        inclination, f = _crown_inclination(c, j, parent_count, parent_count-rank)
         elevation = deg2rad(90-inclination)
         turn += deg2rad(f*c.extra_upturn_deg[j])
+        if n>1 && haskey(c,:length_upturn_deg_m2) && c.length_upturn_deg_m2[j]>0
+            # Geometric response in metres, independent of the FPA bending model.
+            length_m = sum(r -> r.model_length, rows) / 100
+            initial = clamp(inclination-rad2deg(angle),0.,180.)
+            turn += deg2rad(min(initial,c.length_upturn_deg_m2[j]*length_m^2*sind(initial)))
+        end
         whorl = stochastic_stream(plant.result.seed,"view/crown/$bearer")
         az_shift = deg2rad(c.azimuth_spread_deg*_woody_signed(whorl))
         if c.fan_angle_deg[j] > 0

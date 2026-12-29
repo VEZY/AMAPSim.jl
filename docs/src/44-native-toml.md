@@ -284,6 +284,13 @@ the initial rhythm through unit two and reduce it linearly to 60% by unit
 five. For external inputs and site allometry see
 `examples/profiles/axis-growth.md`. Change development rules before generation.
 
+For woody profiles, `AMAPSim.RankedCrown@2` adjusts inclination with parent
+size and terminal lift with axis length. `AMAPSim.LeafLongevity@2` can
+correlate visible leaf survival across leaves on a site or axis. These
+optional rules act in the detailed profile scene. Their version 1 defaults
+remain available. See `examples/profiles/ranked-crown.md` for the two tables,
+units and a worked example.
+
 For a geometry palette, the architecture must supply a `Leaf` production
 and the profile must define `Leaf.shape`. The table below lists
 the supported combinations. The references use `AMAPSim.Name@1` unless a

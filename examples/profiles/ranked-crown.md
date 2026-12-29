@@ -56,3 +56,65 @@ trunk at a higher topological order. Keep the two columns separate.
 degrees, relative to the horizontal plane and the positive x axis.
 `visible` counts leaf sites with geometry. `blades` expands displayed sprays.
 The posture layer preserves the FPA event history and the number of sites.
+
+## Parent size, axis length and leaf retention
+
+The following synthetic example works with expanding blades. Replace the
+crown table above and any existing leaf longevity table. Version 1 remains
+available for a size-independent crown and fixed lifetimes.
+
+```toml
+[templates.organs.Axis.crown]
+model = "AMAPSim.RankedCrown@2"
+crown_ages = [2]
+tip_inclination_deg = [40.0]
+basal_inclination_deg = [80.0]
+crown_rank_span = [20]
+extra_upturn_deg = [0.0]
+fan_angle_deg = [0.0]
+azimuth_spread_deg = 0.0
+undulation_deg = 0.0
+crown_size_knots = [10, 30]
+juvenile_inclination_offsets_deg = [-20.0]
+length_upturn_deg_m2 = [10.0]
+
+[templates.organs.Leaf.longevity]
+model = "AMAPSim.LeafLongevity@2"
+leaf_lifetimes = [0.0]
+leaf_fall_time = 0.0
+leaf_fall_duration = 0.0
+retention_ages = [2]
+retention_midpoints = [4.0]
+retention_scales = [2.0]
+parent_rank_lags = [5]
+parent_rank_weights = [0.5]
+shared_axis_fractions = [0.3]
+shared_site_fractions = [0.4]
+```
+
+A parent with 20 internodes bearing a lateral at rank 10 has 10 newer
+internodes. Interpolate halfway from 40° to 80° and add half the juvenile
+offset to obtain 50° from vertical. The offset is constant up to the first
+size knot and zero from the second. The knots are shared by all classes.
+Other angular effects and scatter still apply. For an axis of length L in
+metres with multiple segments, add up to `k * L^2 * sind(I)` degrees of
+terminal lift, capped at the initial inclination I. Here k is 10. This
+geometric rule has no load or stiffness information. Check existing branch
+upturn terms before enabling it.
+
+For a leaf on this lateral, d counts newer local internodes. With h newer
+parent internodes, the effective depth is `D = d + 0.5 * max(0, h - 5)`.
+Retention conditional on emission is `1 / (1 + exp((D - 4) / 2))`. The
+root has h = 0. Use zero fixed lifetime for selected classes, including
+`trunk_leaf_life` when selecting class 1. Seasonal fall remains independent.
+An axis shares a single quantile with probability 0.3. On the other axes
+each site shares its own quantile with probability 0.4 / 0.7. The remaining
+leaves draw independently. Both inputs are unconditional mixture weights
+and their sum cannot exceed one.
+
+Reusing each quantile as the axis grows gives monotone survival at increasing
+ranks. An arrested axis with a static parent keeps the same probability.
+The detached scene updates visible area and the geometry using that area.
+The event history, architectural leaf count and growth random stream are
+unchanged. Measure displayed leaves in the scene. The trajectory of an
+individual quantile cannot be inferred from cross-sectional inventories.

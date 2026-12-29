@@ -157,6 +157,10 @@ juvenile stage, a matched target and beyond the intended horizon.
    axis to the latter's insertion on its own parent. Distinguish that
    rank from the site number on the bearer. Distinguish time since bearer
    birth, physiological age, age of a site and whole-plant stage.
+   Check whether the observation index starts at the base, excludes
+   unoccupied sites or restarts at a flush. For a secondary, its own
+   `BearerAxisInternodeIndex` gives the local site on the primary.
+   The primary's index gives its rank on the trunk.
 2. Keep a denominator of all observed internodes, including empty sites.
    Count eligible sites, initiated children, occupied sites, multiple
    children per site and developed axes separately. Measure adjacent
@@ -177,6 +181,23 @@ juvenile stage, a matched target and beyond the intended horizon.
    a zero trial count. Positive test probability below one with zero
    trials selects a geometric waiting law. Zero both probability and
    trial count, and check other lags, for a no-wait control.
+   If the residual follows local internode rank, compare
+   `AMAPSim.BearerBranching@2` with a neutral site curve at matched
+   bearer age, bearer rank and delay. Site is one-based, continuous
+   across growth units. Plot the simulated and observed distributions
+   by site and stage. Repeated destructive samples can have different
+   numbers of basal axes. Check cohort composition and loss before
+   interpreting a decrease as a change in initiation probability.
+   Audit reconstructed observations before fitting an emission or
+   transition probability. Try to recover every occupied rank solely
+   from the number of children on a bearer and the slot count (for
+   example, ranks 1, 1, 2, 2 and so on). Check source labels, repeated
+   default dimensions, other cohorts and raw field records. Agreement
+   between tables and an exported tree checks the conversion only.
+   If positions look imputed, retain credible bearer totals, flag the
+   site distribution, multiplicity and adjacency together and repeat
+   the fit without them. Re-estimate hidden-state persistence on the
+   same admissible cohorts. Record the alternative interpretation.
 5. Reserve entire trees or a stage before fitting. State which patterns
    have already influenced the parent calibration. Re-run the complete
    topology with new simulation seeds. Verify active branch counts,
@@ -184,3 +205,13 @@ juvenile stage, a matched target and beyond the intended horizon.
    A total can be right when the upper and lower cohorts compensate.
    Bootstrap trees within each stage, preserving all sites of a sampled
    tree together. Report sensitivity to extreme individuals.
+6. Measure time from branch initiation to the first realised internode
+   separately from time between first and last observed emissions. Both
+   are conditional on emergence. At a finite harvest, active shoots are
+   right-censored. Inspect both tails of the metamer count distribution
+   before shortening all axes. Compare a fixed growth-unit limit against
+   stochastic arrest using the existing FPA bud-survival mechanism.
+   Check its unit, test order, the fate of surviving descendants and
+   the delay before pruning. Varying local rhythm also changes the
+   duration of a dormancy specified in tests. Report any inferred
+   timing as a hypothesis unless repeated observations constrain it.

@@ -1,4 +1,4 @@
-# Branching by local age and insertion rank
+# Branching by age, bearer rank and local site
 
 Each FPA lateral production defines a process along the bearing axis. Its
 Markov or semi-Markov state determines which sites can branch. A separate
@@ -41,6 +41,39 @@ Supply provenance for every parameter when documenting a calibration. Use
 to compare a neutral rank effect, then generate a fresh plant. A live plant
 cannot exchange development rules by editing its detached geometry.
 
+## Local insertion site
+
+Use `AMAPSim.BearerBranching@2` to apply a third factor at the candidate
+internode. Change the model reference in the same block and add both
+site arrays. For example, the following profile suppresses the first
+two sites, enables the original probability at sites 3 to 8, then reduces
+it to a quarter by site 12.
+
+```toml
+[templates.organs.Axis.branching]
+model = "AMAPSim.BearerBranching@2"
+branch_production = 2
+bearer_age_knots = [0.0, 1.0, 2.0]
+bearer_age_factors = [0.1, 1.0, 0.4]
+bearer_rank_knots = [10, 20]
+bearer_rank_factors = [1.0, 0.2]
+branch_site_knots = [2, 3, 8, 12]
+branch_site_factors = [0.0, 1.0, 1.0, 0.25]
+```
+
+Site is counted from 1 at the base of the bearing axis. It continues
+across growth units and cycles regardless of FPA counting direction.
+It is the `BearerAxisInternodeIndex` a new child would receive.
+At age 1.5, bearer rank 15 and site 10, linear interpolation gives a
+local multiplier of 0.625. With FPA probability 0.5 the per-slot
+probability becomes 0.5 × 0.7 × 0.6 × 0.625 = 0.13125.
+
+All three factors are separable. Two sites of the same age on different
+bearers receive the same site multiplier at the same local rank.
+For a neutral comparison keep the site knots and set all their factors
+to one. Existing `@1` profiles keep their original parameter list and
+manifest.
+
 ## Julia interface
 
 ```julia
@@ -54,6 +87,10 @@ rule = AMAPSim.BearerBranching(;
 @assert rule(1.5, 15) ≈ 0.42
 x = generate_plant(p.template.parameters; stage=3, seed=7, branching=rule)
 settings = only(run_manifest(x)["plants"])["bearer_branching"]
+local_rule = AMAPSim.BearerBranching(;
+    (Symbol(k)=>v for (k,v) in settings)...,
+    branch_site_knots=[2, 3, 8, 12], branch_site_factors=[0., 1., 1., 0.25])
+@assert local_rule(1.5, 15, 10) ≈ 0.2625
 ```
 
 The same keyword is available on `build_model` for FPA parameters. The

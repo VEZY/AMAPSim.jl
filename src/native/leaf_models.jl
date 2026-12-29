@@ -28,7 +28,7 @@ function profile_registry()
     metres(label) = measure("m", label)
     angle(label) = measure("deg", label; minimum=-180.0, maximum=180.0)
     count(label, minimum=1) = ModelParameterSpec(Int; minimum, unit="count", description=label)
-    _profile_model!(r, "AMAPSim.BearerBranching@1", ProfileModel{:branching,:bearer}, (
+    bearer = (
         branch_production=count("One-based lateral production index for branch emission"),
         bearer_age_knots=ModelParameterSpec(AbstractVector; unit="development_time",
             description="Local age of the bearing axis at the branch decision"),
@@ -38,8 +38,14 @@ function profile_registry()
             description="Insertion rank of the bearer on its parent, zero for the main axis"),
         bearer_rank_factors=ModelParameterSpec(AbstractVector; unit="fraction",
             description="Axillary probability multipliers at the insertion ranks"),
-    ))
+    )
+    _profile_model!(r, "AMAPSim.BearerBranching@1", ProfileModel{:branching,:bearer}, bearer)
     series(label, unit) = ModelParameterSpec(AbstractVector; unit, description=label)
+    _profile_model!(r, "AMAPSim.BearerBranching@2", ProfileModel{:branching,:site}, (;
+        bearer...,
+        branch_site_knots=series("One-based internode ranks on the bearing axis", "rank"),
+        branch_site_factors=series("Axillary probability multipliers at the local sites", "fraction"),
+    ))
     _profile_model!(r, "AMAPSim.Expansion@1", ProfileModel{:expansion,:development}, (
         duration=measure("development_time", "Time to reach the final length"),
         initial=measure("fraction", "Length fraction at emission"; maximum=1.0, default=0.4),

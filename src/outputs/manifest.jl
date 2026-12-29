@@ -470,6 +470,10 @@ function _manifest_plant(
             "bearer_rank_knots" => Int.(m.rank.positions),
             "bearer_rank_factors" => copy(m.rank.values),
         )
+        if !isnothing(m.site)
+            data["bearer_branching"]["branch_site_knots"] = Int.(m.site.positions)
+            data["bearer_branching"]["branch_site_factors"] = copy(m.site.values)
+        end
     end
     if include_geometry
         data["geometry"] = _manifest_geometry(

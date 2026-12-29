@@ -2,7 +2,7 @@
 
 ## Extending profiles to mature plants
 
-* [Axillary branching by bearer age and rank, with FPA state transitions](bearer-branching.md)
+* [Axillary branching by bearer age, bearer rank and local site with FPA state transitions](bearer-branching.md)
 * [Orientation, local rank and a census of woody branching orders](ranked-crown.md)
 * [Leaf turnover, flowering, fruit and scheduled axis removal](managed-trees.md)
 * [Basal shoots and terminal panicles](clustered-culms.md)
@@ -13,7 +13,8 @@
 
 Each TOML file selects organ models and records where the parameters came
 from. Keep the referenced FPA beside it. The FPA controls which sites appear,
-when they appear and how they branch. These files are constructed scenarios.
+when they appear and how they branch. The optional Axis branching rule
+scales axillary probabilities during development. These files are constructed scenarios.
 The evidence supports individual traits, with no validation of a complete
 developmental trajectory. Stage is an AMAPSim developmental coordinate.
 

@@ -1427,7 +1427,8 @@ function _plan_immediate_branches!(
     event_time,
     environment,
     branching_site_states,
-    bearer_phytomer;
+    bearer_phytomer,
+    bearer_axis_internode_index;
     lateral_index=nothing,
 ) where {T<:Real}
     plans = NamedTuple[]
@@ -1608,7 +1609,7 @@ function _plan_immediate_branches!(
             rng,
             lateral,
             bearer_reference_age,
-            _axillary_factor(status, lateral_index, bearer_axis, event_time),
+            _axillary_factor(status, lateral_index, bearer_axis, event_time, bearer_axis_internode_index),
         ) do slot, slot_count
             resolved = _resolve_child_axis_initialization(
                 status,
@@ -4072,7 +4073,8 @@ function _plan_delayed_branches!(
                 rng,
                 lateral,
                 plan.reference_age,
-                _axillary_factor(status, lateral_index, parent_axis, plan.theoretical_growth_unit_end_time),
+                _axillary_factor(status, lateral_index, parent_axis,
+                    plan.theoretical_growth_unit_end_time, phytomer[:AxisInternodeIndex]),
             ) do slot, slot_count
                 # Legacy endGu() assigns the theoretical GU end to
                 # previousInstant before the delayed-branch scan.
@@ -4349,7 +4351,8 @@ function _plan_cycle_delayed_branches!(
                 rng,
                 lateral,
                 plan.reference_age,
-                _axillary_factor(status, lateral_index, parent_axis, plan.theoretical_growth_unit_end_time),
+                _axillary_factor(status, lateral_index, parent_axis,
+                    plan.theoretical_growth_unit_end_time, phytomer[:AxisInternodeIndex]),
             ) do slot, slot_count
                 resolved = _resolve_child_axis_initialization(
                     status,
@@ -4663,7 +4666,7 @@ function _plan_traumatic_branches!(
                 rng,
                 lateral,
                 plan.reference_age,
-                _axillary_factor(status, lateral_index, parent_axis, birth_time),
+                _axillary_factor(status, lateral_index, parent_axis, birth_time, phytomer[:AxisInternodeIndex]),
             ) do slot, slot_count
                 resolved = _resolve_child_axis_initialization(
                     status,
@@ -5009,7 +5012,8 @@ function _materialize_lateral_branching_event!(
                     event.time,
                     environment,
                     branching_site_states,
-                    nodes.phytomer;
+                    nodes.phytomer,
+                    plan.bearer_axis_internode_index;
                     lateral_index,
                 )
             end

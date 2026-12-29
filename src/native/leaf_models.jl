@@ -41,10 +41,20 @@ function profile_registry()
     )
     _profile_model!(r, "AMAPSim.BearerBranching@1", ProfileModel{:branching,:bearer}, bearer)
     series(label, unit) = ModelParameterSpec(AbstractVector; unit, description=label)
-    _profile_model!(r, "AMAPSim.BearerBranching@2", ProfileModel{:branching,:site}, (;
+    site = (;
         bearer...,
         branch_site_knots=series("One-based internode ranks on the bearing axis", "rank"),
         branch_site_factors=series("Axillary probability multipliers at the local sites", "fraction"),
+    )
+    _profile_model!(r, "AMAPSim.BearerBranching@2", ProfileModel{:branching,:site}, site)
+    _profile_model!(r, "AMAPSim.BearerBranching@3", ProfileModel{:branching,:vigor}, (;
+        site...,
+        plant_vigor_share=measure("fraction", "Latent probit variance shared across the plant";
+                                   minimum=0.0, maximum=prevfloat(1.0)),
+        axis_vigor_share=measure("fraction", "Additional variance shared on a bearing axis";
+                                  minimum=0.0, maximum=prevfloat(1.0)),
+        whorl_vigor_share=measure("fraction", "Variance shared by bearers at one parent internode";
+                                  minimum=0.0, maximum=prevfloat(1.0), default=0.0),
     ))
     _profile_model!(r, "AMAPSim.Expansion@1", ProfileModel{:expansion,:development}, (
         duration=measure("development_time", "Time to reach the final length"),

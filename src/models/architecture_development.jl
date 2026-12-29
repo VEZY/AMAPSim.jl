@@ -1367,7 +1367,7 @@ end
 # Preserve the four-argument dispatch used by historical random-tape
 # adapters. An unmodified slot must still pass through those adapters.
 function _foreach_emitted_axillary_slot!(emit, rng, lateral, age, factor)
-    isone(factor) && return _foreach_emitted_axillary_slot!(emit, rng, lateral, age)
+    factor isa Real && isone(factor) && return _foreach_emitted_axillary_slot!(emit, rng, lateral, age)
     return _sample_axillary_slots!(emit, rng, lateral, age, factor)
 end
 
@@ -1394,7 +1394,7 @@ function _sample_axillary_slots!(
         global_parameters.axillary_probability,
         reference_age,
     ))
-    occurrence_probability *= factor
+    occurrence_probability = _slot_probability(occurrence_probability, factor)
     for slot in 1:requested_slot_count
         sample_bernoulli(rng, occurrence_probability) || continue
         emit_slot(slot, requested_slot_count)

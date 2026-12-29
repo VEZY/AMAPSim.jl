@@ -1,7 +1,8 @@
 """
     AMAPSim.BearerBranching(; branch_production, bearer_age_knots,
         bearer_age_factors, bearer_rank_knots, bearer_rank_factors,
-        branch_site_knots=nothing, branch_site_factors=nothing)
+        branch_site_knots=nothing, branch_site_factors=nothing,
+        plant_vigor_share=0.0, axis_vigor_share=0.0, whorl_vigor_share=0.0)
 
 Scale one lateral production's axillary probability at an eligible site.
 `rule(age, rank)` returns a multiplier in [0, 1]. Age is time since birth
@@ -12,17 +13,26 @@ candidate on the bearing axis. All curves interpolate linearly with flat
 ends. One point specifies a constant factor.
 
 The existing FPA Markov or semi-Markov process decides eligibility first.
-Each slot then uses the scaled probability, with no additional random draw.
+The optional shares allocate latent normal variance to the plant, bearing
+axis and axes at a common insertion on their parent. Their sum must be
+less than one. The callable
+rule returns the deterministic multiplier. At simulation time the probit
+adjustment applies to the resulting per-slot probability, preserving its
+marginal at fixed exposure. It consumes no draws from the event stream.
 """
 struct BearerBranching
     production::Int
     age::ParameterCurve
     rank::ParameterCurve
     site::Union{Nothing,ParameterCurve}
+    plant_vigor_share::Float64
+    axis_vigor_share::Float64
+    whorl_vigor_share::Float64
 
     function BearerBranching(; branch_production, bearer_age_knots, bearer_age_factors,
                               bearer_rank_knots, bearer_rank_factors,
-                              branch_site_knots=nothing, branch_site_factors=nothing)
+                              branch_site_knots=nothing, branch_site_factors=nothing,
+                              plant_vigor_share=0.0, axis_vigor_share=0.0, whorl_vigor_share=0.0)
         branch_production isa Integer && !(branch_production isa Bool) &&
             branch_production > 0 || throw(ArgumentError("Expected a positive lateral production index"))
         function curve(x, y, rank)
@@ -40,8 +50,14 @@ struct BearerBranching
             first(c.positions) >= 1 || throw(ArgumentError("Site ranks start at one"))
             c
         end
+        all(x -> x isa Real && !(x isa Bool) && 0 <= x < 1,
+            (plant_vigor_share, axis_vigor_share, whorl_vigor_share)) ||
+            throw(ArgumentError("Vigor shares must be in [0,1)"))
+        plant, axis = Float64(plant_vigor_share), Float64(axis_vigor_share)
+        whorl = Float64(whorl_vigor_share)
+        plant + axis + whorl < 1 || throw(ArgumentError("Vigor shares must sum to less than one"))
         new(branch_production, curve(bearer_age_knots, bearer_age_factors, false),
-            curve(bearer_rank_knots, bearer_rank_factors, true), site)
+            curve(bearer_rank_knots, bearer_rank_factors, true), site, plant, axis, whorl)
     end
 end
 
@@ -65,6 +81,30 @@ function _check_bearer_rule(m::BearerBranching, parameters)
     return m
 end
 
+struct _AxillaryVigor
+    factor::Float64
+    shift::Float64
+    residual_sd::Float64
+end
+
+# Key the normal deviates independently of the event stream. No mutable
+# cache on a shared profile, and revisiting an axis always gives the same shift.
+function _vigor_factor(m::BearerBranching, factor, seed, axis_id, parent_id, rank)
+    a, b, c = m.plant_vigor_share, m.axis_vigor_share, m.whorl_vigor_share
+    plant = iszero(a) ? 0.0 : randn(Xoshiro(UInt64[seed, 0x706c616e74]))
+    axis = iszero(b) ? 0.0 : randn(Xoshiro(UInt64[seed, 0x61786973, axis_id]))
+    whorl = iszero(c) ? 0.0 : randn(Xoshiro(UInt64[seed, 0x77686f726c, parent_id, rank]))
+    shift = sqrt(a)*plant + sqrt(b)*axis + sqrt(c)*whorl
+    return _AxillaryVigor(factor, shift, sqrt(1 - (a+b+c)))
+end
+
+_slot_probability(p, factor::Real) = p * factor
+function _slot_probability(p, vigor::_AxillaryVigor)
+    q = p * vigor.factor
+    (iszero(q) || isone(q)) && return q
+    return cdf(Normal(), (quantile(Normal(), q) + vigor.shift) / vigor.residual_sd)
+end
+
 function _axillary_factor(status, lateral_index, axis, time, site)
     hasproperty(status, :bearer_branching) || return 1.0
     m = status.bearer_branching::BearerBranching
@@ -73,5 +113,9 @@ function _axillary_factor(status, lateral_index, axis, time, site)
     # The initial axis has neither a bearing internode nor a birth event.
     rank = something(get(attrs, :BearerAxisInternodeIndex, nothing), 0)
     birth = something(get(attrs, :BirthTime, nothing), zero(time))
-    return m(max(zero(time), time - birth), rank, site)
+    factor = m(max(zero(time), time - birth), rank, site)
+    iszero(m.plant_vigor_share + m.axis_vigor_share + m.whorl_vigor_share) && return factor
+    # A main axis has its own group at rank zero.
+    parent_id = something(get(attrs, :BearerAxisID, nothing), node_id(axis))
+    return _vigor_factor(m, factor, status.random_seed, node_id(axis), parent_id, rank)
 end

@@ -102,7 +102,8 @@ are untouched. Omission preserves legacy behaviour and random draws.
 The FPA still runs the original state transition before each eligible
 axillary draw. This applies to immediate, delayed, cycle-delayed and
 traumatic production. A blocked draw does not change the sampled state
-into the unbranched state. The rule has no random stream of its own.
+into the unbranched state. Versions 1 and 2 have no random stream of
+their own.
 
 A hidden-state example uses two of the three delayed states. With initial
 probabilities (0.5, 0.5, 0) and transition rows (0.9, 0.1, 0) and
@@ -113,3 +114,63 @@ active chain. Account for state resets and other eligibility conditions.
 With multiple slots the expected number of axes and probability of an
 occupied site are different quantities. Dormancy also separates initiated
 and developed axes. Check all three on the actual topology.
+
+## Shared variation in the propensity to branch
+
+Use version 3 to correlate the per-slot decisions on a plant, a bearing
+axis, or a group of bearing axes attached to the same parent internode.
+For example, consider secondary axes emitted by a primary. The plant
+effect applies to all its primaries. The axis effect is common to all
+eligible sites on one primary. The whorl effect is shared by primaries
+at the same insertion on the same trunk. It also applies if these
+primaries differ in birth time. The main axis forms a group on its own.
+
+```toml
+[templates.organs.Axis.branching]
+model = "AMAPSim.BearerBranching@3"
+branch_production = 2
+bearer_age_knots = [0.0]
+bearer_age_factors = [1.0]
+bearer_rank_knots = [0]
+bearer_rank_factors = [1.0]
+branch_site_knots = [1, 5, 15]
+branch_site_factors = [0.1, 0.6, 0.2]
+plant_vigor_share = 0.05
+axis_vigor_share = 0.15
+whorl_vigor_share = 0.10
+```
+
+These illustrative shares are fractions of **latent normal variance**.
+They do not measure biomass, percentages of the observed count variance
+or a causal effect of resource competition. The first two shares are
+required in a version 3 profile. The whorl share defaults to zero.
+All three default to zero in the Julia constructor. Each must be
+nonnegative and the sum strictly below one.
+
+Let `p` be the FPA per-slot probability times the three deterministic
+factors. For shares `a, b, c` in the order shown above, compute the
+conditional probability before the usual Bernoulli trial as
+
+```math
+\Phi\left(\frac{\Phi^{-1}(p) + \sqrt{a} Z_P +
+    \sqrt{b} Z_A + \sqrt{c} Z_W}{\sqrt{1-a-b-c}}\right).
+```
+
+Here Φ is the standard normal CDF. The independent standard normals
+stay constant within their groups. Adding the residual normal for the
+slot gives unit variance. At a fixed eligible site the marginal
+probability is therefore still `p`. The probabilities zero and one are
+preserved exactly. Count distributions, multiple occupied slots and
+neighbouring sites can all change. Conditioning on the surviving sites
+of a growing plant can also change the realised mean.
+
+The simulation keys separate Xoshiro draws by plant seed and level.
+The axis key also includes its node ID. The whorl key includes the
+parent axis ID and insertion rank. The draws do not advance the FPA
+generator. Use distinct plant seeds to sample different plants.
+Changing topology can change node IDs and subsequent event draws, so
+matching the seed across profiles need not match individual axes.
+Set the three shares to zero to recover version 2 events and manifest.
+With nonzero shares, `run_manifest` records them alongside the curves.
+Calling the rule directly returns only the deterministic multiplier.
+Changing these parameters requires regenerating the plant.

@@ -215,3 +215,35 @@ juvenile stage, a matched target and beyond the intended horizon.
    the delay before pruning. Varying local rhythm also changes the
    duration of a dormancy specified in tests. Report any inferred
    timing as a hypothesis unless repeated observations constrain it.
+
+## Individual variation in branching
+
+1. Retain the identity of the plant, bearing axis, parent and insertion
+   rank. Include bearers with zero branches and empty sites. Reconcile
+   totals with the source. Never join different destructive harvests by
+   a reused row or plant number. Compute expected counts at measured
+   support and compare fixed stage with individual stage before attributing
+   dispersion to vigor.
+2. Measure plant-to-plant dispersion within a stage. Separately count
+   productive bearers, neighbours, multiple sites and the fraction of
+   pairs of distinct children on the same bearer. For counts nᵢ with
+   total N the fraction is Σ nᵢ(nᵢ−1) / [N(N−1)]. It is undefined
+   below two children. Show both an equal-plant mean and a ratio of sums.
+   Record the largest plant's contribution to the denominator.
+3. Use the [version 3 rule](../../../examples/profiles/bearer-branching.md)
+   to compare plant-only, axis-only and combined effects with a zero
+   control, holding exposure and hidden-state parameters fixed. Compare
+   axes at the same parent site to nearby insertions on the same parent.
+   For paired bearers compare absolute count differences within ranks
+   with those across adjacent ranks using the same four axes. Check the
+   rank gradient and exposed lengths. Test a shared insertion effect
+   by transferring variance from the axis while keeping total variance
+   fixed. Only compare within the same parent.
+4. Report latent shares separately from variance in measured counts.
+   If re-estimating Markov transitions, keep a fixed-chain comparison.
+   A shared effect can increase slot multiplicity at constant marginal
+   rate. Test the final choice in the growth engine. Hold out a whole
+   cohort, refit after omitting influential individuals, and report
+   sampling variability for cohorts as small as the observed ones.
+   Resample whole trees and keep paired seeds together across stages.
+   A sparse extreme tail rarely identifies a unique variance component.

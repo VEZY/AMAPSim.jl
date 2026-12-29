@@ -57,7 +57,7 @@ scene unchanged.
 function load_editor_toml! end
 
 using DataStructures: PriorityQueue
-using Distributions: Bernoulli, Binomial, Categorical, Geometric, NegativeBinomial
+using Distributions: Bernoulli, Binomial, Categorical, Geometric, NegativeBinomial, Normal, cdf, quantile
 using Interpolations: Constant, Flat, Gridded, Linear, Previous, extrapolate, interpolate
 using MultiScaleTreeGraph: Node,
     NodeMTG,

@@ -455,7 +455,16 @@ interpreting changes in crown area as leaf production or loss.
    within a model. When the stochastic stream changes, quantify that
    contribution separately. A shared axis residual is a statistical
    hypothesis even if an external driver is available.
-5. For dimensions alone verify event equality, repeated views, unchanged
+5. Test identifiability with a two-by-two comparison. Change the
+   emission rate alone, internode length alone, both and neither. At the
+   same time, two variants may have the same height, crown base and
+   crown length. Count trunk sites, retained branches and live leaf area
+   to distinguish them. Repeat on the complete tree if an isolated axis
+   was used to check the clock. For a transient axis effect, refit its
+   amplitude for each candidate duration on the same training trees.
+   If several durations fit equally well, compare subsequent increments
+   on held-out axes and report the remaining ambiguity.
+6. For dimensions alone verify event equality, repeated views, unchanged
    live lengths for detached expansion and conserved insertion geometry.
    For a rate change report the first divergent event, the first passage
    through a common size, and the fates of laterals beyond the old stop.

@@ -381,3 +381,46 @@ juvenile stage, a matched target and beyond the intended horizon.
    `match_mesh_area`, check attainable values, very small leaves, peak
    widths and all unmodified orders separately. Distinguish a mesh
    consistency check from independent validation of an allometry.
+
+For simple expanding blades, use `blade_area_budget(plant; foliage_detail=:full)`
+from `scripts/blades.jl`, then repeat with `:canopy`. Compare paired IDs by
+physiological age. If mesh errors are material and the area target is sound,
+try `AreaMatchedBlade@1` with `area_match_ages`. For pinnate leaves, keep the same
+leaflets and recompute the area at several longitudinal resolutions before
+interpreting changes in crown area as leaf production or loss.
+
+## Phase, persistence and renewal
+
+1. Before using a measured predictor in a growth law, compare its distribution
+   at the same sites in the free model. A final internode length assigned at
+   emission may be a poor proxy for a measured, expanding internode. Check
+   the fitted relation with observed inputs, then simulate both variables.
+   Remove any shared residual already representing the same effect. Follow
+   individual leaf IDs across transitions to detect shrinkage.
+2. Compare the absolute and relative dispersion of homologous branches over
+   time. Test an early difference that persists in centimetres against a
+   persistent multiplier on every subsequent growth unit. Hold out entire
+   individuals with all their visits. Report sensitivity to the start and
+   end of the effect. Do not equate an inferred axis effect with carbon supply.
+3. If an adult crown disappears, check whether the main axis exhausted its
+   authored growth units. Follow births and losses through renewal. Compare
+   the same chronological time and the first passage through the reference
+   height or node count. A plateau can allow branches to age at constant
+   height. Recheck diameter, crown base and live area before extending a fit.
+4. For branching, stratify by bearer insertion rank. Freeze the intervention
+   before testing new random seeds. Check active sites, multiplicity, length,
+   retention and total area, including a spatial window defined independently
+   of leaf loss. Fresh simulations quantify sampling variability. They cannot
+   replace independent measured trees.
+5. Before shortening senescent leaf retention, match the same organ IDs
+   across observations. For a proposed irreversible loss, bound how much
+   initial area can be removed within the error budget at the next date.
+   Count leaves that disappear anyway first. For the others, sort by
+   initial area per unit of future area, allowing one fractional removal
+   for an optimistic upper bound. Recheck dates on either side. An apparent
+   lifetime can also arise from interpolating the stock of green leaves
+   after emission stops. Separate this constructed lag from observations.
+6. For wrapped organs, record the anatomical landmarks of the core,
+   envelope and stalk separately. Distinguish unfolded width from external
+   diameter. Perturb one input at a time and test overlap across sections
+   before inferring the number of layers from a side view.

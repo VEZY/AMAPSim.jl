@@ -1,7 +1,36 @@
 module CalibrationBlades
 using AMAPSim
 import AMAPSim: MultiScaleTreeGraph as MTG, PlantGeom
-export measure_blades
+export measure_blades, blade_area_budget
+
+"""
+    blade_area_budget(plant; foliage_detail=:canopy)
+
+Match active simple broadleaf blades to their own one-sided mesh area.
+Both area fields are in square metres. Refuse missing targets, unmatched IDs,
+sprays and divided blades. An empty set of leaves yields an empty table.
+"""
+function blade_area_budget(plant; foliage_detail=:canopy)
+    m = plant.profile.models
+    haskey(m, :shape) && haskey(m.shape, :blade_length_cm) &&
+        !haskey(m, :division) && !haskey(m, :spray) ||
+        throw(ArgumentError("Expected one ExpandingBlade per leaf"))
+    scene = profile_geometry(plant; foliage_detail)
+    nodes = Dict(MTG.node_id(n) => n for n in MTG.traverse(scene, identity))
+    expected = Set(i for (i, n) in nodes if MTG.symbol(n) === :Leaf &&
+        get(MTG.node_attributes(n), :EstimatedLeafAreaCm2, 0.) > 0)
+    blades = filter(r -> r.part === :Leaf, profile_parts(plant; scene))
+    ids = [r.node_id for r in blades]
+    allunique(ids) && Set(ids) == expected ||
+        throw(ArgumentError("Cannot pair all visible leaf parts and area targets"))
+    return map(blades) do r
+        n = nodes[r.node_id]
+        age = nodes[n[:BearerInternodeID]][:PhysiologicalAge]
+        target = n[:EstimatedLeafAreaCm2] / 1e4
+        (; node_id=r.node_id, physiological_age=Int(age), target_m2=target,
+           mesh_m2=r.area_m2, relative_error=r.area_m2 / target - 1)
+    end
+end
 
 """
     measure_blades(scene; samples_per_section, scale_m, part=:Leaf)

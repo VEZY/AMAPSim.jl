@@ -167,6 +167,22 @@ Check both foliage detail levels. A target outside the attainable range
 raises an error. Compare `EstimatedLeafAreaCm2` to 10,000 times the
 matching leaf part's `area_m2`, excluding veins and petioles.
 
+## Matching areas on other blade classes
+
+For a simple `ExpandingBlade`, change the existing `Leaf.surface` model
+from `AMAPSim.VeinedBlade@1` to `AMAPSim.AreaMatchedBlade@1` and add a field
+such as `area_match_ages = [1, 3]`. Keep the other fields. These integers
+select physiological ages of bearing internodes. Area matching requires
+PlantGeom support for `target_area`. It rejects sprays and divided leaves.
+
+The target is the final one-sided area from the profile after scaling by
+rank. The setting is additive with `CohortBlade`'s `match_mesh_area`.
+For example, when a cohort rule matches class 2, the list above extends
+area matching to classes 1 and 3. This preserves the midrib, nominal
+width and area demand used by the pipe model. Changing the outline may
+affect interception. Check that the inferred area is biologically
+appropriate before asking the mesh to reproduce it.
+
 ## Following a higher axis
 
 When a lateral stops producing sites, a higher axis may still grow. To

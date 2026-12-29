@@ -303,6 +303,13 @@ Setting `match_mesh_area = true` requires a PlantGeom version supporting
 the `target_area` keyword on `add_lamina!`. See the worked example in
 `examples/profiles/ranked-crown.md` for units and assumptions.
 
+To match the estimated area of simple blades independently of their
+expansion rule, use `AMAPSim.AreaMatchedBlade@1`. Supply `area_match_ages` as
+a nonempty list of distinct positive internode physiological ages. This
+option also requires PlantGeom support for `target_area`. It applies after
+the rank transition. It can cover classes outside the cohort rule without
+changing their growth or dimensions.
+
 For a geometry palette, the architecture must supply a `Leaf` production
 and the profile must define `Leaf.shape`. The table below lists
 the supported combinations. The references use `AMAPSim.Name@1` unless a

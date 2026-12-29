@@ -77,7 +77,7 @@ function _register_woody!(r)
         pipe_factor=nonnegative("cm²/(m²)^p", "Secondary cross section per supported leaf area raised to p"),
         pipe_power=positive("1", "Pipe-model exponent p"),
     ))
-    _profile_model!(r, "AMAPSim.VeinedBlade@1", ProfileModel{:surface,:broad}, (
+    surface = (
         outline=ModelParameterSpec(Symbol; allowed=(:oval, :elliptic, :point),
             description="Normalised blade width profile"),
         placement=ModelParameterSpec(Symbol; allowed=(:insertion, :alternate, :opposed),
@@ -94,6 +94,12 @@ function _register_woody!(r)
             description="Colour of freshly expanded leaves"),
         flush_pitch_deg=angle("Additional pitch at emergence, progressively relaxed"),
         trunk_leaf_life=nonnegative("development_time", "Trunk leaf retention time, zero disables filtering"),
+    )
+    _profile_model!(r, "AMAPSim.VeinedBlade@1", ProfileModel{:surface,:broad}, surface)
+    _profile_model!(r, "AMAPSim.AreaMatchedBlade@1", ProfileModel{:surface,:area}, (;
+        surface...,
+        area_match_ages=column("physiological_age",
+            "Physiological ages of internodes whose simple blades must match their estimated one-sided areas"),
     ))
 end
 
@@ -142,6 +148,16 @@ function _check_woody(models)
         throw(ArgumentError("Broadleaf profiles require Leaf.shape, Leaf.surface and Axis.branch"))
     haskey(models.shape, :blade_cm) || haskey(models.shape, :blade_length_cm) ||
         throw(ArgumentError("VeinedBlade requires SimpleLeaf or ExpandingBlade"))
+    if haskey(models.surface, :area_match_ages)
+        classes = models.surface.area_match_ages
+        !isempty(classes) && allunique(classes) &&
+            all(a -> a isa Integer && !(a isa Bool) && a > 0, classes) ||
+            throw(ArgumentError("area_match_ages requires distinct positive integers"))
+        haskey(models.shape, :blade_length_cm) && !haskey(models, :spray) && !haskey(models, :division) ||
+            throw(ArgumentError("Area matching requires one undivided ExpandingBlade per leaf"))
+        _supports_lamina_area() ||
+            throw(ArgumentError("area_match_ages requires PlantGeom.add_lamina! with target_area support"))
+    end
     haskey(models.shape, :length_ratio) && models.shape.length_ratio < 1 &&
         throw(ArgumentError("Total leaf length must include the full blade"))
     return nothing
@@ -272,16 +288,22 @@ function _woody_prepare!(topology, plant)
                     bearer[:PhysiologicalAge] in transition.cohort_ages
                 n[:PetioleLength] = petiole
                 _cohort_blade!(n,transition,by_id,variation*scale)
-                continue
+            else
+                blade *= scale
+                width *= scale
+                _profile_blade!(n, blade + petiole, width)
+                n[:LeafBladeLength] = blade
+                n[:PetioleLength] = petiole
+                n[:EstimatedLeafAreaCm2] = organ_is_active(n) ? shape.area_fraction * blade * width : 0.
             end
-            blade *= scale
-            width *= scale
-            _profile_blade!(n, blade + petiole, width)
-            n[:LeafBladeLength] = blade
-            n[:PetioleLength] = petiole
-            n[:EstimatedLeafAreaCm2] = organ_is_active(n) ? shape.area_fraction * blade * width : 0.
         end
         !isnothing(transition) && haskey(transition,:ranks) && _transition!(n,plant,bearer,by_id)
+        # Rank transitions can change both blade dimensions and area. Read the
+        # final target here, including when a cohort already supplies its own.
+        if haskey(surface, :area_match_ages) && bearer[:PhysiologicalAge] in surface.area_match_ages &&
+                organ_is_active(n)
+            n[:TargetLaminaAreaCm2] = n[:EstimatedLeafAreaCm2]
+        end
     end
     if branch.pipe_factor > 0 && !isempty(ages)
         # Supported demand is the realised leaf area in this profile. Use

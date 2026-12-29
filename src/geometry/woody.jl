@@ -228,6 +228,7 @@ function _woody_prepare!(topology, plant)
         _label_leader!(nodes,by_id,plant.profile.models.leader.relay_production)
     table = haskey(shape, :blade_cm)
     growth = table ? nothing : ExpansionLaw(duration=shape.expansion_time, initial=0.35)
+    transition = haskey(plant.profile.models,:transition) ? plant.profile.models.transition : nothing
     ages = Set{Int}()
     for n in nodes
         if symbol(n) === :Internode && !_is_runtime_scaffold(n)
@@ -261,11 +262,18 @@ function _woody_prepare!(topology, plant)
         else
             rng = _woody_stream(plant, node_id(n))
             g = expansion_fraction(growth, age)
-            longitudinal = g*(1 + shape.blade_variation*_woody_signed(rng))
+            variation = 1 + shape.blade_variation*_woody_signed(rng)
+            longitudinal = g*variation
             blade = shape.blade_length_cm*longitudinal
             petiole = shape.petiole_cm*longitudinal
             width = shape.blade_width_cm*(0.55 + 0.45g)*(1 + shape.blade_variation*_woody_signed(rng))
             scale = get(MultiScaleTreeGraph.node_attributes(bearer), :AxisBladeFactor, 1.)
+            if !isnothing(transition) && haskey(transition,:cohort_ages) &&
+                    bearer[:PhysiologicalAge] in transition.cohort_ages
+                n[:PetioleLength] = petiole
+                _cohort_blade!(n,transition,by_id,variation*scale)
+                continue
+            end
             blade *= scale
             width *= scale
             _profile_blade!(n, blade + petiole, width)
@@ -273,7 +281,7 @@ function _woody_prepare!(topology, plant)
             n[:PetioleLength] = petiole
             n[:EstimatedLeafAreaCm2] = organ_is_active(n) ? shape.area_fraction * blade * width : 0.
         end
-        haskey(plant.profile.models,:transition) && _transition!(n,plant,bearer,by_id)
+        !isnothing(transition) && haskey(transition,:ranks) && _transition!(n,plant,bearer,by_id)
     end
     if branch.pipe_factor > 0 && !isempty(ages)
         # Supported demand is the realised leaf area in this profile. Use
@@ -420,13 +428,15 @@ function _woody_leaf!(leaf, r, origin, branch_azimuth, lateral, plant; foliage_d
     lamina = DG.Mesh()
     # Freely turning the lamina around the insertion tangent would leave
     # many blades edge-on. The common builder derives the upper face from +Z.
+    target = get(MultiScaleTreeGraph.node_attributes(leaf), :TargetLaminaAreaCm2, nothing)
+    area_args = isnothing(target) ? (;) : (;target_area=target)
     midrib = DG.blade!(lamina,blade_base,az,elevation,leaf[:LeafBladeLength],width;
         form=s.outline,
         drop=deg2rad(shape.bend_deg * (1 + 0.29*_woody_signed(rng))),
         roll=deg2rad(s.roll_deg * _woody_signed(rng)),
         sweep=deg2rad(s.sweep_deg * _woody_signed(rng)),
         phase=2π*rand(rng), camber=s.camber, wave=s.wave,
-        steps=canopy ? 6 : 18, across=canopy ? 1 : 4)
+        steps=canopy ? 6 : 18, across=canopy ? 1 : 4, area_args...)
     color = fresh ? (s.flush_style === :bronze ? :shoot : :young) :
         (rand(rng) < 0.32 ? :old : :blade)
     DG.attach!(leaf,lamina,color)

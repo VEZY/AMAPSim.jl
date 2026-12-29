@@ -294,6 +294,15 @@ the parent's attachment. A missing reference contributes zero. These rules
 affect the profile scene and preserve architectural events. Version 1
 remains available. See `examples/profiles/ranked-crown.md` for examples.
 
+With `AMAPSim.CohortBlade@1`, a simple blade can reach a different mature
+length according to the attachment site of its axis and its own site.
+The number of newer local sites controls expansion for the selected
+physiological ages. A stopped axis also stops expanding its blades.
+The model estimates one-sided area from length and infers width from both.
+Setting `match_mesh_area = true` requires a PlantGeom version supporting
+the `target_area` keyword on `add_lamina!`. See the worked example in
+`examples/profiles/ranked-crown.md` for units and assumptions.
+
 For a geometry palette, the architecture must supply a `Leaf` production
 and the profile must define `Leaf.shape`. The table below lists
 the supported combinations. The references use `AMAPSim.Name@1` unless a
@@ -305,7 +314,7 @@ different namespace is shown.
 | Tillering grasses | `Leaf.shape` → `TilleringCulm` or `NoddingCulm` | Complete assembly, including a terminal spike on each eligible culm. |
 | Single axis with overlapping sheaths | `Leaf.shape` → `SheathingRosette` or `PendantRosette` | Complete assembly. Use an empty `fingers_per_hand` to omit the pendant cluster. |
 | Pinnate crown | `Leaf.shape` → `PinnateLeaf`, `Leaf.expansion` → `Expansion`, `Leaf.rachis` → `PlantGeom.BendAxis@1` | `Leaf.cohort` → `PinnateCohorts`, `Infructescence.bunch` → `AxillaryCluster` |
-| Expanding broad leaves | `Leaf.shape` → `ExpandingBlade`, `Axis.branch` → `BranchPosture`, `Leaf.surface` → `VeinedBlade` | None |
+| Expanding broad leaves | `Leaf.shape` → `ExpandingBlade`, `Axis.branch` → `BranchPosture`, `Leaf.surface` → `VeinedBlade` | `Leaf.transition` → `RankTransition` or `CohortBlade` |
 | Observations at a single stage | `Leaf.shape` → `SimpleLeaf` | Add `Axis.branch` → `BranchPosture` and `Leaf.surface` → `VeinedBlade` together. |
 
 Use `registered_models(profile_registry())` to inspect the full

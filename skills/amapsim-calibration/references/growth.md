@@ -352,3 +352,32 @@ juvenile stage, a matched target and beyond the intended horizon.
    If a tip effect seems necessary, use information available at emission.
    Switching groups when the current axis crosses a length threshold can
    bring fallen leaves back. Check terminal gaps as well as mean occupancy.
+
+## Blade dimensions and triangle areas
+
+1. Trace the field definition to a single leaf ID. Check both ends of the
+   midrib, petiole, scaling, zeros and missing values. Cross-check raw
+   lengths against the digitised objects where possible. Label each of
+   length, width, area and shape as measured, reconstructed or assumed.
+   A width derived from an area equation cannot validate that equation.
+2. On occupied sites, compare a constant, an expansion curve by distance
+   from the tip and a mature length by stable cohort. Reserve full harvests
+   or trees. Compare errors by rank, tree and stage. Check overlap before
+   attributing differences among harvests to season. Record whether those
+   harvests previously informed other parameters.
+3. For single blades, test `CohortBlade` only if insertion rank plus local
+   site is a useful proxy for birth order. Follow the same leaves as the
+   parent grows, the local tip advances or the axis stops. Reject artefacts
+   such as shrinkage from reassigned cohorts. Cross-sectional size gradients
+   alone cannot identify expansion duration or final length.
+4. Replay the area law alone on the old lengths. Then change dimensions
+   on the same leaves and rerun development with paired seeds. Check counts,
+   distribution tails, primaries versus descendants, whole-plant area,
+   ground area for LAI, fruit, pipe scaling and event history. Separate
+   errors due to the size rule, the set of occupied sites and random effects.
+   Resample trees as units. A good total can hide offsetting errors.
+5. For each blade ID compare one-sided triangle area with the nominal
+   target at both mesh resolutions. Exclude petioles and veins. If using
+   `match_mesh_area`, check attainable values, very small leaves, peak
+   widths and all unmodified orders separately. Distinguish a mesh
+   consistency check from independent validation of an allometry.

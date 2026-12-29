@@ -12,6 +12,21 @@ function _register_broadleaf_parts!(r)
         rooted=ModelParameterSpec(Bool;default=false,
             description="Use the attachment rank on the main axis for all laterals"),
     ))
+    _profile_model!(r,"AMAPSim.CohortBlade@1",ProfileModel{:transition,:cohort},(
+        cohort_ages=series("Physiological ages of internodes receiving the size rule","physiological_age"),
+        cohort_ranks=series("Increasing local ranks plus the axis insertion rank minus one","rank"),
+        cohort_lengths_cm=series("Mature midrib lengths at the cohort ranks","cm"),
+        basal_scales=series("Mature length factors starting at local site one, then unity"),
+        expansion_by_rank=series("Fraction of mature length at zero, one or more newer local sites"),
+        area_linear_cm=ModelParameterSpec(Float64;unit="cm",minimum=0.,
+            description="Linear coefficient in area as a function of blade length"),
+        area_quadratic=ModelParameterSpec(Float64;unit="ratio",minimum=0.,
+            description="Quadratic coefficient in area as a function of blade length"),
+        cohort_area_fraction=ModelParameterSpec(Float64;unit="fraction",minimum=nextfloat(0.),maximum=1.,
+            description="One-sided area divided by length times inferred maximum width"),
+        match_mesh_area=ModelParameterSpec(Bool;default=false,
+            description="Ask PlantGeom to match the one-sided area while preserving maximum width"),
+    ))
     pairs=(
         leaflet_pairs=count("Opposite pairs of lateral leaflets",64),
         leaflet_aspect=positive("Leaflet width divided by length","ratio"),
@@ -94,25 +109,85 @@ function _check_broadleaf_parts(models)
     end
     relay && haskey(models,:head) &&
         throw(ArgumentError("A solitary terminal head cannot be used with a continuing leader"))
-    relay && haskey(models,:transition) && models.transition.rooted &&
+    relay && haskey(models,:transition) && haskey(models.transition,:rooted) && models.transition.rooted &&
         throw(ArgumentError("Choose either a cumulative leader rank or a rooted transition"))
     if haskey(models,:transition)
         haskey(models.shape,:blade_length_cm) || throw(ArgumentError(
-            "RankTransition requires ExpandingBlade to preserve measured SimpleLeaf lengths"))
+            "Blade transitions require ExpandingBlade to preserve measured SimpleLeaf lengths"))
         t=models.transition
-        _check_series(t.ranks,"ranks")
-        all(x->x isa Integer,t.ranks) && issorted(t.ranks) &&
-            allunique(t.ranks) || throw(ArgumentError("ranks must be strictly increasing positive integers"))
-        for key in (:length_scales,:width_scales,:petiole_scales)
-            xs=getproperty(t,key)
-            _check_series(xs,key)
-            length(xs)==length(t.ranks) || throw(ArgumentError("One $key value per rank is required"))
+        if haskey(t,:cohort_ages)
+            _check_cohort_blade(t,models)
+        else
+            _check_rank_transition(t)
         end
     end
     if haskey(models,:division) && !haskey(models.shape,:blade_length_cm)
         throw(ArgumentError("DividedBlade requires ExpandingBlade"))
     end
     return nothing
+end
+
+function _check_rank_transition(t)
+    _check_series(t.ranks,"ranks")
+    all(x->x isa Integer,t.ranks) && issorted(t.ranks) &&
+        allunique(t.ranks) || throw(ArgumentError("ranks must be strictly increasing positive integers"))
+    for key in (:length_scales,:width_scales,:petiole_scales)
+        xs=getproperty(t,key)
+        _check_series(xs,key)
+        length(xs)==length(t.ranks) || throw(ArgumentError("One $key value per rank is required"))
+    end
+    return nothing
+end
+
+_supports_lamina_area() = hasmethod(DG.blade!,
+    Tuple{DG.Mesh,DG.V,Float64,Float64,Float64,Float64}, (:target_area,))
+
+function _check_cohort_blade(t,models)
+    t.match_mesh_area && !_supports_lamina_area() &&
+        throw(ArgumentError("match_mesh_area requires PlantGeom.add_lamina! with target_area support"))
+    (haskey(models,:division) || haskey(models,:spray)) &&
+        throw(ArgumentError("CohortBlade requires a single lamina per leaf"))
+    for k in (:cohort_ages,:cohort_ranks,:cohort_lengths_cm,:basal_scales,:expansion_by_rank)
+        _check_series(getproperty(t,k),string(k))
+    end
+    all(x->x isa Integer,t.cohort_ages) && allunique(t.cohort_ages) ||
+        throw(ArgumentError("Supply unique positive integer cohort ages"))
+    all(x->x isa Integer,t.cohort_ranks) && issorted(t.cohort_ranks) && allunique(t.cohort_ranks) &&
+        length(t.cohort_ranks)==length(t.cohort_lengths_cm) ||
+        throw(ArgumentError("Supply one mature blade length per strictly increasing integer cohort rank"))
+    issorted(t.expansion_by_rank) && last(t.expansion_by_rank)==1 ||
+        throw(ArgumentError("Expansion fractions must increase monotonically to one"))
+    t.area_linear_cm > 0 || t.area_quadratic > 0 ||
+        throw(ArgumentError("At least one blade area coefficient must be positive"))
+    return nothing
+end
+
+# These ranks never depend on the current tip of the parent. Growth of a
+# parent cannot change the mature length assigned to an existing leaf.
+function _cohort_length(t, rank, site, newer)
+    xs=t.cohort_ranks
+    i=clamp(searchsortedlast(xs,rank),1,length(xs))
+    j=min(i+1,length(xs))
+    f=i==j ? 0. : clamp((rank-xs[i])/(xs[j]-xs[i]),0.,1.)
+    mature=(1-f)*t.cohort_lengths_cm[i]+f*t.cohort_lengths_cm[j]
+    basal=site<=length(t.basal_scales) ? t.basal_scales[site] : 1.
+    return mature*basal*t.expansion_by_rank[min(newer+1,length(t.expansion_by_rank))]
+end
+
+function _cohort_blade!(leaf, t, by_id, variation)
+    axis=by_id[leaf[:BearerAxisID]]
+    site=leaf[:BearerAxisInternodeIndex]
+    insertion=get(MultiScaleTreeGraph.node_attributes(axis),:BearerAxisInternodeIndex,nothing)
+    rank=insertion isa Integer && insertion>0 ? insertion+site-1 : site
+    blade=variation*_cohort_length(t,rank,site,axis[:PhytomerCount]-site)
+    area=blade*(t.area_linear_cm+t.area_quadratic*blade)
+    width=(t.area_linear_cm+t.area_quadratic*blade)/t.cohort_area_fraction
+    leaf[:TransitionRank]=rank
+    leaf[:LeafBladeLength]=blade
+    leaf[:EstimatedLeafAreaCm2]=organ_is_active(leaf) ? area : 0.
+    t.match_mesh_area && (leaf[:TargetLaminaAreaCm2]=area)
+    _profile_blade!(leaf,blade+leaf[:PetioleLength],width)
+    return leaf
 end
 
 # Read actual axis births from the development graph. Only this detached copy

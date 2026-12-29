@@ -119,6 +119,54 @@ The event history, architectural leaf count and growth random stream are
 unchanged. Measure displayed leaves in the scene. The trajectory of an
 individual quantile cannot be inferred from cross-sectional inventories.
 
+## Sizing a simple blade by cohort
+
+Add this illustrative table to the coffee or cacao example. Use a single
+`Leaf.transition` per template, with `ExpandingBlade` and an undivided
+lamina. The following numbers are synthetic.
+
+```toml
+[templates.organs.Leaf.transition]
+model = "AMAPSim.CohortBlade@1"
+cohort_ages = [2]
+cohort_ranks = [2, 6, 9]
+cohort_lengths_cm = [8.0, 12.0, 9.0]
+basal_scales = [0.75]
+expansion_by_rank = [0.5, 0.8, 1.0]
+area_linear_cm = 0.35
+area_quadratic = 0.25
+cohort_area_fraction = 0.69
+match_mesh_area = false
+```
+
+For a blade at site k of a lateral inserted at site r on its immediate
+parent, the cohort rank is r + k − 1. For the main axis it is k. Sites
+start at one. This index stays fixed when either axis adds more sites.
+It approximates an emission sequence if parent and lateral have similar
+rates. Check this assumption against actual emergence records.
+
+Interpolate the mature length linearly with constant ends. Apply the
+basal factors from the first site onwards and use unity beyond the list.
+The expansion fractions start at the tip and increase to one as newer
+local sites appear. Here the second site on a lateral inserted at site
+three has rank four, a mature length of 10 cm and a length of 8 cm with
+one newer site, before individual variation and axis scaling.
+
+This rule replaces timed blade expansion for the indicated physiological
+ages. Blades on arrested axes stay at their last fraction. The petiole
+retains its own timed growth. Other classes keep their original dimensions.
+The scene stores blade length L in cm, one-sided area A = L (a + b L) in
+cm² for active blades, and width (a + b L) / f in cm. Here a, b and f are
+`area_linear_cm`, `area_quadratic` and `cohort_area_fraction`. Width is
+inferred. Area can affect wood dimensions when pipe scaling is active.
+
+By default the triangulation approximates the area. With a PlantGeom
+version that accepts `target_area` on `add_lamina!`, set `match_mesh_area`
+to true to adjust the outline while keeping the midrib and peak width.
+Check both foliage detail levels. A target outside the attainable range
+raises an error. Compare `EstimatedLeafAreaCm2` to 10,000 times the
+matching leaf part's `area_m2`, excluding veins and petioles.
+
 ## Following a higher axis
 
 When a lateral stops producing sites, a higher axis may still grow. To

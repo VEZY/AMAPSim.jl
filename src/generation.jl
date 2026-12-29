@@ -180,6 +180,8 @@ The optional `product_symbols` declarations use the same format as
 [`read_parameters`](@ref) and apply only to the generated plant.
 Use `branching=AMAPSim.BearerBranching(...)` to scale the axillary
 probability of one lateral production by local age and insertion rank.
+Use `axis_growth=AMAPSim.AxisGrowth(...)` to set the relative rhythm
+of successive growth units for axes of one initial physiological age.
 When passing an FPA path, `drawings` selects its companion DTA as in
 [`read_parameters`](@ref). Use a path for a separate table or `nothing`
 to skip lookup.
@@ -191,6 +193,7 @@ function generate_plant(
     product_symbols = nothing,
     rng_factory = nothing,
     branching::Union{Nothing,BearerBranching} = nothing,
+    axis_growth::Union{Nothing,AxisGrowth} = nothing,
     position = (0.0, 0.0, 0.0),
     plant_index::Integer = 1,
     time_type::Type{T} = Float64,
@@ -211,6 +214,7 @@ function generate_plant(
         seed = normalized_seed,
         rng_factory,
         branching,
+        axis_growth,
         time_type = T,
         applications,
         environment,

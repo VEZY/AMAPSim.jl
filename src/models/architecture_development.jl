@@ -1841,7 +1841,8 @@ function _plan_apical_test!(
             timing = growth_unit_timing(
                 parameters,
                 state.vigor.reference_age;
-                rhythm=state.rhythm,
+                rhythm=state.ended || state.organ_symbol !== :Internode ? state.rhythm :
+                    _next_unit_rhythm(status, parent_axis, state),
             )
             state.growth_unit_test_count = timing.test_count
             state.time_per_test = _convert_positive_interval(
@@ -2270,6 +2271,8 @@ function _materialize_apical_test!(
         )
         parent_axis_attributes = MultiScaleTreeGraph.node_attributes(parent_axis)
         attributes[:PhysiologicalAge] = _axis_initial_physiological_age(parent_axis)
+        state.organ_symbol === :Internode &&
+            _growth_at_emission!(attributes, status, parent_axis, main_site.axis_internode_index)
         for name in (
             :BirthTime,
             :LateralProductionIndex,
@@ -2704,7 +2707,7 @@ function _update_axis_dimensions!(
         # stored fraction to the fresh maturation curve, never to the last length.
         organ_attributes = MultiScaleTreeGraph.node_attributes(organ)
         factor = get(organ_attributes, :ElongationFactor, nothing)
-        realized_length = dimensions.length
+        realized_length = dimensions.length * get(organ_attributes, :AxisLengthFactor, 1.0)
         if !isnothing(factor) && !ismissing(factor)
             factor isa Real && !(factor isa Bool) && isfinite(factor) && factor > 0 ||
                 throw(DomainError(factor, "ElongationFactor must be finite and positive"))
@@ -5947,6 +5950,7 @@ struct _StatusInitializer{T<:Real}
     category_initiation_specification::Any
     rng_factory::Any
     branching::Union{Nothing,BearerBranching}
+    axis_growth::Union{Nothing,AxisGrowth}
 end
 
 # PSE prepares status from the declared model inputs, including scales that
@@ -6028,6 +6032,7 @@ function (initializer::_StatusInitializer{T})(node) where {T<:Real}
         initializer.category_initiation_specification,
         initializer.rng_factory,
         initializer.branching,
+        initializer.axis_growth,
     )
 end
 
@@ -6041,6 +6046,7 @@ function _initial_model_status(
     category_initiation_specification=nothing,
     rng_factory=nothing,
     branching=nothing,
+    axis_growth=nothing,
 ) where {T<:Real}
     _reject_mtg_runtime_status(node, "AMAPSim model status initialization")
     data = Dict{Symbol,Any}()
@@ -6088,6 +6094,7 @@ function _initial_model_status(
             if branching !== nothing
                 data[:bearer_branching] = _check_bearer_rule(branching, parameters)
             end
+            isnothing(axis_growth) || (data[:axis_growth] = axis_growth)
             random_seed = _seed_for_plant(seed_specification, node)
             rng = isnothing(rng_factory) ? Xoshiro(random_seed) : rng_factory(random_seed)
             rng isa AbstractRNG || throw(ArgumentError(
@@ -6346,6 +6353,7 @@ function build_model(
     axis_categories=nothing,
     category_initiation=nothing,
     branching::Union{Nothing,BearerBranching}=nothing,
+    axis_growth::Union{Nothing,AxisGrowth}=nothing,
     time_type::Type{T}=Float64,
     applications=(),
     environment=nothing,
@@ -6359,6 +6367,8 @@ function build_model(
     scene_nodes = _validated_model_scene_preorder(scene)
     !isnothing(branching) && isnothing(parameters) &&
         throw(ArgumentError("Bearer branching requires architecture parameters"))
+    !isnothing(axis_growth) && isnothing(parameters) &&
+        throw(ArgumentError("Axis growth requires architecture parameters"))
     _validate_parameterized_model_seed(scene_nodes, parameters)
     _validate_initial_axis_categories!(scene, axis_categories)
     isconcretetype(T) || throw(ArgumentError("time_type must be a concrete Real type"))
@@ -6422,6 +6432,7 @@ function build_model(
         category_initiation,
         rng_factory,
         branching,
+        axis_growth,
     )
     return PlantSimEngine.CompositeModel(
         scene;

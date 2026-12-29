@@ -247,3 +247,31 @@ juvenile stage, a matched target and beyond the intended horizon.
    sampling variability for cohorts as small as the observed ones.
    Resample whole trees and keep paired seeds together across stages.
    A sparse extreme tail rarely identifies a unique variance component.
+
+## Growth of the bearing axis
+
+1. Decompose a total site error by successively imposing the observed
+   main-axis stage and the actual set of bearer positions. Keep the same
+   clock in each calculation. Compare the remaining error against the
+   uncertainty in time since the last main-axis emission. An early missing
+   pair can outweigh a small rhythm error on many branches.
+2. Fit counts by local exposure using all observed axes, including those
+   without children. Distinguish stochastic realization, tests per growth
+   unit, local rhythm and terminal limits. Compare a flat clock with a
+   small number of phases in [AxisGrowth](../../../examples/profiles/axis-growth.md).
+   Recheck observed maxima and run the complete architecture, including
+   the hidden branching chain, on paired seeds. Track children, their
+   lengths, bearer occupancy and dispersion alongside total sites.
+3. Before interpreting an axis effect, compare opposite branches at
+   the same parent site and adjust for differences in opportunity. Pair
+   individual internodes at homologous ranks to estimate local allometry.
+   Hold out an entire harvest. Exclude still expanding organs in both
+   groups, document the cut and test sensitivity. Report conditional
+   prediction with measured dimensions separately from the joint
+   distribution under simulation. Resample whole plants.
+4. An external signal must be available before the decision. Record its
+   units, integration window, reference, scaling, clipping and update
+   dates. Compare a neutral input and the original random effects. A
+   terminal diameter, remaining leaf area or terminal branch count
+   cannot establish past carbon availability. A future assimilation model
+   needs a separate carbon budget and longitudinal validation.

@@ -157,6 +157,9 @@ function _woody_prepare!(topology, plant)
             blade = shape.blade_length_cm*longitudinal
             petiole = shape.petiole_cm*longitudinal
             width = shape.blade_width_cm*(0.55 + 0.45g)*(1 + shape.blade_variation*_woody_signed(rng))
+            scale = get(MultiScaleTreeGraph.node_attributes(bearer), :AxisBladeFactor, 1.)
+            blade *= scale
+            width *= scale
             _profile_blade!(n, blade + petiole, width)
             n[:LeafBladeLength] = blade
             n[:PetioleLength] = petiole

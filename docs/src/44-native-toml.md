@@ -275,8 +275,17 @@ that accepts the model. The table contains `model = "AMAPSim.AxillaryEar@1"`
 and its parameters. The species name is metadata. The same models work with
 another compatible architecture and set of parameter values.
 
-When `templates.organs` is present, the architecture must supply a `Leaf`
-production and the profile must define `Leaf.shape`. The table below lists
+Development rules can be used without a geometry palette. The
+`Axis.branching` slot selects a lateral production. The `Axis.growth` slot
+accepts `AMAPSim.AxisGrowth@1` to change the rhythm of future growth units
+by their index on the axis. For example, `growth_age = 2`,
+`growth_unit_knots = [2, 5]` and `growth_rate_factors = [1.0, 0.6]` keep
+the initial rhythm through unit two and reduce it linearly to 60% by unit
+five. For external inputs and site allometry see
+`examples/profiles/axis-growth.md`. Change development rules before generation.
+
+For a geometry palette, the architecture must supply a `Leaf` production
+and the profile must define `Leaf.shape`. The table below lists
 the supported combinations. The references use `AMAPSim.Name@1` unless a
 different namespace is shown.
 

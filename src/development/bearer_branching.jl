@@ -114,6 +114,14 @@ function _axillary_factor(status, lateral_index, axis, time, site)
     rank = something(get(attrs, :BearerAxisInternodeIndex, nothing), 0)
     birth = something(get(attrs, :BirthTime, nothing), zero(time))
     factor = m(max(zero(time), time - birth), rank, site)
+    if hasproperty(status, :axis_growth) && haskey(attrs, :AxisGrowthSignal)
+        g = _axis_growth(status, axis)
+        signal = attrs[:AxisGrowthSignal]
+        if !isnothing(g) && !iszero(g.branch_response) && !isnothing(signal)
+            shift = g.branch_response * signal
+            return iszero(shift) ? factor : _AxillaryVigor(factor, shift, 1.)
+        end
+    end
     iszero(m.plant_vigor_share + m.axis_vigor_share + m.whorl_vigor_share) && return factor
     # A main axis has its own group at rank zero.
     parent_id = something(get(attrs, :BearerAxisID, nothing), node_id(axis))

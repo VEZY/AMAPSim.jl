@@ -3,6 +3,7 @@
 ## Extending profiles to mature plants
 
 * [Axillary branching by age, rank, local site and shared vigor with FPA state transitions](bearer-branching.md)
+* [Growth by successive units, external signals and local blade allometry](axis-growth.md)
 * [Orientation, local rank and a census of woody branching orders](ranked-crown.md)
 * [Leaf turnover, flowering, fruit and scheduled axis removal](managed-trees.md)
 * [Basal shoots and terminal panicles](clustered-culms.md)

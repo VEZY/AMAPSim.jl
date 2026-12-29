@@ -4,7 +4,7 @@ const _PROFILE_ORGANS = (shape=:Leaf, expansion=:Leaf, rachis=:Leaf, cohort=:Lea
                          ear=:Ear, panicle=:Panicle, bunch=:Infructescence,
                          division=:Leaf, transition=:Leaf, cluster=:Cluster, head=:Head,
                          leader=:Axis, posture=:Leaf, outline=:Leaf, longevity=:Leaf, management=:Axis,
-                         bearing=:Axis, spray=:Leaf, crown=:Axis, branching=:Axis)
+                         bearing=:Axis, spray=:Leaf, crown=:Axis, branching=:Axis, growth=:Axis)
 struct ProfileModel{Slot,Kind,P} <: AbstractProfileModel{Slot}
     values::P
 end
@@ -41,6 +41,19 @@ function profile_registry()
     )
     _profile_model!(r, "AMAPSim.BearerBranching@1", ProfileModel{:branching,:bearer}, bearer)
     series(label, unit) = ModelParameterSpec(AbstractVector; unit, description=label)
+    response(label) = ModelParameterSpec(Float64; unit="1", description=label, default=0.)
+    _profile_model!(r, "AMAPSim.AxisGrowth@1", ProfileModel{:growth,:axis}, (
+        growth_age=count("Initial physiological age of target axes"),
+        growth_unit_knots=series("Growth unit indices, starting at unit 2", "rank"),
+        growth_rate_factors=series("Rhythm relative to FPA initialization", "fraction"),
+        rate_response=response("Log rhythm per unit of axis signal at renewal"),
+        length_response=response("Log internode length per unit of signal at emission"),
+        blade_response=response("Log blade area per unit of signal at bearer emission"),
+        branch_response=response("Probit shift per unit of external signal"),
+        length_log_sd=measure("1", "Within-axis log length residual SD"; minimum=0., default=0.),
+        blade_log_sd=measure("1", "Independent log blade area residual SD per site"; minimum=0., default=0.),
+        blade_elasticity=response("Log blade area response to local log length residual"),
+    ))
     site = (;
         bearer...,
         branch_site_knots=series("One-based internode ranks on the bearing axis", "rank"),

@@ -480,6 +480,28 @@ function _manifest_plant(
             data["bearer_branching"]["whorl_vigor_share"] = m.whorl_vigor_share
         end
     end
+    if hasproperty(status, :axis_growth)
+        g = status.axis_growth
+        data["axis_growth"] = Dict{String,Any}(
+            "growth_age" => g.age,
+            "growth_unit_knots" => Int.(g.rate.positions),
+            "growth_rate_factors" => copy(g.rate.values),
+            "rate_response" => g.rate_response,
+            "length_response" => g.length_response,
+            "blade_response" => g.blade_response,
+            "branch_response" => g.branch_response,
+            "length_log_sd" => g.length_log_sd,
+            "blade_log_sd" => g.blade_log_sd,
+            "blade_elasticity" => g.blade_elasticity,
+        )
+        if haskey(MultiScaleTreeGraph.node_attributes(plant_node), :AxisSignalLog)
+            data["axis_signal_log"] = [
+                Dict("time" => row.time, "axis_id" => row.axis_id,
+                     "value" => something(row.value, "reset"))
+                for row in plant_node[:AxisSignalLog]
+            ]
+        end
+    end
     if include_geometry
         data["geometry"] = _manifest_geometry(
             plant_node,

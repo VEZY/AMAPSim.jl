@@ -61,8 +61,9 @@ function _profile_models(t, registry, template)
     organs = _validate_toml_keys(t["organs"], unique(String.(values(_PROFILE_ORGANS))),
         "organs"; required=())
     # A purely developmental rule can be used without a geometry palette.
-    bare = length(organs)==1 && haskey(organs,"Axis") && organs["Axis"] isa AbstractDict &&
-           length(organs["Axis"])==1 && haskey(organs["Axis"],"branching")
+    development_only(slots) = slots isa AbstractDict && !isempty(slots) &&
+                              all(k -> k in ("branching","growth"), keys(slots))
+    bare = length(organs)==1 && haskey(organs,"Axis") && development_only(organs["Axis"])
     if !bare
         haskey(organs,"Leaf") || throw(ArgumentError("organs requires Leaf"))
         any(p -> p.organ_symbol === :Leaf || :Leaf in values(p.by_initial_age),
@@ -74,8 +75,7 @@ function _profile_models(t, registry, template)
         required = if name=="Leaf"
             ("shape",)
         elseif name=="Axis"
-            slots isa AbstractDict && length(slots)==1 && haskey(slots,"branching") ?
-                ("branching",) : ("branch",)
+            development_only(slots) ? () : ("branch",)
         else
             allowed
         end
@@ -104,7 +104,16 @@ function _profile_models(t, registry, template)
     if haskey(models, :branching)
         _check_bearer_rule(BearerBranching(; models.branching...), template.parameters)
     end
-    bare || _check_profile_models(Base.structdiff(models, NamedTuple{(:branching,)}), shape)
+    if haskey(models, :growth)
+        g = AxisGrowth(; models.growth...)
+        iszero(g.branch_response) || haskey(models,:branching) ||
+            throw(ArgumentError("branch_response requires an Axis branching rule"))
+        blade = !iszero(g.blade_response) || !iszero(g.blade_log_sd) || !iszero(g.blade_elasticity)
+        !blade || (haskey(models,:branch) && haskey(models,:surface) &&
+            haskey(models.shape,:blade_length_cm)) ||
+            throw(ArgumentError("Blade responses require a woody profile with ExpandingBlade"))
+    end
+    bare || _check_profile_models(Base.structdiff(models, NamedTuple{(:branching,:growth)}), shape)
     if haskey(models,:leader)
         i = models.leader.relay_production
         prod = template.parameters.lateral_productions
@@ -240,19 +249,69 @@ mutable struct ProfiledPlant{P,R}
 end
 ProfiledPlant(profile, result, frame) = ProfiledPlant(profile, result, frame, -1)
 
+const _SignalRecord = @NamedTuple{time::Float64, axis_id::Int, value::Union{Nothing,Float64}}
+
+"""Return a copy of explicit signal updates in order of application."""
+function axis_signal_table(p::ProfiledPlant)
+    attrs = MultiScaleTreeGraph.node_attributes(p.result.topology.plant)
+    copy(get(attrs, :AxisSignalLog, _SignalRecord[]))
+end
+
+"""
+    AMAPSim.set_axis_signal!(plant::ProfiledPlant, axis_id, value)
+
+Use a dimensionless external input for future decisions on an existing axis.
+It replaces the latent signal for enabled responses until the next update.
+Zero is an explicit neutral input. A zero branch_response leaves branching
+unchanged. Pass `nothing` to restore the profile fallback. This does not
+retime events already scheduled or resize previously emitted internodes.
+"""
+function set_axis_signal!(p::ProfiledPlant, axis_id::Integer, value::Union{Nothing,Real})
+    root = p.result.topology.plant
+    status = PlantSimEngine.model_status(p.result.model, root)
+    axis_id isa Bool && throw(ArgumentError("Expected an axis ID"))
+    0 < axis_id <= typemax(Int) || throw(ArgumentError("Unknown axis ID $axis_id"))
+    # A coupling can update many axes per step. Reuse the runtime index.
+    axis = _registered_node(p.result.model, UInt64(axis_id))
+    !isnothing(axis) && symbol(axis) === :Axis ||
+        throw(ArgumentError("Unknown axis ID $axis_id"))
+    g = _axis_growth(status, axis)
+    isnothing(g) && throw(ArgumentError("No matching axis growth rule"))
+    if !isnothing(value)
+        value isa Bool && throw(ArgumentError("Expected a finite signal"))
+        value = Float64(value)
+        isfinite(value) && isfinite(g.branch_response * value) ||
+            throw(ArgumentError("Expected a finite signal and response"))
+        for slope in (g.rate_response, g.length_response, g.blade_response)
+            _growth_multiplier(slope, value)
+        end
+    end
+    row = _SignalRecord((status.development_time, axis_id, value))
+    if !haskey(MultiScaleTreeGraph.node_attributes(root), :AxisSignalLog)
+        root[:AxisSignalLog] = _SignalRecord[]
+    end
+    axis[:AxisGrowthSignal] = value
+    push!(root[:AxisSignalLog], row)
+    p.frame = nothing
+    return row
+end
+
 function generate_plant(p::PlantProfile; stage=0, seed=1, position=(0.,0.,0.), kwargs...)
     haskey(kwargs,:product_symbols) &&
         throw(ArgumentError("The profile already declares its product roles"))
     haskey(kwargs,:branching) &&
         throw(ArgumentError("Declare the branching rule on the profile"))
     branching = haskey(p.models,:branching) ? BearerBranching(; p.models.branching...) : nothing
+    haskey(kwargs,:axis_growth) &&
+        throw(ArgumentError("Declare the axis growth rule on the profile"))
+    axis_growth = haskey(p.models,:growth) ? AxisGrowth(; p.models.growth...) : nothing
     if haskey(p.models,:management) && p.models.management.cuts_enabled && _generation_stage(stage)>0
-        initial = generate_plant(p.template.parameters; stage=0, seed, position, branching, kwargs...)
+        initial = generate_plant(p.template.parameters; stage=0, seed, position, branching, axis_growth, kwargs...)
         result = GeneratedPlant(initial.parameters, initial.topology, initial.model,
                                 initial.simulation, Int(stage), initial.seed)
         return advance_to!(ProfiledPlant(p,result,nothing),stage)
     end
-    result = generate_plant(p.template.parameters; stage, seed, position, branching, kwargs...)
+    result = generate_plant(p.template.parameters; stage, seed, position, branching, axis_growth, kwargs...)
     return ProfiledPlant(p, result, nothing)
 end
 
@@ -264,6 +323,8 @@ its random state. No development step is taken. Advancing either variant
 advances the shared simulation. Create independent plants for feedback studies.
 """
 function with_parameter(p::ProfiledPlant, path, value; kwargs...)
+    startswith(path,"organs.Axis.growth.") &&
+        throw(ArgumentError("Change axis growth on the profile and generate an independent plant"))
     startswith(path,"organs.Axis.branching.") &&
         throw(ArgumentError("Change branching on the profile and generate an independent plant"))
     startswith(path,"organs.Axis.management.") &&

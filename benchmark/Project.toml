@@ -19,7 +19,7 @@ AMAPSim = {path = "."}
 BenchmarkTools = "1"
 Distributions = "0.25"
 LinearAlgebra = "1.10"
-MultiScaleTreeGraph = "0.16"
+MultiScaleTreeGraph = "0.16, 0.17"
 PlantGeom = "0.21.1"
 PlantSimEngine = "0.16"
 Pkg = "1.10"

@@ -312,6 +312,9 @@ in the example project to install them.
 
 ### Fixed
 
+- Keep Rubi internode rotations within `max_turn` when converting a light-driven
+  heading back into an angle for PlantGeom.
+
 - Keep the native photosynthesis model's outputs aligned with PlantBiophysics
   0.19. A leaf with zero area now clears both CO₂ and water vapour conductance.
 

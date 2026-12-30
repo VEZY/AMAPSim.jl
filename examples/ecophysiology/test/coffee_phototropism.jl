@@ -52,6 +52,13 @@ end
         end
     end
 
+    @testset "A saturated turn stays within the prescribed angle" begin
+        node = MTG.Node(MTG.NodeMTG(:/, :Internode, 1, 8), Dict{Symbol,Any}())
+        angle = C._turn!(node, [0.6, 0., 0.8], [0., 1., 0.], 0.3, 0.2)
+        @test angle ≈ 0.2
+        @test angle == node[:WorldAxisAngle] <= 0.2
+    end
+
     @testset "Every rotation belongs to one measured bud and one new internode" begin
         seen = Set{Tuple{Int,Int}}()
         for frame in east.frames

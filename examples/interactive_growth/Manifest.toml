@@ -2,7 +2,7 @@
 
 julia_version = "1.13.1"
 manifest_format = "2.1"
-project_hash = "a24b1c3c1457ab033e46fd6b4562292d7dc51108"
+project_hash = "ebfacd77dadea6a403026d2965a119cf2c688ed1"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
@@ -128,10 +128,10 @@ version = "0.4.2"
 
 [[deps.ArchimedLight]]
 deps = ["Adapt", "CSV", "CodecZlib", "Dates", "GeometryBasics", "JSON", "KernelAbstractions", "LazyArtifacts", "LinearAlgebra", "MultiScaleTreeGraph", "OrderedCollections", "PlantGeom", "PlantMeteo", "PlyIO", "Serialization", "StaticArrays", "Tables", "YAML"]
-git-tree-sha1 = "9dd522b3e0d3257598302814874b79982e4741b4"
+git-tree-sha1 = "ab63d775b4fd9d39ea206778aec0d87676e0f2b8"
 registries = "General"
 uuid = "ca362a0f-208d-4994-8e0e-d922fd0d438a"
-version = "0.4.1"
+version = "0.5.0"
 
     [deps.ArchimedLight.extensions]
     ArchimedLightCUDAExt = "CUDA"
@@ -1629,10 +1629,10 @@ version = "0.2.8"
 
 [[deps.MultiScaleTreeGraph]]
 deps = ["AbstractTrees", "Dates", "DelimitedFiles", "Graphs", "MetaGraphsNext", "MutableNamedTuples", "OrderedCollections", "PrettyTables", "Printf", "SHA", "Tables", "XLSX"]
-git-tree-sha1 = "ecc559d744d647d5a30cc2fdff50e905f3b63f92"
+git-tree-sha1 = "6ead27ffa5f8e7f9f2b485597d548333955a278a"
 registries = "General"
 uuid = "dd4a991b-8a45-4075-bede-262ee62d5583"
-version = "0.16.2"
+version = "0.17.0"
 
 [[deps.MutableNamedTuples]]
 git-tree-sha1 = "0faaabea6ebbfde9a5a01455f851009fb2603aac"

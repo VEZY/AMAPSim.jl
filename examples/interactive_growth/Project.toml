@@ -21,11 +21,11 @@ Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 AMAPSim = {path = "../.."}
 
 [compat]
-ArchimedLight = "0.4.1"
+ArchimedLight = "0.4.1, 0.5"
 Dates = "1"
 GLMakie = "0.13"
 GeometryBasics = "0.5"
-MultiScaleTreeGraph = "0.16"
+MultiScaleTreeGraph = "0.16, 0.17"
 PlantBiophysics = "0.19"
 PlantGeom = "0.21.1"
 PlantMeteo = "0.9"

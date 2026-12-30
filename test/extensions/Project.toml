@@ -18,7 +18,7 @@ Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 AMAPSim = {path = "../.."}
 
 [compat]
-MultiScaleTreeGraph = "0.16"
+MultiScaleTreeGraph = "0.16, 0.17"
 PlantGeom = "0.21.1"
 PlantMeteo = "0.9"
 PlantSimEngine = "0.16"

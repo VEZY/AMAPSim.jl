@@ -137,7 +137,8 @@ function _turn!(node, tangent, light_vector, sensitivity, max_turn)
         !isnothing(get(attrs, :WorldAxisAngle, nothing))) &&
         throw(ArgumentError("the new internode already has an orientation rule"))
     axis = normal / sine
-    angle = atan(sine, dot(tangent, heading))
+    # Recovering the angle from a saturated heading can round one ulp above the limit.
+    angle = min(max_turn, atan(sine, dot(tangent, heading)))
     node[:WorldAxisX], node[:WorldAxisY], node[:WorldAxisZ] = axis
     node[:WorldAxisAngle] = angle
     return angle

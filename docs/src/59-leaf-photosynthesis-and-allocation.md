@@ -12,9 +12,10 @@ demand and can be financed or deferred independently.
 The executable examples live in
 [`examples/ecophysiology`](https://github.com/VEZY/AMAPSim.jl/tree/main/examples/ecophysiology).
 Start Julia 1.12 or later with that directory as the active project.
-The example uses this checkout of AMAPSim and installs ArchimedLight 0.4.1,
-PlantBiophysics 0.19 and PlantSimEngine 0.16.1 or compatible patch releases
-from the General registry. Run the following once to install the dependencies.
+The example uses this checkout of AMAPSim with ArchimedLight 0.5.x or 0.4.x
+starting at 0.4.1, PlantBiophysics 0.19 and PlantSimEngine 0.16.1 or later
+in the 0.16 series. Run the following once to install the dependencies
+from the General registry.
 
 ```julia
 import Pkg
@@ -216,13 +217,15 @@ blades and 16 geodesic sky directions. Try inspecting the leaves at
 intervals 3 and 4, then compare them with the dark interval 5. A blade can
 still see the sky in the dark while absorbing no shortwave radiation.
 
-ArchimedLight 0.4 treats the canopy as opaque for this calculation. It
+ArchimedLight treats the canopy as opaque for this calculation. It
 weights each visible horizontal projection by twice the sector's solid-angle
 weight times the vertical component of its direction. It then divides the
 sum by the one-sided mesh area. The direct solar beam is excluded. For an
 unobstructed flat leaf, the estimate approaches one at any inclination as
-the sky grid is refined. A coarse grid can give values above one. Check
-both pixel size and sky discretization for a new plant.
+the sky grid is refined. On a coarse grid, ArchimedLight 0.4 can return
+values above one. Version 0.5 bounds `sky_fraction` to [0, 1] and defaults
+to `area_ratio=false`. When comparing leaf energy balances across versions,
+record the light settings and check both pixel size and sky discretization.
 
 The scene provider uses the same [PlantGeom shapes](meshes.md) as
 `build_geometry!`. It converts the radiative copy from centimetres to metres

@@ -58,7 +58,7 @@ it does not establish release acceptance for these environments.
 | --- | --- | --- |
 | PlantSimEngine | Direct, `0.16` | Version 0.16.0 is registered; record fresh AMAPSim test and documentation results |
 | PlantGeom | Direct, `0.21.1` | Record fresh test and documentation results with the registered version |
-| MultiScaleTreeGraph | Direct, `0.16` | Version 0.16.0 is registered; record the resolved tree hash |
+| MultiScaleTreeGraph | Direct, `0.16, 0.17` | Record the resolved version and tree hash |
 | PlantMeteo | Integration and docs, `0.9`; transitive in the core graph | Version 0.9.0 is registered; record the resolved tree hash |
 
 Before accepting the candidate:

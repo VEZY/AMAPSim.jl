@@ -2,6 +2,7 @@ module CoffeeCarbonTests
 
 using Test
 using AMAPSim: event_table, growth_unit_timing
+import ArchimedLight
 import PlantSimEngine as PSE
 using Dates: Hour
 using LinearAlgebra: norm
@@ -23,6 +24,9 @@ function check_balances(run, reserves; construction=nothing, wood=nothing)
                 0 <= leaf.iterations < M.MAX_ITERATIONS &&
                 isapprox(leaf.Rn, leaf.H + leaf.λE; atol=1e-6, rtol=1e-7) &&
                 isapprox(leaf.carbon_step_gC, leaf.A * leaf.area_m2 * 3600 * 12e-6)
+        end
+        if pkgversion(ArchimedLight) >= v"0.5"
+            @test all(leaf -> 0 <= leaf.sky_fraction <= 1, frame.leaves)
         end
         for b in frame.budgets
             i = b.plant

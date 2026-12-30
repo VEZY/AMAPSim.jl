@@ -29,7 +29,7 @@ AMAPSim = {path = "../.."}
 
 [compat]
 AMAPSim = "0.1"
-ArchimedLight = "0.4.1"
+ArchimedLight = "0.4.1, 0.5"
 Artifacts = "1"
 Dates = "1"
 Distributions = "0.25"
@@ -37,7 +37,7 @@ EzXML = "1"
 GeometryBasics = "0.5"
 JSON = "1"
 LinearAlgebra = "1"
-MultiScaleTreeGraph = "0.16"
+MultiScaleTreeGraph = "0.16, 0.17"
 PlantBiophysics = "0.19"
 PlantGeom = "0.21.1"
 PlantMeteo = "0.9"

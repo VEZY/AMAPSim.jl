@@ -189,9 +189,10 @@ abrupt. Check the scene update dates before interpreting a jump as growth.
 ## Run the annual example
 
 The table, plot and video come from the same run with ArchimedLight 0.4.0
-and PlantGeom 0.21.1. The current example uses ArchimedLight 0.4.1 or later
-in the 0.4 series. [Install AMAPSim](@ref install-amapsim) in Julia 1.12
-or later.
+and PlantGeom 0.21.1. The current example accepts ArchimedLight 0.4.1 or
+later in the 0.4 series and 0.5.x. Version 0.5 changes the rasterization
+and defaults to `area_ratio=false`, so a new run may give different PAR
+values. [Install AMAPSim](@ref install-amapsim) in Julia 1.12 or later.
 
 The annual run records a checksum of its own `Manifest.toml`. Use a
 temporary copy of the installed package so Julia can create that file

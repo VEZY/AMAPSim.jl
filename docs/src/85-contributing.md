@@ -69,8 +69,9 @@ julia --project=docs docs/make.jl
 julia --project=docs docs/check_static_export.jl
 ```
 
-The docs project resolves PlantSimEngine 0.16, PlantGeom 0.21.1,
-MultiScaleTreeGraph 0.16 and PlantMeteo 0.9 from General.
+The docs project accepts PlantSimEngine 0.16, PlantGeom 0.21.1 or later
+in the 0.21 series, MultiScaleTreeGraph 0.16 or 0.17 and PlantMeteo 0.9
+from General.
 Use fresh manifests when checking registered resolution after a sibling
 experiment.
 

@@ -9,9 +9,15 @@ and this project adheres to [Semantic Versioning].
 
 AMAPSim now uses registered PlantSimEngine 0.16 and PlantGeom 0.21.1
 or later in the 0.21 series. The optional palm example uses XPalm 0.8.
-The light examples use registered ArchimedLight 0.4.1. The ecophysiology
-and interactive growth examples use PlantBiophysics 0.19 and PlantSimEngine
-0.16.1. Run `Pkg.instantiate()` in the example project to install them.
+AMAPSim supports MultiScaleTreeGraph 0.16 and 0.17. The three light examples
+support ArchimedLight 0.5 and retain support for 0.4 from 0.4.1 onward.
+Version 0.5 changes the default projected-area weighting and bounds
+`sky_fraction` to [0, 1], so interception and leaf energy balances can
+change.
+
+The ecophysiology and interactive growth examples use PlantBiophysics 0.19
+and PlantSimEngine 0.16.1 or later in the 0.16 series. Run `Pkg.instantiate()`
+in the example project to install them.
 
 ### Added
 

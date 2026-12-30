@@ -12,7 +12,7 @@ WGLMakie = "276b4fcb-3e11-5398-bf8b-a0c2d153d008"
 
 [compat]
 JSON = "1"
-MultiScaleTreeGraph = "0.16"
+MultiScaleTreeGraph = "0.16, 0.17"
 PlantGeom = "0.21.1"
 PlantMeteo = "0.9"
 PlantSimEngine = "0.16"

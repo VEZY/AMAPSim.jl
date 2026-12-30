@@ -11,9 +11,11 @@ mapping from calendar day to AMAPSim's virtual developmental coordinate is
 deliberately pedagogical. Neither the architecture nor the weather forcing is
 a calibrated species or site simulation.
 
-The example uses the local AMAPSim checkout with registered ArchimedLight
-0.4.1 or a later 0.4 release on Julia 1.12 or later. The committed outputs
-were generated with ArchimedLight 0.4.0 and PlantGeom 0.21.1.
+The example uses the local AMAPSim checkout with ArchimedLight 0.5.x or
+0.4.x starting at 0.4.1 on Julia 1.12 or later. The committed outputs
+were generated with ArchimedLight 0.4.0 and PlantGeom 0.21.1. ArchimedLight
+0.5 changes the rasterization and defaults to `area_ratio=false`, so new
+PAR values may differ.
 Start a Kaimon-controlled Julia session with this directory as its project.
 Choose an output directory to keep the archived figures intact.
 

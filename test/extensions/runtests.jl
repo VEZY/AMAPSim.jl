@@ -193,6 +193,18 @@ end
     @test !editor.dirty[]
     @test editor.saved_source[] == saved
 
+    # Reopening the same app must leave every button addressable. Bonito
+    # stores generated ids on DOM nodes, so reusing a subtree can cause a
+    # button on the second page to target a different element.
+    for _ in 1:2
+        output = IOBuffer()
+        Bonito.export_static(output, editor.app)
+        page = String(take!(output))
+        ids = [m.captures[1] for m in eachmatch(r"data-jscall-id=\"([^\"]+)\"", page)]
+        @test occursin("restore-toml", page)
+        @test allunique(ids)
+    end
+
     static_editor = scene_editor(valid_scene; registry=fixture.registry, readonly=true)
     html_path = tempname() * ".html"
     Bonito.export_static(html_path, static_editor.app)

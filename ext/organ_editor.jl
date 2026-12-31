@@ -154,8 +154,11 @@ function _organ_appearance_editor(session, draft, frames, stage_options, picked_
                 on_preview(appearance)
                 return
             end
-            draft[] = _set_organ_appearance(draft[], Int(request["id"]), appearance)
+            symbol = Int(request["id"])
+            draft[] = _set_organ_appearance(draft[], symbol, appearance)
             on_apply()
+            # Redrawing clears the 3D pick. Keep the edited symbol in the form.
+            selected[] = symbol
         end
     end
     return DOM.div(DOM.h3("Organ appearance"),

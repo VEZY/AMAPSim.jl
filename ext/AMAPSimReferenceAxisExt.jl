@@ -227,7 +227,10 @@ function _workshop(session, initial, historical_replay)
             DOM.details(DOM.summary("New plant"),
                 DOM.div(_field("Plant name", plant_name), _field("Starting architecture", initialization),
                     create; class="ra-tools"); class="ra-new"),
-            DOM.details(DOM.summary("Project files"), DOM.div(file_input(".fpa,.toml,.zip", "Open FPA or project"),
+            DOM.details(DOM.summary("Project files"),
+                DOM.p("Open an FPA, an FPA + CFG bundle or a workshop project (.axis.toml). " *
+                    "Save project keeps the calibration and organ appearance. Export FPA keeps the botanical laws."),
+                DOM.div(file_input(".fpa,.toml,.zip", "Open FPA or project"),
                 file_input(".cfg", "Import calibration table (CFG)"),
                 file_input(".headeropf", "Import organ shapes (.headeropf)"),
                 export_pair,

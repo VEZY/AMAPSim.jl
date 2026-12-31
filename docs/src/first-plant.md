@@ -82,3 +82,24 @@ model you can save and reopen. For your own species choose **New plant → Singl
 [the field protocol](field.md) or go straight to
 [three branching experiments](axes.md). The [scene editor](66-native-editor.md)
 is for putting several templates and processes together.
+
+## Which file should I edit?
+
+| What you want to change | Where to work | What to keep |
+|:--|:--|:--|
+| Branching, dimensions and botanical roles | Reference-axis workshop | **Save project** in **Project files** downloads a version 2 `.axis.toml` file. |
+| The appearance of a leaf or internode | **Organ surfaces** in the workshop | The same project keeps imported shapes and shared appearance settings. |
+| Plants in a scene, process models and instance overrides | [Native scene editor](66-native-editor.md) | Download the validated scene TOML and keep the registry used to open it. |
+| How organs expand over time | [Geometry in Julia](49-geometry-kernels.md) | Keep the Julia code that defines your expansion laws. |
+
+Try changing a leaf. Import its shape from a `.headeropf` file if needed.
+Choose **Organ surfaces**, click a leaf and try **Width scale** under
+**Organ appearance**. **Apply to all** updates every organ using that symbol.
+Save the project to keep the change. Length scale, width scale, bend and
+material color affect the preview. To change the dimensions used in a
+simulation, edit the botanical laws.
+
+Use **Export FPA** to exchange the numerical model or **Export FPA + CFG** to
+include its layout. Reopen the workshop project to recover the shapes and
+assigned roles as well. A scene TOML and a workshop project have different
+formats, even though both file names end in `.toml`.

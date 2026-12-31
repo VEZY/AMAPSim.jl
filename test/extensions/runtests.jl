@@ -168,6 +168,43 @@ end
     @test editor_toml(editor; draft=true) == invalid_toml
     @test occursin("at least one", editor.messages.source[])
 
+    # A form or a save acknowledgement must never replace unvalidated TOML.
+    controls.source.save.value[] = true
+    @test editor_toml(editor; draft=true) == invalid_toml
+    @test editor.dirty[]
+    controls.override.model.value[] = "AMAPSimTests.EditorAllocation@1"
+    controls.override.parameters.value[] = "fraction = 0.6"
+    controls.override.apply.value[] = true
+    @test occursin("TOML draft", editor.messages.override[])
+    @test editor_toml(editor; draft=true) == invalid_toml
+    @test editor_scene(editor) === valid_scene
+
+    controls.source.restore.value[] = true
+    @test editor_toml(editor; draft=true) == saved
+    @test isempty(editor.messages.source[])
+    controls.override.apply.value[] = false
+    @test editor_scene(editor).plants[1].overrides.carbon_allocation.fraction == 0.6
+
+    editor.draft[] = saved
+    controls.source.apply.value[] = true
+    @test editor_scene(editor).plants[1].overrides.carbon_allocation.fraction == 0.8
+    @test editor.dirty[]
+    controls.source.save.value[] = false
+    @test !editor.dirty[]
+    @test editor.saved_source[] == saved
+
+    # Reopening the same app must leave every button addressable. Bonito
+    # stores generated ids on DOM nodes, so reusing a subtree can cause a
+    # button on the second page to target a different element.
+    for _ in 1:2
+        output = IOBuffer()
+        Bonito.export_static(output, editor.app)
+        page = String(take!(output))
+        ids = [m.captures[1] for m in eachmatch(r"data-jscall-id=\"([^\"]+)\"", page)]
+        @test occursin("restore-toml", page)
+        @test allunique(ids)
+    end
+
     static_editor = scene_editor(valid_scene; registry=fixture.registry, readonly=true)
     html_path = tempname() * ".html"
     Bonito.export_static(html_path, static_editor.app)

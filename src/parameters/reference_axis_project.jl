@@ -24,7 +24,10 @@ function _read_reference_axis_project(io::IO)
     data = TOML.parse(read(io, String))
     version = get(data, "version", nothing)
     get(data, "format", nothing) == "AMAPSim.reference-axis" && version isa Int &&
-        version == 2 || throw(ArgumentError("Unsupported reference-axis project format or version."))
+        version == 2 || throw(ArgumentError(
+            "Expected a version 2 workshop project (.axis.toml) created with Save project. " *
+            "Use scene_editor for native scene TOML.",
+        ))
     filename, hex = get(data, "filename", nothing), get(data, "fpa_hex", nothing)
     filename isa String && hex isa String || throw(ArgumentError("Missing FPA filename or content."))
     bytes = hex2bytes(hex)

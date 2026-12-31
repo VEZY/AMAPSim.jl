@@ -64,6 +64,9 @@ function _commit_candidate!(
     candidate_builder,
 )
     try
+        draft_observable[] == source_observable[] || throw(ArgumentError(
+            "Validate or restore the TOML draft before applying a form.",
+        ))
         candidate = candidate_builder()
         canonical = _validate_scene(candidate, registry)
         scene_observable[] = candidate
@@ -90,11 +93,12 @@ function _load_source!(
     global_error,
     local_error,
     registry,
-    source,
+    source;
+    mark_saved=true,
 )
     text = String(source)
     draft_observable[] = text
-    dirty[] = text != saved_source[]
+    dirty[] = text != source_observable[] || text != saved_source[]
     try
         candidate = AMAPSim.read_native_scene(
             IOBuffer(text);
@@ -105,8 +109,8 @@ function _load_source!(
         scene_observable[] = candidate
         source_observable[] = canonical
         draft_observable[] = canonical
-        saved_source[] = canonical
-        dirty[] = false
+        mark_saved && (saved_source[] = canonical)
+        dirty[] = canonical != saved_source[]
         local_error[] = ""
         global_error[] = ""
         return true
@@ -700,8 +704,9 @@ function _source_panel(
     messages,
 )
     apply_button = Button("Validate and load TOML"; dataTestId="load-toml")
-    save_button = Button("Mark current TOML saved"; dataTestId="save-toml")
-    source_area = Bonito.DOM.textarea(;
+    restore_button = Button("Restore validated TOML"; dataTestId="restore-toml")
+    save_button = Button("Mark as saved"; dataTestId="save-toml")
+    source_area = Bonito.DOM.textarea(draft[];
         value=draft,
         rows=24,
         spellcheck="false",
@@ -710,11 +715,9 @@ function _source_panel(
         oninput=js"event => $(draft).notify(event.target.value)",
         dataTestId="toml-source",
     )
-    status = map(dirty, error) do is_dirty, message
-        if !isempty(message)
-            return "Draft retained; current valid scene was not changed."
-        end
-        return is_dirty ? "Unsaved validated changes" : "Current TOML marked as saved"
+    status = map(draft, source, dirty) do text, validated, is_dirty
+        text == validated || return "Unvalidated draft. Validate or restore it before using the forms."
+        return is_dirty ? "Unsaved validated changes" : "No unsaved changes"
     end
     on(apply_button) do _
         _load_source!(
@@ -726,21 +729,30 @@ function _source_panel(
             error,
             messages.source,
             registry,
-            draft[],
+            draft[];
+            mark_saved=false,
         )
     end
-    on(save_button) do _
-        saved_source[] = source[]
+    on(restore_button) do _
         draft[] = source[]
+        messages.source[] = ""
+        error[] = ""
+    end
+    on(save_button) do _
+        if draft[] != source[]
+            messages.source[] = "Validate or restore the TOML draft before marking it saved."
+            return
+        end
+        saved_source[] = source[]
         dirty[] = false
         messages.source[] = ""
         error[] = ""
     end
     on(draft) do text
-        dirty[] = text != saved_source[]
+        dirty[] = text != source[] || text != saved_source[]
     end
     download = Bonito.DOM.button(
-        "Download current TOML";
+        "Download validated TOML";
         style="padding:.45rem .75rem;border-radius:7px;border:1px solid #26764b;" *
               "background:#26764b;color:white;font-weight:700;cursor:pointer;",
         onclick=js"""() => {
@@ -758,16 +770,16 @@ function _source_panel(
         panel=Bonito.DOM.div(
             Bonito.DOM.h2("Versioned native TOML"; style="color:#123f2b;"),
             Bonito.DOM.p(
-                "The draft is parsed without evaluating Julia. Invalid text stays here while " *
-                "the last valid scene remains available.",
+                "Edit the native scene here. Download exports the last validated scene. " *
+                "Mark as saved only clears the reminder.",
             ),
             source_area,
-            Bonito.DOM.div(apply_button, save_button, download),
+            Bonito.DOM.div(apply_button, restore_button, download, save_button),
             Bonito.DOM.p(status; style="font-weight:650;color:#4d6659;"),
             _feedback(messages.source);
             style=PANEL_STYLE,
         ),
-        controls=(; source_area, apply=apply_button, save=save_button, download),
+        controls=(; source_area, apply=apply_button, restore=restore_button, save=save_button, download),
     )
 end
 

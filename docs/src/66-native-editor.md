@@ -118,9 +118,21 @@ model-availability help do not.
 
 ## Save and reload
 
-The download button emits the canonical TOML of the last valid definition,
-not an invalid draft. Load the file in another Julia process with the same
-trusted registry:
+The editor accepts `AMAPSim.native_scene` files with `schema_version = 1`.
+Open a `.axis.toml` calibration project in the
+[reference-axis workshop](@ref first-plant-workshop).
+A model parameter without a form can be edited in the scene TOML if the
+registry supports it. Custom geometry code still belongs in Julia.
+
+1. Edit the text under **Versioned native TOML** and choose **Validate and load TOML**.
+   If validation fails, fix the draft or choose **Restore validated TOML** to
+   discard the draft. The forms wait for that decision.
+2. Choose **Download validated TOML**. The download always contains the last
+   valid scene, even while you are editing a new draft.
+3. After saving the file, choose **Mark as saved** to clear the reminder.
+   This button does not write a file.
+
+Load the file in another Julia process with the same trusted registry.
 
 ```julia
 loaded = read_native_scene("amapsim-scene.toml"; registry)

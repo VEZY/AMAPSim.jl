@@ -79,6 +79,7 @@ using AMAPSim, Test
     @test_throws ArgumentError ext._axis_read_project(replace(project, "version = 2" => "version = 1"))
     @test_throws ArgumentError ext._axis_read_project(replace(project, "[product_symbols]" => "[other]"))
     @test_throws ArgumentError ext._axis_read_project("format = 'other'")
+    @test_throws "scene_editor" ext._axis_read_project("format = 'AMAPSim.native_scene'\nschema_version = 1")
 
     trial = ext._axis_trial_parameters(changed, 7)
     @test trial.initialization.initial_physiological_age == 7

@@ -317,6 +317,27 @@ The gallery serves one 3D plant at a time. Historical organ drawings are credite
 | `docs/src/assets/amapsim-archimedlight-year.mp4` | `a50d70eba2025a2427438e5d281759fb3b53c1eed030913fbe475aef38a2c99d` | Original 365-frame animation rendered from the validated yearly coupling run; included under the repository MIT license |
 | `docs/src/assets/amapsim-archimedlight-year-run.toml` | `6390ff7a1e1fcc0378a7802c9d0d294129f60752a6a6a4f245b3b1a52934ef49` | Original run record containing options, bounds, versions, and output hashes; included under the repository MIT license |
 
+### Coffee geometry after removing the historical tilt
+
+The retained coffee figures and run record below predate the change of frame
+conventions. We reran the Rubi example for seed 2026 at horizon 3 on
+`00e2b65` and `dd78341` with Julia 1.13.3 on macOS arm64, PlantSimEngine
+0.16.2, PlantGeom 0.21.5 and MultiScaleTreeGraph 0.17.1. Both runs produced
+613 active leaves with an estimated area of 1.5858864465371052 m². The mesh
+height changed from 96.46132840239626 to 96.4610124829827 cm. The test
+keeps the same numerical tolerance.
+
+The complete examples on these two commits passed their internal checks.
+The CSVs for the 20 seeds, parameters, topology and horizon-8 continuation
+were byte-identical. Of the 924 final organs, the largest change in a base
+or tip coordinate was 0.0924 mm. The strict comparison reports differences
+in final geometry, in the horizon-5 comparison with PlantGeom and in the
+11 AMAPSim SVGs. Both PlantGeom reference SVGs were unchanged.
+
+- [ ] Regenerate and review the coffee record and figures together on the
+  release candidate using the CI target. Retain the previous record with
+  its original hashes until the new set is approved.
+
 ### Coffee environment update for PlantSimEngine 0.16
 
 A local run with Julia 1.13.1, registered PlantSimEngine 0.16.0 and PlantGeom
@@ -372,7 +393,7 @@ took 364.836075541 s, including 326.100375868 s of compilation.
 
 The unchanged strict comparator against the previously retained documentation
 **fails**: those assets describe 601 horizon-3 leaves and a 96.0 cm plant, whereas
-the current validated scenario has 613 leaves and a height of
+the scenario at that checkpoint had 613 leaves and a height of
 96.46132840239626 cm. The 613-leaf expectations already existed before branch
 cleanup; this refresh does not attribute that biological difference to merging
 or deleting branches. Four scientific record sections and eleven AMAPSim SVGs

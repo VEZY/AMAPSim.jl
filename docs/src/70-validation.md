@@ -152,19 +152,20 @@ traumatic child born at the fixed growth-unit end `1.0` with its next event at
 Event order, times, identities, branching, state flags, test counts, and
 topology counts compare exactly. Geometry uses an absolute tolerance of
 `1e-7` in native legacy coordinate units and a relative tolerance of `1e-12`.
-No conversion to physical centimetres is inferred. The original PAR-2 campaign
-declared 32 bounded near-vertical coordinate residuals across 10 cases,
-including primary and recursive views of shared coordinates. After the PAR-4
-frame corrections, the 24 October 2026 Kaimon rerun finds no mismatches in these
-10 cases at the unchanged tolerances; the largest difference on the formerly
-excepted paths is `1.8978798088653548e-8` native coordinate units. Their 32
-obsolete exception entries have been removed from the acceptance metadata.
-The C++ expected values, input files, raw captures and strict comparator remain
-unchanged. The current receipt is
-`dev/parity/mechanism-residual-refresh.toml`; the original outcomes and
-source/report hashes remain historical evidence in
-`dev/evidence/par2-2026-10-19/README.md`. The gate still rejects undeclared
-geometry differences, missing organs, events, branches and count differences.
+No conversion to physical centimetres is inferred.
+
+Sixteen cases match within these tolerances. In the other ten, the C++
+engine adds a small horizontal component to a vertical stem. Julia keeps
+the stem vertical. The same 16 coordinate differences appear in two views
+of the primary axis. All 32 paths must match the independent PAR-2 predictions
+in `dev/evidence/par2-2026-10-19/README.md`, including their magnitude bounds.
+The tests also compute the Julia tips directly from segment lengths and the
+specified angles, checking each coordinate to `1e-14` in both views.
+
+The October 2026 run recorded in `dev/parity/mechanism-residual-refresh.toml`
+used the former C++ tilt in Julia. The original inputs, raw captures, expected
+values and comparator remain unchanged. The gate rejects undeclared geometry
+differences, missing organs, events, branches and count differences.
 
 The retained fixtures define the acceptance gate; final execution results
 must be recorded for the exact implementation snapshot. Their presence alone

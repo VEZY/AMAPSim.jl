@@ -62,6 +62,17 @@ end
     index = TOML.parsefile(joinpath(fixture_root, "index.toml"))
     @test ledger.fixture_count == length(index["fixtures"])
     @test ledger.fixture_count > 0
+
+    # Each authored segment has length 0.1. A sympodial turn, when present,
+    # inclines the remaining segments by 0.5 degrees in the XZ plane.
+    # Check Julia against these dimensions independently of the C++ drift.
+    upright_segments = Dict(
+        "cycle-delayed-forced" => 2,
+        "cycle-delayed-forced-cap" => 2,
+        "synthetic_delayed_stage1" => 1,
+        "synthetic_dormancy_stage3" => 2,
+        "synthetic_unbranched_stage1" => 2,
+    )
     for entry in index["fixtures"]
         case_name = entry["case_name"]
         @testset "$case_name" begin
@@ -82,6 +93,22 @@ end
             known = get(get(fixture, "comparison", Dict()), "known_geometry_differences", [])
             @test validated.known_difference_count == length(known)
             @test comparison["all_equal"] == isempty(known)
+
+            profile = replace(case_name, r"-second-seed$" => "")
+            @test haskey(upright_segments, profile) == !isempty(known)
+            if haskey(upright_segments, profile)
+                upright = upright_segments[profile]
+                geometry = only(actual["manifest"]["plants"])["geometry"]
+                primary = geometry["primary_axis_internodes"]
+                recursive = only(geometry["axis_internodes"])["internodes"]
+                for rows in (primary, recursive), (rank, row) in enumerate(rows)
+                    vertical = 0.1 * min(rank, upright)
+                    inclined = 0.1 * max(0, rank - upright)
+                    @test row["XX"] ≈ inclined * sind(0.5) atol=1e-14 rtol=0
+                    @test row["YY"] ≈ 0.0 atol=1e-14 rtol=0
+                    @test row["ZZ"] ≈ vertical + inclined * cosd(0.5) atol=1e-14 rtol=0
+                end
+            end
         end
     end
 end

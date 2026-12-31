@@ -69,6 +69,30 @@ uses the bearer's transverse normal as its deviation axis. Mode 4 honors
 an exact zero insertion. These choices can rotate an entire subtree.
 Regenerate plants from input parameters to apply them consistently.
 
+### Deterministic mechanism cases
+
+The 26 PAR-2 cases still match the C++ events, identities and counts exactly.
+Sixteen cases also match all geometry within the original tolerances. The
+other ten reproduce the 32 coordinate paths and bounds reviewed in
+[`c2d53b7`](../evidence/par2-2026-10-19/README.md). Each coordinate appears
+in both the primary and recursive views. The
+[October rerun](mechanism-residual-refresh.toml) had removed these bounds
+while Julia reproduced the C++ tilt. The acceptance metadata now matches
+the original PAR-2 ledger byte for byte.
+
+The [independent calculation](../evidence/par2-2026-10-19/near_vertical_residual.py)
+predicts the drift from the C++ direction component of `1e-4`. Each segment
+of length 0.1 after the first contributes about `1e-5` along X. In the
+four-segment case, a 0.5° turn at the third segment also couples this drift
+into Z. The largest observed differences are `3.000002e-5` in X and
+`1.570585e-7` in Z, in native model units.
+
+The [mechanism tests](../../test/test-cpp-mechanisms.jl) additionally check
+both views against the analytical Julia geometry. For vertical length `v`
+and inclined length `s`, the tip is `(s sin(0.5°), 0, v + s cos(0.5°))`.
+The maximum coordinate error was `5.56e-17` on Julia 1.13.3 with PlantGeom
+0.21.5 and MultiScaleTreeGraph 0.17.1.
+
 ### Stage-two release comparison
 
 We ran `qualify_profile` from `dev/geometry_parity.jl` on `2e78149` and

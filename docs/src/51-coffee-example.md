@@ -17,9 +17,10 @@ mapping](52-coffee-parameterization.md) before running this page.
 
 ![Final coffee plant generated at developmental horizon 3](coffee-assets/coffee-final-perspective.svg)
 
-The image is an original vector projection generated from the realized
-PlantGeom transformations for seed `2026`. It is reproducible from
-[`examples/coffee/run.jl`](https://github.com/VEZY/AMAPSim.jl/blob/main/examples/coffee/run.jl).
+This projection shows seed `2026` from the [recorded run](https://github.com/VEZY/AMAPSim.jl/blob/00e2b65bf0437acf4793d7458b37bb5adf648bcd/docs/src/coffee-assets/coffee-example-record.toml).
+Rerunning [the example](https://github.com/VEZY/AMAPSim.jl/blob/main/examples/coffee/run.jl)
+with the updated geometry gives the same 613 leaves with slightly different
+positions. See the [geometry comparison](92-release-checklist.md).
 
 ## [Set up the coffee example](@id coffee-example-setup)
 

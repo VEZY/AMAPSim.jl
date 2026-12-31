@@ -279,6 +279,10 @@ in the example project to install them.
   or growth calculations that used those positions. A parameter-free
   rebuild reuses the saved insertion frames. The geometry draw sequence
   is unchanged.
+- Ten synthetic C++ cases show the previously documented drift on vertical
+  stems. The tests check the original bounds and independently compute
+  Julia tip coordinates. The Rubi example at horizon 3 is about 3.16 µm
+  shorter, with the same 613 leaves and estimated leaf area.
 - Require registered PlantGeom 0.21 for the organ library and skeleton editor.
 - Use registered ArchimedLight 0.4 in the three optional light examples
   (Julia 1.12 or later). The dynamic energy balance uses the isotropic

@@ -25,6 +25,19 @@ validated by this tool. Reports use relative paths, refuse replacement unless
 The [BASE-1/PAR-1 evidence](evidence/base1-par1-2026-10-19/README.md) records
 the integrated dependency baseline and the first complete historical audit.
 
+## Archived experiments
+
+The [October replay and performance runs](https://github.com/VEZY/AMAPSim.jl/tree/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence)
+include their scripts, logs, manifests and raw measurements. For the files and
+code used at that point, open a separate checkout from a clone of this repository.
+
+```sh
+git worktree add --detach ../amapsim-archive 2e78149f6cd22788abcca06362828d3e2e8b4b37
+```
+
+Write new measurements outside the package. Keep the fixtures needed by tests
+and the reference source used by `benchmark/perf3_geometry.jl` in the package.
+
 ## Environment ownership
 
 AMAPSim uses separate dependency contracts:

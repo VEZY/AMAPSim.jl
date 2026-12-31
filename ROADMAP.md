@@ -542,7 +542,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   les deux cas (la mortalité suit la croissance). Chacun consomme exactement
   un tirage ; les valeurs manquantes, restantes ou attribuées à une autre loi
   sont refusées. `rng_factory` intervient désormais avant l'initialisation du
-  bourgeon, sans changer le comportement par défaut. Les [preuves du prototype](dev/evidence/par3-replay-2026-10-20/README.md)
+  bourgeon, sans changer le comportement par défaut. Les [preuves du prototype](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/par3-replay-2026-10-20/README.md)
   et ses petites références C++ sont conservées ; les tests courants ne
   démarrent ni Docker ni compilation C++. Validation Kaimon : 244 assertions
   de rejeu et 89 régressions du contrat retiré, soit 333 assertions ciblées
@@ -563,7 +563,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   une branche immédiate déterministe. Ce cas teste la transformation binomiale
   historique (deux essais Bernoulli en précision `float`) et sa propagation
   dans l'architecture, sans modifier le moteur ni le tirage Julia par défaut.
-  Les nouvelles captures et les [preuves du lot](dev/evidence/par3-binomial-replay-2026-10-20/README.md)
+  Les nouvelles captures et les [preuves du lot](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/par3-binomial-replay-2026-10-20/README.md)
   sont distinctes du prototype Bernoulli et des références historiques figées.
   Validation Kaimon : **757 assertions ciblées**, dont **424 binomiales**, en
   **22,2 secondes** hors démarrage/chargement (3,5 secondes pour le testset
@@ -582,7 +582,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   supprimait cette branche. La position de ramification est corrigée,
   sans perdre les compteurs et tirages de la queue de cycle. Les trois
   tapes prédéclarées et les références C++ restent inchangées. Voir les
-  [preuves mixtes](dev/evidence/par3-mixed-replay-2026-10-20/README.md).
+  [preuves mixtes](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/par3-mixed-replay-2026-10-20/README.md).
   Validation Kaimon : **1 601 assertions ciblées**, dont **844 mixtes**, en
   **28,4 secondes** hors démarrage/chargement ; les 757 régressions précédentes
   passent. Le correctif passe également **92 assertions** sur les **26 cas
@@ -599,7 +599,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   Julia renvoie également 0, sans tirage. C'est un écart de consommation RNG,
   pas encore un écart botanique. Aucun tirage artificiel ni stade ultérieur
   n'a été exécuté. Les captures C++ record/replay indépendantes concordent ;
-  les [preuves Rauh](dev/evidence/par3-short-profile-rauh-2026-10-20/README.md)
+  les [preuves Rauh](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/par3-short-profile-rauh-2026-10-20/README.md)
   consignent le stade atteint 0, zéro événement et `completed=false`.
   Validation Kaimon : **1 796 assertions ciblées**, dont **195 nouvelles**,
   en **34,5 secondes** hors démarrage/chargement. Six tests du producteur et
@@ -608,7 +608,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   **Confirmation Merisier :** après publication du lot Rauh, le fichier
   Merisier authentique donne le même premier écart : résultat brut 0 des
   deux côtés, un uniforme C++ contre zéro Julia, avant tout événement.
-  Les [preuves Merisier](dev/evidence/par3-short-profile-merisier-2026-10-20/README.md)
+  Les [preuves Merisier](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/par3-short-profile-merisier-2026-10-20/README.md)
   conservent les captures propres à chaque entrée ; les références et preuves
   Rauh restent inchangées. La passe Kaimon finale valide **1 863 assertions**,
   dont **262** sur les profils courts, en **35,5 secondes** hors démarrage et
@@ -628,7 +628,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   Rauh et quatre Merisier concordent intégralement avant cet écart ; quatre
   résidences et quatre tirages concordent pour chaque profil. L'événement
   suivant n'est pas exécuté. Le stade 1 n'est pas validé globalement.
-  Les [preuves de reprise](dev/evidence/par3-negative-endpoint-replay-2026-10-20/README.md)
+  Les [preuves de reprise](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/par3-negative-endpoint-replay-2026-10-20/README.md)
   enregistrent les préfixes, limites et champs comparés. Validation Kaimon :
   **2 130 assertions de régression + 185 nouvelles**, en deux passes de
   **62,4 s + 23,8 s** hors démarrage/chargement ; **19 tests hors ligne C++**
@@ -646,7 +646,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   la limite explicite de l'outil de rejeu : une Bernoulli à probabilité Float32
   ≈ 0,4 dans l'événement 21. Aucun nouvel écart botanique n'est observé avant
   cet arrêt ; le stade 1 Merisier reste à valider. Les
-  [preuves de cette reprise](dev/evidence/par3-lateral-birth-replay-2026-10-20/README.md)
+  [preuves de cette reprise](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/par3-lateral-birth-replay-2026-10-20/README.md)
   distinguent l'horizon concordant de Rauh de ce préfixe Merisier incomplet et
   conservent les anciennes références. Validation Kaimon : **3 431 assertions
   de régression + 387 assertions ciblées**, en **71,0 s + 80,6 s** hors
@@ -658,7 +658,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   **Merisier concorde jusqu'au stade 1** sur les champs observés : **22
   événements et 38 tirages**, dont **34 résidences et 4 Bernoulli axillaires**.
   Aucun nouvel écart n'est observé dans cet horizon. Les
-  [preuves et limites](dev/evidence/par3-axillary-profile-replay-2026-10-20/README.md)
+  [preuves et limites](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/par3-axillary-profile-replay-2026-10-20/README.md)
   conservent une référence C++ indépendante et distinguent l'accord borné d'une
   parité globale. L'observateur Julia reste opt-in ; le moteur botanique et les
   anciennes références sont préservés. Validation Kaimon : **387 assertions
@@ -675,7 +675,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   coordonnée de développement ; aucune tolérance ni correction du moteur ne
   le masque. La nouvelle référence C++ distingue 92 croissances et 9 élagages,
   et corrige les identifiants d'observation recyclés après suppression d'axes.
-  Les [preuves et limites du stade 2](dev/evidence/par3-stage2-profile-replay-2026-10-20/README.md)
+  Les [preuves et limites du stade 2](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/par3-stage2-profile-replay-2026-10-20/README.md)
   conservent les anciennes références et séparent les résultats Julia des
   attentes issues uniquement du C++. Aucun des deux stades 2 n'est validé.
   La cause est identifiée : l'horloge d'élagage native est stockée et additionnée
@@ -691,7 +691,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   Le prochain arrêt est une **Bernoulli axillaire à probabilité interpolée**,
   Float32 ≈ 0,3993333, encore hors instrumentation, pendant le dispatch 102 ;
   le tirage 127 n'est pas consommé. Le stade 2 reste incomplet. Les
-  [preuves de cette correction](dev/evidence/par3-pruning-clock-replay-2026-10-20/README.md)
+  [preuves de cette correction](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/par3-pruning-clock-replay-2026-10-20/README.md)
   distinguent le diagnostic complet (63,3 s hors démarrage/chargement) du test
   rapide borné au premier élagage. Validation Kaimon : **3 652 assertions
   ciblées en 59,5 s**, dont régressions d'élagage total, progressif et simultané.
@@ -708,7 +708,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   L'arrêt suivant est une **loi catégorielle**, avant le tirage 143, toujours
   pendant le dispatch 102. Le stade 2 reste incomplet et aucun paramètre complet
   de cette catégorielle n'est qualifié. Les
-  [preuves de l'instrumentation interpolée](dev/evidence/par3-interpolated-axillary-replay-2026-10-20/README.md)
+  [preuves de l'instrumentation interpolée](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/par3-interpolated-axillary-replay-2026-10-20/README.md)
   conservent les attentes C++ indépendantes et la séparation des appels de
   l'événement interrompu. Validation Kaimon : **2 451 nouvelles assertions en
   6,2 s**, avec **3 380 assertions historiques** réussies ; le diagnostic
@@ -730,7 +730,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   conservés séparément, sans comparaison dédiée ; snapshots finaux et géométrie
   restent hors qualification. Les anciens modes et toutes leurs références
   sont préservés, le moteur de production est inchangé. Les
-  [preuves du rejeu catégoriel](dev/evidence/par3-categorical-replay-2026-10-21/README.md)
+  [preuves du rejeu catégoriel](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/par3-categorical-replay-2026-10-21/README.md)
   précisent ces limites et l'acceptation bornée du stade. Validation Kaimon :
   **378 nouvelles assertions en 5,3 s**, plus **5 831 assertions historiques**
   réussies ; **109 contrôles hors ligne en 2,01 s**. Le diagnostic complet est
@@ -754,7 +754,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   encore incomplet. Le contexte de sa résidence suivante concorde avant arrêt.
   Les observations sans tirage (55 préformations + 36 catégorielles) restent
   conservées séparément, sans comparaison dédiée. Les
-  [preuves Rauh/préformation](dev/evidence/par3-rauh-stage2-law-replay-2026-10-21/README.md)
+  [preuves Rauh/préformation](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/par3-rauh-stage2-law-replay-2026-10-21/README.md)
   précisent les champs et limites. Validation Kaimon : **6 645 assertions**
   ciblées en **55,6 s**, dont **436 nouvelles dans un bloc de 2,9 s** ;
   **121 contrôles hors ligne** passent. Le diagnostic borné est exécuté une
@@ -774,7 +774,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   Les modes historiques restent à 256 par défaut. Le diagnostic complet,
   hors tests rapides, coûte **173,5 s**, dont **171,3 s de compilation** rapportée
   par Julia ; ce n'est pas un benchmark de production. Les
-  [preuves de continuation](dev/evidence/par3-rauh-stage2-extended-replay-2026-10-21/README.md)
+  [preuves de continuation](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/par3-rauh-stage2-extended-replay-2026-10-21/README.md)
   précisent les plafonds et les champs non comparés. **6 746 assertions Julia**
   ciblées passent en **65,3 s**, dont **101 nouvelles dans un bloc de 9,5 s** ;
   les **128 contrôles hors ligne** passent également.
@@ -795,7 +795,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   observations et les 414 uniformes historiques sont conservés exactement.
   Les 27 autres raccourcis Julia observés (17 LP2 + 10 LP3) sont explicitement
   non comparés ; le périmètre 180 n'est pas exhaustif de ces sites natifs.
-  Les [preuves de l'arrêt](dev/evidence/par3-rauh-stage2-state-replay-2026-10-21/README.md)
+  Les [preuves de l'arrêt](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/par3-rauh-stage2-state-replay-2026-10-21/README.md)
   distinguent la concordance acquise, les tests du comparateur et la validation
   finale encore non atteinte. **6 905 assertions ciblées** passent via Kaimon
   en **89,1 s**, dont **159 nouvelles** ; **136 contrôles hors ligne** passent.
@@ -816,7 +816,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   **6 936 assertions ciblées** passent via Kaimon en **92,8 s**, dont
   **31 assertions supplémentaires** ; le diagnostic complet reste hors tests
   rapides par défaut (**171,6 s**, dont **169,3 s de compilation**).
-  Les [preuves de continuation GU et MTG](dev/evidence/par3-rauh-gu-observation-fix-2026-10-21/README.md)
+  Les [preuves de continuation GU et MTG](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/par3-rauh-gu-observation-fix-2026-10-21/README.md)
   conservent le rapport réel, les champs comparés, les exclusions et les audits
   des références inchangées. Les résultats précédents restent historiques.
   **LP2/LP3 sans tirage désormais comparés :** une capture C++ indépendante
@@ -838,7 +838,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   La mesure du rejeu passe à **42,8 s**, dont **24,1 s de compilation**,
   en compilation normale sans optimisation/inlining, hors chargement initial.
   Les essais ayant dépassé leurs bornes sont archivés sans être comptés comme
-  validations. Les [preuves LP2/LP3](dev/evidence/par3-rauh-lp23-zero-replay-2026-10-21/README.md)
+  validations. Les [preuves LP2/LP3](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/par3-rauh-lp23-zero-replay-2026-10-21/README.md)
   précisent les champs, limites, contrôles et modes d'exécution.
   **Seuil technique raisonnable atteint :** Merisier termine désormais le
   stade 2 avec **123 événements, 229 tirages, 108 décisions sans tirage ciblées
@@ -862,7 +862,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   globale de distributions ni tous les états/horizons. Les flags natifs
   indisponibles, les mécanismes hors sites ciblés et la géométrie restent
   exclus. La validation visuelle sur les exemples reste prévue pour plus
-  tard dans PAR-4. Les [preuves de clôture et limites](dev/evidence/par3-merisier-stage2-state-replay-2026-10-21/README.md)
+  tard dans PAR-4. Les [preuves de clôture et limites](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/par3-merisier-stage2-state-replay-2026-10-21/README.md)
   explicitent ce périmètre et les reçus.
   **Prochaine étape :** établir les mesures PERF-1 et les besoins UI-1 ; aucun
   nouvel ensemble ni allongement systématique des horizons n'est requis pour
@@ -1003,7 +1003,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   Cette tranche CPU est terminée ; grands cas feuillés représentatifs,
   transfert GPU, rendu et réactivité dans la durée restent à mesurer avec
   UI-1/PERF-3. La case globale reste ouverte pour ce périmètre. Voir les
-  [mesures, répétitions et limites](dev/evidence/perf1-2026-10-21/README.md).
+  [mesures, répétitions et limites](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf1-2026-10-21/README.md).
   **Acceptation :** répétitions comparables et rapport complet ; budgets définis
   ensuite, sans transformer le benchmark de contrôle CI en seuil temps réel.
 - [ ] **PERF-2 — optimiser les coûts mesurés (P1/P2 ; après PERF-1).**
@@ -1177,7 +1177,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   Les autres copies ciblées et la géométrie incrémentale restent à
   mesurer ; leur acceptation exige le même état botanique, RNG, outputs et
   maillages, puis un benchmark du parcours complet. Les critères et coûts sont
-  dans le [rapport PERF-1](dev/evidence/perf1-2026-10-21/README.md).
+  dans le [rapport PERF-1](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf1-2026-10-21/README.md).
   **Première réduction de compilation mesurée (2026-10-21) :** l'initialiseur
   de statuts conservé par PlantSimEngine a désormais un type stable, indépendant
   des types concrets des paramètres et callbacks. Leur résolution, la factory
@@ -1196,7 +1196,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   les deux rejeux C++/Julia bornés passent via Kaimon sans divergence. Le premier
   essai global de ce lot s'était arrêté dans son budget de 600 s, en compilation
   LLVM depuis un test microplante ; ce point d'arrêt ne mesure pas le coût du
-  seul test. Voir le [rapport historique avant/après](dev/evidence/perf2-compilation-2026-10-21/README.md).
+  seul test. Voir le [rapport historique avant/après](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf2-compilation-2026-10-21/README.md).
   **Réutilisation entre RNG de rejeu (2026-10-21) :** les statuts Plant initiaux
   recevant une `rng_factory` partagent désormais le type de leur cellule RNG,
   tout en conservant les objets et méthodes RNG réellement fournis. Le chemin
@@ -1217,7 +1217,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   inventaire englobant à tort des corpus indépendants. Le code précédent
   reproduit les valeurs café ; seuls les tests et le périmètre du registre ont
   été réconciliés, sans modifier les modèles, tirages, tolérances ou fixtures.
-  Voir le [rapport microplante, preuves et limites](dev/evidence/perf2-microplant-2026-10-21/README.md).
+  Voir le [rapport microplante, preuves et limites](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf2-microplant-2026-10-21/README.md).
   **Copies ciblées des bourgeons (2026-10-21) :** la préparation d'un événement
   apical copie les sept vecteurs mutables de l'état, conserve leur alias éventuel
   et réutilise les enregistrements immuables. Les horloges non `isbits` gardent
@@ -1238,7 +1238,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   sans échec ni erreur, en **748,75 s**, sous le plafond de 900 s, en compilation
   normale `-O0 --inline=no` avec sources figées. Les fixtures, FPA et précédentes
   preuves sont préservés. Voir le
-  [rapport copies de bourgeons](dev/evidence/perf2-bud-copy-2026-10-21/README.md).
+  [rapport copies de bourgeons](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf2-bud-copy-2026-10-21/README.md).
   **Parcours locaux de croissance (2026-10-21/22) :** les profils CPU chauds
   montrent des parcours répétés d'axes pendant la mise à jour des dimensions,
   la phyllotaxie et la recherche des voisins physiques. Ces recherches coupent
@@ -1266,7 +1266,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   diagnostics complets ; son arbre CPU partiel et le profil d'allocations absent
   ne sont pas présentés comme validés. Les mesures individuelles, le périmètre
   RNG, les preuves et limites sont dans le
-  [rapport des parcours locaux](dev/evidence/perf2-growth-hotspot-2026-10-21/README.md).
+  [rapport des parcours locaux](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf2-growth-hotspot-2026-10-21/README.md).
   **Audit des dimensions et cache rejeté (2026-10-28) :** les axes déterministes
   de 32/64/256 entre-nœuds subissent respectivement 528/2 080/32 896 évaluations
   de dimensions, soit un parcours quadratique. Un cache de huit paramètres
@@ -1358,7 +1358,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   ni le seul GPU ni la latence d'une action à l'écran. Géométrie incrémentale,
   budgets de latence, stabilité RAM/VRAM dans la durée et comparaison WGLMakie
   restent ouverts. Voir les
-  [mesures, plages et limites](dev/evidence/perf3-2026-10-22/README.md).
+  [mesures, plages et limites](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-2026-10-22/README.md).
   **Reconstruction optimisée (2026-10-22) :** une rotation Euler nulle dans la
   seule vue temporaire évite le chemin d'exception de PlantGeom 0.20 pour les
   rotations absentes. Les alias Euler existants et prototypes personnalisés
@@ -1371,7 +1371,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   278,002 s sous un plafond de 420 s. Aucun nouveau temps de rendu ni budget
   de latence complète n'est déduit de ces mesures géométriques. Les contrôles
   dans la durée et la comparaison WGLMakie restent ouverts. Voir le
-  [rapport avant/après](dev/evidence/perf3-geometry-2026-10-22/README.md).
+  [rapport avant/après](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-geometry-2026-10-22/README.md).
   **Correction amont et migration (2026-10-22) :**
   [PlantGeom PR #177](https://github.com/VEZY/PlantGeom.jl/pull/177) traite à la
   source les dérivées `UniformScaling` sans exception. Sur les mêmes 26 états,
@@ -1392,7 +1392,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   Aucun mode historique. AMAP garde sa dépendance
   publiée et son adaptation jusqu'à revue/release amont, puis les migrera dans
   un lot ciblé. Fusion, version et release restent à la main de l'utilisateur.
-  Voir les [preuves et limites](dev/evidence/perf3-upstream-2026-10-22/README.md).
+  Voir les [preuves et limites](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-upstream-2026-10-22/README.md).
   **Parcours axial livré (2026-10-22) :** le sélecteur géométrique réutilise
   le helper privé d'appartenance à l'axe, avec sélection mixte Internode/Leaf.
   Il garde les feuilles `+`, les niveaux comprimés et les erreurs existantes,
@@ -1403,7 +1403,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   appariées médianes **1,924 % Rauh / 1,493 % Merisier**. Les temps restent
   modestes et bruités : médianes groupées **10,500→10,872 ms** et
   **2,671→2,654 ms** ; aucun gain uniforme annoncé. Voir les
-  [mesures et preuves](dev/evidence/perf3-axial-2026-10-22/README.md).
+  [mesures et preuves](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-axial-2026-10-22/README.md).
   **Réutilisation locale évaluée :** 216 comparaisons exactes sur des tubes
   sous trois poses. Malgré de nombreux doublons, la clé conservatrice coûte
   plus que le gain brut de maillage, avant recherche/éviction. Ce prototype
@@ -1425,7 +1425,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   colonnes de la vue peut changer ; les sorties géométriques complètes, les
   alias et les tests de prototypes existants concordent. Comparaison complète
   en **252,217 s**, sous un plafond de 420 s. Voir les
-  [mesures et limites](dev/evidence/perf3-view-2026-10-22/README.md).
+  [mesures et limites](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-view-2026-10-22/README.md).
   **Pipeline complet tenté, non qualifié (2026-10-22) :** la fermeture de
   l'écran OpenGL possédé est corrigée : GLMakie conservait l'écran fermé dans
   son registre jusqu'à destruction explicite. Deux essais interrompus passent
@@ -1439,7 +1439,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   à **598,178 s cumulées**, mais SIGTERM ne termine pas le REPL ; un SIGKILL
   ultérieur est nécessaire. Le plafond strict de terminaison à 600 s n'est donc
   pas certifié. Aucun nouveau run Julia après cet arrêt. Voir les
-  [preuves partielles et limites](dev/evidence/perf3-pipeline-2026-10-22/README.md).
+  [preuves partielles et limites](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-pipeline-2026-10-22/README.md).
   **Reprise bornée (2026-10-23) :** les 13 états Rauh `0:0,25:3` passent
   les comparaisons exactes source/runtime/RNG/affichage en O2 ; le pilote
   s'arrête ensuite à la garde de collecte des buffers, avant les cycles chauds.
@@ -1460,7 +1460,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   et registres. Le validateur global exige encore sa collecte immédiate :
   ce contrat doit être clarifié avant de reprendre les 78 frames O2.
   **PERF-3 reste ouvert** ; aucune stabilité RSS/VRAM ni performance O2 chaude
-  nouvelle n'est annoncée. Voir les [résultats et limites de la reprise](dev/evidence/perf3-pipeline-2026-10-23/README.md).
+  nouvelle n'est annoncée. Voir les [résultats et limites de la reprise](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-pipeline-2026-10-23/README.md).
   **Clarification et tentative finale (2026-10-23) :** le test séparé confirme
   que l'ancienne Figure et son Screen détruit sont collectés après remplacement
   de la Figure courante. Le validateur garde la libération immédiate des
@@ -1480,7 +1480,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   Figure/Screen intégrées de fin de profil. Le test Figure séparé passe, mais
   **la validation globale des 78 frames reste incomplète**. Les cinq processus
   sont terminés en **595,266 s cumulées** sous 600 s. Voir les
-  [preuves et mesures partielles finales](dev/evidence/perf3-pipeline-2026-10-23-final/README.md).
+  [preuves et mesures partielles finales](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-pipeline-2026-10-23-final/README.md).
   **Protocole complet validé (2026-10-23, budget dédié 1 200 s) :**
   **78/78 frames O2 Rauh/Merisier** passent sur `0:0,25:3`, trois trajectoires
   par profil, avec 84 contrôles de l'état vivant et 26 références indépendantes.
@@ -1500,7 +1500,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   dont les 287 fichiers protégés inchangés pendant la reprise et la concordance
   des états historiques acceptés. Compilation, temps par étape, allocations
   et mémoire sont détaillés dans les
-  [preuves complètes et leurs limites](dev/evidence/perf3-pipeline-2026-10-23-1200s/README.md).
+  [preuves complètes et leurs limites](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-pipeline-2026-10-23-1200s/README.md).
   **Pic de latence Rauh 2 → 2,25 réduit (2026-10-23) :** les copies de gros
   paramètres aux appels dynamiques sont ciblées par six assertions locales de
   types scalaires déjà garantis. Sur cinq états neufs chauds, les allocations
@@ -1515,7 +1515,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   explicitement à 900 s ; les cinq processus terminent en **768,265 s**.
   Cette validation finale porte sur Rauh 2 → 2,25 et ne répète pas le protocole
   GL des 78 frames. Voir les
-  [mesures ciblées et limites](dev/evidence/perf3-rauh-latency-2026-10-23/README.md).
+  [mesures ciblées et limites](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-rauh-latency-2026-10-23/README.md).
   Les prototypes de cache de maillage, de cache de repères et de vue persistante
   ne sont pas retenus : code, options, tests dédiés et preuves de ces expériences
   ont été supprimés. La reconstruction complète reste le chemin unique.
@@ -1549,7 +1549,7 @@ microbenchmarks. Références : [benchmarks](benchmark/README.md) et
   Rauh3/Merisier3 ont été inspectées sans revendiquer la parité visuelle C++.
   Il s'agit d'un exemple interactif ; comparaison WGLMakie/Bonito, budgets dans
   la durée et parcours d'édition complet restent à réaliser. Voir le
-  [rapport du prototype](dev/evidence/perf3-2026-10-22/README.md).
+  [rapport du prototype](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-2026-10-22/README.md).
 - [ ] **UI-2 — construire le noyau d'édition (P1 ; peut avancer avec UI-1).**
   L’[atelier botanique](examples/reference_axis/README.md) édite les lois
   par âge et les surfaces de production latérale, duplique une production

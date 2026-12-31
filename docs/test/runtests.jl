@@ -6,6 +6,12 @@ import TOML
 const DOCS_ROOT = normpath(joinpath(@__DIR__, ".."))
 include(joinpath(DOCS_ROOT, "make.jl"))
 
+# A failed optional extension can otherwise leave a green documentation build.
+import WGLMakie
+@testset "Workshop available in the documentation environment" begin
+    @test Base.get_extension(AMAPSim, :AMAPSimReferenceAxisExt) !== nothing
+end
+
 if get(ENV, "AMAPSIM_CHECK_WASM", "") == "true"
     @testset "Read a coffee tree" begin
         check = joinpath(@__DIR__, "reading.mjs")

@@ -414,7 +414,7 @@ function _simulation_panel(session, draft, source, selected_production, errors, 
         return Makie.Consume(false)
     end
     status = Observable("Choose the stages to display and select Simulate.")
-    function show_stage(_; refresh_table=true)
+    function show_stage(_event; refresh_table=true)
         i = findfirst(==(step.value[]), times[])
         isnothing(i) && return
         current = frames[][i]

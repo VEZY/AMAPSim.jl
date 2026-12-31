@@ -193,7 +193,7 @@ material complete-pipeline regression.
 `perf3_geometry.jl` compares reconstruction against the pinned `9c53fb1`
 reference on Rauh and Merisier, with exact unrounded geometry and complete RNG
 checks. Run it through Kaimon-controlled children with enforced process timers.
-The dated [protocol and evidence](../dev/evidence/perf3-geometry-2026-10-22/README.md)
+The dated [protocol and evidence](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-geometry-2026-10-22/README.md)
 record the actual launch flags, caps and results.
 
 First use `--compile=yes -O0 --inline=no` in the optional
@@ -211,8 +211,7 @@ Then use a fresh `--compile=yes -O2` child, with inlining and a 420-second cap:
 using AMAPSim
 include(joinpath(pkgdir(AMAPSim), "benchmark", "perf3_geometry.jl"))
 AMAPSimPerf3Geometry.run_comparison(;
-    baseline_source=joinpath(pkgdir(AMAPSim), "dev", "evidence",
-        "perf3-geometry-2026-10-22", "sources", "baseline-reconstruction.jl"),
+    baseline_source=joinpath(pkgdir(AMAPSim), "benchmark", "fixtures", "baseline-reconstruction.jl"),
     prepared_inputs="/absolute/path/frozen-inputs.bin",
     output="/absolute/path/comparison.toml",
     samples=3, soft_seconds=360.0, hard_seconds=420.0,
@@ -230,7 +229,7 @@ its exact commit and SHA256 using `baseline_revision` and
 `baseline_source_sha256`. The supplied digest is checked before reference
 functions are installed. Defaults keep the original `9c53fb1` baseline; the
 same three renamed functions and unchanged shared-helper checks apply.
-See the [axial selection experiment](../dev/evidence/perf3-axial-2026-10-22/README.md)
+See the [axial selection experiment](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-axial-2026-10-22/README.md)
 for a later pinned reference and the separate local-mesh reuse experiment.
 
 ## Two growth steps on 25 Rubi coffee trees

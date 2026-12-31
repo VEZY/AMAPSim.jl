@@ -273,10 +273,10 @@ example is an initial PERF-3 prototype, not a completed editor or a guaranteed
 frame-rate budget. WGLMakie comparison and longer stress tests remain separate
 roadmap work.
 
-See the [measured PERF-3 pilot](../../dev/evidence/perf3-2026-10-22/README.md)
+See the [measured PERF-3 pilot](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-2026-10-22/README.md)
 for the recorded environment, per-horizon timings, screenshots and limits.
 
-The subsequent [geometry optimization](../../dev/evidence/perf3-geometry-2026-10-22/README.md)
+The subsequent [geometry optimization](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-geometry-2026-10-22/README.md)
 compares exact reconstruction before and after avoiding identity-rotation
 exceptions. Its geometry timings are separate from the earlier GL frame results.
 
@@ -285,7 +285,7 @@ exceptions. Its geometry timings are separate from the earlier GL frame results.
 `validate_pipeline.jl` prepares frozen-state/runtime/mesh/RNG checks, separated
 frame timings and repeated-cycle memory/lifecycle observations. The complete
 **78-frame O2 Rauh/Merisier protocol passes** in the
-[dedicated 1200-second validation](../../dev/evidence/perf3-pipeline-2026-10-23-1200s/README.md):
+[dedicated 1200-second validation](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-pipeline-2026-10-23-1200s/README.md):
 84 live-state checks, exact architecture RNG and display buffers, six memory
 cycles and all 74 real-control checks. Across the 52 warm frames, all 416
 core/outer phase records have zero compile and recompile counters. The final
@@ -302,7 +302,7 @@ RNG remains internal; exact display buffers and reference RNG checks supplement
 the preceding reconstruction qualification. Long-term RSS/VRAM stability and
 scientific visual review remain separate work.
 
-A subsequent [Rauh latency optimization](../../dev/evidence/perf3-rauh-latency-2026-10-23/README.md)
+A subsequent [Rauh latency optimization](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-rauh-latency-2026-10-23/README.md)
 reduces median simulation allocations for the 2 → 2.25 transition by 19.0%
 (306.362 → 248.165 MiB). Five warm fresh-state measurements have no compilation;
 complete runtime/RNG states match before and after every measured transition,
@@ -313,7 +313,7 @@ revision and has not been rerun for these scalar type assertions.
 
 The earlier attempts below preserve the failure and correction history.
 
-The [bounded retry](../../dev/evidence/perf3-pipeline-2026-10-23/README.md)
+The [bounded retry](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-pipeline-2026-10-23/README.md)
 accepts 13 exact Rauh frames through horizon 3 in O2 before a buffer-collection
 gate fails. Separate O0/noinline short trajectories accept 18 exact frames and
 six strict memory observations across both profiles. After a worker correction
@@ -322,7 +322,7 @@ pass. These O0 diagnostics do not provide new optimized performance estimates.
 All validation children terminate within 571.378 cumulative seconds, below the
 600-second child budget.
 
-The [subsequent attempt](../../dev/evidence/perf3-pipeline-2026-10-23-final/README.md)
+The [subsequent attempt](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/perf3-pipeline-2026-10-23-final/README.md)
 confirms that replacing the latest closed Figure releases its old Figure/Screen.
 The validator now distinguishes immediate resource/controller cleanup from strict
 Figure/Screen collection after guarded replacement of its owned Figure.

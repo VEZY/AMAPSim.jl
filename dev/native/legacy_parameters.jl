@@ -13,6 +13,8 @@ module NativeAMAPLegacyParameters
 import AMAPSim
 import ..NativeAMAPScientificCore as Science
 
+const DEGREE_TO_RADIAN = 0.0174533
+
 struct LegacyParameter
     dimension::UInt8
     outer_mode::UInt8
@@ -26,7 +28,7 @@ end
 
 function compile_parameter(p)
     # Keep the C++ FCONV rounding local to this reference importer.
-    conversion = p.provenance.unit === :radian ? 0.0174533f0 : Float32(p.provenance.conversion)
+    conversion = p.provenance.unit === :radian ? Float32(DEGREE_TO_RADIAN) : Float32(p.provenance.conversion)
     if hasproperty(p,:source_value)
         raw = Float32(p.source_value)
         p.provenance.legacy_name === :glangins && abs(raw) < 1.0e-8 && (raw=1.0f-8)

@@ -747,7 +747,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/branching/tree.wasm"
-sha256 = "b82fd974f04ae5599de171f6e141210bde7e21ec039b47de70518123b56aabbb"
+sha256 = "6e2b1c320395900398c3d56474d80f225b3abe46f6b555deb1ee931eb182e2d5"
 media_type = "application/wasm"
 license = "MIT"
 provenance_kind = "compiled_model"

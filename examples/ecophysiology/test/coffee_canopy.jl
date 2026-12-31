@@ -85,9 +85,47 @@
     @test_throws ArgumentError M.refresh_canopy!(restored, [tree])
 
     invalid = M.prepare_canopy([smaller], weather; options...)
+    faces = invalid.scene.face2node
+    invalid.scene.face2node = copy(faces)
+    @test_throws "scene changed" M.FixedCanopy.step!(invalid)
+    invalid.scene.face2node = faces
     M.PG.bump_scene_version!(invalid.scene.mtg)
+    @test_throws "scene changed" M.FixedCanopy.step!(invalid)
+    @test PSE.current_step(invalid.simulation) == 0
     @test_throws ArgumentError M.refresh_canopy!(invalid, [smaller])
 end
+
+@testset "A fixed canopy follows the sun with and without cached radiation" begin
+    plants = [M.C.coffee(1, x) for x in (0., 0.20)]
+    initial = [PSE.current_step(p.simulation) for p in plants]
+    opts = (; pixel_size_m=0.002, domain=(-2., -2., 2., 2.))
+    sky = [(400., 270.), (280., 270.), (280., 90.), (0., 90.), (400., 270.)]
+    rows = [merge(M.weather(i, par, 25.),
+                  (; sun_azimuth_deg=az, sun_elevation_deg=iszero(par) ? -10. : 45.,
+                     direct_fraction=iszero(par) ? 0. : 0.65))
+            for (i, (par, az)) in enumerate(sky)]
+    reference = [M.sample(plants, row; opts...) for row in rows]
+    for cache_radiation in (false, true)
+        run = M.prepare_canopy(plants, rows; opts..., cache_radiation)
+        frames = [M.FixedCanopy.step!(run) for _ in rows]
+        for (frame, fresh) in zip(frames, reference)
+            @test key.(frame.leaves) == key.(fresh.leaves)
+            @test bud.(frame.measurements) == bud.(fresh.measurements)
+            for field in (:aPPFD, :A, :carbon_step_gC)
+                @test getproperty.(frame.leaves, field) ≈ getproperty.(fresh.leaves, field) atol=1e-8 rtol=1e-7
+            end
+            @test getproperty.(frame.measurements, :par_total) ≈ getproperty.(fresh.measurements, :par_total) atol=1e-8
+        end
+        start, dim, east, night, again = frames
+        @test any(a.aPPFD != b.aPPFD for (a, b) in zip(dim.leaves, east.leaves))
+        @test all(x -> iszero(x.aPPFD) && x.carbon_step_gC < 0, night.leaves)
+        @test all(x -> iszero(x.light_vector), night.measurements)
+        @test start.leaves !== again.leaves
+        @test start.measurements !== again.measurements
+    end
+    @test [PSE.current_step(p.simulation) for p in plants] == initial
+end
+
 
 @testset "Incremental stand keeps each clone's carbon budget" begin
     plots = M.planting_grid(2, 0.5)

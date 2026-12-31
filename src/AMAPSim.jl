@@ -98,6 +98,7 @@ include("outputs/legacy_architecture.jl")
 include("outputs/tables.jl")
 include("outputs/manifest.jl")
 include("generation.jl")
+include("geometry/expansion.jl")
 include("geometry/secondary_growth.jl")
 include("modeling.jl")
 

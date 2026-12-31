@@ -70,15 +70,18 @@ end
 @testitem "Legacy radial offset uses the projected child and bearer top diameter" begin
     using AMAPSim
 
-    # Independent exact geometric cases; the native implementation performs
-    # projection_mat and the 0.4*diameter factor in Float32.
+    # Scaling the directions leaves the offset unchanged. Collinear
+    # directions have no radial component, including on an oblique axis.
     for (bearer, child, diameter, expected) in (
         ([0.0, 0.0, 1.0], [1.0, 0.0, 0.0], 2.0, [0.8, 0.0, 0.0]),
+        ([0.0, 0.0, 3.0], [2e-8, 0.0, 7.0], 2.0, [0.8, 0.0, 0.0]),
+        ([2.0, 3.0, 4.0], [-4.0, -6.0, -8.0], 2.0, zeros(3)),
+        ([0.6, 0.0, 0.8], [0.6, 0.0, 0.8], 2.0, zeros(3)),
         ([0.6, 0.0, 0.8], [-0.8, 0.0, 0.6], 2.0, [-0.64, 0.0, 0.48]),
         ([0.0, 0.0, 1.0], [0.6, 0.0, 0.8], 0.0, [0.0, 0.0, 0.0]),
     )
-        actual = AMAPSim._legacy_radial_attachment_offset(bearer, child, diameter)
-        @test collect(actual) ≈ expected atol=1.0e-7 rtol=0.0
+        actual = AMAPSim._radial_attachment_offset(bearer, child, diameter)
+        @test collect(actual) ≈ expected atol=1.0e-14 rtol=0.0
     end
 end
 
@@ -189,9 +192,9 @@ end
     @test topology_signature(topology.scene) == signature
 end
 
-@testitem "Primary insertion and radial offset match the compact native oracle" begin
-    using AMAPSim
-    using LinearAlgebra: I, det
+@testitem "Primary insertion preserves azimuth and attachment stays in the radial plane" begin
+    using AMAPSim, AMAPSim.Modeling
+    using LinearAlgebra: I, det, dot, norm
     using SHA: sha256
 
     # Native source operations, two independently executed byte-identical captures.
@@ -209,22 +212,32 @@ end
     # observed native realized angles. Coordinates are never supplied to a plant.
     insertion = 0.33000001311302185
     phyllotaxy = 0.31415927410125732
-    main = [-0.30817863267809825, -0.10016404067176043, 0.9460407471758095]
-    for (mode, secondary, normal) in (
-        (1, [0.8997413183226658, 0.29233312568874764, 0.3240476874289312],
-            [-0.30901697439404396, 0.9510565222852703, 3.090304126196485e-5]),
-        (6, [0.8997118472189298, 0.29242381450706945, 0.32404768890247654],
-            [-0.3091027698590859, 0.951028641874387, 2.7403991020857883e-9]),
-    )
-        actual = AMAPSim._legacy_relative_insertion_frame(initial, insertion, phyllotaxy, mode)
-        @test actual ≈ hcat(main, secondary, normal) atol=1.0e-7 rtol=0.0
+    # With a vertical bearer and zero initial roll, modes 1 and 6
+    # coincide at a positive insertion angle. Compute their common
+    # spherical basis without introducing the C++ X offset.
+    si, ci = sincos(insertion)
+    sp, cp = sincos(phyllotaxy)
+    expected = [-si*cp ci*cp -sp; -si*sp ci*sp cp; ci si 0.0]
+    for kernel in (normal_axis_insertion_frame, secondary_up_insertion_frame)
+        actual = kernel(initial, insertion, phyllotaxy)
+        @test actual ≈ expected atol=1.0e-14 rtol=0.0
         @test actual' * actual ≈ Matrix{Float64}(I, 3, 3) atol=1.0e-10
         @test det(actual) ≈ 1.0 atol=1.0e-10
     end
     # Native oblique child direction is observed AFTER its mode-eight bending.
-    offset = AMAPSim._legacy_radial_attachment_offset(
-        [0.29552021622657776, -0.37202554941177368, 0.87992316484451294],
-        [0.4168708324432373, -3.7348613091126026e-9, 0.90896576642990112],
-        2.0)
-    @test collect(offset) ≈ [0.29961332678794861, 0.71395891904830933, 0.2012326717376709] atol=1.0e-7 rtol=0.0
+    bearer = [0.29552021622657776, -0.37202554941177368, 0.87992316484451294]
+    child = [0.4168708324432373, -3.7348613091126026e-9, 0.90896576642990112]
+    offset = AMAPSim._radial_attachment_offset(bearer, child, 2.0)
+    radial(v) = v - bearer * (dot(v, bearer) / dot(bearer, bearer))
+    expected_offset = 0.8 * radial(child) / norm(radial(child))
+    @test offset ≈ expected_offset atol=1e-14 rtol=0
+    @test abs(dot(offset, bearer)) < 1e-14
+    @test norm(offset) ≈ 0.8 atol=1e-14 rtol=0
+
+    # C++ projects with a non-unit bearer, introducing an axial component.
+    # Record that residual and compare the actual radial component at the
+    # original tolerance.
+    native = [0.29961332678794861, 0.71395891904830933, 0.2012326717376709]
+    @test dot(native, bearer) ≈ 1.25385884e-7 atol=1e-14 rtol=0
+    @test offset ≈ radial(native) atol=1e-7 rtol=0
 end

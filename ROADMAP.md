@@ -346,11 +346,10 @@ sans dépendance par chemin vers un sibling. Les manifestes résolus, rapports
 d’environnement et résultats datés sont conservés hors du package ; les hashes et
 limites figurent dans les [preuves BASE-1/PAR-1](dev/evidence/base1-par1-2026-10-19/README.md).
 La lecture en lot couvre 298/298 FPA et les 303 cas déclarés, sans modifier les
-entrées. PAR-2 apporte désormais 26 comparaisons mécanistes déterministes avec
-un moteur C++ indépendant : événements, états et comptes observés concordent
-exactement. Les 32 écarts de coordonnées initialement déclarés sur ces petits
-cas sont résolus aux seuils inchangés après PAR-4 ; leurs exceptions obsolètes
-sont retirées le 24 octobre. Les preuves et leurs limites sont dans le
+entrées. PAR-2 compare 26 cas déterministes avec un moteur C++ indépendant.
+Événements, états et comptes observés concordent exactement. Depuis le retrait
+de l’inclinaison artificielle du C++, dix cas présentent de nouveau les
+32 écarts de coordonnées prédits par PAR-2. Les preuves et leurs limites sont dans le
 [rapport PAR-2](dev/evidence/par2-2026-10-19/README.md). La parité globale de
 topologie, de distributions et de géométrie reste à établir ; les acceptations
 bornées PAR-3 et PAR-4 permettent néanmoins de poursuivre les usages protégés.
@@ -460,12 +459,13 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   Ordonnancement, calendrier et compte des tests, insertion primaire et
   consommation des événements ont été corrigés selon ces observations.
   **Acceptation mécaniste satisfaite via Kaimon :** traces, événements, états,
-  ramifications et comptes topologiques observés concordent exactement. Les
-  32 écarts géométriques initialement déclarés sur 10 cas ont été recontrôlés
-  après PAR-4 : aucun écart ne reste aux seuils inchangés (`atol=1e-7`,
-  `rtol=1e-12`). Seules les exceptions devenues obsolètes et leurs hashes de
-  manifestes sont actualisées ; captures C++, entrées et attentes restent
-  inchangées. Voir le [reçu courant](dev/parity/mechanism-residual-refresh.toml).
+  ramifications et comptes topologiques observés concordent exactement. Le
+  [rejeu du 24 octobre](dev/parity/mechanism-residual-refresh.toml) reproduisait
+  l’inclinaison artificielle du C++ sur les axes verticaux. Depuis son retrait,
+  les 32 écarts prévus sur 10 cas respectent les bornes initiales de PAR-2.
+  Les deux vues des coordonnées Julia sont aussi vérifiées par calcul direct
+  à `1e-14` près. Les captures, les entrées, les attentes C++ et les seuils
+  du comparateur (`atol=1e-7`, `rtol=1e-12`) restent inchangés.
   Les 157 fichiers du nouveau registre
   sont vérifiés et rejouables sans moteur historique ; les 38 fichiers du
   registre synthétique original restent inchangés. La validation Kaimon
@@ -951,21 +951,12 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   autres profils/horizons. Ces limites ne bloquent ni UI-2/UI-3 ni le cadrage
   COUP-6/COUP-1. Les feuilles composées restent EXT-1 et le réalisme texturé
   EXT-4. Aucun nouvel ensemble bruteforce n'est requis.
-  **Décision de release :** l'identité numérique ou bit à bit avec le C++ n'est
-  pas un objectif du package publié. Lorsque la validation de référence bornée
-  sera jugée suffisante, supprimer avant release le code de production ajouté
-  uniquement pour imiter ses artefacts : arrondis Float32 imposés, ordre des
-  produits, perturbation verticale `main.x = 0.0001` et fallbacks historiques
-  sans justification dans le modèle. Conserver les règles AMAPsim utiles et
-  les contrats RNG ; utiliser une géométrie robuste et des repères orthonormaux.
-  L'émulation encore utile aux comparaisons reste dans les outils de référence.
-  Revalider les mécanismes, Rauh/Merisier et le rendu après nettoyage, en
-  documentant les différences géométriques intentionnelles. Cette suppression
-  reste à faire ; voir la [politique de release](dev/parity/KNOWN_DIFFERENCES.md#release-policy-remove-temporary-numerical-emulation).
-  **Avant publication :** le nettoyage numérique ci-dessus reste à faire, puis
-  revalider mécanismes, repères dégénérés, géométrie/RNG et vues Rauh/Merisier ;
-  les différences géométriques intentionnelles doivent être documentées. Le bilan
-  présent ne modifie pas le runtime et ne vaut pas validation de release.
+  **Géométrie de production.** Les rotations utilisent des repères
+  orthonormaux en double précision, sans perturbation imposée à la verticale.
+  Une inclinaison faible peut modifier l'azimut et la position des descendants.
+  Les calculs historiques restent reproductibles dans les outils de comparaison.
+  La [comparaison de release](dev/parity/KNOWN_DIFFERENCES.md#release-policy-remove-temporary-numerical-emulation)
+  distingue les effets géométriques des contrôles d'architecture et de RNG.
   Voir le [bilan et le critère d'arrêt](dev/parity/README.md#par-4-decision-and-remaining-scope),
   les [mécanismes et limites](dev/parity/KNOWN_DIFFERENCES.md) et le
   [reçu de validation existant](dev/parity/validation.toml). Aucune suite complète

@@ -1,4 +1,4 @@
-@testitem "Lateral mode six uses the source guard and preserves exact stored meshes" setup=[BotanicalArchitectureFixtures] begin
+@testitem "Lateral mode six uses secondary-up insertion and preserves exact stored meshes" setup=[BotanicalArchitectureFixtures] begin
     using AMAPSim, AMAPSim.Modeling, MultiScaleTreeGraph, PlantGeom, PlantSimEngine
     using LinearAlgebra: I, cross, det, norm
     using Random: Xoshiro
@@ -51,8 +51,8 @@
         bearer_frame = AMAPSim._condition_bearer_frame(frame(bearer))
         insertion = child[:GeometryInsertionAngle]
         phase = child[:GeometryPhyllotaxy]
-        expected = mode == 6 ? AMAPSim._legacy_relative_insertion_frame(
-            bearer_frame, insertion, phase, 6) :
+        expected = mode == 6 ? secondary_up_insertion_frame(
+            bearer_frame, insertion, phase) :
             normal_axis_insertion_frame(bearer_frame, insertion, phase)
         @test measured ≈ expected atol=1.0e-10 rtol=0.0
         @test measured' * measured ≈ Matrix{Float64}(I, 3, 3) atol=1.0e-10
@@ -70,18 +70,13 @@
         end
     end
 
-    # A direct proper vertical bearer makes the reference guard material, and
-    # distinguishes it from the unchanged public ideal-rotation kernel.
+    # A rotation about the bearer does not tilt a zero-angle child.
     vertical = [0.0 1.0 0.0; 0.0 0.0 1.0; 1.0 0.0 0.0]
-    insertion, phase = Float64(0.7f0), Float64(2.3f0)
-    guarded = AMAPSim._legacy_relative_insertion_frame(vertical, insertion, phase, 6)
-    ideal = secondary_up_insertion_frame(vertical, insertion, phase)
-    @test norm(guarded[:, 1] - ideal[:, 1]) > 1.0e-5
-    @test guarded' * guarded ≈ Matrix{Float64}(I, 3, 3) atol=1.0e-10
+    @test secondary_up_insertion_frame(vertical, 0.0, 2.3) == vertical
     @test vertical == [0.0 1.0 0.0; 0.0 0.0 1.0; 1.0 0.0 0.0]
 end
 
-@testitem "Virtual bearer-deviation children share guarded mode-six insertion only" setup=[BotanicalArchitectureFixtures] begin
+@testitem "Virtual bearer-deviation children use the same insertion kernels" setup=[BotanicalArchitectureFixtures] begin
     using AMAPSim, AMAPSim.Modeling
     using LinearAlgebra: I, det, norm
     using Serialization: serialize
@@ -93,16 +88,14 @@ end
             insertion_type=Float64(mode),
             initial_organ_insertion_angle=rad2deg(insertion),
             geometric_randomness_ratio=0.0)
-        # The fixture passes through the historical FPA conversion 0.0174533,
-        # which deliberately differs from an exact rad2deg/deg2rad round trip.
         resolved_insertion = branch_insertion_angle(parameters.axis.geometry, 0.0, 0)
-        @test resolved_insertion ≈ rad2deg(insertion) * 0.0174533 atol=1.0e-12 rtol=0.0
+        @test resolved_insertion ≈ insertion atol=1.0e-12 rtol=0.0
         record = AMAPSim._BearerDeviationRecord(1.0, 1, 1, 1, nothing, 0.5, nothing)
         before = IOBuffer(); serialize(before, record); before_bytes = take!(before)
         actual = AMAPSim._bearing_deviation_child_frame(
             vertical, record, parameters, phase, 0, nothing)
-        expected = mode == 6 ? AMAPSim._legacy_relative_insertion_frame(
-            vertical, resolved_insertion, phase, 6) :
+        expected = mode == 6 ? secondary_up_insertion_frame(
+            vertical, resolved_insertion, phase) :
             normal_axis_insertion_frame(vertical, resolved_insertion, phase)
         @test actual ≈ expected atol=1.0e-12 rtol=0.0
         @test actual' * actual ≈ Matrix{Float64}(I, 3, 3) atol=1.0e-10
@@ -110,12 +103,13 @@ end
         after = IOBuffer(); serialize(after, record)
         @test take!(after) == before_bytes
         if mode == 6
-            @test norm(actual[:, 1] - secondary_up_insertion_frame(vertical, resolved_insertion, phase)[:, 1]) > 1.0e-5
+            @test actual[:, 1] ≈ [-sin(resolved_insertion) * cos(phase),
+                -sin(resolved_insertion) * sin(phase), cos(resolved_insertion)] atol=1e-14
         end
     end
 end
 
-@testitem "Lateral mode-six frames match independent native guard-boundary cases" begin
+@testitem "Lateral mode-six frames resolve all native guard-boundary directions" begin
     using AMAPSim, AMAPSim.Modeling
     using LinearAlgebra: I, det, norm
     using SHA: sha256
@@ -137,33 +131,25 @@ end
     @test length(document["cases"]) == 8
     @test count(row -> row["guard_applied"], document["cases"]) == 5
 
-    # These are raw original Vector3/Matrix4 C++ observations, independently
-    # projected to the same proper-frame boundary. C++ composes matrices before
-    # applying them; the shared Julia helper applies nested vector rotations.
-    # Declare a two-Float32-epsilon absolute bound for that grouping difference
-    # before execution. This is a kernel arithmetic bound, not an adjustment of
-    # the stage-two comparator's unchanged diagnostic acceptance labels.
-    source_rounding_bound = 2eps(Float32)
-    identity3 = Matrix{Float64}(I, 3, 3)
+    # Preserve the measured inputs and compare against an independent
+    # closed form. The C++ oracle remains a check for unperturbed cases.
     for row in document["cases"]
         @testset "$(row["name"])" begin
             input = hcat(row["input_main"], row["input_secondary"], row["input_normal"])
-            expected = hcat(row["expected_main"], row["expected_secondary"], row["expected_normal"])
             preserved = copy(input)
-            actual = AMAPSim._legacy_relative_insertion_frame(
-                input, row["insertion"], row["phyllotaxy"], 6)
-            @test actual ≈ expected atol=source_rounding_bound rtol=0.0
-            @test actual' * actual ≈ identity3 atol=1.0e-10
-            @test det(actual) ≈ 1.0 atol=1.0e-10
+            si, ci = sincos(row["insertion"])
+            sp, cp = sincos(row["phyllotaxy"])
+            expected = input * [ci, -si * cp, -si * sp]
+            actual = secondary_up_insertion_frame(input, row["insertion"], row["phyllotaxy"])
+            @test actual[:, 1] ≈ expected atol=1e-14 rtol=0.0
+            @test actual' * actual ≈ I atol=1e-12
+            @test det(actual) ≈ 1.0 atol=1e-12
             @test input == preserved
-            if row["name"] == "negative_xy_inside"
-                unguarded = secondary_up_insertion_frame(input, row["insertion"], row["phyllotaxy"])
-                @test norm(actual[:, 1] - unguarded[:, 1]) > 1.0e-5
+            if !row["guard_applied"]
+                native = hcat(row["expected_main"], row["expected_secondary"], row["expected_normal"])
+                @test actual ≈ native atol=2eps(Float32) rtol=0.0
             elseif row["name"] == "zero_insertion_separate_reference"
-                # A separate reference guard affects the rotation axis even
-                # with zero insertion; it does not overwrite the current main.
-                @test actual[1, 1] > 1.5e-4
-                @test norm(actual[:, 1] - input[:, 1]) > 1.0e-4
+                @test actual[:, 1] ≈ input[:, 1] atol=1e-14 rtol=0.0
             end
         end
     end

@@ -6,6 +6,7 @@ import SHA
 import ..Historical as H
 import ..NativeAMAP as Native
 const Engine = Native.NativeAMAPScientificCore
+const FCONV = Native.NativeAMAPLegacyParameters.DEGREE_TO_RADIAN
 const RandomLP64 = Native.NativeAMAPLegacyRNG
 const val = A.valueat
 include("profiles.jl")
@@ -64,6 +65,15 @@ function profile(spec)
     bytes2hex(SHA.sha256(read(file))) == spec.sha ||
         error("Recheck the bounded profile against the new input: $(spec.file)")
     params = A.read_parameters(file)
+    # These two archived LP64 tables store lateral phases in Float64
+    # using the historical factor. Other geometry angles come from the
+    # independent Float32 importer below.
+    for lp in params.lateral_productions
+        law = lp.global_parameters
+        for angle in (law.phyllotaxy_angle, law.axillary_phase_angle)
+            angle.values .= angle.source_values .* FCONV
+        end
+    end
     model = Native.NativeModel(params)
     p = model.plant.parameters
     g = model.geometry_parameters.axis.geometry
@@ -159,7 +169,7 @@ function profile(spec)
     branching = [H.unit(table,age) + H.UNIT.occurrence - 1 for age in sort!(collect(seen))
                  if val(probability,age) == 1]
     leafAngle = H.unit(table,spec.leaf) + H.UNIT.angle - 1
-    radiansPerDegree = Float64(Float32(A.LEGACY_DEGREE_TO_RADIAN))
+    radiansPerDegree = Float64(Float32(FCONV))
     @assert table[leafAngle+1] == Float32(45 * radiansPerDegree)
     return (; result..., controls=(; branching, leafAngle, radiansPerDegree))
 end

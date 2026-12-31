@@ -85,13 +85,6 @@ function _provenance(reader, line, raw_line, spec, index=spec.index)
     )
 end
 
-function _normalized_scalar(spec::LegacyParameterSpec, raw_value::Float64)
-    if spec.legacy_name == :glangins && abs(raw_value) < 1.0e-8
-        return 1.0e-8 * spec.conversion
-    end
-    return raw_value * spec.conversion
-end
-
 function _parameter_tokens!(reader::LegacyLineReader, spec::LegacyParameterSpec)
     line, raw_line = _next_line!(reader, spec.name; skip_blank=true)
     tokens = String.(split(strip(raw_line)))
@@ -124,7 +117,7 @@ function _read_scalar!(reader, spec::LegacyParameterSpec)
         throw(_parameter_error(reader, line, spec.name, "expected one scalar value"))
     raw_value = _parse_float(reader, only(tokens), line, spec.name)
     _validate_domain(reader, line, spec, (raw_value,))
-    value = _normalized_scalar(spec, raw_value)
+    value = raw_value * spec.conversion
     return ScalarParameter(value, raw_value, _provenance(reader, line, raw_line, spec))
 end
 

@@ -142,22 +142,18 @@ end
     @test conditioned' * conditioned ≈ bearer atol=1.0e-12
     @test det(conditioned) ≈ 1.0 atol=1.0e-12
     bending_angle = 0.2
-    bent = AMAPSim._legacy_gravity_bending_frame(conditioned, bending_angle)
+    bent = AMAPSim._gravity_bending_frame(conditioned, bending_angle)
     @test bent' * bent ≈ bearer atol=1.0e-12
     @test det(bent) ≈ 1.0 atol=1.0e-12
-    # Mode eight relevels the transverse phase after bending. The native
-    # arithmetic is Float32; proper orthonormality remains the stricter boundary.
+    # The small positive tilt defines the gravity plane, even at zero bend.
     projected_up = [0.0, 0.0, 1.0] - bent[3, 1] * bent[:, 1]
     projected_up /= norm(projected_up)
     @test dot(bent[:, 2], projected_up) > 1 - 1.0e-10
-    @test bent[1, 1] > 0.19
-    zero_bent = AMAPSim._legacy_gravity_bending_frame(conditioned, 0.0)
-    native_epsilon = Float64(Float32(1.0e-4))
-    expected_zero_main = [native_epsilon, 0.0, 1.0]
-    expected_zero_main /= norm(expected_zero_main)
-    @test zero_bent[:, 1] ≈ expected_zero_main atol=1.0e-12
-    @test zero_bent[1, 2] > 0.999
-    @test_throws ArgumentError AMAPSim._legacy_gravity_bending_frame(
+    @test bent[1, 1] ≈ sin(atan(drift) - bending_angle) atol=1e-14
+    zero_bent = AMAPSim._gravity_bending_frame(conditioned, 0.0)
+    @test zero_bent[:, 1] ≈ expected_direction atol=1.0e-14
+    @test zero_bent[1, 2] < -0.999
+    @test_throws ArgumentError AMAPSim._gravity_bending_frame(
         conditioned,
         Inf,
     )
@@ -202,17 +198,24 @@ end
         insertion,
         2.6092749961643253,
     )
-    mode5 = pseudo_plagiotropic_insertion_frame(
-        bearer,
-        insertion,
-        2.6092139449328653,
+    phase = 2.6092139449328653
+    mode5 = pseudo_plagiotropic_insertion_frame(bearer, insertion, phase)
+    # Reproduce the historical transverse reference explicitly for this
+    # diagnostic only. The physical calculation above uses world up.
+    reference5 = pseudo_plagiotropic_insertion_frame(
+        bearer, insertion, phase; up_direction=(1.0, 0.0, 0.0),
     )
+    @test reference5 ≈ expected_mode5 atol=2.0e-4
 
-    # The source fallback is slightly non-orthogonal near a vertical bearer;
-    # the Julia frames retain its directions while satisfying PlantGeom's
-    # strict proper-orthonormal-frame contract.
+    # Mode 2 keeps the original insertion hinge. Mode 5 uses the
+    # projection of world up: on this tilted bearer its phase is opposite
+    # to the historical +X substitute. Verify the rotation analytically.
     @test mode2 ≈ expected_mode2 atol=2.0e-4
-    @test mode5 ≈ expected_mode5 atol=2.0e-4
+    leveled = unit([0.0, 0.0, 1.0] - bearer_main[3] * bearer_main)
+    normal = cross(bearer_main, leveled)
+    transverse = cos(phase) * leveled + sin(phase) * normal
+    main = cos(insertion) * bearer_main + sin(insertion) * cross(bearer_main, transverse)
+    @test mode5 ≈ hcat(main, transverse, cross(main, transverse)) atol=1e-11
     @test mode2' * mode2 ≈ Matrix{Float64}(I, 3, 3) atol=1.0e-12
     @test mode5' * mode5 ≈ Matrix{Float64}(I, 3, 3) atol=1.0e-12
     @test det(mode2) ≈ 1.0 atol=1.0e-12
@@ -274,6 +277,24 @@ end
     @test side_lit[:, 1] ≈ [0.0, sin(insertion), cos(insertion)] atol=1.0e-12
     @test norm(side_lit[:, 2]) ≈ 1.0
     @test det(side_lit) ≈ 1.0 atol=1.0e-12
+
+    # A nonzero light projection is a direction even when the light
+    # vector is tiny. Neither the absolute magnitude nor the former guard
+    # boundary should select another insertion plane.
+    for factor in (1e-100, 1.0, 100.0, 1e100)
+        measured = light_directed_insertion_frame(
+            [0.0, 0.0, 1.0], insertion, factor * [0.0, -1e-6, 1.0];
+            up_direction=factor * [0.0, 0.0, 1.0],
+        )
+        @test measured[:, 1] ≈ [0.0, -sin(insertion), cos(insertion)] atol=1e-14
+        @test measured[:, 2] ≈ [0.0, cos(insertion), sin(insertion)] atol=1e-14
+        @test det(measured) ≈ 1.0 atol=1e-14
+    end
+    for d in ([1., 0., 0.], [0., 1., 0.], [1., 2., 3.]), sign in (-1, 1)
+        parallel = light_directed_insertion_frame(d, insertion, sign * d)
+        @test parallel' * parallel ≈ I atol=1e-14
+        @test det(parallel) ≈ 1.0 atol=1e-14
+    end
 
     @test_throws ArgumentError light_directed_insertion_frame(
         (0.0, 1.0),
@@ -458,7 +479,7 @@ end
         strong_count,
         1 - strong_conicity_ratio;
         length_scale=1.0,
-        threshold=0.5 * 0.0174533,
+        threshold=π / 360,
     )
     @test strong.target_direction_z ≈ cos(reference_angle) atol=1e-15
 

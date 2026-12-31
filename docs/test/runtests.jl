@@ -38,7 +38,9 @@ if get(ENV, "AMAPSIM_CHECK_WASM", "") == "true"
             binary = joinpath(DOCS_ROOT, "build", "assets", "branching", "tree.wasm")
             check = joinpath(DOCS_ROOT, "wasm", "check.mjs")
             meshes = joinpath(dirname(binary), "organs.json")
-            @test success(`node $check $binary $reference $meshes`)
+            # Keep the failing input, axis, rank and coordinate visible in CI.
+            @test success(pipeline(`node $check $binary $reference $meshes`;
+                                   stdout=stdout, stderr=stderr))
         end
     end
 end

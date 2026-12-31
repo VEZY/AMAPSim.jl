@@ -16,8 +16,11 @@ leaf area can still leave a large error in wood mass.
     The values for seed `2026` come from the run with PlantGeom 0.21
     that generated the figures below. The [release checklist](92-release-checklist.md)
     documents the change from an earlier 601-leaf scenario to the current
-    613-leaf plant. It also explains why matching SVGs alone cannot establish
-    exact numerical agreement between environments.
+    613-leaf plant. Since that run, AMAPSim has removed an artificial tilt
+    on vertical axes. The new reconstruction keeps the 20-seed architecture
+    summary unchanged. Individual coordinates and rendered SVGs can differ.
+    Rebuild the geometry before repeating calculations that depend on organ
+    positions.
 
 ## Deterministic replay and the fixed ensemble
 

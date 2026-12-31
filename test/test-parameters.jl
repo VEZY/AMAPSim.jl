@@ -34,7 +34,7 @@
             "Synthetic parameter set",
             "10",
             "1",
-            "0",
+            string(get(overrides, :initial_insertion_angle, 0)),
             "0.25",
             string(lateral_count),
             "0.1",
@@ -129,6 +129,33 @@ end
     @test all(row -> row.unit isa Symbol && row.domain isa Symbol, schema)
 end
 
+@testitem "FPA straightening keeps a vertical trunk upright" setup=[ParameterFixtures] begin
+    using AMAPSim.Modeling
+    text = ParameterFixtures.synthetic_fpa(;
+        overrides=Dict(:straightening_angle => 90.0, :initial_organ_insertion_angle => 33.0,
+                       :initial_insertion_angle => -1e-12),
+    )
+    parameters = read_parameters(IOBuffer(text))
+    @test parameters.initialization.initial_insertion_angle == deg2rad(-1e-12)
+    @test parameters.legacy[6].source_value == -1e-12
+    g = parameters.axis.geometry
+    target = valueat(g.straightening_angle, 0)
+    @test target == π / 2
+    @test only(g.straightening_angle.source_values) == 90.0
+    @test valueat(g.initial_organ_insertion_angle, 0) ≈ deg2rad(33.0) atol=1e-15 rtol=0
+    # In the stage-two Merisier the old conversion introduced a spurious
+    # 2.59e-8 rad bend per internode and alternated the azimuth by π.
+    state = initialize_terminal_straightening(1.0, 26, target, 26)
+    @test state.increment == 0.0
+    let frame = [0.0 1.0 0.0; 0.0 0.0 1.0; 1.0 0.0 0.0]
+        for _ in 1:26
+            frame = AMAPSim._gravity_bending_frame(frame, -state.increment)
+            @test frame[:, 1] == [0.0, 0.0, 1.0]
+            @test frame[:, 2] == [1.0, 0.0, 0.0]
+        end
+    end
+end
+
 @testitem "Full synthetic version-2 file parses and round-trips" setup=[ParameterFixtures] begin
     using AMAPSim.Modeling
     text = ParameterFixtures.synthetic_fpa()
@@ -139,8 +166,7 @@ end
     @test length(parameters.source.sha256) == 64
     @test parameters.initialization.maximum_age == 10
     @test parameters.initialization.initial_physiological_age == 1
-    @test parameters.initialization.initial_insertion_angle ≈
-          1.0e-8 * AMAPSim.LEGACY_DEGREE_TO_RADIAN
+    @test parameters.initialization.initial_insertion_angle == 0.0
     @test parameters.initialization.lateral_production_count == 1
     @test length(parameters.legacy) == 6 + 107 + 120
     @test length(parameters.lateral_productions) == 1

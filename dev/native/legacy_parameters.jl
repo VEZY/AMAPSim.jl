@@ -13,6 +13,8 @@ module NativeAMAPLegacyParameters
 import AMAPSim
 import ..NativeAMAPScientificCore as Science
 
+const DEGREE_TO_RADIAN = 0.0174533
+
 struct LegacyParameter
     dimension::UInt8
     outer_mode::UInt8
@@ -25,14 +27,15 @@ end
 @inline source_position(x) = Int32(trunc(Int,Float32(x)-1.0f0))
 
 function compile_parameter(p)
+    # Keep the C++ FCONV rounding local to this reference importer.
+    conversion = p.provenance.unit === :radian ? Float32(DEGREE_TO_RADIAN) : Float32(p.provenance.conversion)
     if hasproperty(p,:source_value)
         raw = Float32(p.source_value)
         p.provenance.legacy_name === :glangins && abs(raw) < 1.0e-8 && (raw=1.0f-8)
         return LegacyParameter(0,0,Int32[],Int32[1,2],UInt8[0],Int32[0],
-            Float32[raw*Float32(p.provenance.conversion)])
+            Float32[raw*conversion])
     elseif hasproperty(p,:curves)
         positions = Int32[]; ordinates = Float32[]; offsets = Int32[1]; modes = UInt8[]
-        conversion = Float32(p.provenance.conversion)
         for curve in p.curves
             append!(positions,source_position.(curve.source_positions))
             append!(ordinates,[Float32(value)*conversion for value in curve.source_values])
@@ -41,7 +44,6 @@ function compile_parameter(p)
         return LegacyParameter(2,UInt8(p.interpolation),source_position.(p.source_physiological_ages),
             offsets,modes,positions,ordinates)
     elseif hasproperty(p,:source_values)
-        conversion = Float32(p.provenance.conversion)
         return LegacyParameter(1,0,Int32[],Int32[1,length(p.positions)+1],
             UInt8[UInt8(p.interpolation)],source_position.(p.source_positions),
             [Float32(value)*conversion for value in p.source_values])

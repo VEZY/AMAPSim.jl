@@ -27,7 +27,8 @@ insertion** sets the angle to the parent axis before leaf bending.
 The profile exports zero-based offsets into the kernel's parameter table.
 The browser writes the first production's nonzero `repbaxil` steps and
 the leaf `anginsinit` value at FPA age 80 before running `grow`. The latter
-uses the native Float32 degree conversion. The original file, disabled
+uses the native Float32 degree conversion. The two archived profile
+tables keep their original angular factor in the comparison importer. The original file, disabled
 sites and floral probability stay unchanged. These controls are specific
 to Rauh. Wild cherry has an age-dependent branching curve.
 
@@ -151,8 +152,9 @@ to use the original workshop parameters.
 The compiler reads the shared constants from `tree-delayed.fpa`. Constant
 laws and a bounded axis queue let Julia specialize AMAPSim's timing,
 branching limits, dimensions, insertion and bending functions. The code
-also reproduces the relative frame update for these files (mode 9). It
-assumes stages 0–12 and orders 0–2. Arbitrary FPA parsing, stochastic development,
+uses the same `π / 180` conversion as the FPA reader. Its tuple frames
+implement mode-9 insertion, gravity bending and radial attachment without
+a forced tilt at the poles. It assumes stages 0–12 and orders 0–2. Arbitrary FPA parsing, stochastic development,
 MTG construction and PlantSimEngine scheduling stay in native Julia.
 
 `model.mjs` validates the inputs and reads the kernel's output. `grow`

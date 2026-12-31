@@ -1220,27 +1220,20 @@ end
     using MultiScaleTreeGraph
     using StableRNGs: StableRNG
 
-    # GeomBrancAMAP.cpp, determine_plagio and axeInsertionOn with the native
-    # Vector3/Matrix4 arithmetic and two identity input frames. Order 0, angle
-    # 30 * 0.0174533, phase 0, ratio 0.4, draw 0.25, light (1, 2, 3).
-    # Normalize main, orthogonalize secondary, then take their cross product
-    # for the proper-frame boundary used by PlantGeom.
+    # For a vertical primary, modes 2 and 5 share one direction but differ
+    # in roll. Derive their frames from the authored FPA conversion,
+    # insertion of 30 degrees, randomness ratio 0.4 and draw 0.25.
+    si, ci = sincosd(33)
+    sp, cp = sincosd(18)
+    k = sqrt(0.5)  # Mode 7 gives angles π/4 and π/2.
+    x, y = 1 / sqrt(5), 2 / sqrt(5)  # Horizontal projection of (1, 2, 3).
+    c = cosd(30)
     frames = (
-        2 => [-0.16820361  0.25902817  0.95111090
-               0.51798775 -0.79768455  0.30884955
-               0.83868721  0.54461341  0.00000001],
-        4 => [ 0.51798278  0.30901699  0.79762293
-               0.16830281 -0.95105652  0.25916340
-               0.83867038  0.00000000 -0.54463933],
-        5 => [-0.16820361  0.95107334 -0.25916607
-               0.51798775  0.30896521  0.79763976
-               0.83868721 -0.00007896 -0.54461340],
-        7 => [-0.00000003  0.70710678  0.70710678
-               1.00000000  0.00000004  0.00000000
-              -0.00000003  0.70710678 -0.70710678],
-        8 => [ 0.22360689 -0.38729825  0.89442720
-               0.44721380 -0.77459657 -0.44721357
-               0.86602527  0.50000022  0.00000000],
+        2 => [-si*sp ci*sp cp; si*cp -ci*cp sp; ci si 0.0],
+        4 => [si*cp sp ci*cp; si*sp -cp ci*sp; ci 0.0 -si],
+        5 => [-si*sp cp -ci*sp; si*cp sp ci*cp; ci 0.0 -si],
+        7 => [0.0 k k; 1.0 0.0 0.0; 0.0 k -k],
+        8 => [0.5x -c*x y; 0.5y -c*y -x; c 0.5 0.0],
     )
     tip(node) = node[:geometry].transformation(last(node[:geometry].path))
     for (mode, expected) in frames
@@ -1257,13 +1250,13 @@ end
         end
         build_geometry!(topology; parameters, light_direction)
         frame = AMAPSim._geometry_frame_from_attributes(node_attributes(node))
-        @test frame ≈ expected atol=3e-7 rtol=0
+        @test frame ≈ expected atol=1e-12 rtol=0
         @test frame' * frame ≈ I atol=1e-12
         @test det(frame) ≈ 1.0 atol=1e-12
         @test node[:GeometryInsertionMode] == mode
         @test node[:GeometryPlagiotropy] == (mode == 2)
         original_tip = tip(node)
-        @test original_tip ≈ expected[:, 1] .* node[:Length] atol=3e-7 rtol=0
+        @test original_tip ≈ expected[:, 1] .* node[:Length] atol=1e-12 rtol=0
         build_geometry!(topology)
         @test tip(node) == original_tip
         build_geometry!(topology; parameters, light_direction, rng=StableRNG(222))
@@ -1287,7 +1280,7 @@ end
     @test topology.axis[:GeometryRandomDraw] == last(rand(StableRNG(734), 4))
     @test rand(rng) == rand(StableRNG(734))
 
-    # Mode 4 protects its vertical pole. Switching from mode 8 must also
+    # Mode 4 preserves zero insertion. Switching from mode 8 must also
     # clear the previous light vector before the new geometry is persisted.
     vertical = BotanicalArchitectureFixtures.parameters(
         insertion_type=8.0, initial_organ_insertion_angle=0.0,
@@ -1299,7 +1292,8 @@ end
         insertion_type=4.0, initial_organ_insertion_angle=0.0,
     )
     build_geometry!(topology; parameters=gravity)
-    @test topology.internode[:GeometryInsertionAngle] == 1.0e-5
+    @test topology.internode[:GeometryInsertionAngle] == 0.0
+    @test tip(topology.internode)[1:2] ≈ [0.0, 0.0] atol=1e-14
     @test isnothing(get(node_attributes(topology.internode), :GeometryLightDirectionX, nothing))
 end
 
@@ -1477,24 +1471,11 @@ end
         collect(normal_direction(node)),
     )
 
-    # Independent geometric expectation: mode eight perturbs the near-vertical
-    # main, bends in the gravity plane and then relevels the secondary. It is
-    # deliberately Float64 Rodrigues, not the production Float32 operations;
-    # comparisons below allow their documented single-precision rounding.
-    function gravity_rotate(vector, angle)
-        main = copy(vector)
-        if abs(main[1]) < 1.0e-4 && abs(main[2]) < 1.0e-4
-            main[1] = Float64(Float32(1.0e-4))
-        end
-        up = [0.0, 0.0, 1.0]
-        projection = 100.0 .* (up - main[3] .* main)
-        secondary = sum(abs2, projection) < 1.0e-4 ?
-                    [1.0, 0.0, 0.0] : projection / norm(projection)
-        axis = cross(main, secondary)
-        axis /= norm(axis)
-        bent = cos(angle) * main + sin(angle) * cross(axis, main) +
-               (1 - cos(angle)) * dot(axis, main) * axis
-        return bent / norm(bent)
+    # Independent Rodrigues rotation about the horizontal hinge.
+    function gravity_rotate(main, angle)
+        axis = cross(main, [0.0, 0.0, 1.0])
+        axis = iszero(norm(axis)) ? [0.0, sign(main[3]), 0.0] : axis / norm(axis)
+        return cos(angle) * main + sin(angle) * cross(axis, main)
     end
 
     parameters = BotanicalArchitectureFixtures.parameters(
@@ -1584,12 +1565,9 @@ end
         @test collect(direction(internode)) ≈ expected_directions[position] atol=1.0e-6
         @test realized' * realized ≈ Matrix{Float64}(I, 3, 3) atol=1.0e-10
         if position > 1
-            # Final determine_plagio uses unit gravity and its squared 1e-4
-            # fallback threshold, independently of the pre-bend light magnitude.
             main = realized[:, 1]
             projection = [0.0, 0.0, 1.0] - main[3] .* main
-            expected_secondary = sum(abs2, projection) < 1.0e-4 ?
-                                 [1.0, 0.0, 0.0] : projection
+            expected_secondary = iszero(norm(projection)) ? [1.0, 0.0, 0.0] : projection
             expected_secondary -= dot(expected_secondary, main) .* main
             expected_secondary /= norm(expected_secondary)
             @test realized[:, 2] ≈ expected_secondary atol=1.0e-6
@@ -1615,24 +1593,11 @@ end
         (tip - base) / norm(tip - base)
     end
 
-    # Independent geometric expectation: mode eight perturbs the near-vertical
-    # main, bends in the gravity plane and then relevels the secondary. It is
-    # deliberately Float64 Rodrigues, not the production Float32 operations;
-    # comparisons below allow their documented single-precision rounding.
-    function gravity_rotate(vector, angle)
-        main = copy(vector)
-        if abs(main[1]) < 1.0e-4 && abs(main[2]) < 1.0e-4
-            main[1] = Float64(Float32(1.0e-4))
-        end
-        up = [0.0, 0.0, 1.0]
-        projection = 100.0 .* (up - main[3] .* main)
-        secondary = sum(abs2, projection) < 1.0e-4 ?
-                    [1.0, 0.0, 0.0] : projection / norm(projection)
-        axis = cross(main, secondary)
-        axis /= norm(axis)
-        bent = cos(angle) * main + sin(angle) * cross(axis, main) +
-               (1 - cos(angle)) * dot(axis, main) * axis
-        return bent / norm(bent)
+    # Independent Rodrigues rotation about the horizontal hinge.
+    function gravity_rotate(main, angle)
+        axis = cross(main, [0.0, 0.0, 1.0])
+        axis = iszero(norm(axis)) ? [0.0, sign(main[3]), 0.0] : axis / norm(axis)
+        return cos(angle) * main + sin(angle) * cross(axis, main)
     end
 
     parameters = BotanicalArchitectureFixtures.parameters(
@@ -2041,7 +2006,7 @@ end
     plagiotropic_frame = frame(plagiotropic_internode)
     up = [0.0, 0.0, 1.0]
     expected_secondary = up - dot(up, plagiotropic_direction) * plagiotropic_direction
-    if sum(abs2, expected_secondary) < 1.0e-4
+    if iszero(norm(expected_secondary))
         expected_secondary = [1.0, 0.0, 0.0]
     end
     expected_secondary -= dot(expected_secondary, plagiotropic_direction) .* plagiotropic_direction
@@ -2054,27 +2019,16 @@ end
     @test plagiotropic_internode[:GeometryPlagiotropy] === true
     expected_plagiotropic_bearer =
         AMAPSim._condition_bearer_frame(frame(plagiotropic_bearer))
-    @test frame(plagiotropic_internode) ≈ AMAPSim._legacy_relative_insertion_frame(
+    @test frame(plagiotropic_internode) ≈ secondary_up_insertion_frame(
         expected_plagiotropic_bearer,
         expected.insertion_angle,
         expected.phyllotaxy,
-        6,
     ) atol=1.0e-12
-    # This fixture has no near-vertical guard. An independent closed-form
-    # direction evaluates its proper bearer basis and trigonometric inputs in
-    # Float32. The two source matrix rotations can round differently from this
-    # collapsed expression; four Float32 epsilons bound those operations here.
-    @test max(abs(expected_plagiotropic_bearer[1, 1]),
-        abs(expected_plagiotropic_bearer[2, 1])) >= 1.0e-4
-    source_angle = Float32(expected.insertion_angle)
-    source_phase = Float32(expected.phyllotaxy)
-    ci, si = Float32(cos(Float64(source_angle))), Float32(sin(Float64(source_angle)))
-    cp, sp = Float32(cos(Float64(source_phase))), Float32(sin(Float64(source_phase)))
-    bearer32 = Float32.(expected_plagiotropic_bearer)
-    expected_plagiotropic_direction = Float64.(
-        ci * bearer32[:, 1] - si * cp * bearer32[:, 2] - si * sp * bearer32[:, 3])
-    expected_plagiotropic_direction /= norm(expected_plagiotropic_direction)
-    @test norm(plagiotropic_direction - expected_plagiotropic_direction) <= 4eps(Float32)
+    # Check the measured direction independently in the bearer basis.
+    si, ci = sincos(expected.insertion_angle)
+    sp, cp = sincos(expected.phyllotaxy)
+    expected_plagiotropic_direction = expected_plagiotropic_bearer * [ci, -si * cp, -si * sp]
+    @test norm(plagiotropic_direction - expected_plagiotropic_direction) <= 1e-12
     @test dot(plagiotropic_secondary, expected_secondary) > 1 - 1.0e-10
 
     build_geometry!(plagiotropic_topology)

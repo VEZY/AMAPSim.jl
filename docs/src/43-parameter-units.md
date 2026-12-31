@@ -65,10 +65,14 @@ or writing AMAPSim parameters.
 
 ## Angles
 
-Version-2 `.fpa` angular fields are stored in degrees. The parser reproduces
-the historical conversion factor `0.0174533` exactly and labels the normalized
-value `:radian`. This is intentionally not replaced by a higher-precision
-degree conversion because that would change reference arithmetic.
+Version-2 `.fpa` angular fields are stored in degrees. The reader retains
+the original values, multiplies them by `π / 180` and labels the converted
+values `:radian`. It preserves zero and the sign of a small angle.
+
+The historical factor `0.0174533` places a 90° straightening target slightly
+beyond the vertical. That small difference can reverse the orientation of a
+branch. Read the original FPA again to apply the updated conversion. Avoid
+mixing old, already converted parameters and newly parsed angles.
 
 All geometry reconstruction inputs and persisted realized angles are radians,
 including insertion, phyllotaxy, sympodial, bending, straightening, and

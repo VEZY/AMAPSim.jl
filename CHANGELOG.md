@@ -266,6 +266,23 @@ in the example project to install them.
 
 ### Changed
 
+- The FPA reader now uses `π / 180` for angular inputs and preserves zero
+  and signed near-zero initial angles. Reload existing FPA files to use
+  this conversion. The old factor placed a 90° straightening target
+  slightly beyond vertical, which can reverse branch orientation.
+- Geometry reconstruction now uses double-precision orthonormal frames.
+  A zero bend preserves the stem direction, an exactly zero mode-4 insertion
+  stays at zero, and scaling the light vector leaves mode-8 orientation
+  unchanged. Near vertical, a small tilt can change branch azimuth and
+  shift descendant organs. To update previous simulations, regenerate
+  geometry from the original parameters and inputs, then rerun any light
+  or growth calculations that used those positions. A parameter-free
+  rebuild reuses the saved insertion frames. The geometry draw sequence
+  is unchanged.
+- Ten synthetic C++ cases show the previously documented drift on vertical
+  stems. The tests check the original bounds and independently compute
+  Julia tip coordinates. The Rubi example at horizon 3 is about 3.16 µm
+  shorter, with the same 613 leaves and estimated leaf area.
 - Require registered PlantGeom 0.21 for the organ library and skeleton editor.
 - Use registered ArchimedLight 0.4 in the three optional light examples
   (Julia 1.12 or later). The dynamic energy balance uses the isotropic
@@ -318,14 +335,9 @@ in the example project to install them.
 - Keep the native photosynthesis model's outputs aligned with PlantBiophysics
   0.19. A leaf with zero area now clears both CO₂ and water vapour conductance.
 
-- Apply source insertion modes 1 and 6 around the bearer normal rather than
-  PlantGeom's generic secondary axis, initialize the primary axis with the
-  source's world-up phase, parallel-transport the complete bearer frame through
-  mechanical bending instead of rebuilding its transverse axes from world up,
-  retain PlantGeom's validated gravity-bend plane for the main direction and
-  the source's near-vertical world-`+X` fallback for the primary phase, and
-  condition only machine-scale inherited frame drift before the strict
-  orientation hook.
+- Apply insertion modes 1 and 6 around the bearer normal. Level the
+  transverse axis toward world up after bending and correct small
+  inherited frame drift before the PlantGeom orientation check.
 - Retain the parameter-derived truncated internode as a runtime-only scaffold
   while excluding it from developed-axis reconstruction, coordinate tables,
   geometry manifests, and OPF geometry validation. This restores the legacy

@@ -573,6 +573,16 @@ function _growth_unit_internode_counts(internodes)
     return owners, counts
 end
 
+# The fourth scalar draw drives all randomized axis effects. Keep the
+# stream position stable for the following lateral, including when a
+# primary axis or a virtual branch draws from its own copy.
+function _fourth_geometry_draw(rng::AbstractRNG)
+    for _ in 1:3
+        rand(rng)
+    end
+    return rand(rng)
+end
+
 function _axis_geometry_random_draw(
     axis,
     randomness_ratio::Real,
@@ -588,11 +598,7 @@ function _axis_geometry_random_draw(
     if draw === nothing
         # Primary insertion has its own persisted geometric realization.
         # Fork it without advancing the caller's existing lateral draw stream.
-        draw_rng = lateral ? rng : deepcopy(rng)
-        for _ in 1:4
-            draw = rand(draw_rng)
-        end
-        axis[:GeometryRandomDraw] = draw
+        draw = _fourth_geometry_draw(lateral ? rng : deepcopy(rng))
     end
     draw isa Real && isfinite(draw) || throw(ArgumentError(
         "GeometryRandomDraw must be a finite real number",
@@ -984,91 +990,11 @@ function _condition_bearer_frame(frame)
     return _geometry_frame3(hcat(main, secondary, normal), "bearer frame")
 end
 
-function _legacy_bending_secondary(main, vertical_target::Float32)
-    x, y, z = main
-    # projection_plan checks the unnormalized projection before normalization.
-    # The native default light has magnitude 100; final gravity has magnitude 1.
-    secondary = Float32[-x * z * vertical_target, -y * z * vertical_target,
-        (1.0f0 - z * z) * vertical_target]
-    magnitude2 = secondary[1]^2 + secondary[2]^2 + secondary[3]^2
-    magnitude2 < 1.0e-4 && return Float32[1, 0, 0]
-    return secondary / sqrt(magnitude2)
-end
-
-function _legacy_bending_rotate(vector, axis, angle::Float32; vector_order=false)
-    # Native Matrix4/Vector3 rotations do not normalize the rotation axis.
-    # Their two multiplication orders differ in Float32 rounding.
-    x, y, z = axis
-    c, s = Float32(cos(Float64(angle))), Float32(sin(Float64(angle)))
-    t = 1.0f0 - c
-    xx, xy, xz, yy, yz, zz = if vector_order
-        (x*x*t, x*y*t, x*z*t, y*y*t, y*z*t, z*z*t)
-    else
-        (t*x*x, t*x*y, t*x*z, t*y*y, t*y*z, t*z*z)
-    end
-    sx, sy, sz = s*x, s*y, s*z
-    a, b, d = vector
-    return Float32[(xx+c)*a + (xy-sz)*b + (xz+sy)*d,
-        (xy+sz)*a + (yy+c)*b + (yz-sx)*d,
-        (xz-sy)*a + (yz+sx)*b + (zz+c)*d]
-end
-
-function _legacy_gravity_bending_frame(frame, angle::Real)
-    isfinite(angle) || throw(ArgumentError(
-        "gravity bending angle must be finite",
-    ))
-    realized = _geometry_frame3(frame, "pre-bending frame")
-    main = Float32.(realized[:, 1])
-    # axeInsertionOn aliases current/reference only in this bending stage.
-    # Even zero bending invokes the guard and the final determine_plagio.
-    if abs(main[1]) < 1.0e-4 && abs(main[2]) < 1.0e-4
-        main[1] = Float32(1.0e-4)
-    end
-    secondary = _legacy_bending_secondary(main, 100.0f0)
-    normal = _legacy_bending_rotate(secondary, main, Float32(π / 2);
-        vector_order=true)
-    bent = _legacy_bending_rotate(main, normal, Float32(angle))
-    secondary = Float64.(_legacy_bending_secondary(bent, 1.0f0))
-    return _proper_legacy_geometry_frame(bent, secondary)
-end
-
-function _proper_legacy_geometry_frame(direction, transverse)
-    main = Float64.(direction)
-    secondary = Float64.(transverse)
-    main /= LinearAlgebra.norm(main)
-    # Preserve the native main direction and transverse phase while satisfying
-    # PlantGeom's proper-frame contract. Native fallback frames can be skewed.
-    secondary -= LinearAlgebra.dot(secondary, main) * main
-    secondary /= LinearAlgebra.norm(secondary)
-    normal = LinearAlgebra.cross(main, secondary)
-    return _geometry_frame3(hcat(main, secondary, normal), "legacy geometry frame")
-end
-
-function _legacy_relative_insertion_frame(frame, insertion::Real, phyllotaxy::Real,
-    mode::Integer)
-    mode in (1, 2, 5, 6, 9) || throw(ArgumentError("unsupported relative insertion mode"))
-    all(isfinite, (insertion, phyllotaxy)) || throw(ArgumentError(
-        "legacy relative insertion angles must be finite",
-    ))
-    current = Float32.(_geometry_frame3(frame, "insertion reference frame"))
-    reference_main = copy(current[:, 1])
-    if abs(reference_main[1]) < 1.0e-4 && abs(reference_main[2]) < 1.0e-4
-        reference_main[1] = Float32(1.0e-4)
-    end
-    # In axeInsertionOn the near-vertical guard changes only the reference
-    # matrix. Modes 2 and 5 then explicitly level the current matrix from it.
-    level = mode in (2, 5)
-    main = level ? reference_main : current[:, 1]
-    transverse = level ? _legacy_bending_secondary(main, 1.0f0) : current[:, 2]
-    hinge = mode == 2 ? current[:, 2] : mode == 5 ? transverse : current[:, 3]
-    rotate(v) = _legacy_bending_rotate(
-        _legacy_bending_rotate(v, hinge, -Float32(insertion)),
-        reference_main, Float32(phyllotaxy),
-    )
-    direction = rotate(main)
-    secondary = mode in (2, 6) ? _legacy_bending_secondary(direction, 1.0f0) :
-                rotate(transverse)
-    return _proper_legacy_geometry_frame(direction, secondary)
+function _gravity_bending_frame(frame, angle::Real)
+    # Bending takes place in the vertical plane, then levels the transverse
+    # axis even at zero angle. This is mode 8 with world up as its target.
+    current = _geometry_frame3(frame, "pre-bending frame")
+    return light_directed_insertion_frame(current[:, 1], angle, (0.0, 0.0, 1.0))
 end
 
 function _primary_absolute_insertion_frame(insertion, phyllotaxy, mode)
@@ -1093,11 +1019,7 @@ function _primary_absolute_insertion_frame(insertion, phyllotaxy, mode)
 end
 
 function _bearer_deviation_random_draw(rng::AbstractRNG)
-    dedicated_rng = deepcopy(rng)
-    draw = 0.0
-    for _ in 1:4
-        draw = rand(dedicated_rng)
-    end
+    draw = _fourth_geometry_draw(deepcopy(rng))
     draw isa Real && isfinite(draw) || throw(ArgumentError(
         "the dedicated bearer-deviation geometry draw must be finite and real",
     ))
@@ -1408,11 +1330,10 @@ function _bearing_deviation_child_frame(
             realized.phyllotaxy,
         )
     elseif mode == 6
-        return _legacy_relative_insertion_frame(
+        return secondary_up_insertion_frame(
             bearer,
             realized.insertion_angle,
             realized.phyllotaxy,
-            6,
         )
     end
     light_direction === nothing && throw(ArgumentError(
@@ -1430,8 +1351,10 @@ function _bearing_deviation_rotation_axis(child_frame, bearer_frame)
     bearer = _geometry_frame3(bearer_frame, "pre-deviation bearer frame")
     axis = LinearAlgebra.cross(child[:, 1], bearer[:, 1])
     magnitude = LinearAlgebra.norm(axis)
-    if iszero(magnitude)
-        return (0.0, 1.0, 0.0)
+    if magnitude <= _PARALLEL_DIRECTION_TOLERANCE
+        # Collinear axes have no unique plane of deviation. The bearer's
+        # own normal keeps the rotation transverse for every orientation.
+        return Tuple(bearer[:, 3])
     end
     axis ./= magnitude
     return Tuple(axis)
@@ -1561,7 +1484,7 @@ function _source_frame_orientation_hook(
         direction /= LinearAlgebra.norm(direction)
         angle = bending_hook(node, clamp(direction[3], -1.0, 1.0))
         bent_frame = angle === nothing ? frame :
-                     _legacy_gravity_bending_frame(frame, angle)
+                     _gravity_bending_frame(frame, angle)
         deviated_frame = bearer_deviation_hook(
             node,
             bent_frame,
@@ -1620,8 +1543,6 @@ function _dynamic_frame_orientation_hook(node, _rotation, length_axis)
     primary = get(attributes, :GeometryPrimaryInitialFrame, false) === true
     frame, realized_phyllotaxy = if primary && mode in (4, 7)
         (_primary_absolute_insertion_frame(insertion, phyllotaxy, mode), nothing)
-    elseif primary && mode in (1, 2, 6, 9)
-        (_legacy_relative_insertion_frame(bearer_frame, insertion, phyllotaxy, mode), nothing)
     elseif mode in (1, 9)
         (
             normal_axis_insertion_frame(
@@ -1647,18 +1568,15 @@ function _dynamic_frame_orientation_hook(node, _rotation, length_axis)
                 clamp(Float64(bearer_frame[3, 1]), -1.0, 1.0),
         )
         (
-            primary ?
-                _legacy_relative_insertion_frame(bearer_frame, insertion, realized, 5) :
-                pseudo_plagiotropic_insertion_frame(bearer_frame, insertion, realized),
+            pseudo_plagiotropic_insertion_frame(bearer_frame, insertion, realized),
             realized,
         )
     elseif mode == 6
         (
-            _legacy_relative_insertion_frame(
+            secondary_up_insertion_frame(
                 bearer_frame,
                 insertion,
                 phyllotaxy,
-                6,
             ),
             nothing,
         )
@@ -1979,20 +1897,18 @@ function _sympodial_orientation!(attributes, rng, policy)
     return nothing
 end
 
-function _legacy_radial_attachment_offset(bearer_direction, child_direction,
+function _radial_attachment_offset(bearer_direction, child_direction,
     top_diameter::Real)
     isfinite(top_diameter) && top_diameter >= 0 || throw(ArgumentError(
         "radial attachment requires a finite nonnegative bearer top diameter",
     ))
-    bearer = Float32.(_geometry_direction3(bearer_direction, "bearer direction"))
-    child = Float32.(_geometry_direction3(child_direction, "child direction"))
-    # Native projection_mat uses the raw normal despite normalizing an unused
-    # copy. Its result is normalized before applying 0.4 * bearer top diameter.
-    projection = child[1]*bearer[1] + child[2]*bearer[2] + child[3]*bearer[3]
-    radial = child - bearer * projection
-    magnitude = sqrt(radial[1]^2 + radial[2]^2 + radial[3]^2)
-    magnitude > 1.0e-10 && (radial /= magnitude)
-    return Float64.(radial * (0.4f0 * Float32(top_diameter)))
+    bearer = LinearAlgebra.normalize(_geometry_direction3(bearer_direction, "bearer direction"))
+    child = LinearAlgebra.normalize(_geometry_direction3(child_direction, "child direction"))
+    normal = LinearAlgebra.cross(bearer, child)
+    # A parallel child remains centered on the bearer tip.
+    LinearAlgebra.norm(normal) <= _PARALLEL_DIRECTION_TOLERANCE && return zeros(3)
+    radial = LinearAlgebra.normalize(LinearAlgebra.cross(normal, bearer))
+    return (0.4 * top_diameter) * radial
 end
 
 function _apply_radial_attachments!(view, frames)
@@ -2008,7 +1924,7 @@ function _apply_radial_attachments!(view, frames)
         if enabled === true
             bearer !== nothing && haskey(frames, bearer) && haskey(frames, node) ||
                 throw(ArgumentError("radial attachment requires realized bearer and child frames"))
-            addition = Tuple(_legacy_radial_attachment_offset(
+            addition = Tuple(_radial_attachment_offset(
                 _radial_bearer_direction(bearer, frames[bearer]),
                 frames[node][:, 1], _geometry_width(bearer),
             ))
@@ -2065,9 +1981,6 @@ function _prepare_insertion!(
         randomized_insertion_angles(insertion, phyllotaxy, spec.randomness_ratio, draw)
     end
     angle = realized.insertion_angle
-    if primary && mode == 4 && abs(angle) < 1.0e-5
-        angle = 1.0e-5  # source gravity-mode guard
-    end
     phase = if mode == 2 && !primary
         plagiotropic_phyllotaxy(
             phyllotaxy, branching_order, _axis_bearer_internode_index(axis) - 1,
@@ -2275,7 +2188,7 @@ function _build_geometry_view(
                         nominal_angle isa Real && isfinite(nominal_angle) ||
                             throw(ArgumentError("nominal insertion angle must be finite and real"))
                         attributes[:GeometryRadialAttachment] =
-                            spec.insertion_type != 1 && !iszero(Float32(nominal_angle))
+                            spec.insertion_type != 1 && !iszero(nominal_angle)
                         if spec.insertion_type == 3
                             attributes[:YInsertionAngle] = 0.0
                             attributes[:Phyllotaxy] = 0.0
@@ -2518,8 +2431,8 @@ function _place_geometry_view!(view, prototypes, parameters, light_direction,
         bearer_deviation_hook,
         realized_frames=realized_frames,
     )
-    # The composed hook applies the native bending sequence once, including
-    # its zero-angle guard. Disable PlantGeom's additional bending stage.
+    # The composed hook already applies bending and gravity leveling.
+    # Disable PlantGeom's additional bending stage.
     PlantGeom.rebuild_geometry!(
         view,
         prototypes;
@@ -2588,11 +2501,10 @@ Pass the parsed `parameters` to compute source mechanical bending sequentially
 from each inherited frame. The multi-internode target, local flexion and
 reversal, terminal straightening, and the nature-2 one-internode shortcut are
 applied before sympodial orientation. The primary axis starts from the source's
-world-up phase; each realized bending call, including a zero angle, applies the
-native near-vertical direction guard and gravity releveling for child insertion.
-The native Float32 bending arithmetic precedes a proper-frame projection at
-the PlantGeom boundary: direction and transverse phase are preserved, while
-historical skew is not propagated. The radian angle is
+world-up phase. Each bending call levels the transverse direction toward
+world up. A zero bend preserves the main direction, including for a vertical
+axis. When the projection of world up vanishes, a vertical stem uses world
++X as the transverse direction. The radian angle is
 persisted as `GravityBendingAngle`, so a later call without
 `parameters` reconstructs the same bent frames from MTG attributes alone. For
 insertion modes 1 through 9,

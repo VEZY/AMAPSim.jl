@@ -70,7 +70,7 @@ replaces clean-checkout CI or a registered-installation release gate.
 | Benchmark smoke | The workflow-equivalent deterministic smoke validated six queue/topology/native-scene cases in a schema-1 report (`15da78a8fe01e4ef12035dfc2803c2d810a37e517b93f5e05c74d77950036f18`) with coffee workloads disabled | The current harness and resolved local source graph execute with workflow settings; this is not a causal performance result or release threshold |
 | Legacy harness support code | 79 offline Python tests pass | Case validation, output validation, raw comparison, deterministic timestamp-only MTG canonicalization, strict future-schema rejection at file and programmatic boundaries, strict promotion-proposal auditing, schema-5 MTG/OPF bearer-rank and physiological-age summaries with an explicit partial-age-capture boundary, read-only OPF mesh materialization, scaffold-, nature-2-, test-position-, branching-order-, bearer-rank-, physiological-age-, and optionally branch-type-aware structural comparison, opt-in geometry-envelope, indexed primary-axis, recursive lateral-axis, and mesh-bound tolerances, and predeclared ensemble and holdout evaluation without Docker or AMAPStudio |
 | External legacy capture | Two independent runs each for `mod_Rauh` and `Merisier` | The archived executable and pinned container produce validated LineTree, OPF, and MTG outputs for the recorded commands |
-| Plagiotropic frame capture | Two independent runs each for synthetic mode-2 and mode-5 `mod_Rauh`, age-6, seed-1 cases | With only `rgtypins` changed, both cases retain identical `B`, `U`, `Z`, and `E` counts but distinct geometry; compact OPF-hash regressions pin the transverse-frame sequence within `2e-4` without committing proprietary raw outputs |
+| Plagiotropic frame capture | Two independent runs each for synthetic mode-2 and mode-5 `mod_Rauh`, age-6, seed-1 cases | With only `rgtypins` changed, both cases retain identical `B`, `U`, `Z`, and `E` counts but distinct geometry; the OPF hashes identify the historical captures. Current regressions check the transverse rotation and leveling rules analytically |
 | Julia-to-legacy reference comparison | Rauh's common MTG structure and all 157 local bearer-rank metrics pass exactly; Merisier retains a higher-order stochastic-branch residual and matches 27 of 301 rank metrics; all 238 Rauh and 505 Merisier primary-axis internodes pair and pass explicit case tolerances of 0.12 cm and 0.08 cm respectively; schema-5 reports retain recursive lateral-axis correspondence, add partial OPF physiological-age evidence, and provide materialized mesh diagnostics for both cases | The derived reports remain external; legacy branch-mechanism capture, Merisier thresholds, seed partitions, actual ensemble and holdout runs, exact event streams, lateral-coordinate and mesh acceptance, RNG parity, and fixture promotion are still separate gates |
 
 The package, quality, extension, application, and documentation layers run
@@ -152,19 +152,20 @@ traumatic child born at the fixed growth-unit end `1.0` with its next event at
 Event order, times, identities, branching, state flags, test counts, and
 topology counts compare exactly. Geometry uses an absolute tolerance of
 `1e-7` in native legacy coordinate units and a relative tolerance of `1e-12`.
-No conversion to physical centimetres is inferred. The original PAR-2 campaign
-declared 32 bounded near-vertical coordinate residuals across 10 cases,
-including primary and recursive views of shared coordinates. After the PAR-4
-frame corrections, the 24 October 2026 Kaimon rerun finds no mismatches in these
-10 cases at the unchanged tolerances; the largest difference on the formerly
-excepted paths is `1.8978798088653548e-8` native coordinate units. Their 32
-obsolete exception entries have been removed from the acceptance metadata.
-The C++ expected values, input files, raw captures and strict comparator remain
-unchanged. The current receipt is
-`dev/parity/mechanism-residual-refresh.toml`; the original outcomes and
-source/report hashes remain historical evidence in
-`dev/evidence/par2-2026-10-19/README.md`. The gate still rejects undeclared
-geometry differences, missing organs, events, branches and count differences.
+No conversion to physical centimetres is inferred.
+
+Sixteen cases match within these tolerances. In the other ten, the C++
+engine adds a small horizontal component to a vertical stem. Julia keeps
+the stem vertical. The same 16 coordinate differences appear in two views
+of the primary axis. All 32 paths must match the independent PAR-2 predictions
+in `dev/evidence/par2-2026-10-19/README.md`, including their magnitude bounds.
+The tests also compute the Julia tips directly from segment lengths and the
+specified angles, checking each coordinate to `1e-14` in both views.
+
+The October 2026 run recorded in `dev/parity/mechanism-residual-refresh.toml`
+used the former C++ tilt in Julia. The original inputs, raw captures, expected
+values and comparator remain unchanged. The gate rejects undeclared geometry
+differences, missing organs, events, branches and count differences.
 
 The retained fixtures define the acceptance gate; final execution results
 must be recorded for the exact implementation snapshot. Their presence alone
@@ -450,11 +451,10 @@ the inspected C++ `axeInsertionOn` singularity workaround: before each
 post-first bending step, a near-vertical frame has its main-vector X component
 set to `0.0001` without restoring a proper orthonormal frame. That AMAPSim
 snapshot retained PlantGeom's orthonormal frames without the native direction
-guard. PAR-4 now applies the native Float32 bending sequence before projecting
-to a proper PlantGeom frame. The older numbers remain evidence for that
-age-14 snapshot; they are not the current stage-two residuals or a general
-scientific acceptance threshold. See `dev/parity/KNOWN_DIFFERENCES.md` for the
-corrected mechanisms and current bounded qualification.
+guard. The current implementation also leaves the direction unperturbed.
+The older numbers describe that age-14 snapshot only. See
+`dev/parity/KNOWN_DIFFERENCES.md` for the separate stage-two replay with
+fixed architectural inputs.
 
 The same historical campaign paired all 505 Merisier age-20 primary-axis rows.
 Its maximum absolute differences were `0.0776071147` cm for `XX`, `0.054839`
@@ -511,22 +511,21 @@ the already-documented historical MTG export scope. No accepted lateral-axis
 tolerance is currently recorded; this layer supplies correspondence evidence
 without turning it into a scientific acceptance claim.
 
-The authentic Rauh age-14 diagnostic has identical sets of all 9,612 lateral
+The archived Rauh age-14 diagnostic has identical sets of all 9,612 lateral
 axis paths. It pairs 46,185 realized lateral internode rows and reports the 627
 remaining legacy developed positions explicitly; each belongs to a visible
 axis without realized Julia internode geometry. The original generic
 secondary-axis bridge produced maximum common-row differences of 652.495 cm in
 `XX`, 802.962 cm in `YY`, and 121.829 cm in `ZZ`. Correcting insertion modes 1
 and 6 around the bearer normal reduced these intermediate maxima to 52.479,
-51.821, and 21.343 cm. The complete-frame bending bridge now retains the
-validated main-direction bend plane while parallel-transporting bearer roll;
-the maxima fall to 0.115435 cm in `XX`, 0.030681 cm in `YY`, and 0.046105 cm in
+51.821, and 21.343 cm. In that historical run, the bridge transported the
+bearer roll along the bend. The maxima fell to 0.115435 cm in `XX`, 0.030681 cm in `YY`, and 0.046105 cm in
 `ZZ`, while `Dia` differs only at floating-point noise. The explicit 0.12-cm
 case diagnostic therefore passes every common-row field, but the 627 unrealized
 positions keep the overall lateral comparison unequal. This is engineering
 evidence for the captured case, not an accepted scientific lateral tolerance.
 
-The Merisier age-20 diagnostic reflects its already-established seed-1
+The archived Merisier age-20 diagnostic reflects its already-established seed-1
 higher-order structural residual. Of 1,374 legacy and 1,305 Julia lateral
 paths, only 96 are common; 1,278 legacy paths and 1,209 Julia paths remain
 unmatched. All 6,781 internode indexes on those common paths pair, but their

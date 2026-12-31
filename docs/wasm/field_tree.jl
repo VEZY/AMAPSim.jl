@@ -39,12 +39,11 @@ function dimensions(length_cm, degrees)
            A.branch_insertion_angle(geometry, 1.0, 0.0)
 end
 
-# Orthonormal frame with the same axial and transverse directions as the
-# legacy relative insertion used by the teaching models (mode 9).
+# Tuple form of the mode-9 insertion, gravity and attachment operations.
+# The teaching model starts upright and uses world up as its only target.
 const Point = NTuple{3,Float64}
 const ORIGIN = (0.0, 0.0, 0.0)
-point(v) = (Float64(v[1]), Float64(v[2]), Float64(v[3]))
-small(v) = (Float32(v[1]), Float32(v[2]), Float32(v[3]))
+const UP = (0.0, 0.0, 1.0)
 dot(a, b) = a[1]*b[1] + a[2]*b[2] + a[3]*b[3]
 cross(a, b) = (a[2]*b[3] - a[3]*b[2], a[3]*b[1] - a[1]*b[3], a[1]*b[2] - a[2]*b[1])
 unit(a) = a ./ sqrt(dot(a, a))
@@ -53,31 +52,25 @@ struct Frame
     main::Point
     side::Point
 end
-function frame(main, side)
-    e = unit(point(main))
-    s = point(side)
-    return Frame(e, unit(s .- dot(s, e) .* e))
-end
-function guarded(v)
-    x, y, z = small(v)
-    return (abs(x) < 1e-4 && abs(y) < 1e-4 ? 1f-4 : x, y, z)
-end
-function turn(v, normal, axis, angle, phase)
-    tilt = A._legacy_bending_rotate(small(v), normal, -Float32(angle))
-    return A._legacy_bending_rotate(tilt, axis, Float32(phase))
-end
+
 function insert(parent, angle, phase)
-    normal = small(cross(parent.main, parent.side))
-    axis = guarded(parent.main)
-    return frame(turn(parent.main, normal, axis, angle, phase),
-                 turn(parent.side, normal, axis, angle, phase))
+    radial = cos(phase) .* parent.side .+ sin(phase) .* cross(parent.main, parent.side)
+    s, c = sin(angle), cos(angle)
+    return Frame(unit(c .* parent.main .- s .* radial), unit(s .* parent.main .+ c .* radial))
 end
+
+function transverse(main, target, fallback)
+    normal = cross(main, target)
+    if sqrt(dot(normal, normal)) <= A._PARALLEL_DIRECTION_TOLERANCE
+        return fallback
+    end
+    return unit(cross(normal, main))
+end
+upward(main) = transverse(main, UP, (1.0, 0.0, 0.0))
+
 function bend(direction, angle)
-    main = guarded(direction)
-    side = A._legacy_bending_secondary(main, 100f0)
-    normal = A._legacy_bending_rotate(side, main, Float32(π/2); vector_order=true)
-    bent = A._legacy_bending_rotate(main, normal, Float32(angle))
-    return frame(bent, A._legacy_bending_secondary(bent, 1f0))
+    bent = unit(cos(angle) .* direction .+ sin(angle) .* upward(direction))
+    return Frame(bent, upward(bent))
 end
 
 struct Axis
@@ -155,8 +148,8 @@ function grow(stage::Int32, order::Int32, immediate::Int32, length_cm::Float64,
             if id != 1
                 phase = mod((axis.rank - 1) * (divergence * RAD), 2π)
                 f = insert(axis.bearer, insertion, phase)
-                offset = A._legacy_radial_attachment_offset(axis.bearer.main, f.main, size.diameter)
-                base = base .+ point(offset)
+                radial = transverse(axis.bearer.main, f.main, ORIGIN)
+                base = base .+ (0.4 * size.diameter) .* radial
             end
             profile = A.initialize_axis_bending(young, f.main[3], n, 0.0)
             for rank in 1:n

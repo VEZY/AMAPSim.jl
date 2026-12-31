@@ -234,7 +234,7 @@ sympodial_angle(
     index_from_theoretical_end,
 )
 
-const _LEGACY_HALF_DEGREE = 0.5 * 0.0174533
+const _LEGACY_HALF_DEGREE = deg2rad(0.5)
 
 function _legacy_bending_target_z(
     compliance::Float64,
@@ -768,19 +768,26 @@ function _geometry_direction3(value, name::AbstractString)
     return components
 end
 
+# For two unit vectors the cross-product norm is the sine of the angle.
+# Only treat cancellation at floating-point precision as a missing azimuth.
+const _PARALLEL_DIRECTION_TOLERANCE = 8eps(Float64)
+
 function _projected_secondary(direction, target)
-    projected = target - LinearAlgebra.dot(target, direction) * direction
-    if LinearAlgebra.dot(projected, projected) < 1.0e-4
-        fallback = [1.0, 0.0, 0.0]
-        projected = fallback -
-                    LinearAlgebra.dot(fallback, direction) * direction
-        if LinearAlgebra.dot(projected, projected) < eps(Float64)
-            fallback = [0.0, 1.0, 0.0]
-            projected = fallback -
-                        LinearAlgebra.dot(fallback, direction) * direction
-        end
+    # A double cross avoids cancellation in target - dot(target, d) * d
+    # when the two directions nearly coincide.
+    normal = LinearAlgebra.cross(direction, target)
+    if LinearAlgebra.norm(normal) <= _PARALLEL_DIRECTION_TOLERANCE
+        # The projection is undefined. Use the best-conditioned world axis,
+        # choosing +X for a vertical stem to establish the initial phase.
+        # Treat axes tied to roundoff as equal. PlantGeom's world-up
+        # rotation can leave an X component of cos(π / 2).
+        components = abs.(direction)
+        limit = minimum(components) + _PARALLEL_DIRECTION_TOLERANCE
+        basis = zeros(3)
+        basis[findfirst(<=(limit), components)] = 1.0
+        normal = LinearAlgebra.cross(direction, basis)
     end
-    return projected / LinearAlgebra.norm(projected)
+    return LinearAlgebra.normalize(LinearAlgebra.cross(normal, direction))
 end
 
 function _rotate_around_axis(vector, axis, angle::Float64)
@@ -800,10 +807,9 @@ rotated by `insertion_angle` in the plane selected by `light_direction`; the
 resulting secondary axis is then projected toward `up_direction`. Columns of
 the returned matrix are the normalized direction, secondary, and normal axes.
 
-The historical projection falls back to world `+X` when its squared norm is
-below `1e-4`. This implementation retains that threshold and uses world `+Y`
-only for the otherwise singular case where the direction is itself parallel to
-world `+X`.
+Only the directions of the two targets matter. When a target is parallel
+to the axis, the least aligned coordinate axis defines the transverse
+direction. Ties use the first axis in X, Y, Z order.
 """
 function light_directed_insertion_frame(
     direction,
@@ -817,24 +823,11 @@ function light_directed_insertion_frame(
     initial_direction = _geometry_direction3(direction, "axis direction")
     initial_direction /= LinearAlgebra.norm(initial_direction)
     light = _geometry_direction3(light_direction, "light direction")
-    up = _geometry_direction3(up_direction, "up direction")
-
+    light /= LinearAlgebra.norm(light)
     light_secondary = _projected_secondary(initial_direction, light)
-    rotation_axis = LinearAlgebra.cross(initial_direction, light_secondary)
-    rotation_axis /= LinearAlgebra.norm(rotation_axis)
-    realized_direction = _rotate_around_axis(
-        initial_direction,
-        rotation_axis,
-        Float64(insertion_angle),
-    )
-    realized_direction /= LinearAlgebra.norm(realized_direction)
-    realized_secondary = _projected_secondary(realized_direction, up)
-    realized_normal = LinearAlgebra.cross(
-        realized_direction,
-        realized_secondary,
-    )
-    realized_normal /= LinearAlgebra.norm(realized_normal)
-    return hcat(realized_direction, realized_secondary, realized_normal)
+    sine, cosine = sincos(Float64(insertion_angle))
+    realized_direction = cosine * initial_direction + sine * light_secondary
+    return _plagiotropic_reference_frame(realized_direction, up_direction)
 end
 
 """

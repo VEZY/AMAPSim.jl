@@ -173,25 +173,21 @@ methods when Makie loads.
 AMAPSim reconstructs insertion modes 1 through 9 on the primary axis and
 lateral branches. Mode 9 shares the rotation of mode 1 and adds a radial
 offset for laterals with a nonzero nominal insertion angle.
-Modes 2 and 5 were checked against reviewed synthetic legacy captures and
-persist complete frames for deterministic replay. The opt-in reference harness
-can compare whole-plant geometry envelopes and pair every developed primary-axis
-internode by its one-based axis index. A larger explicit manifest can also pair
-lateral axes through recursive bearer-internode and local-child paths without
-using process-local node IDs. Authentic same-horizon runs pair all 238 Rauh and
-505 Merisier primary-axis rows at explicit case tolerances of 0.12 cm and
-0.08 cm; the documented residual comes from the legacy C++ non-orthonormal
-near-vertical-frame workaround. Lateral case tolerances and mesh acceptance
-remain separate validation gates. Rauh has exact lateral path correspondence;
-after complete-frame bending transport its common-row maxima are 0.115435 cm,
-0.030681 cm, and 0.046105 cm in `XX`, `YY`, and `ZZ`. An explicit 0.12-cm case
-diagnostic passes all common fields, but 627 unrealized legacy positions remain
-and no scientific lateral tolerance is accepted. Merisier's path report exposes
-the already-recorded higher-order stochastic topology difference. A separate
-materialized-OPF diagnostic now reports geometry, vertex, and triangle counts
-and whole-scene bounds without requiring a large Julia OPF; the authentic cases
-do not yet meet an approved mesh criterion. The same offline support layer
-provides a
+A 90° target keeps a vertical stem upright. A small tilt defines the
+azimuth, so branch positions can differ from older reconstructions.
+If light interception or growth depends on those positions, reload the
+original FPA file, regenerate the plant and repeat those calculations.
+A parameter-free rebuild reuses the original insertion frames stored
+in the MTG.
+
+The [stage-two comparison](dev/parity/KNOWN_DIFFERENCES.md#stage-two-release-comparison)
+checks 195 Rauh and 105 Merisier internodes against the historical C++
+engine using fixed architecture and geometry inputs. The
+[validation guide](docs/src/70-validation.md) records the earlier Rauh
+age-14 and Merisier age-20 results, how the reference harness pairs
+internodes and which lateral and mesh comparisons remain open.
+
+The offline support layer provides a
 provenance-checked ensemble evaluator with predeclared calibration and holdout
 seeds, including global-branching-order strata derived from both output
 formats and complete local bearer-axis test-position ranks for every lateral

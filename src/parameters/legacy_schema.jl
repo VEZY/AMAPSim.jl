@@ -1,4 +1,6 @@
-const LEGACY_DEGREE_TO_RADIAN = 0.0174533
+# A vertical straightening target must stay at π/2. Rounding this factor
+# can flip the insertion plane on every other internode.
+const LEGACY_DEGREE_TO_RADIAN = deg2rad(1.0)
 const LEGACY_BASE_PARAMETER_COUNT = 127
 const LEGACY_LATERAL_PARAMETER_COUNT = 120
 const LEGACY_LATERAL_GLOBAL_COUNT = 10

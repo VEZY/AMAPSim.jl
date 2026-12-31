@@ -11,8 +11,8 @@ frames. `expectations.json` additionally records a separately derived proper
 PlantGeom boundary: normalize main, project secondary perpendicular to main,
 normalize it, then take the cross product. That boundary is not a native frame.
 `provenance.json` pins the native source files, pinned compiler image, harness,
-raw output and boundary derivation. The focused Julia test uses six of these
-boundary values at absolute tolerance 1e-7 and separately checks proper frames.
+raw output and boundary derivation. The Julia regression pins the historical
+captures by hash and checks unperturbed rotations and proper frames analytically.
 The light target before bending is `(0,0,100)`; final gravity is `(0,0,1)`.
 
 To regenerate, use the external historical source tree pinned by the receipt.

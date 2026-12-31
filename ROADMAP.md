@@ -166,7 +166,7 @@ botaniques ni l’identité avec des simulations C++.
 
 La branche de travail est `main`. Elle intègre la branche de qualification
 `codex/amapsim-pse247` à partir de `d5a53a3`, les modifications de l’atelier,
-le guide et les [contrôles historiques](dev/evidence/cpp-julia-equivalent-2026-10-28/README.md).
+le guide et les [contrôles historiques](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/cpp-julia-equivalent-2026-10-28/README.md).
 Le [test à travail équivalent](dev/evidence/merisier-2026-12-18/README.md)
 distingue le coût du pilotage de la plante de celui des objets individuels.
 La révision testée de
@@ -1277,7 +1277,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   encore. États finaux, continuations et RNG comparés concordent ; tests ciblés
   et audit candidat par événement restent non validés, le prototype étant rejeté.
   Ce refus mène au lot d'écritures MTG ci-dessous. Voir le
-  [diagnostic et les mesures](dev/evidence/axis-dimension-cache-2026-10-28/README.md).
+  [diagnostic et les mesures](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/axis-dimension-cache-2026-10-28/README.md).
   **Écritures MTG groupées (2026-10-28) :** 18 lignes de méthodes MTG résolvent
   une fois par `NamedTuple` le stockage, le bucket et la ligne ; neuf lignes
   PlantGeom utilisent l'API publique `append!` avec les mêmes écritures ordonnées.
@@ -1292,7 +1292,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   continuations conservent états, registre, événements et RNG exactement.
   Plafond Kaimon respecté : 1 103,30/1 200 s ; cinq enfants possédés arrêtés.
   Le parcours quadratique des dimensions reste ouvert. Voir le
-  [bilan reproductible](dev/evidence/mtg-bulk-writes-2026-10-28/README.md).
+  [bilan reproductible](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/mtg-bulk-writes-2026-10-28/README.md).
   **Statuts structurels PSE — prototype refusé (2026-10-28) :** des lignes
   typées indépendantes réduisent le coût du constructeur, mais le parcours
   complet avec accès public à tous les statuts finaux ne gagne pas les 20 %
@@ -1306,7 +1306,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   locale non publiée supprimés ; aucune PR ni modification de production
   conservée. Ce résultat refuse cette implémentation compatible avec `Status`,
   sans démontrer qu'un autre stockage natif par lignes serait inutile. Voir le
-  [bilan et les mesures](dev/evidence/structural-status-2026-10-28/README.md).
+  [bilan et les mesures](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/structural-status-2026-10-28/README.md).
   **Diagnostic du parcours courant (2026-10-28) :** contrôles complets et
   continuations Rauh8/Merisier6 concordants, avec statuts finaux publics inclus
   dans les chronos. Création/cycle de vie : 34,8 %/41,1 % des échantillons CPU
@@ -1320,7 +1320,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   et instantanés de cycle de vie, avec observations/couplages préservés et PR
   séparée si une modification de dépendance est retenue. Plafond Kaimon respecté :
   739,91/1 800 s, trois enfants arrêtés. Aucun nouveau code de production retenu.
-  Voir le [bilan courant](dev/evidence/current-cost-breakdown-2026-10-28/README.md).
+  Voir le [bilan courant](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/current-cost-breakdown-2026-10-28/README.md).
   **Préfixes d'ascendance et instantanés PSE — prototype refusé (2026-10-28) :**
   chemins immuables partagés et projections publiques différées validés par
   2 211 assertions, 24 croissances et six continuations : états, RNG, ordre et
@@ -1334,7 +1334,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   quatre enfants arrêtés, tentative de harnais invalidée incluse dans le budget.
   Ne pas poursuivre ce stockage pour un gain marginal ; choisir un changement
   plus important d'enregistrement ou d'accès aux données sur les mesures actuelles.
-  Voir le [bilan](dev/evidence/compact-lifecycle-paths-2026-10-28/README.md).
+  Voir le [bilan](https://github.com/VEZY/AMAPSim.jl/blob/2e78149f6cd22788abcca06362828d3e2e8b4b37/dev/evidence/compact-lifecycle-paths-2026-10-28/README.md).
   **Acceptation :** amélioration du parcours complet avec comportement botanique,
   ordre des événements, tirages RNG, identités et outputs inchangés.
 - [ ] **PERF-3 — vérifier la réactivité dans la durée (P1 ; avec UI-3/COUP-3).**

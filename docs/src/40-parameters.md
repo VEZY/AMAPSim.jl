@@ -138,9 +138,10 @@ knots. Both modes clamp below the first and above the last knot. A
 `ParameterSurface` first evaluates its two potentially ragged positional
 curves, then applies the outer physiological-age interpolation.
 
-The historical angular conversion is retained as `0.0174533`, rather than
-silently replacing it with a more precise degree conversion. Units that are
-not established by the source code remain marked `:unresolved` in the schema.
+The FPA reader stores the original angles in degrees and converts them to
+radians for simulation using `π / 180`. This keeps a zero angle at zero and
+a vertical straightening target at `π / 2`. Fields with undocumented units
+remain marked `:unresolved` in the schema.
 See [Units and numerical conventions](@ref parameter-units) for the complete
 centimetre, radian, physiological-age, development-time, and Unitful policy.
 

@@ -8,6 +8,10 @@ are under `test/fixtures/geometry_profiles_replay/`.
 
 ## PAR-4 decision and remaining scope
 
+The [release comparison](KNOWN_DIFFERENCES.md#release-policy-remove-temporary-numerical-emulation)
+reports the effects of removing numerical emulation. The results and
+receipts below document the earlier C++ qualification.
+
 **The bounded Rauh/Merisier stage-two milestone is accepted and closed.** Its
 coverage, dimensions, independent mechanism checks, unchanged architecture/RNG
 contracts and inspected paired centerlines are sufficient to continue with
@@ -18,11 +22,11 @@ working geometry path; it does not declare global historical geometry parity.
 | --- | --- | --- |
 | Small numerical and frame-convention differences | Maximum endpoint component errors are 0.04419 mm / 0.03344 mm; frame-component errors are 1.410e-4 / 1.506e-4. Identified causes include Float32 arithmetic and conditioning raw skew frames into proper PlantGeom frames. Attribution is not exhaustive. | Accept these measured residuals for the two stage-two cases; keep the unchanged diagnostic thresholds and their failing labels visible. Do not pursue bitwise identity. |
 | Implemented and exercised mechanisms | Dimensions, primary modes 1/6, radial placement, bending and lateral mode-6 actual/virtual insertion have independent reference checks; other lateral modes, sympodial and bearer-deviation paths also have focused regression coverage. | Keep the tests and model rules. Kernel coverage is distinct from native whole-profile coverage. |
-| Missing implementation outside the accepted cases | Parameter-aware primary initialization only dispatches modes 1 and 6. Nontrivial primary modes 2/4/5/7/8 still need integration; mode 3 is straight. | Add independent small cases and implementation when expanding to a profile that requires them. This is a genuine compatibility task, not a numerical residual. |
+| Primary insertion | The original comparison covered modes 1 and 6. | All nine modes now have parameter-aware initialization. Keep broader profile validation separate. |
 | Leaf/native mesh qualification | [The mesh extension](meshes/README.md) validates genuine Julia `Leaf` surfaces/lifecycle and six native symbol vertex transformations under shared explicit placement inputs. The 300 observed carriers are cones; resource/leaf labels depend on an explicitly selected DTA catalog, whose bundled Merisier FPA differs from the frozen replay. | Accept these bounded checks, without claiming production SMB/DTA binding or whole-plant leaf mesh parity. Native GPU tessellation remains unobserved; concave/nonplanar polygons require a surface contract. |
 | Tube winding corrected | Registered PlantGeom 0.20.0 emits inward tube faces/caps. [PR #179](https://github.com/VEZY/PlantGeom.jl/pull/179) is merged at `0926bd7`; the merged source passes **907 selected AMAPSim + 26 native-resource assertions**, plus paired open/capped checks on all 195/105 profile owners. Vertices, areas, MTGs and RNG contracts are preserved; normals and signed volumes reverse correctly. | Integrated and qualified in external pinned environments, **216.078 s / 600 s** including all attempts. The corrected source is unreleased. The 44 known failures now apply only to the exact old released version/source hash; other sources run strict tests. [Post-merge receipt](meshes/merged-validation.json). |
 | Other observations still missing | These two replays contain no nonzero bearer-deviation records. Other profiles/horizons remain unqualified. | Extend observation for a concrete target. Bearer deviation already exists; missing native observations do not establish missing implementation. |
-| Work before release | Temporary production emulation of historical rounding, epsilon guards and numerical fallbacks remains in place. | Apply the [recorded cleanup policy](KNOWN_DIFFERENCES.md#release-policy-remove-temporary-numerical-emulation), preserve model rules and RNG contracts, then repeat bounded mechanism/degeneracy checks and inspect Rauh/Merisier geometry. Not completed by this review. |
+| Numerical emulation | The original experiments imitated native rounding and guard thresholds. | Production uses [orthonormal frames](KNOWN_DIFFERENCES.md#release-policy-remove-temporary-numerical-emulation). |
 
 The stop criterion combines **195/195 + 105/105 cone owners**, no missing or
 extra geometry in that scope, **900 dimension observations within thresholds**,
@@ -51,6 +55,10 @@ merged-tree qualification (216.078 s Julia / 600 s, all attempts). No new full s
 benchmark or release validation is claimed.
 
 ## Stage-two qualification, 2026-10-23
+
+This section describes the archived experiment. The release implementation
+uses the shared insertion and light-directed kernels instead of the private
+helpers named in this record.
 
 Lateral mode 6 now applies the native separate-reference direction guard and
 Float32 rotations, including virtual branches used for bearer deviation. The

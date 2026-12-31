@@ -243,12 +243,11 @@ Therefore:
 - The default stochastic policy uses Julia's documented random stream. A
   numeric seed is reproducible within the recorded Julia environment but does
   not claim same-seed identity with the historical generator.
-- PlantGeom geometry uses proper orthonormal frames. The current development
-  reconstruction temporarily reproduces native Float32 operations and the
-  near-vertical `0.0001` guard to qualify the historical mechanisms, then
-  conditions the result to a proper frame. This numerical emulation is planned
-  for removal before release; bitwise C++ geometry identity is not a public
-  compatibility contract.
+- PlantGeom geometry uses proper orthonormal frames. AMAPSim keeps a vertical
+  stem vertical under zero bending and uses the orientation of a nonzero
+  tilt to level the frame. The historical C++ engine perturbs near-vertical
+  directions and rounds intermediate results to single precision. These
+  differences can change branch positions and downstream light interception.
 - Parameter-aware primary and lateral insertions support modes 1 through 9.
   Mode 3 is straight. For the absolute modes 4 and 7, primary insertion follows
   the C++ rotation order. Laterals retain the established Julia convention.

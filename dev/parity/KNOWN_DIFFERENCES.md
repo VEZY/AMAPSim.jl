@@ -1,11 +1,9 @@
 # Geometry compatibility and remaining differences
 
-The current stage-two rerun includes near-vertical bending, primary insertion
-randomization, radial attachment and lateral-mode-6 direction-guard corrections.
-Cone coverage is complete and dimensions meet the diagnostic thresholds. The
-bounded stage-two milestone is accepted; global PAR-4 remains partial for
-primary-mode integration, corrected-dependency publication and native surface/import contracts. See the
-[decision and remaining scope](README.md#par-4-decision-and-remaining-scope). The native source tree is
+The [release comparison](#stage-two-release-comparison)
+uses the same stage-two inputs as the [historical study](README.md#par-4-decision-and-remaining-scope).
+It covers internode cones. Whole-plant surface geometry and a general importer
+remain outside that comparison. The native source tree is
 `30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273`.
 Native line numbers below refer to that external tree.
 
@@ -57,35 +55,54 @@ results and hashes document the real-resource checks.
 
 ## Release policy: remove temporary numerical emulation
 
-Exact numerical or bitwise reproduction of the historical C++ implementation
-is **not a release requirement**. The purpose of the reference comparisons is
-to establish that the AMAPsim mechanisms are understood and correctly
-reimplemented. Numerical emulation added to diagnose discrepancies is temporary
-validation machinery, even where it currently runs in production reconstruction.
+The production path uses double-precision rotations and proper orthonormal
+frames. The C++ observations remain independent diagnostic references.
+The [kernel tests](../../test/test-geometry-kernels.jl) and
+[gravity tests](../../test/test-legacy-vertical-geometry.jl) exercise both
+sides of the former guards, zero angles, both poles and light rescaling.
 
-Once the bounded C++ reference validation is considered sufficient, remove
-production code whose only purpose is to reproduce historical numerical quirks
-**before release**. This includes forced Float32 rounding and multiplication
-order, the near-vertical `main.x = 0.0001` perturbation, and historical projection
-fallbacks or light-vector magnitude effects that lack a model-level rationale.
-Audit the geometry RNG handling too: retain the intended sampling and
-reconstruction contracts, rather than historical draw bookkeeping solely for
-output matching. These artifacts should not become a permanent public
-compatibility option merely to preserve numerical identity.
+A resolvable tilt defines the azimuth, however small. For parallel unit
+directions (cross product norm at most `8eps(Float64)`), the projection
+uses the least aligned world axis. This defines `+X` at either pole.
+A collinear attachment has no radial offset. A collinear virtual child
+uses the bearer's transverse normal as its deviation axis. Mode 4 honors
+an exact zero insertion. These choices can rotate an entire subtree.
+Regenerate plants from input parameters to apply them consistently.
 
-Keep the actual model rules: insertion modes, primary insertion and randomized
-phyllotaxy, radial attachment, and the biological bending laws. Replace numerical
-workarounds with robust geometric operations and proper orthonormal frames.
-Independent C++ captures and any emulation still needed to explain them belong
-in development/reference tooling rather than the released runtime.
+### Stage-two release comparison
 
-Release acceptance must include a review of these removals, regression tests for
-the retained mechanisms and degenerate directions, and a renewed Rauh/Merisier
-comparison with visual inspection. Preserve the architectural state and RNG
-contracts; record intentional geometric differences and their justification.
-Update tests that enforce implementation artifacts to check the intended
-behavior instead. Do not require bitwise geometry equality or widen thresholds
-to conceal an unexplained mechanism error. This cleanup is planned, not yet done.
+We ran `qualify_profile` from `dev/geometry_parity.jl` on `2e78149` and
+the cleaned implementation in fresh processes with Julia 1.13.3,
+PlantSimEngine 0.16.2, PlantGeom 0.21.4 and MultiScaleTreeGraph 0.17.0
+on macOS arm64. Both runs matched the complete stage-two architectural
+draw prefixes (414 Rauh, 229 Merisier) and final physical MTGs. Geometry
+used identical recorded effective inputs and left both RNG states unchanged
+within each run. All 900 Julia lengths and diameters were identical across
+runs. The native dimensions stayed within the original diagnostic limits.
+
+| Profile | Matched cones | Largest coordinate shift between Julia runs (mm) | Largest coordinate error vs C++ before → after (mm) | Largest frame component error vs C++ before → after |
+| --- | ---: | ---: | ---: | ---: |
+| Rauh | 195 / 195 | 0.20576 | 0.04419 → 0.19873 | 0.0001410 → 0.0002389 |
+| Merisier | 105 / 105 | 0.04658 | 0.03344 → 0.06456 | 0.0001506 → 0.0002033 |
+
+Each coordinate maximum is over individual components of bases and tips.
+At unchanged `atol=rtol=1e-6` in the original units, the counts outside
+the diagnostic limits changed from 306 to 387 of 390 endpoints and stayed
+at 546 of 585 frame vectors for Rauh. Merisier went from 207 to 209 of 210
+endpoints and from 306 to 283 of 315 frame vectors. We inspected centerlines
+with a shared projection and limits per profile. Among axes with a horizontal
+component norm above 0.01 in both runs, the largest changes in internode
+direction were 0.00854° (161 Rauh internodes) and 0.01124° (76 Merisier).
+These observations cover the two stage-two cone captures only.
+
+A first version kept `0.0174533` as the degree conversion. A 90° terminal
+target then overshot vertical by `6.73e-7` radians. Distributed over 26
+Merisier internodes, this reversed the transverse reference on alternating
+internodes and displaced one endpoint by 41.38 cm along one coordinate.
+Using `π / 180` gives a zero increment for the vertical stem. The
+[parameter regression](../../test/test-parameters.jl) checks every one
+of the 26 steps. The optional [C++ comparison importer](../native/legacy_parameters.jl)
+retains the original factor for the historical calculations.
 
 ## Corrected near-vertical bending
 
@@ -98,8 +115,8 @@ angle. Mode 8 (lines 468–478) constructs a pre-bend frame using the default li
 back to global X when the unnormalized projection's squared norm is below
 `0.0001`. The pre-bend light magnitude therefore matters.
 
-[`_legacy_gravity_bending_frame`](../../src/geometry/reconstruction.jl) follows
-this Float32 sequence, then projects the result to a proper PlantGeom frame.
+Julia uses a unit upward target and the same projection as light-directed
+insertion. Bending preserves a vertical direction when its angle is zero.
 The [bending oracle](../../test/fixtures/legacy_vertical_geometry/) retains raw
 C++ vectors separately from its independently derived proper-frame expectations.
 
@@ -116,11 +133,8 @@ axes. Its primary's native effective value is `0.7609995603561401` with amplitud
 `0.5`; omitting that randomized phase explained its initial secondary vector's
 0.398588 component error. This was not evidence that the primary used mode 6.
 
-Julia now supports both primary modes through
-`_legacy_relative_insertion_frame` in
-[`reconstruction.jl`](../../src/geometry/reconstruction.jl), including the
-native separate-reference direction guard and Float32 rotations. The effective
-value is persisted; when absent, a dedicated RNG copy supplies it without
+Both modes use the same insertion kernels for primary and lateral axes.
+The effective value is persisted; when absent, a dedicated RNG copy supplies it without
 advancing the caller's existing lateral stream. The compact
 [primary/attachment oracle](../../test/fixtures/legacy_attachment_primary/)
 contains independently captured primary cases for each mode.
@@ -131,18 +145,12 @@ Native mode 6 uses the same separate current/reference matrices as primary
 insertion. The near-vertical guard changes the reference main X component
 before rotation, while leaving the current frame's initial main unchanged
 (`GeomBrancAMAP.cpp`, lines 176–191, 325–329 and 446–453). After rotation,
-`determine_plagio` relevels the secondary axis toward up. Julia now performs
-this Float32 sequence in `_legacy_relative_insertion_frame`, then constructs
-a proper orthonormal frame for PlantGeom.
-
-The same helper is used for the virtual mode-6 branch that determines a bearer
-deviation's rotation axis. Native code constructs a virtual `SecondaryBranch`
-and calls `initGeomtry` (lines 934–956), then crosses its direction with the
-bearer's current direction (lines 1010–1024). Both actual and virtual mode-6
-paths therefore receive the guard. Primary behavior is retained, and the public
-proper-frame insertion kernels keep their existing semantics. Stored insertion
-frames and resolved bearer-deviation records continue to support parameter-free
-reconstruction without new draws.
+`determine_plagio` relevels the secondary axis toward up. Julia uses
+`secondary_up_insertion_frame` for the real and virtual mode-6 branches.
+A virtual branch determines the bearer deviation's rotation axis by
+crossing its direction with that of the bearer (native lines 934–956
+and 1010–1024). Stored insertion frames and resolved deviation records
+support parameter-free reconstruction without new draws.
 
 The [eight-case native oracle](../../test/fixtures/legacy_attachment_primary/lateral_six_cases.toml)
 covers guard-boundary directions, an oblique control and zero insertion.
@@ -151,8 +159,9 @@ and independently derived proper boundaries remain separate. Julia applies
 the two rotations to each vector in sequence, while native code first
 multiplies their matrices. The native observer measures a maximum `6.54e-8`
 proper-frame difference between its left-associated and nested products.
-The focused oracle check allows two Float32
-epsilons. The stage-two diagnostic thresholds below remain unchanged.
+The [mode-6 tests](../../test/test-lateral-six-geometry.jl) use the
+captured inputs and check the analytic rotations directly. They also
+compare cases unaffected by the guard against the native measurements.
 
 ## Corrected radial attachment position
 
@@ -162,7 +171,12 @@ insertion angle is nonzero (`GeomBrancAMAP.cpp`, lines 192–204).
 `GeomBrancCone.cpp` (lines 140–155) adds the normalized child-main projection in
 the bearer plane, scaled by `0.4 × bearer_top_diameter`, to the bearer tip.
 `UtilMath.h::projection_mat` (lines 222–226) uses its raw input normal despite
-normalizing an unused copy.
+normalizing an unused copy. On the oblique oracle this gives the native
+offset a dot product of `1.25385884e-7` with the bearer. Julia's dot product
+is below `1e-14` in magnitude. Their full offsets differ by `1.33201e-7`
+in Euclidean norm. Projecting the native offset into the bearer plane
+leaves `4.49546e-8`, below the original `1e-7` tolerance. A separate
+analytic check verifies the entire Julia offset to `1e-14`.
 
 Julia records that nominal gate as `GeometryRadialAttachment` and computes the
 offset from the child's captured source frame after bending, before its own Euler
@@ -175,17 +189,12 @@ respond to changed dimensions and plant origin. The
 frames/offset, randomized controls, exact mesh persistence, caller RNG, changed
 dimensions/origin and clearing the gate when nominal insertion becomes zero.
 
-## Missing primary-mode integration
+## Primary modes and observation limits
 
-The parameter-aware first-organ initialization in
-[`_build_geometry_view`](../../src/geometry/reconstruction.jl) only selects
-primary insertion types 1 and 6. Native `initGeomtry` calls `axeInsertionOn` for
-primary axes as well as laterals (lines 161–191), with the configured type.
-Thus nontrivial primary modes **2, 4, 5, 7 and 8 still lack that initialization
-path**; mode 3 is straight. Available pure kernels and live lateral modes 1–8
-do not establish support for those primary configurations. This is a real
-compatibility gap outside the accepted Rauh/Merisier cases, to cover with small
-independent cases before expanding to an affected FPA profile.
+[Primary insertion tests](../../test/test-primary-insertion-geometry.jl)
+cover parameter-aware initialization beyond the two modes exercised in
+the original study. Primary and lateral axes support modes 1 through 9,
+including the straight mode 3.
 
 The original cone observer is now supplemented by native symbol polygon and
 vertex observations, with the conditional binding and triangulation limits
@@ -194,7 +203,10 @@ nonzero bearer deviation is implemented and tested synthetically, but these two
 native profile receipts have zero bearer-deviation records. Their shared inputs
 do not qualify that complete nonzero path, or all profiles and horizons.
 
-## Remaining numerical and observation scope
+## Historical residuals with numerical emulation
+
+The figures below document the old guard experiment and accompany the
+archived receipts. Refer to the release comparison above for current values.
 
 Against commit `2ce00c8`, maximum endpoint component errors change from
 0.00441928 to 0.00441885 cm for Rauh and from 0.00406865 to 0.00334410 cm for

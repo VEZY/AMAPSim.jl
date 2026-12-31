@@ -193,7 +193,7 @@ angle_deg = total(:insertion_deg) / length(fit)
 params = read_parameters(joinpath(assets, "tree-tertiary.fpa"))
 geometry = params.axis.geometry
 geometry.initial_organ_length.values[1] = length_cm
-geometry.initial_organ_insertion_angle.values[2] = angle_deg * AMAPSim.LEGACY_DEGREE_TO_RADIAN
+geometry.initial_organ_insertion_angle.values[2] = deg2rad(angle_deg)
 fitted = generate_plant(params; stage=3, seed=1, outputs=:none)
 build_geometry!(fitted)
 prediction = measure(fitted)

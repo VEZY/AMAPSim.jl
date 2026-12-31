@@ -951,21 +951,12 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   autres profils/horizons. Ces limites ne bloquent ni UI-2/UI-3 ni le cadrage
   COUP-6/COUP-1. Les feuilles composées restent EXT-1 et le réalisme texturé
   EXT-4. Aucun nouvel ensemble bruteforce n'est requis.
-  **Décision de release :** l'identité numérique ou bit à bit avec le C++ n'est
-  pas un objectif du package publié. Lorsque la validation de référence bornée
-  sera jugée suffisante, supprimer avant release le code de production ajouté
-  uniquement pour imiter ses artefacts : arrondis Float32 imposés, ordre des
-  produits, perturbation verticale `main.x = 0.0001` et fallbacks historiques
-  sans justification dans le modèle. Conserver les règles AMAPsim utiles et
-  les contrats RNG ; utiliser une géométrie robuste et des repères orthonormaux.
-  L'émulation encore utile aux comparaisons reste dans les outils de référence.
-  Revalider les mécanismes, Rauh/Merisier et le rendu après nettoyage, en
-  documentant les différences géométriques intentionnelles. Cette suppression
-  reste à faire ; voir la [politique de release](dev/parity/KNOWN_DIFFERENCES.md#release-policy-remove-temporary-numerical-emulation).
-  **Avant publication :** le nettoyage numérique ci-dessus reste à faire, puis
-  revalider mécanismes, repères dégénérés, géométrie/RNG et vues Rauh/Merisier ;
-  les différences géométriques intentionnelles doivent être documentées. Le bilan
-  présent ne modifie pas le runtime et ne vaut pas validation de release.
+  **Géométrie de production.** Les rotations utilisent des repères
+  orthonormaux en double précision, sans perturbation imposée à la verticale.
+  Une inclinaison faible peut modifier l'azimut et la position des descendants.
+  Les calculs historiques restent reproductibles dans les outils de comparaison.
+  La [comparaison de release](dev/parity/KNOWN_DIFFERENCES.md#release-policy-remove-temporary-numerical-emulation)
+  distingue les effets géométriques des contrôles d'architecture et de RNG.
   Voir le [bilan et le critère d'arrêt](dev/parity/README.md#par-4-decision-and-remaining-scope),
   les [mécanismes et limites](dev/parity/KNOWN_DIFFERENCES.md) et le
   [reçu de validation existant](dev/parity/validation.toml). Aucune suite complète

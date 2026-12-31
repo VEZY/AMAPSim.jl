@@ -195,17 +195,21 @@ perturbation to phyllotaxy; the raw draw also scales the lateral Young modulus.
 insertion rotates around the bearer's normal axis before phyllotaxy rotates
 around its direction axis. This differs from PlantGeom's generic secondary-axis
 insertion convention.
-When the bearer has already passed through the source bending step, the bridge
-first restores `determine_plagio`'s leveled secondary and normal axes. This is
-important near vertical, where the source deliberately falls back to world
-`+X` instead of retaining the sign of a numerically tiny projection. Incoming
-PlantGeom frames may also accumulate roundoff through deep transform chains;
-the bridge conditions only drift below `sqrt(eps(Float64))` and still rejects
+
+After gravity bending, AMAPSim projects world `+Z` onto the plane normal
+to the stem to define the secondary axis. This preserves the azimuth of a
+small, resolvable tilt. For a vertical stem the projection vanishes, so
+AMAPSim uses `+X` to define the initial phase. A zero bend preserves the
+stem direction.
+
+PlantGeom frames may also accumulate roundoff through deep transform chains.
+The bridge conditions only drift below `sqrt(eps(Float64))` and still rejects
 larger shear or an improper frame.
 Parameter-aware reconstruction stores the draw as `GeometryRandomDraw` on the
 axis and the realized `GeometryInsertionAngle` and `GeometryPhyllotaxy` on its
-first internode. Parameter-free and later parameter-aware reconstructions then
-reuse those values and the persisted complete frame exactly.
+first internode. Rebuilding the MTG without parameters reuses the saved
+insertion frame. Supplying the parameters recomputes it from the stored
+draw and current inputs.
 
 Insertion mode 9 uses the rotation of mode 1. The difference is visible
 at the base of a lateral with a nonzero nominal insertion angle. In modes
@@ -239,9 +243,11 @@ as direction, secondary, and normal MTG attributes.
 Insertion mode 8 uses [`light_directed_insertion_frame`](@ref). It projects an
 explicit plant-level light vector into the plane normal to the inherited branch
 direction, rotates that direction by the configured insertion angle, and then
-projects the secondary axis toward world `+Z`. The pure kernel preserves the
-source's `1e-4` squared-projection threshold and deterministic world-`+X`
-fallback. Parameter-aware reconstruction requires `light_direction` rather
+projects the secondary axis toward world `+Z`. Only the direction of light
+matters. When the two directions are parallel or antiparallel to machine
+precision, the plane of rotation is ambiguous. AMAPSim projects the least
+aligned world axis onto the transverse plane, choosing `+X` for vertical
+stems. Parameter-aware reconstruction requires `light_direction` rather
 than silently selecting an environment, and stores its three components plus
 the complete realized frame. Parameter-free reconstruction therefore needs
 neither the `.fpa` file nor a live environment. The untouched legacy
@@ -270,13 +276,16 @@ again. Reconstruction persists the compressed phyllotaxy and the complete
 realized frames for both modes, so parameter-free replay does not need to
 re-evaluate bearer-dependent laws.
 
-The live frame sequence was checked against two reviewed synthetic legacy
-captures made from the same `mod_Rauh`, age-6, seed-1 case with only
-`rgtypins` changed. Their compact regression evidence retains the OPF hashes
-`a0accedf…f6bb61` for mode 2 and `9aa7b803…e43466` for mode 5. The legacy
-near-vertical fallback is slightly non-orthogonal; AMAPSim preserves the
-captured directions within `2e-4` while returning the strict proper
-orthonormal frames required by PlantGeom.
+The mode-2 and mode-5 tests use the same `mod_Rauh` age-6, seed-1
+configuration as the historical captures. The mode-5 reference test
+passes `+X` explicitly to reproduce the transverse convention of that
+capture. Production uses world up. In mode 5, changing the azimuth
+of the secondary axis near vertical can rotate the lateral substantially,
+even when the tilt of the bearer is small.
+
+To recompute older plants with the current convention, regenerate the
+geometry from the parameters and original inputs. Repeat any downstream
+light or growth calculations that depend on the regenerated geometry.
 
 [`random_absolute_insertion_angles`](@ref) exposes the mode-7 formula already
 used by live reconstruction.

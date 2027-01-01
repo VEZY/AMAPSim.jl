@@ -13,14 +13,13 @@ leaf area can still leave a large error in wood mass.
 
 !!! note "Numerical provenance"
 
-    The values for seed `2026` come from the run with PlantGeom 0.21
-    that generated the figures below. The [release checklist](92-release-checklist.md)
-    documents the change from an earlier 601-leaf scenario to the current
-    613-leaf plant. Since that run, AMAPSim has removed an artificial tilt
-    on vertical axes. The new reconstruction keeps the 20-seed architecture
-    summary unchanged. Individual coordinates and rendered SVGs can differ.
-    Rebuild the geometry before repeating calculations that depend on organ
-    positions.
+    The figures show seed `2026` from the [20-tree run](@ref coffee-frame-refresh)
+    with PlantGeom 0.21.1. The plant has 613 active leaves at horizon 3.
+    Removing a small artificial tilt on vertical axes preserved the
+    architecture summary for all 20 trees but moved individual organs.
+    If your simulation used the earlier geometry, reconstruct the plant
+    from its original inputs and repeat calculations that depend on organ
+    positions, including light interception.
 
 ## Deterministic replay and the fixed ensemble
 

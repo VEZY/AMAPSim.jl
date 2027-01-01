@@ -75,6 +75,20 @@ function retained_ranks(limit, pruning, latest)
     return removed==0 ? limit : min(limit,latest-removed)
 end
 
+# Integrate the shared environment over this frond's own exposure.
+# Intervals are left closed. The final rate continues beyond the table.
+function green_age(m, start, time)
+    time <= start && return 0.
+    age = 0.
+    for i in eachindex(m.ageing_times)
+        t = m.ageing_times[i]
+        t >= time && break
+        stop = i == length(m.ageing_times) ? time : min(time,m.ageing_times[i+1])
+        age += max(0.,stop-max(t,start))*m.ageing_rates[i]
+    end
+    return age
+end
+
 # Normalise each opening channel independently of the field rank.
 function opening_progress(opening, initial)
     (opening >= 1 || initial >= 1) && return 1.
@@ -165,6 +179,14 @@ function state(plant)
     retained = spinose ? clamp(round(Int,latest*taper.retention_rate),2,s.crown_size) : s.crown_size
     models = plant.profile.models
     haskey(models,:pruning) && (retained = retained_ranks(retained,models.pruning,latest))
+    if haskey(models,:frond_longevity)
+        longevity = models.frond_longevity
+        # Older fronds have at least the exposure of younger ones. Taking
+        # the last expired site also handles a direct jump across seasons.
+        expired = maximum((Int(f.attr_BearerAxisInternodeIndex) for f in leaves
+            if green_age(longevity,rank_time(f),time) >= longevity.green_duration); init=0)
+        expired > 0 && (retained = min(retained,latest-expired))
+    end
     radius(h) = haskey(models,:establishment) ?
         establishment_radius(s,models.establishment,latest,h,last(z)) :
         stem_radius(s,length(wood),h,last(z))
@@ -174,7 +196,7 @@ function state(plant)
     fronds = map(leaves) do f
         site = Int(f.attr_BearerAxisInternodeIndex)
         rank = max(0, latest-site+1)
-        u = clamp((rank-1)/(retained-1),0.,1.)
+        u = clamp((rank-1)/max(1,retained-1),0.,1.)
         age = max(0.,time-start(f))
         growth = expansion_fraction(elongation,age)
         opening = expansion_fraction(unfolding,age)
@@ -862,6 +884,9 @@ function build(plant; bending=nothing, sections=36, leaflet_segments=7)
         f.rank <= e.retained || continue
         attrs = Dict{Symbol,Any}(:SourceID=>f.id, :BearerID=>f.bearer, :Rank=>f.rank,
             :Expansion=>f.growth, :Opening=>f.opening, :Insertion=>f.site)
+        if haskey(plant.profile.models,:frond_longevity)
+            attrs[:GreenAge] = green_age(plant.profile.models.frond_longevity,f.rank_time,e.time)
+        end
         if haskey(plant.profile.models,:allometry)
             attrs[:FieldSite] = f.site - plant.profile.models.allometry.prior_sites
         end
@@ -904,9 +929,9 @@ function build(plant; bending=nothing, sections=36, leaflet_segments=7)
                 f.origin+stub_ratio*radius*(a+0.75UP),0.38radius,0.26radius;sides=6)
         end
         if !haskey(owners,f.id)
-            # A pruning schedule removes the leaf, not the axillary fruit.
+            # Loss of green foliage leaves the axillary fruit in place.
             # Preserve the internode source on the detached stem instead.
-            if haskey(plant.profile.models,:pruning) && !isnothing(bunch)
+            if (haskey(plant.profile.models,:pruning) || haskey(plant.profile.models,:frond_longevity)) && !isnothing(bunch)
                 _cluster!(trunk,f,e,bunch,s)
             end
             continue

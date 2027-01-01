@@ -332,7 +332,7 @@ different namespace is shown.
 | Ranked blades | `Leaf.shape` → `RankedBlade` | `Internode.culm` → `RankedCulm`. With a culm, add `Ear.ear` → `AxillaryEar` and/or `Panicle.panicle` → `TerminalPanicle`. |
 | Tillering grasses | `Leaf.shape` → `TilleringCulm` or `NoddingCulm` | Complete assembly, including a terminal spike on each eligible culm. |
 | Single axis with overlapping sheaths | `Leaf.shape` → `SheathingRosette` or `PendantRosette` | Complete assembly. Use an empty `fingers_per_hand` to omit the pendant cluster. |
-| Pinnate crown | `Leaf.shape` → `PinnateLeaf`, `Leaf.expansion` → `Expansion`, `Leaf.rachis` → `PlantGeom.BendAxis@1` | `Leaf.cohort` → `PinnateCohorts`, `Leaf.allometry` → `JuvenileAllometry`, `Leaf.deployment` → `PinnaDeployment`, `Leaf.inclination` → `ExpandingInclination`, `Leaf.frond_posture` → `FrondPosture`, `Leaf.curvature` → `OpeningCurvature`, `Leaf.rest_shape` → `RachisRestShape`, `Internode.establishment` → `StemEstablishment`, `Leaf.pruning` → `FrondPruning`, `Leaf.petiole` → `PetioleExposure` or `SheathedPetiole`, `Leaf.stiffness` → `RachisStiffness`, `Leaf.roll` → `RachisRoll`, `Leaf.loading` → `LateralLoad`, `Leaf.mechanics` → `RachisMechanics`, `Leaf.rachis_sections` → `RachisSections`, `Leaf.rachis_mass` → `RachisMass`, `Leaf.attachment` → `PinnateAttachment`, `Leaf.pinna` → `PinnaBeta`, `Leaf.pinna_profile` → `PinnaProfile`, `Leaf.support` → `FrondSupport`, `Infructescence.bunch` → `AxillaryCluster` |
+| Pinnate crown | `Leaf.shape` → `PinnateLeaf`, `Leaf.expansion` → `Expansion`, `Leaf.rachis` → `PlantGeom.BendAxis@1` | `Leaf.cohort` → `PinnateCohorts`, `Leaf.allometry` → `JuvenileAllometry`, `Leaf.deployment` → `PinnaDeployment`, `Leaf.inclination` → `ExpandingInclination`, `Leaf.frond_posture` → `FrondPosture`, `Leaf.curvature` → `OpeningCurvature`, `Leaf.rest_shape` → `RachisRestShape`, `Internode.establishment` → `StemEstablishment`, `Leaf.frond_longevity` → `FrondLongevity`, `Leaf.pruning` → `FrondPruning`, `Leaf.petiole` → `PetioleExposure` or `SheathedPetiole`, `Leaf.stiffness` → `RachisStiffness`, `Leaf.roll` → `RachisRoll`, `Leaf.loading` → `LateralLoad`, `Leaf.mechanics` → `RachisMechanics`, `Leaf.rachis_sections` → `RachisSections`, `Leaf.rachis_mass` → `RachisMass`, `Leaf.attachment` → `PinnateAttachment`, `Leaf.pinna` → `PinnaBeta`, `Leaf.pinna_profile` → `PinnaProfile`, `Leaf.support` → `FrondSupport`, `Infructescence.bunch` → `AxillaryCluster` |
 | Expanding broad leaves | `Leaf.shape` → `ExpandingBlade`, `Axis.branch` → `BranchPosture`, `Leaf.surface` → `VeinedBlade` | `Leaf.transition` → `RankTransition` or `CohortBlade`, `Axis.coordination` → `CoordinatedExpansion` |
 | Observations at a single stage | `Leaf.shape` → `SimpleLeaf` | Add `Axis.branch` → `BranchPosture` and `Leaf.surface` → `VeinedBlade` together. |
 
@@ -906,6 +906,35 @@ geometry. Check axis order and units before reusing a table.
     of any rendered ground. It does not resolve elastic contact, spines,
     bunches or other plants. An infeasible rotation throws an error.
     Compare with a free run before interpreting any posture change.
+
+  For a green crown determined by the lifetime of individual fronds, use
+  a positive duration and a shared schedule of relative ageing rates.
+
+  ```toml
+  [templates.organs.Leaf.frond_longevity]
+  model = "AMAPSim.FrondLongevity@1"
+  green_duration = 1.5
+  ageing_times = [0.0, 7.0, 8.0]
+  ageing_rates = [1.0, 2.0, 1.0]
+  ```
+
+  Times and duration use the same units as `advance_to!`. Each rate
+  starts at the corresponding time and continues until the next entry.
+  Times must increase from zero. The last rate persists. Use a single
+  entry at zero for constant conditions. The nonnegative rates multiply
+  elapsed time from the instant each frond first ranks one, following the
+  cohort's opening convention. A spear at rank zero thus has zero green
+  age. In this example a frond ranked one at time 6.5 leaves the green
+  crown at 7.5. The integral is available as `GreenAge` on surviving
+  `Leaf` nodes of the detached geometry.
+
+  Expiry removes the oldest green fronds at or beyond the duration.
+  A return to lower rates never restores an expired frond. The crown
+  size cap and any pruning also apply. Check that the cap is inactive
+  when predicting retention. The model preserves emission events and
+  axillary fruit. Dry leaves, physical abscission and effects on growth
+  would require additional models. Omitting the table preserves the
+  original crown behaviour.
 
   To trim to 35 open ranks when site 90 opens, then 38 at site 108,
   set the following on a pinnate profile with at least 108 sites and

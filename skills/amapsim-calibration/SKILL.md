@@ -61,6 +61,8 @@ When checking senescence, [separate expansion arrest, drying and loss](reference
 
 When consecutive leaves appear to emerge on one side, [trace the blade in the culm frame](references/growth.md#check-both-ends-of-each-blade). Check signed emergence, orientation of the developed tip and the camera view separately before changing phyllotaxy.
 
+For a recovering crown, [separate green lifetime from emissions and dry stock](references/spatial-reach.md#predicting-green-frond-retention). Test future dates and omitted treatments before adopting a rule.
+
 Before freezing a long trajectory, [check the site horizon, individual posture and transfer](references/spatial-reach.md#freezing-a-growth-series). Recheck the event clock after extending the FPA.
 
 For an apparent phase error, [audit competing observations](references/evidence.md#diagnose-projections-with-multiple-observables) before fitting a delay. Check [borne ranks and first exposure](references/growth.md#thermal-clocks-on-tillers). Preserve the earlier profile and test the proposed correction against variables excluded from fitting.

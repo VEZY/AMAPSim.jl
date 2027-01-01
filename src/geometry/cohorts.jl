@@ -130,6 +130,11 @@ function _register_cohorts!(r)
         basal_diameter_ratios=series("Basal diameter / reference diameter at zero through N opened sites"),
         basal_flare=ratio("Fractional excess of basal diameter over shaft diameter"),
     ))
+    _profile_model!(r,"AMAPSim.FrondLongevity@1",ProfileModel{:frond_longevity,:exposure},(
+        green_duration=positive("Effective duration in the green crown from rank one","development_time"),
+        ageing_times=series("Start times of successive environmental intervals, beginning at zero","development_time"),
+        ageing_rates=series("Nonnegative relative ageing rate in each interval","1"),
+    ))
     _profile_model!(r,"AMAPSim.FrondPruning@1",ProfileModel{:pruning,:by_opening},(
         prune_at=series("Increasing opened site indices at which to remove oldest leaves","count"),
         keep_open=series("Maximum open ranks left at each intervention","count"),
@@ -461,6 +466,14 @@ function _check_pinnate_development(models)
         _check_series(ratios,"basal_diameter_ratios")
         length(ratios)==models.shape.sites+1 && issorted(ratios) && last(ratios)<=1 ||
             throw(ArgumentError("Expected nondecreasing basal ratios in (0,1] from site zero through sites"))
+    end
+    if haskey(models,:frond_longevity)
+        m = models.frond_longevity
+        a,b = m.ageing_times,m.ageing_rates
+        valid_age(v) = v isa Real && !(v isa Bool) && isfinite(v) && v >= 0
+        !isempty(a) && length(a)==length(b) && all(valid_age,a) && all(valid_age,b) &&
+            first(a)==0 && all(>(0),diff(a)) ||
+            throw(ArgumentError("Pair increasing ageing times from zero with nonnegative relative rates"))
     end
     if haskey(models,:pruning)
         a,b = models.pruning.prune_at,models.pruning.keep_open

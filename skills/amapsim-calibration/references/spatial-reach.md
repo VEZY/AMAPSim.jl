@@ -90,3 +90,28 @@ different census definition. Verify that a removed site never returns.
 Transfer the stock change to other groups using only their initial data.
 Compare the errors of per-leaf geometry and crown area. Keep observed
 bunches in a snapshot separate from the annual number of new bunches.
+
+## Predicting green frond retention
+
+Use `Leaf.frond_longevity` when testing a lifetime hypothesis. Document the
+rank-one event, observed or assumed emission rate, prehistory, temperature
+or stress forcing and its time units. Integrate exposure separately for
+each frond. Begin early enough to simulate the initial census and increase
+the size cap to verify it never controls the result. Check monotone loss
+of identities, identical emission histories and surviving axillary fruit.
+
+Reserve later censuses and whole treatments before fitting. With a fixed
+opening cadence, a change in green stock constrains the number leaving
+the green pool. A dry stock also depends on detachment and management.
+Keep it as a separate observation. Cross-check digitized figures against
+tables at overlapping dates. If their levels differ, infer any common
+offset from calibration dates only and retain the uncorrected analysis.
+Evaluate sensitivity to the phase of the census and the opening cadence.
+Show the effect of extending the observation window. Describe which
+weather and emission values are known retrospectively.
+
+Report the errors due to green counts, representative leaf area and
+rounding separately. Measure one-sided open leaflet meshes and record
+spears separately. A total computed from count and reference area, or
+an index obtained by multiplying by density, shares its inputs with the
+calibration. Seek independent measurements for validation.

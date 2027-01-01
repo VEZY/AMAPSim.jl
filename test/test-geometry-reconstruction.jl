@@ -2160,3 +2160,102 @@ end
         rng=StableRNG(900),
     )
 end
+
+@testitem "Previewing Merisier does not change subsequent growth or geometry" begin
+    using Random: Xoshiro
+    using MultiScaleTreeGraph
+    fpa = joinpath(pkgdir(AMAPSim), "test", "fixtures", "native_originals", "merisier.fpa")
+    roles = joinpath(pkgdir(AMAPSim), "examples", "organs", "merisier.toml")
+    plant(stage) = generate_plant(fpa; stage, seed=1, product_symbols=roles)
+    direct, staged = plant(6), plant(1)
+    build_geometry!(direct)
+    for t in (1, 2, 6)
+        t == 1 || advance_to!(staged.simulation, t)
+        build_geometry!(staged)
+    end
+    @test isequal(event_table(direct), event_table(staged))
+    @test isequal(snapshot_table(direct; attributes=()), snapshot_table(staged; attributes=()))
+    @test isequal(geometry_table(direct), geometry_table(staged))
+
+    # Drawing a detached expansion must use the same choices as the live tree.
+    fresh = plant(2)
+    laws = (Leaf=(length=AMAPSim.ExpansionLaw(duration=1, initial=0.1),),)
+    rng = Xoshiro(210)
+    expanded = AMAPSim.expanded_geometry(fresh; laws, rng)
+    build_geometry!(fresh; rng)
+    @test rng == Xoshiro(210)
+    @test isequal(geometry_table(expanded),
+                  geometry_table(AMAPSim.expanded_geometry(fresh; laws, rng)))
+
+    # Remove a lateral from a detached MTG before its first reconstruction.
+    # Surviving axes keep their draws even when their traversal ranks change.
+    original = plant(2)
+    top = deepcopy(original.topology)
+    laterals(t) = sort!([n for n in traverse(t.plant, identity)
+                         if symbol(n) == :Axis && n !== t.axis]; by=node_id)
+    build_geometry!(original; rng)
+    draws(t) = Dict(node_id(a) => get(node_attributes(a), :GeometryRandomDraw, nothing)
+                    for a in laterals(t))
+    expected = draws(original.topology)
+    first_sampled = first(a for a in laterals(top) if !isnothing(expected[node_id(a)]))
+    MultiScaleTreeGraph.prune!(first_sampled)
+    build_geometry!(top; parameters=original.parameters, rng)
+    remaining = draws(top)
+    @test length(remaining) < length(expected)
+    @test count(!isnothing, values(remaining)) > 1
+    @test all(isequal(draw, expected[id]) for (id, draw) in remaining)
+    changed = plant(2)
+    build_geometry!(changed; rng=Xoshiro(211))
+    @test !isequal(draws(changed.topology), expected)
+end
+
+@testitem "Sympodial signs are independent of earlier reconstructions" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using Random: Xoshiro
+    growth = (
+        maximum_test_count=1.0, preformed_count=1.0, maximum_growth_units=6.0,
+        sympodial_probability_between_growth_units=1.0,
+        initial_sympodial_angle=30.0, final_sympodial_angle=30.0,
+        sympodial_angle_variation_zone=0.0,
+    )
+    parameters = BotanicalArchitectureFixtures.parameters(; growth...)
+    plant(t) = generate_plant(parameters; stage=t, seed=87)
+    direct, staged = plant(6), plant(3)
+    rng = Xoshiro(749)
+    build_geometry!(direct; rng)
+    build_geometry!(staged; rng)
+    advance_to!(staged.simulation, 6)
+    build_geometry!(staged; rng)
+    signs(tree) = Dict(node_id(n) => n[:SympodialDirectionSign]
+        for n in traverse(tree.topology.axis, identity)
+        if symbol(n) == :Internode && get(node_attributes(n), :SympodialTransition, false) === true)
+    @test length(signs(direct)) >= 2
+    @test all(s -> s in (-1, 1), values(signs(direct)))
+    @test signs(direct) == signs(staged)
+    @test isequal(geometry_table(direct), geometry_table(staged))
+    @test rng == Xoshiro(749)
+
+    # Losing a leaf before the first preview must leave the following
+    # organs in the same frame as losing it after a preview.
+    branched = BotanicalArchitectureFixtures.parameters(;
+        growth..., lateral_nature=0.0, axillary_probability=1.0,
+        immediate_branched_state_probability=0.0, maximum_branching_order=1.0,
+    )
+    leafy = BotanicalArchitectureFixtures.with_organ_symbol(branched, :Leaf)
+    topology = generate_plant(leafy; stage=6, seed=87).topology
+    function after_drop(seed, preview)
+        t = deepcopy(topology)
+        leaf = first(n for n in traverse(t.axis, identity)
+            if symbol(n) == :Leaf && get(node_attributes(n), :SympodialTransition, false) === true)
+        preview && build_geometry!(t; parameters=leafy, rng=Xoshiro(seed))
+        site = parent(leaf)
+        site[:AbscisedLeafGeometry] = AMAPSim._leaf_abscission_geometry(leaf)
+        MultiScaleTreeGraph.prune!(leaf)
+        site[:AbscisedOrganSymbol] = :Leaf
+        build_geometry!(t; parameters=leafy, rng=Xoshiro(seed))
+        return geometry_table(t)
+    end
+    for seed in 1:4
+        @test isequal(after_drop(seed, false), after_drop(seed, true))
+    end
+end

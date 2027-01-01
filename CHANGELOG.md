@@ -5,7 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog],
 and this project adheres to [Semantic Versioning].
 
-## [Unreleased]
+## [0.1.0] - Unreleased
+
+Grow a plant from a version-2 FPA file, inspect its architecture and
+reconstruct its geometry. A plant can grow independently or exchange
+light and carbon with other models through PlantSimEngine.
+
+**Upgrading from a development snapshot**
+
+- Rerun growth if the maximum axis age (`rtmaxetap`) can be fractional
+  after interpolation or exceed 9,999. Both Merisier examples are affected.
+- Rebuild stochastic geometry and repeat calculations that depend on organ
+  positions, even if you drew each plant only once. If light or carbon
+  feeds back into growth, restart the coupled simulation.
+
+See the [validation guide](docs/src/70-validation.md) for the historical
+comparisons and the limits of the Rubi calibration.
+
+### Dependencies
 
 AMAPSim now uses registered PlantSimEngine 0.16 and PlantGeom 0.21.1
 or later in the 0.21 series. The optional palm example uses XPalm 0.8.
@@ -282,7 +299,8 @@ in the example project to install them.
 - Ten synthetic C++ cases show the previously documented drift on vertical
   stems. The tests check the original bounds and independently compute
   Julia tip coordinates. The Rubi example at horizon 3 is about 3.16 µm
-  shorter, with the same 613 leaves and estimated leaf area.
+  shorter, with the same 613 leaves and estimated leaf area. The coffee
+  tutorial now shows the updated geometry for this tree.
 - Require registered PlantGeom 0.21 for the organ library and skeleton editor.
 - Use registered ArchimedLight 0.4 in the three optional light examples
   (Julia 1.12 or later). The dynamic energy balance uses the isotropic
@@ -380,9 +398,9 @@ in the example project to install them.
   development setup helper so checkout validation remains reliable in managed
   Julia sessions.
 
-### Development status
+### Scope and limitations
 
-- This is an unreleased implementation. The reference harness can compare
+- The reference harness can compare
   opt-in tip-coordinate and top-diameter envelopes and every developed
   primary-axis internode, while lateral-axis and mesh comparisons and
   validation against promoted whole-plant legacy fixtures remain incomplete.
@@ -417,4 +435,4 @@ in the example project to install them.
 
 <!-- Versions -->
 
-[unreleased]: https://github.com/VEZY/AMAPSim.jl/commits/main
+[0.1.0]: https://github.com/VEZY/AMAPSim.jl/pull/35

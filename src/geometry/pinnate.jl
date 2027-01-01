@@ -156,7 +156,7 @@ function state(plant)
     start(f) = max(wood[bases[f.attr_BearerInternodeID]].attr_EmissionTime, f.attr_EmissionTime)
     # Field ranks may count fully unfolded leaves only. Earlier spears keep
     # their insertion and their expansion clock while they have rank zero.
-    full = !isnothing(c) && get(c,:rank_at_full_opening,false)
+    full = get(something(c,taper),:rank_at_full_opening,false)
     rank_time(f) = start(f)+e.opening_delay+(full ? e.opening_duration : 0.)
     latest = maximum((Int(f.attr_BearerAxisInternodeIndex) for f in leaves
         if rank_time(f) <= time); init=0)

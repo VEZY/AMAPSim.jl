@@ -143,9 +143,15 @@ function _register_cohorts!(r)
         last_juvenile_site=number("Last field site on the juvenile line"),
         resume_site=number("First field site back on the reference table"),
     ))
-    _profile_model!(r,"AMAPSim.UniformCrown@1",ProfileModel{:cohort,:uniform},(
+    uniform = (
         end_length_ratio=ratio("Relative leaflet length at the ends of the rachis"),
         end_width_ratio=ratio("Relative leaflet width at the ends of the rachis"),
+    )
+    _profile_model!(r,"AMAPSim.UniformCrown@1",ProfileModel{:cohort,:uniform},uniform)
+    _profile_model!(r,"AMAPSim.UniformCrown@2",ProfileModel{:cohort,:uniform_ranked},(;
+        uniform...,
+        rank_at_full_opening=ModelParameterSpec(Bool;
+            description="Start rank one at complete unfolding instead of its onset"),
     ))
     _profile_model!(r,"AMAPSim.SpinoseCrown@1",ProfileModel{:cohort,:spinose},(
         end_length_ratio=ratio("Relative leaflet length at the ends of the rachis"),

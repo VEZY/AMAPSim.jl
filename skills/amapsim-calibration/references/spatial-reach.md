@@ -73,3 +73,20 @@ region of a measured canopy. Apply it in the local frame of each plant.
 - For pinnate crowns, try `Leaf.frond_posture` with unit spans, zero deviations, then independent spans and opposite deviations. Compare changes in loaded bending on the original chords, alone and together. Recheck area, retained organs, stem and clusters. A measured angular difference under gravity is not a rest-shape coefficient. Check support rotations before attributing a discrepancy to ground contact.
 - For simulated scans, lock orientation on the calibration stations. Report paired diagnostics per plant on the other stations and the direct transfer before changing local allometry. Held-out views of one tree are conditional checks. Keep unresolved identities explicit. Do not select one shared clock by pooling opposing residuals.
 - Archive the native profile, its FPA and checksums, applied code revisions, calendar and conversion, evidence by parameter, rendered frame ledger and limitations. Check first, intermediate and terminal frames, decode the complete movie and verify masks, clipping and fruit visibility. A reproductive display needs separate evidence before use as a yield model.
+
+### Replaying green crown counts
+
+Record whether the inventory begins at emergence or at full opening. Both
+`UniformCrown@2` and `PinnateCohorts@2` accept `rank_at_full_opening`. Check
+how many rank-zero spears remain visible. Sum open and total blade area
+separately. For an inventory-derived area or LAI, identify the upscaling
+formula and planting density. Agreement with a product of fitted inputs
+checks the bookkeeping, not independent prediction.
+
+When using `FrondPruning` to replay the exits from a stock of green leaves,
+report the initial and final constraints, implied losses, intervening
+interpolation and rounding. An exit can mean senescence, removal or a
+different census definition. Verify that a removed site never returns.
+Transfer the stock change to other groups using only their initial data.
+Compare the errors of per-leaf geometry and crown area. Keep observed
+bunches in a snapshot separate from the annual number of new bunches.

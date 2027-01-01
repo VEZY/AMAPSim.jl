@@ -380,8 +380,25 @@ geometry. Check axis order and units before reusing a table.
   `MaleBud` carries its axial tip, `BudTip`.
 * **Oil palm** distinguishes insertion order from current crown rank. The
   height series starts at the oldest site. Cohort dimensions follow insertion
-  order. The inclination series starts at the youngest rank. Coconut PB121
-  uses the same pinnate model without the cohort or fruit tables.
+  order. The inclination series starts at the youngest rank. The PB121
+  coconut example uses a uniform profile along the axis instead of
+  cohort-specific dimensions. For a census counting the youngest fully
+  unfolded frond as rank one use
+
+  ```toml
+  [templates.organs.Leaf.cohort]
+  model = "AMAPSim.UniformCrown@2"
+  end_length_ratio = 0.374006
+  end_width_ratio = 0.374006
+  rank_at_full_opening = true
+  ```
+
+  `UniformCrown@1` and `UniformCrown@2` with the flag set to false retain
+  the original onset clock. With the flag set to true, a count of 19 green
+  fronds can coexist with three additional spears. Sum blade area on
+  positive ranks only when comparing with a census of unfolded leaves.
+  `FrondPruning` and axillary bunches use the same selected rank clock.
+  Replaying census losses in that table does not establish their cause.
 
   `AMAPSim.PinnateCohorts@1` starts rank one when opening begins.
   `AMAPSim.PinnateCohorts@2` accepts all the same fields and three additional

@@ -14,12 +14,13 @@ Status terms on this page have narrow meanings:
 - **blocked** means a prerequisite outside AMAPSim is not yet immutable.
 
 !!! warning "The first release is not ready yet"
-    The dependency migration requires fresh acceptance against registered
-    PlantSimEngine 0.16 and PlantGeom 0.21.1. Record the resolved versions
-    and test results. The current scientific evidence also lacks approved Merisier
-    ensemble criteria, completed calibration and holdout runs, and promoted
-    authentic Rauh and Merisier fixtures. Do not tag or register AMAPSim while
-    either boundary remains open.
+    Repeat the checks below on the frozen candidate with registered
+    dependencies. The [scientific evidence](@ref release-evidence) covers
+    specific growth decisions and dimensions. Review the reports, scope
+    and use of archived references before tagging or registering.
+    Merisier and Rauh are historical examples. Rubi is a calibration
+    example. None of these comparisons demonstrates predictive accuracy
+    on an independent field sample.
 
 ## Freeze the candidate
 
@@ -150,17 +151,30 @@ expectation is a separate provenance decision.
 | Evidence layer | Current state | Release gate |
 | --- | --- | --- |
 | Synthetic exact traces | Twelve hashed traces and complete topologies pass, including dormancy, immediate semi-Markov branching, progressive pruning, independent plants, and deterministic event-level cross-plant coupling | Verified only as algorithmic behavior; do not claim biological calibration or legacy parity |
-| Rauh structure | Same-horizon global, branching-order, bearer-rank, primary-axis, and path diagnostics are available, with exact common structure; the compact private-fixture proposal passes its read-only technical audit | Review the exact 3,172,640-byte payload before copying it into the fixture tree |
-| Merisier structure | The seed-1 comparison retains a localized higher-order stochastic branching residual; the compact private-fixture proposal passes its read-only technical audit | Review the exact 3,583,548-byte payload, then approve calibration and holdout seed partitions and ensemble criteria before inspecting acceptance results |
-| Stochastic ensembles | Provenance, criterion, calibration/holdout, summary-statistic, and immutable-report tooling exists | Run both cases, freeze input and report hashes, and pass every approved criterion independently in both partitions |
+| Controlled growth | Stage 2 matches the recorded events, draws, selected decisions and shared final state for Rauh and Merisier | Repeat both profiles on the frozen candidate. Report unobserved mechanisms separately. |
+| Geometry | Lengths and diameters pass for 300 internodes. Some coordinates and directions differ. | Preserve tolerances and report residuals. Limit the claim to the dimensions checked. |
+| Mature crowns | The public engine and the unsimplified C++ exports differ at seed 1, including the first branch order of Merisier | Retain both simplification settings and report differences by order. Technical repeats count as one realization. |
+| Rubi calibration | The S3 measurements helped tune the example. Empty leaf positions affect the interpretation of counts. | Check all 20 seeds, leaf count and area together. Report discrepancies with the retained record. |
+| Population predictions | The proposed Merisier and Rauh ensemble study was set aside. No holdout was evaluated. | Before claiming agreement between distributions, predeclare calibration and holdout seeds, metrics, tolerances and exclusions. Freeze inputs and reports and pass every criterion independently in both partitions. |
 | Authentic event mechanisms | Raw legacy MTG and OPF do not expose ramification mechanism | Use an instrumented capture or state that exact authentic branch-type event parity is unavailable |
 | Lateral coordinates | Rauh path pairing is complete; case-level coordinate acceptance is not approved | Select and justify case tolerances before declaring parity |
 | Materialized meshes | Native round-trip diagnostics are exact; authentic mesh counts and bounds remain diagnostic | Approve spatial-envelope and, separately, discretization criteria |
 
+- [ ] reproduce the C++ reference of 48 organs at stage 5 in the
+  [fractional age test](@ref fpa-age-limit). Check the original Merisier
+  at stage 20 with the LP64 test adapter. Record the public Xoshiro
+  results separately.
+- [ ] compare final geometry with and without intermediate reconstructions.
+  On the same trees and weather, compare absorbed light for each leaf as
+  well as the total. Record the reconstruction schedule and any differences.
 - [ ] write the exact compatibility claim that the release will make;
 - [ ] map every word of that claim to one accepted report or test;
-- [ ] record calibration seeds, holdout seeds, metric names, tolerances, and
-  exclusions before running the final ensembles;
+- [ ] identify each FPA, sampler, seed or recorded draw sequence, stage and
+  simplification setting in the report;
+- [ ] approve the exclusions and archive the reviewed reports. Keep private
+  captures outside the package unless redistribution is explicitly approved.
+  Before promoting either compact fixture, review the exact proposed
+  payload (3,172,640 bytes for Rauh and 3,583,548 bytes for Merisier).
 - [x] preserve both raw legacy captures separately from their versioned,
   hash-pinned canonical MTGs and derived reports;
 - [ ] record the raw, canonical, parameter, executable, image, and converter
@@ -333,6 +347,11 @@ were byte-identical. Of the 924 final organs, the largest change in a base
 or tip coordinate was 0.0924 mm. The strict comparison reports differences
 in final geometry, in the horizon-5 comparison with PlantGeom and in the
 11 AMAPSim SVGs. Both PlantGeom reference SVGs were unchanged.
+
+We repeated the full example at `ba8de75` on the same Mac configuration.
+All seven CSVs, all 13 SVGs and the scientific record fields matched
+`dd78341`. The strict comparison with the retained documentation still
+reports the differences listed above.
 
 - [ ] Regenerate and review the coffee record and figures together on the
   release candidate using the CI target. Retain the previous record with

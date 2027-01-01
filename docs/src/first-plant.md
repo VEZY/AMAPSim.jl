@@ -29,9 +29,8 @@ geometry after growth finishes.
 using AMAPSim
 path = joinpath(pkgdir(AMAPSim), "test", "fixtures", "native_originals", "merisier.fpa")
 tree = generate_plant(path; stage=1, seed=1, outputs=:none)
-build_geometry!(tree)
 s = only(summary_table(tree))
-(axes=s.axis_count, phytomers=s.developed_phytomer_count, organs=length(geometry_table(tree)))
+(axes=s.axis_count, phytomers=s.developed_phytomer_count, organs=length(geometry_table(tree; require_geometry=false)))
 ```
 
 Look for **22 developed phytomers**. A [phytomer](20-botanical-concepts.md)
@@ -51,6 +50,33 @@ so the second call advances by one unit. To go back, regenerate the plant with
 the same seed. For a permanent copy use `write_plant("cherry.opf", tree)`
 after reconstruction. An OPF stores the scene. Keep the parameters, seed and
 engine to rerun development.
+
+### [Looking at a tree while it grows](@id preview-a-tree)
+
+You can inspect a plant and keep growing it. With the default geometry
+stream, a branch gets the same random orientation whether you drew the
+younger tree or waited until the final stage. Try comparing the tree
+you just drew at stage 2 with one grown directly to stage 6.
+
+```@example first
+advance_to!(tree.simulation, 6)
+build_geometry!(tree)
+direct = generate_plant(path; stage=6, seed=1)
+build_geometry!(direct)
+isequal(geometry_table(tree), geometry_table(direct)) # true
+```
+
+The seed in `generate_plant` controls growth. To choose another set of
+orientations, start with a fresh plant and use the same geometry seed
+at each stage. For example, pass `rng=Random.Xoshiro(7)` after
+`import Random`. A saved orientation takes precedence over a new seed.
+See [how geometry draws are assigned](@ref geometry-streams).
+
+If a light model uses its own geometry stream, use that same stream for
+previews from the start. Otherwise draw a copy with
+`build_geometry!(deepcopy(tree.topology); parameters=tree.parameters)`.
+Keep the light and carbon schedules fixed. Applying those processes on
+extra dates can change growth itself.
 
 ## [Draw and change a plant](@id first-plant-workshop)
 
@@ -74,7 +100,10 @@ Open the printed local link and keep Julia running. Choose **Whole plant**,
 **Range**, stages **0** through **3**, seed **1**, then **Simulate**.
 Move **Displayed stage**. Try **Skeleton** before **Organ surfaces**.
 The workshop starts with historical LP64 sampling. Select **Julia architecture
-(PlantSimEngine)** to use the same generator as the code above. Use
+(PlantSimEngine)** to use the same generator as the code above.
+For example, with the original file at stage 6 and seed 1 the historical
+workshop gives 2,334 organs. The public Julia generator gives 1,989.
+See [how the examples were checked](@ref release-evidence). Use
 `close(server)` to stop the workshop.
 
 Try [the step-by-step exercise](calibrate.md) to turn measurements into a

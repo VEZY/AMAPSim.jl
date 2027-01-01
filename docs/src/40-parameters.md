@@ -15,6 +15,14 @@ using AMAPSim
 parameters = read_parameters("my_species.fpa")
 ```
 
+!!! note "Maximum physiological age"
+    When growth reads field 119 (`rtmaxetap`), it first evaluates the
+    curve, then discards the fractional part and applies the upper limit
+    of 9,999. For example, an interpolated value of 3.5 gives a limit of 3.
+    `valueat` still returns 3.5. Importing the FPA preserves this convention.
+    Recreating the points in a Julia `ParameterCurve` without the FPA
+    provenance gives a continuous limit. See [the age test](@ref fpa-age-limit).
+
 ## [Name the products of a lateral program](@id product-symbols)
 
 Start with the names in the FPA. In Rauh, three programs describe branches,

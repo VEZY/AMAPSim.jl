@@ -329,6 +329,19 @@ in the example project to install them.
 
 ### Fixed
 
+- With the default geometry generator and named Xoshiro streams, drawing
+  an intermediate stage no longer changes later branch orientations or
+  sympodial signs. The stream uses stable MTG node IDs and leaves the
+  supplied Xoshiro unchanged. Stored draws still take precedence.
+  Regenerate randomized geometry and dependent light or carbon results
+  when moving from an earlier development snapshot, even for one final
+  reconstruction. Other generator types keep their sequential behavior.
+
+- Growth from legacy FPA files now uses the integer physiological age limit
+  from the historical growth engine. The curve retains its original values.
+  Rerun simulations where the evaluated limit has a fractional part or
+  exceeds 9999. The change can affect later branching and organ counts.
+
 - Keep Rubi internode rotations within `max_turn` when converting a light-driven
   heading back into an angle for PlantGeom.
 

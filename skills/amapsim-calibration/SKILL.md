@@ -13,8 +13,14 @@ For woody plants beyond the juvenile stage, [audit adult axes](references/growth
 For lateral emissions, [separate eligibility, dormancy and multiplicity](references/growth.md#branching-by-cohort). Test the spatial distribution as well as cumulative branch counts.
 For clustered shoots, [compare variation among plants, axes and shared insertions](references/growth.md#individual-variation-in-branching). Test sensitivity to individual plants before inferring a vigor effect.
 Before sharing effects between traits, [separate the number of bearers, their growth and local allometry](references/growth.md#growth-of-the-bearing-axis).
+For transplants, [separate the initial stock, field openings and surviving organs](references/evidence.md#early-cohorts-and-transitions). Test the size law and removal schedule separately on the realised plant.
 For a bare stem or open lower crown, [check first insertion, posture and leaf retention](references/growth.md#lower-crown) on the same support before removing branches.
 When laterals stop growing, [check foliage by distance from the tip](references/growth.md#foliage-on-arrested-axes) and compare age, local rank and ancestor rank at fixed insertion sites.
+For a deficit in the upper crown, [separate vertical surface from visible returns](references/evidence.md#height-bands-and-occlusion) and test the component lengths and the local opening sequence.
+For a partially hidden organ or a stiffness hypothesis, [check the endpoints, visibility and applied load](references/organ-endpoints.md) before adding length or fitting an elastic modulus.
+For missing foliage in a volume, [bound reach and trace visible returns to the contributing ranks](references/spatial-reach.md) before tuning orientation or emergence.
+For 3D scan fragments, [separate local inclination, curved length and bending](references/evidence.md#partial-axis-trajectories) on common support. Use [path_shape](scripts/path_shape.jl) with a physical span and an explicit vertical.
+For unfolding leaves, [separate the bending law at rest from the loaded shape](references/evidence.md#opening-and-unloaded-bending) and track the same organ across opening and rank transitions.
 For a leaf area discrepancy, [audit blade dimensions and triangle areas](references/growth.md#blade-dimensions-and-triangle-areas) before tuning emergence, survival or blade size.
 When changing growth rules, [check phase, persistence and renewal](references/growth.md#phase-persistence-and-renewal) at fixed time and again at comparable architecture.
 For successive flushes, [separate the unit, site and elapsed clocks](references/growth.md#successive-units-and-local-expansion) before fitting organ dimensions.
@@ -54,6 +60,8 @@ When a shoot group contributes excess area, [trace the source of each branch](re
 When checking senescence, [separate expansion arrest, drying and loss](references/growth.md#green-area-and-physical-loss). Compare total and green area on the same cohorts. Recheck cover at independent viewing angles before adopting an area correction.
 
 When consecutive leaves appear to emerge on one side, [trace the blade in the culm frame](references/growth.md#check-both-ends-of-each-blade). Check signed emergence, orientation of the developed tip and the camera view separately before changing phyllotaxy.
+
+Before freezing a long trajectory, [check the site horizon, individual posture and transfer](references/spatial-reach.md#freezing-a-growth-series). Recheck the event clock after extending the FPA.
 
 For an apparent phase error, [audit competing observations](references/evidence.md#diagnose-projections-with-multiple-observables) before fitting a delay. Check [borne ranks and first exposure](references/growth.md#thermal-clocks-on-tillers). Preserve the earlier profile and test the proposed correction against variables excluded from fitting.
 

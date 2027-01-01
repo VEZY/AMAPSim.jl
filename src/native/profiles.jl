@@ -74,6 +74,10 @@ function _profile_models(t, registry, template)
         allowed = [String(k) for (k,v) in pairs(_PROFILE_ORGANS) if String(v)==name]
         required = if name=="Leaf"
             ("shape",)
+        elseif name=="Internode"
+            # Grass culms and palm establishment are alternative models.
+            length(slots)==1 || throw(ArgumentError("Choose one Internode model"))
+            ()
         elseif name=="Axis"
             development_only(slots) ? () : ("branch",)
         else

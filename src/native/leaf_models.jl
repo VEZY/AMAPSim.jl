@@ -1,6 +1,10 @@
 # Parameter schemas belong to the registry so CLI, editor and Julia agree.
 const _PROFILE_ORGANS = (shape=:Leaf, expansion=:Leaf, rachis=:Leaf, cohort=:Leaf,
                          surface=:Leaf, branch=:Axis, culm=:Internode,
+                         establishment=:Internode, pruning=:Leaf, allometry=:Leaf, deployment=:Leaf, inclination=:Leaf,
+                         frond_posture=:Leaf, curvature=:Leaf, rest_shape=:Leaf, stiffness=:Leaf,
+                         rachis_mass=:Leaf, rachis_sections=:Leaf, axial_lengths=:Leaf, departure=:Leaf,
+                         attachment=:Leaf, support=:Leaf, pinna=:Leaf, pinna_profile=:Leaf, petiole=:Leaf, roll=:Leaf, loading=:Leaf, mechanics=:Leaf,
                          ear=:Ear, panicle=:Panicle, bunch=:Infructescence,
                          division=:Leaf, transition=:Leaf, cluster=:Cluster, head=:Head,
                          leader=:Axis, posture=:Leaf, outline=:Leaf, longevity=:Leaf, management=:Axis,
@@ -100,9 +104,9 @@ function profile_registry()
         sites=count("Leaf sites at the reference stage"),
     ))
     _profile_model!(r, "PlantGeom.BendAxis@1", ProfileModel{:rachis,:bending}, (
-        mode=ModelParameterSpec(Symbol; allowed=(:prescribed,:planar,:vpalm,:balanced),
-            description="Posture model for the same unloaded geometry"),
-        twist_deg=angle("Prescribed tip twist at full opening"),
+        mode=ModelParameterSpec(Symbol; allowed=(:prescribed,:planar,:vpalm,:balanced,:gravity),
+            description="Use gravity for loaded equilibrium or prescribed for a drawing. Other modes replay earlier profiles."),
+        twist_deg=angle("Legacy tip twist in prescribed views or initial material roll in spatial views"),
         rigidity_nm2=measure("N m^2", "Effective bending stiffness for the planar beam"),
         load_n_m=measure("N/m", "Weight per unit length at maturity"; minimum=0.0),
         elastic_modulus_pa=measure("Pa", "Young's modulus for spatial bending"),
@@ -188,11 +192,12 @@ function _check_profile_models(models, shape)
         return _check_sheathing(shape)
     end
     if shape isa ProfileModel{:shape,:pinnate}
-        all(k -> k in (:shape,:expansion,:rachis,:cohort,:bunch), keys(models)) ||
-            throw(ArgumentError("Only expansion, rachis, cohort and bunch can accompany PinnateLeaf"))
+        all(k -> k in (:shape,:expansion,:rachis,:cohort,:bunch,:establishment,:pruning,:attachment,:support,:pinna,:pinna_profile,:petiole,:roll,:loading,:mechanics,:allometry,:deployment,:inclination,:frond_posture,:curvature,:rest_shape,:stiffness,:rachis_mass,:rachis_sections,:axial_lengths,:departure), keys(models)) ||
+            throw(ArgumentError("Unsupported organ model for PinnateLeaf"))
         all(k -> haskey(models, k), (:expansion, :rachis)) ||
             throw(ArgumentError("PinnateLeaf requires both Leaf.expansion and Leaf.rachis"))
         haskey(models,:cohort) && _check_cohort(models)
+        _check_pinnate_development(models)
         if haskey(models,:bunch)
             models.bunch.first_rank <= models.bunch.last_rank <= models.shape.crown_size ||
                 throw(ArgumentError("Fruit cluster ranks must lie inside the retained crown"))

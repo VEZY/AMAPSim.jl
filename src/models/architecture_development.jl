@@ -690,6 +690,17 @@ function _legacy_initial_vigor(
     )
 end
 
+function _axis_age_limit(curve, reference_age)
+    limit = Float64(valueat(curve, reference_age))
+    limit >= 0 || throw(DomainError(limit, "maximum axis physiological age cannot be negative"))
+    # GrowthEngineAMAP converts rtmaxetap after interpolation, then caps it
+    # at the reference axis maximum. Julia-authored laws can be continuous.
+    if curve isa ParameterCurve && curve.provenance.legacy_name === :rtmaxetap
+        return min(9999.0, trunc(limit))
+    end
+    return limit
+end
+
 function _build_apical_bud_state(
     parameters::AMAPSimParameters,
     bud_id::UInt64,
@@ -717,14 +728,10 @@ function _build_apical_bud_state(
         maximum_growth_unit_count,
         "maximum growth-unit count cannot be negative",
     ))
-    maximum_reference_age = Float64(valueat(
+    maximum_reference_age = _axis_age_limit(
         parameters.axis.topology.maximum_axis_physiological_age,
         vigor.reference_age,
-    ))
-    maximum_reference_age >= 0 || throw(DomainError(
-        maximum_reference_age,
-        "maximum axis physiological age cannot be negative",
-    ))
+    )
     timing = growth_unit_timing(
         parameters,
         vigor.reference_age;

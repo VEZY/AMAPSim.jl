@@ -1,9 +1,8 @@
 # [Supported and deferred features](@id supported-and-deferred)
 
-AMAPSim is being implemented in independently testable slices. The table below
-is the public compatibility boundary for the current development version. A
-pure helper being available does not mean that its complete live architecture
-effect is supported.
+Use this table to check which features AMAPSim 0.1.0 supports during
+growth. The last column identifies effects that still need to be tested
+or integrated into a growing plant.
 
 | Area | Current support | Boundary still to validate or implement |
 | --- | --- | --- |

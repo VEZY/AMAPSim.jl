@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog],
 and this project adheres to [Semantic Versioning].
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2027-01-01
 
 Grow a plant from a version-2 FPA file, inspect its architecture and
 reconstruct its geometry. A plant can grow independently or exchange
@@ -435,4 +435,4 @@ in the example project to install them.
 
 <!-- Versions -->
 
-[0.1.0]: https://github.com/VEZY/AMAPSim.jl/pull/35
+[0.1.0]: https://github.com/VEZY/AMAPSim.jl/releases/tag/v0.1.0

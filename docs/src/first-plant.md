@@ -8,13 +8,13 @@ below to run AMAPSim in Julia.
 
 ## [Install AMAPSim](@id install-amapsim)
 
-Open Julia 1.12 or later. Run this once in the Julia environment you want
-to use for the tutorial. Julia's package manager fetches the development
-version of AMAPSim from GitHub and installs its dependencies.
+Open Julia 1.12 or later in the environment you want to use for this
+tutorial. Run this once to install AMAPSim 0.1.0 from GitHub. Julia
+will install its dependencies in the same environment.
 
 ```julia
 import Pkg
-Pkg.add(url="https://github.com/VEZY/AMAPSim.jl.git")
+Pkg.add(url="https://github.com/VEZY/AMAPSim.jl.git", rev="v0.1.0")
 ```
 
 ## Run one individual

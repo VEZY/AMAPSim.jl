@@ -952,9 +952,11 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
     occursin("Release-readiness checklist", release_html) || error(
         "Release-checklist page is missing its title",
     )
-    occursin("The first release is not ready yet", release_html) || error(
-        "Release-checklist page is missing its current blocker",
-    )
+    for text in ("Limits of the scientific validation", "independent field observations")
+        occursin(text, release_html) || error(
+            "Release checklist is missing the scientific validation caveat: $text",
+        )
+    end
     fixture_count = check_release_fixture_ledger()
     workflow_evidence_count = check_workflow_environment_evidence()
     documentation_asset_count = check_documentation_asset_ledger()

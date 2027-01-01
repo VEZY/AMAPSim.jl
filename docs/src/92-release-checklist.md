@@ -1,9 +1,10 @@
 # [Release-readiness checklist](@id release-checklist)
 
-Use this page for a release candidate, not as evidence that the current
-development checkout is ready to register. A checked item needs a durable
-artifact: a commit, tag, workflow run, report, or checksum that another person
-can inspect.
+Use this checklist for each release candidate. Record the commit, tag,
+workflow run, report or checksum that supports each check in the release
+pull request. See the [0.1.0 qualification](https://github.com/VEZY/AMAPSim.jl/pull/35)
+for the first release. Registration in Julia's General registry is a
+separate step.
 
 Status terms on this page have narrow meanings:
 
@@ -13,14 +14,11 @@ Status terms on this page have narrow meanings:
 - **pending** means evidence has not yet been produced or approved;
 - **blocked** means a prerequisite outside AMAPSim is not yet immutable.
 
-!!! warning "The first release is not ready yet"
-    Repeat the checks below on the frozen candidate with registered
-    dependencies. The [scientific evidence](@ref release-evidence) covers
-    specific growth decisions and dimensions. Review the reports, scope
-    and use of archived references before tagging or registering.
-    Merisier and Rauh are historical examples. Rubi is a calibration
-    example. None of these comparisons demonstrates predictive accuracy
-    on an independent field sample.
+!!! warning "Limits of the scientific validation"
+    The [historical comparisons](@ref release-evidence) check specific
+    growth decisions and dimensions for Merisier and Rauh. The Rubi example
+    uses the measurements that guided its calibration. Assessing predictive
+    accuracy requires independent field observations.
 
 ## Freeze the candidate
 
@@ -97,7 +95,7 @@ to releases after the first published version.
   the reference page lists the complete user tier, explains the implementer
   tier, and passes the Bonito cross-reference and static-export gates;
 - [x] record every deliberate deprecation or breaking change in the changelog:
-  the unreleased section records the current plotting, file and table APIs.
+  the 0.1.0 entry records the current plotting, file and table APIs.
 - [x] verify that readers reject unsupported future schema versions rather than
   silently interpreting them as the current schema: the Julia parameter,
   benchmark-report, and benchmark-budget readers and the offline capture-manifest,
@@ -617,11 +615,11 @@ either governed root.
   plugin boundaries](@ref legacy-boundaries): the tested help names only MTG
   and standalone embedded OPF 2.0, rejects physical-time interpretations, and
   states that linked OPS, legacy output modules, and compiled plugins are not
-  supported; the CLI guide and unreleased notes separately record same-seed RNG
+  supported; the CLI guide and release notes separately record same-seed RNG
   and known numerical boundaries;
 - [ ] create the tag only after all earlier gates are checked;
-- [ ] verify registration, TagBot, release notes, and documentation deployment
-  from their resulting URLs.
+- [ ] verify the tag, release notes and deployed guide at their public URLs.
+  For a registered release, also check the registry entry and TagBot run.
 
 The release is ready only when no unchecked item affects the advertised
 compatibility claim or ordinary installation.

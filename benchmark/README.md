@@ -19,20 +19,36 @@ Source records identify local Git commits or registered Git tree hashes with
 installed files reproduces the expected tree hash; modified installations are
 recorded as dirty and fail comparisons requiring clean sources.
 
-The suite always covers the event queue, minimal topology construction, native
-two-plant scene compilation/execution, and compilation/execution of a
-deterministic synthetic scene that emits two branches. Pass one or more
-version-2 `.fpa` paths to add parameter parsing, model construction,
-architecture execution, geometry reconstruction, and output materialization
-for realistic cases:
+Run the standard smoke test from the benchmark environment. It covers the
+event queue, minimal topology construction, a native two-plant scene and a
+deterministic scene that emits two branches. The provenance check expects
+the active environment's manifest to be available as `Manifest.toml`.
 
 ```julia
 include("benchmarks.jl")
-AMAPSimBenchmarks.main([
-    "/path/to/mod_Rauh.fpa",
-    "/path/to/merisier.fpa",
-])
+AMAPSimBenchmarks.main(String[])
 ```
+
+Passing version-2 `.fpa` paths also benchmarks parameter parsing, model
+construction, growth, geometry, output materialization and coordinated
+plants. Use files whose events respect a shared, nondecreasing clock.
+The historical files `mod_Rauh.fpa` and `merisier.fpa` under
+`test/fixtures/native_originals` can schedule an immediate organ before
+the event that emitted it. The [coordinator rejects this sequence](../docs/src/91-legacy-boundaries.md).
+For these two files, measure one plant at a time in the same session.
+
+```julia
+using AMAPSim, BenchmarkTools
+folder = joinpath(pkgdir(AMAPSim), "test", "fixtures", "native_originals")
+for file in ("merisier.fpa", "mod_Rauh.fpa")
+    parameters = read_parameters(joinpath(folder, file))
+    trial = @benchmark AMAPSimBenchmarks._single_plant($parameters, 1) evals=1
+    println(file, "  ", median(trial))
+end
+```
+
+This benchmark helper creates a fresh plant for each sample and runs
+one step at seed 1. It excludes file parsing and geometry reconstruction.
 
 The Task 13 coffee-Leaf cases are deliberately opt-in so their horizon-3
 fixtures do not expand the ordinary benchmark smoke. In the Kaimon-controlled

@@ -13,62 +13,76 @@ leaf area can still leave a large error in wood mass.
 
 !!! note "Numerical provenance"
 
-    The values for seed `2026` come from the run with PlantGeom 0.21
-    that generated the figures below. The [release checklist](92-release-checklist.md)
-    documents the change from an earlier 601-leaf scenario to the current
-    613-leaf plant. Since that run, AMAPSim has removed an artificial tilt
-    on vertical axes. The new reconstruction keeps the 20-seed architecture
-    summary unchanged. Individual coordinates and rendered SVGs can differ.
-    Rebuild the geometry before repeating calculations that depend on organ
-    positions.
+    The figures show seed `2026` from the [20-tree run](@ref coffee-frame-refresh)
+    with PlantGeom 0.21.1. The plant has 613 active leaves at horizon 3.
+    Removing a small artificial tilt on vertical axes preserved the
+    architecture summary for all 20 trees but moved individual organs.
+    If your simulation used the earlier geometry, reconstruct the plant
+    from its original inputs and repeat calculations that depend on organ
+    positions, including light interception.
 
 ## Deterministic replay and the fixed ensemble
 
-The canonical seed and the ensemble are public constants:
+In a fresh session with the [coffee example dependencies](@ref coffee-example-setup),
+load the driver once. It defines the functions below and the seeds
+`2026:2045`. Start with tree 2026, then compute the mean number of active
+leaves per tree and the mean area per blade over all 20 trees.
 
 ```julia
-const CANONICAL_SEED = 2026
-const ENSEMBLE_SEEDS = collect(2026:2045)
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "examples", "coffee", "run.jl"))
 
-snapshot = grow_coffee(3; seed=CANONICAL_SEED)
+snapshot = grow_coffee(3; seed=2026)
 validate_architecture(snapshot)
 validate_geometry(snapshot; check_idempotence=true)
 
 ensemble = ensemble_summary()
+leaves = sum(row.active_leaf_count for row in ensemble)
+area = sum(row.estimated_leaf_area_m2 for row in ensemble)
+(leaves_per_tree=leaves / length(ensemble), cm2_per_blade=10_000 * area / leaves)
 ```
 
-Across the 20 reviewed seeds, every plant retained 24 trunk internodes and
-reached primary branching at rank 24. The `0.78` primary probability,
-`0.13` delayed-secondary probability, and PA3 dormancy law are evaluated as an ensemble against
-the irrigated Rubi S3 means for primary axes and metamers, secondary axes and
-metamers, leaves, and leaf area. Failures are reported; seeds are never
-filtered to select an attractive plant.
+We compare ten irrigated Rubi trees harvested 352 days after planting
+(S3) with all 20 simulated trees at horizon 3. We used the S3 means to
+tune the example, so this comparison checks calibration. We matched
+developmental stages without pairing individual trees. Parentheses
+give the standard errors published in the thesis.
 
-| Thesis quantity | Rubi irrigated S3 mean (SE) | AMAPSim 20-seed mean |
+| Quantity per tree | Irrigated Rubi at S3 | AMAPSim at horizon 3 |
 |---|---:|---:|
 | trunk metamers | 22.8 (0.6) | 24.0 |
 | primary axes | 27.8 (0.7) | 28.30 |
 | primary metamers | 242.4 (10.1) | 244.70 |
 | developed secondary axes | 16.7 (3.3) | 12.70 |
 | secondary metamers | 53.8 (5.6) | 44.10 |
-| Field leaf records / simulated leaves | 638.0 (34.4) | 614.5 |
-| leaf area | 1.56 m² (0.10) | 1.57 m² |
+| potential leaf positions, two per metamer | 638.0 (34.4) | 625.6 |
+| leaves present | 538.5 | 614.5 |
+| leaf area | 1.562 m² (0.10) | 1.574 m² |
 
-The field count includes **two records per metamer**, even where blade
-area is zero. Only 538.5 records per tree have positive area on average.
-All gallery leaves survive to horizon 3. Use the
-[leaf history experiment](@ref rubi-leaf-history) to estimate how many
-may have already fallen. Agreement with the count of 638 records alone
-tells us little about leaf retention.
+**How can total area agree when leaf counts differ?** We counted
+[5,385 blades with positive area](@ref rubi-leaf-history) across ten
+trees and 12,290 active leaves across 20 simulations. Dividing each
+group's total area by its leaf count gives 29.0 cm² per measured
+blade and 25.6 cm² per simulated blade. The simulations average 14%
+more leaves per tree and 12% less area per blade. The two effects
+nearly cancel, leaving a difference of just 0.8% in area per tree.
+
+The largest contrast occurs on the trunk. At S3, 160 of the 456
+potential positions carry a blade (35%). In the simulations, 943 of
+960 positions carry a leaf (98%). All simulated leaves survive to
+horizon 3. A zero in the field files could indicate loss, failure to
+emerge or a missing observation.
 
 The figures below show one of these plants, seed `2026`. Its 613 leaves
 cover an estimated 1.59 m². Across the 20 seeds, leaf counts range from 422
 to 752 and leaf area ranges from 1.00 to 1.94 m².
 
-All ensemble means fall inside the corresponding two-sided 95% confidence
-envelope computed from the thesis SE and `n = 10`. These are population-level
-checks: they do not imply that the variation among 20 simulations reproduces
-the observed biological variance.
+The 20-seed means pass the seven regression checks in
+`ensemble_summary`, which use the 95% confidence intervals for the
+published means. The leaf-count check still compares
+`developed_leaf_count` with the 638 recorded positions. Passing it
+cannot establish that the model reproduces leaf retention or the
+variation among trees.
 
 The final horizon preserves an age gradient rather than assigning a different
 internode length or growth rule by crown position. A primary is born in the
@@ -255,9 +269,9 @@ consume the botanical event stream.
 Topology variability also remains inside AMAPSim: branch-slot occurrence is
 sampled by the branching kernels from the FPA probabilities, and the PA3
 initial-dormancy kernel samples the secondary delay. The driver never calls
-`rand`. The thesis standard errors are used only to validate ensemble
-means; treating `SE` as a per-organ `Normal` standard deviation would inflate
-or misstate biological variability.
+`rand`. The standard errors from the thesis describe uncertainty in
+sample means. Using them to sample individual organs would misstate
+biological variability.
 
 The signed FPA dormancy selector makes alternative laws a parameter change,
 not a new sampling loop:
@@ -385,10 +399,10 @@ The next changes should be made in this order:
    abscission or reducing realization so total leaf number and area remain
    coherent. Scaling the existing 2,598 leaves alone would strongly overshoot
    leaf area.
-3. **Add later secondary activation.** Preserve the S3 branching probability,
-   which is validated against the S3 population means, but test an ontogenetic
-   activation or dormancy response that supplies more PA3 axes after S3. A single larger
-   constant probability would damage the young-plant fit.
+3. **Add later secondary activation.** Keep the branching probability
+   fitted at S3 and test whether a change in activation or dormancy with
+   age can supply more PA3 axes later. Raising the probability at every
+   stage would also change the young plant.
 4. **Couple biomechanics for posture.** Keep the AMAPSim-owned insertion and
    upward tropic proxy explicit, then let length, taper, gravity, foliage, and
    later fruit load bend older branches. The proxy should be disabled when a

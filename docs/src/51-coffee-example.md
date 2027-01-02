@@ -17,10 +17,10 @@ mapping](52-coffee-parameterization.md) before running this page.
 
 ![Final coffee plant generated at developmental horizon 3](coffee-assets/coffee-final-perspective.svg)
 
-This projection shows seed `2026` from the [recorded run](https://github.com/VEZY/AMAPSim.jl/blob/00e2b65bf0437acf4793d7458b37bb5adf648bcd/docs/src/coffee-assets/coffee-example-record.toml).
-Rerunning [the example](https://github.com/VEZY/AMAPSim.jl/blob/main/examples/coffee/run.jl)
-with the updated geometry gives the same 613 leaves with slightly different
-positions. See the [geometry comparison](92-release-checklist.md).
+This tree grew from seed `2026`. At horizon 3 it carries 613 active
+leaves with an estimated area of 1.586 m². See the [generation record and
+geometry comparison](@ref coffee-frame-refresh) for the software versions
+and the effect of the change to vertical axes.
 
 ## [Set up the coffee example](@id coffee-example-setup)
 

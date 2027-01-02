@@ -93,16 +93,16 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/coffee-assets/coffee-comparison-front.png"
-sha256 = "ad3d0d24fc02f3f900cbe73f995e00e53d2aacc0c0a976e20c6f5ceb68d0f246"
+sha256 = "2af2bf3264f8268f28651844995478acdfeb9fe0bf56a529a2a7564c5884a1bb"
 media_type = "image/png"
 license = "MIT"
 provenance_kind = "derived_raster"
 publication_status = "reviewed"
 source_path = "src/coffee-assets/coffee-comparison-front.svg"
-source_sha256 = "28f5bc3390b5b419791d9827e275dd36bb4a27722de14fe551ee4c6157106aa7"
+source_sha256 = "fe43bcd4979fc1ddcef478bd9680ea9a099579e47539d6264a5500d77629e733"
 reproducible = false
 rasterization_platform = "macOS 27.0.1"
-rasterization_command = "/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-branch-cleanup-20261024/png-review /private/tmp/amapsim-branch-cleanup-20261024/coffee-canonical/generated/coffee-comparison-front.svg"
+rasterization_command = "/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-pr35.bzi3p57D/visual/proof /private/tmp/amapsim-pr35.bzi3p57D/visual/inputs/coffee-comparison-front.svg"
 rasterization_output_name = "coffee-comparison-front.svg.png"
 width_px = 1600
 height_px = 1600
@@ -111,7 +111,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/coffee-assets/coffee-comparison-front.svg"
-sha256 = "28f5bc3390b5b419791d9827e275dd36bb4a27722de14fe551ee4c6157106aa7"
+sha256 = "fe43bcd4979fc1ddcef478bd9680ea9a099579e47539d6264a5500d77629e733"
 media_type = "image/svg+xml"
 license = "MIT"
 provenance_kind = "generated_vector"
@@ -122,16 +122,16 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/coffee-assets/coffee-comparison-perspective.png"
-sha256 = "3746d25f7db59bff096adc1bb8b58de1afcaf953a9e0d4ea5462156818db0a09"
+sha256 = "b5214994b4d43b7fcd3195c442d80a783f8462a5fc49a007dd0a66e72b0080fd"
 media_type = "image/png"
 license = "MIT"
 provenance_kind = "derived_raster"
 publication_status = "reviewed"
 source_path = "src/coffee-assets/coffee-comparison-perspective.svg"
-source_sha256 = "d99337d1e9b5cf0c1e09b100a21a3affbb5780cd6df930148e3c469d3ed22fae"
+source_sha256 = "734219438bcfa3144a90a53b6902b33836c237f86c3c8d991157512988c71311"
 reproducible = false
 rasterization_platform = "macOS 27.0.1"
-rasterization_command = "/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-branch-cleanup-20261024/png-review /private/tmp/amapsim-branch-cleanup-20261024/coffee-canonical/generated/coffee-comparison-perspective.svg"
+rasterization_command = "/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-pr35.bzi3p57D/visual/proof /private/tmp/amapsim-pr35.bzi3p57D/visual/inputs/coffee-comparison-perspective.svg"
 rasterization_output_name = "coffee-comparison-perspective.svg.png"
 width_px = 1600
 height_px = 1600
@@ -140,7 +140,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/coffee-assets/coffee-comparison-perspective.svg"
-sha256 = "d99337d1e9b5cf0c1e09b100a21a3affbb5780cd6df930148e3c469d3ed22fae"
+sha256 = "734219438bcfa3144a90a53b6902b33836c237f86c3c8d991157512988c71311"
 media_type = "image/svg+xml"
 license = "MIT"
 provenance_kind = "generated_vector"
@@ -151,7 +151,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/coffee-assets/coffee-comparison-side.svg"
-sha256 = "4f15783e53520d6abdf1a0511086cd3c3d68ed1faab1255a4194bbc11e9ce2b4"
+sha256 = "fafb288ec10c3c341e38935cde09a9d852213b1d74c4f049532fceb3649b1cf8"
 media_type = "image/svg+xml"
 license = "MIT"
 provenance_kind = "generated_vector"
@@ -162,7 +162,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/coffee-assets/coffee-comparison-top.svg"
-sha256 = "c674d674e844afb567ffe2162e57c4622781e8afca80cc3ae030e576b97979c9"
+sha256 = "40023cc3e5df3dffc5caa3f0e725e02a2a7d6b0dc388e4c78de5c229db3b38ff"
 media_type = "image/svg+xml"
 license = "MIT"
 provenance_kind = "generated_vector"
@@ -173,7 +173,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/coffee-assets/coffee-example-record.toml"
-sha256 = "e88afaff12d024bc4717ec7dcdb436d565e889f43b4e3d5e53090326549b4c93"
+sha256 = "cf642f5c920c7b68f0cd9cbc132b1cd359f498087c7184c3266ba5317d325604"
 media_type = "application/toml"
 license = "MIT"
 provenance_kind = "generation_record"
@@ -184,7 +184,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/coffee-assets/coffee-final-front.svg"
-sha256 = "71266288c21c54b5a618f1eb46c93a2ab85307e10d11ed179f9fef1889a82c7d"
+sha256 = "80a800eee77e3b829b03e0adba1d9f3051eccd101553743c1cf030e0d84a5b4e"
 media_type = "image/svg+xml"
 license = "MIT"
 provenance_kind = "generated_vector"
@@ -195,16 +195,16 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/coffee-assets/coffee-final-perspective.png"
-sha256 = "2212fc2820224e337c855ba815ba73b3f327df3c5089582b1ff2220398d3400f"
+sha256 = "6b902dd91688f32a883c4fdd4be46d96349e77dce1c7a4aeeae39440444c152d"
 media_type = "image/png"
 license = "MIT"
 provenance_kind = "derived_raster"
 publication_status = "reviewed"
 source_path = "src/coffee-assets/coffee-final-perspective.svg"
-source_sha256 = "e8e7f4e604dbc1c7494213f445fa9dfddb2a78c8f8f6862719edd8e169429859"
+source_sha256 = "a6b42033bf7988c0a83f7b9b2e084faf572b9a429b86a68620314d3acc0213cf"
 reproducible = false
 rasterization_platform = "macOS 27.0.1"
-rasterization_command = "/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-branch-cleanup-20261024/png-review /private/tmp/amapsim-branch-cleanup-20261024/coffee-canonical/generated/coffee-final-perspective.svg"
+rasterization_command = "/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-pr35.bzi3p57D/visual/proof /private/tmp/amapsim-pr35.bzi3p57D/visual/inputs/coffee-final-perspective.svg"
 rasterization_output_name = "coffee-final-perspective.svg.png"
 width_px = 1600
 height_px = 1600
@@ -213,7 +213,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/coffee-assets/coffee-final-perspective.svg"
-sha256 = "e8e7f4e604dbc1c7494213f445fa9dfddb2a78c8f8f6862719edd8e169429859"
+sha256 = "a6b42033bf7988c0a83f7b9b2e084faf572b9a429b86a68620314d3acc0213cf"
 media_type = "image/svg+xml"
 license = "MIT"
 provenance_kind = "generated_vector"
@@ -224,7 +224,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/coffee-assets/coffee-final-side.svg"
-sha256 = "502d8a068317a7c812292e70efc7d168ac8d44d937158be462980426b913ee68"
+sha256 = "7ef2b3c0b38d0d45eb63e3db88dfeffb96a22f20bfe1028548fb70245fb091c4"
 media_type = "image/svg+xml"
 license = "MIT"
 provenance_kind = "generated_vector"
@@ -235,7 +235,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/coffee-assets/coffee-final-top.svg"
-sha256 = "12d3a8d4310359612fefcee02713341f51c3f96547579aa1404b29f289dd65ad"
+sha256 = "6151c9b9327e5cbcdfc5f5b89068e97dbfe6c0461a75c99b36f09fdf6166ce0f"
 media_type = "image/svg+xml"
 license = "MIT"
 provenance_kind = "generated_vector"
@@ -246,7 +246,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/coffee-assets/coffee-horizon-1.svg"
-sha256 = "2e5206f7de4e5cd94c930048021146f03e469e11eb239ea62e6c9bff69b0fdf2"
+sha256 = "085afb3e9d7e2d9d58486e54ab5782fdd81f43dce4ab696c7b5788de951c1c0a"
 media_type = "image/svg+xml"
 license = "MIT"
 provenance_kind = "generated_vector"
@@ -257,7 +257,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/coffee-assets/coffee-horizon-2.svg"
-sha256 = "40c22eb52d39e504a2a57d15cfaf00f2796653e06cb41a39b15b4987a049fa71"
+sha256 = "0c1f41bcc0a384c5c6357524e532122c331f7f0d01a2c3720fe6613ccd52856d"
 media_type = "image/svg+xml"
 license = "MIT"
 provenance_kind = "generated_vector"
@@ -268,7 +268,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/coffee-assets/coffee-horizon-3.svg"
-sha256 = "e8e7f4e604dbc1c7494213f445fa9dfddb2a78c8f8f6862719edd8e169429859"
+sha256 = "a6b42033bf7988c0a83f7b9b2e084faf572b9a429b86a68620314d3acc0213cf"
 media_type = "image/svg+xml"
 license = "MIT"
 provenance_kind = "generated_vector"

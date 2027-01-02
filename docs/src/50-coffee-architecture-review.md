@@ -246,10 +246,11 @@ estimated the phyllochron from the rate of metamer appearance, using a
 The most coherent dataset for the current example is Pérez-Molina's field
 experiment. Five-month-old seedlings of Rubi MG1192 and IAPAR 59 were planted
 in December 2007 at `3.0 × 0.7 m` in full sun. Whole plants were destructively
-sampled at six dates. The values below are means for irrigated Rubi plants;
-the original table also reports standard errors.
+sampled at six dates. S1 precedes treatment separation. S2–S6 give the
+means for irrigated Rubi plants. Each harvest sampled a different set of
+trees.
 
-| Sampling | Days after planting | Trunk metamers | Primary axes | Primary metamers | Secondary axes | Secondary metamers | Leaves | Leaf area |
+| Sampling | Days after planting | Trunk metamers | Primary axes | Primary metamers | Secondary axes | Secondary metamers | Reported leaf count | Leaf area |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | S1 | 156 | 12.9 | 8.5 | 27.3 | 0 | 0 | 64.8 | 0.22 m² |
 | S2 | 262 | 16.6 | 16.1 | 89.2 | 0 | 0 | 187.7 | 0.58 m² |
@@ -260,9 +261,12 @@ the original table also reports standard errors.
 
 At S3 (`n = 10`), the corresponding SE values were `0.6` trunk
 metamers, `0.7` primary axes, `10.1` primary metamers, `3.3` secondary
-axes, `5.6` secondary metamers, `34.4` leaves, and `0.10 m²` leaf area.
-These quantify uncertainty on treatment means; they are not the standard
-deviations to use for organ-level random draws.
+axes, `5.6` secondary metamers, `34.4` leaf records, and `0.10 m²` leaf area.
+These standard errors quantify uncertainty in the treatment means.
+The S3 field files record two positions per metamer, including empty
+positions. Across the ten trees, [5,385 of 6,380 positions carry a
+blade](@ref rubi-leaf-history). Compare the model with 538.5 blades per
+tree when assessing how much foliage is present at harvest.
 
 The trajectory is more informative than S3 alone. Secondary branching becomes
 substantial around `300 DAP`; leaf area then rises rapidly, but leaf number and
@@ -353,11 +357,10 @@ pedagogical law. It is explicitly not a Rubi calendar-time calibration; a
 biological distribution must still be conditioned on light, axis order,
 season, stress, and genotype.
 
-The PlantGeom Rubi reconstruction supplies a useful spatial validation target.
-It is derived from the same research programme rather than an independent
-field sample, so it is not treated as new biological evidence. Nevertheless,
-an audit of leaf presence along its axes strongly supports an age-driven empty
-wood process. From the basal to the apical fifth of primary axes, the fractions
+The PlantGeom Rubi reconstruction illustrates where leaves occur. It
+comes from the same research programme. Older wood often carries fewer
+leaves, but the reconstruction alone cannot tell us why individual sites
+are empty. From the basal to the apical fifth of primary axes, the fractions
 of the two potential leaf positions that remain occupied are approximately
 `0.27`, `0.36`, `0.49`, `0.76`, and `0.93`. The three basal fifths of the trunk
 have no leaves, compared with `0.50` and `0.88` in the two apical fifths.
@@ -470,7 +473,7 @@ The worked example has a deliberately narrow biological identity:
 | target population | irrigated treatment, S3, `352 DAP`, `n = 10` |
 | represented structure | one orthotropic trunk, sylleptic primaries, proleptic secondaries, leaves |
 | excluded processes | calendar and thermal-time calibration, tertiary axes, roots, flowers, berries, pruning, woody-axis mortality, resource limitation |
-| stochastic acceptance | fixed 20-seed ensemble against S3 population summaries |
+| calibration check | means over 20 fixed seeds compared with the S3 sample means |
 
 The AMAPSim horizon is an integer developmental horizon, not `352` days. The
 current mapping is structural only. Calling the result “Rubi at 352 DAP” would
@@ -495,9 +498,9 @@ already controlled by topology and chronology:
   sampled by AMAPSim from replaceable distributions fitted to the shipped
   Rubi geometry;
 - leaf lifespan and abscission are explicit AMAPSim states, not geometry noise;
-- canonical primary length, leaf count, and leaf area are reasonably close to
-  Rubi S3 observations, while secondary length is about `49%` below the S3
-  mean in this realization. Scientific acceptance uses the fixed ensemble.
+- the canonical tree has a similar total leaf area to the S3 mean, distributed
+  across more blades. Summed secondary length is about `49%` below the S3 mean
+  in this realization.
 
 The quantitative geometry audit is less favourable:
 

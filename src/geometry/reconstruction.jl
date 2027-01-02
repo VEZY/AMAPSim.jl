@@ -573,9 +573,17 @@ function _growth_unit_internode_counts(internodes)
     return owners, counts
 end
 
-# The fourth scalar draw drives all randomized axis effects. Keep the
-# stream position stable for the following lateral, including when a
-# primary axis or a virtual branch draws from its own copy.
+# The default and named geometry streams use Xoshiro. Address a choice
+# by its owner, independent of which other axes have products, were pruned
+# or already have a stored draw. A reconstruction never moves this root.
+# Explicit sequential samplers (including replay tapes) keep their contract.
+_geometry_stream(rng::AbstractRNG, role, owner) = rng
+function _geometry_stream(rng::Xoshiro, role, owner)
+    seed = rand(copy(rng), UInt64)
+    return stochastic_stream(seed, string(role, '/', node_id(owner)))
+end
+
+# The fourth scalar draw drives all randomized effects of one axis.
 function _fourth_geometry_draw(rng::AbstractRNG)
     for _ in 1:3
         rand(rng)
@@ -598,7 +606,8 @@ function _axis_geometry_random_draw(
     if draw === nothing
         # Primary insertion has its own persisted geometric realization.
         # Fork it without advancing the caller's existing lateral draw stream.
-        draw = _fourth_geometry_draw(lateral ? rng : deepcopy(rng))
+        stream = lateral ? _geometry_stream(rng, :axis, axis) : deepcopy(rng)
+        draw = _fourth_geometry_draw(stream)
     end
     draw isa Real && isfinite(draw) || throw(ArgumentError(
         "GeometryRandomDraw must be a finite real number",
@@ -1851,7 +1860,7 @@ end
 
 const _HORIZONTAL_SYMPODIAL_WORLD_AXIS = (0.05, 0.05, 0.9)
 
-function _sympodial_orientation!(attributes, rng, policy)
+function _sympodial_orientation!(attributes, organ, rng, policy)
     get(attributes, :SympodialTransition, false) === true || return nothing
 
     angle = get(attributes, :SympodialAngle, nothing)
@@ -1860,7 +1869,10 @@ function _sympodial_orientation!(attributes, rng, policy)
     ))
     direction_sign = get(attributes, :SympodialDirectionSign, nothing)
     if direction_sign === nothing
-        direction_sign = sample_sympodial_direction_sign(rng; policy)
+        # A leaf and its scar share the same surviving phytomer.
+        owner = symbol(organ) == AMAPSIM_MTG_SYMBOLS.leaf ? parent(organ) : organ
+        stream = _geometry_stream(rng, :sympodial, owner)
+        direction_sign = sample_sympodial_direction_sign(stream; policy)
     end
     direction_sign isa Real && isfinite(direction_sign) || throw(ArgumentError(
         "SympodialDirectionSign must be either -1 or 1",
@@ -2225,6 +2237,7 @@ function _build_geometry_view(
                 end
                 _sympodial_orientation!(
                     attributes,
+                    source_organ,
                     rng,
                     policy,
                 )
@@ -2490,8 +2503,15 @@ insertion angle, phyllotaxy, and sympodial deviation in radians. Negative
 transition probabilities keep successive deviations in the inherited plane;
 positive probabilities use the current local transverse frame and therefore
 compose spatially with insertion and later orientation transforms. Pass a
-dedicated `rng` to control the equiprobable sympodial direction signs; sampled
-signs are persisted as `SympodialDirectionSign` and reused on reconstruction.
+dedicated `rng` to control the equiprobable sympodial direction signs.
+Sampled signs persist as `SympodialDirectionSign`.
+
+With `Xoshiro` (the default), a lateral axis and a sympodial transition
+each get a separate stream keyed by role and MTG node ID. Rebuilding
+with the same generator state and stable IDs leaves later choices
+unchanged. The input Xoshiro is not advanced. Other generators keep
+their sequential draw order. Explicitly stored draws and signs always
+take precedence.
 For nonplanar transitions whose initial sympodial angle is negative, the
 source's fixed near-vertical world-axis rotation is applied through
 PlantGeom's generic world-axis-angle reconstruction stage. Bending and all

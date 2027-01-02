@@ -172,7 +172,9 @@ model must compute it from illumination and scene geometry, then pass it
 explicitly. Reconstruction stores each realized radian
 rotation as `GravityBendingAngle`, any shared axis draw as
 `GeometryRandomDraw`, and the realized insertion values and frame mode on the
-first internode of the axis.
+first internode of the axis. With the default generator you can
+[preview the tree between growth steps](@ref preview-a-tree) without
+changing the random choices assigned to later branches.
 Bearer-dependent plagiotropic modes 2 and 5, absolute modes 4 and 7, and
 light-directed mode 8 also store their complete pre-bending frame as
 direction, secondary, and normal vectors. Mode 5 stores its realized compressed

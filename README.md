@@ -180,21 +180,33 @@ original FPA file, regenerate the plant and repeat those calculations.
 A parameter-free rebuild reuses the original insertion frames stored
 in the MTG.
 
-The [stage-two comparison](dev/parity/KNOWN_DIFFERENCES.md#stage-two-release-comparison)
-checks 195 Rauh and 105 Merisier internodes against the historical C++
-engine using fixed architecture and geometry inputs. The
-[validation guide](docs/src/70-validation.md) records the earlier Rauh
-age-14 and Merisier age-20 results, how the reference harness pairs
-internodes and which lateral and mesh comparisons remain open.
+## Which results can I reproduce?
 
-The offline support layer provides a
-provenance-checked ensemble evaluator with predeclared calibration and holdout
-seeds, including global-branching-order strata derived from both output
-formats and complete local bearer-axis test-position ranks for every lateral
-axis. Rauh matches all 157 bearer-rank metrics at the selected horizon;
-Merisier matches 27 of the 301 zero-filled union metrics, with a maximum
-absolute count difference of 41. The evaluator also accepts directly observed
-physiological-age categories and is ready for instrumented branch-type rows.
+Keep the input file, development stage, sampler and seed together.
+The workshop starts with historical LP64 sampling. The public Julia
+generator uses `Xoshiro` by default. Even with the same seed, those two
+samplers can give different branches.
+
+The [stage-two comparison](dev/parity/KNOWN_DIFFERENCES.md#stage-two-release-comparison)
+replays recorded C++ inputs for 195 Rauh and 105 Merisier internodes.
+Growth decisions, lengths and diameters agree within the stated checks.
+Some branch positions and orientations differ. The
+[validation guide](docs/src/70-validation.md) explains the two Merisier
+parameter files, the older trees, and how to interpret the counts.
+These historical examples check the implementation. For a calibration
+using measurements, see the [Rubi coffee tutorial](docs/src/54-coffee-calibration.md).
+
+If you used an earlier development version, rerun growth from the original
+FPA whenever the maximum axis age (`rtmaxetap`) can evaluate to a fraction
+or exceed 9,999. This includes Merisier. Interpolation can produce a
+fraction even if every value in the file is an integer.
+
+Rebuild stochastic geometry and rerun calculations that depend on it,
+including light interception. With Xoshiro, each lateral axis and each
+sympodial transition now has its own random stream. This can change the
+orientation of a branch even for a single reconstruction. Use the same
+geometry stream for [previews during growth](docs/src/first-plant.md#preview-a-tree).
+
 The hermetic Julia suite also consumes twelve self-contained hashed synthetic
 fixtures. Together they pin exact unbranched, forced-immediate Markov and
 semi-Markov, forced-delayed, cycle-delayed, traumatic, initial-dormancy, and
@@ -206,6 +218,5 @@ two-plant scene pins the global interleaving and an explicit after-event
 PlantSimEngine modifier that observes updated state and injects a deterministic
 target-plant event. Each case is explicitly algorithmic and non-calibrated.
 Current raw legacy OPF files leave some axis ages unobserved and do not record
-branch mechanism, so neither is inferred. Merisier's seed partitions and
-scientific thresholds are not yet approved. See the documentation for the
+branch mechanism, so neither is inferred. See the documentation for the
 current workflow and exact unsupported-feature boundary.

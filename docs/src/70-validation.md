@@ -1,8 +1,188 @@
 # [Validation and reference evidence](@id validation)
 
-AMAPSim separates ordinary package regression tests from historical executable
-evidence. This keeps `Pkg.test()` hermetic while preserving a reproducible path
-to compatibility claims.
+Which tree should you expect to reproduce? Check the parameter file,
+the development stage and the random inputs before comparing two crowns.
+A stage counts development in the model. It does not specify a calendar
+date or the age of a measured tree.
+
+## [What the comparison covers](@id release-evidence)
+
+Use the original Merisier (wild cherry) or Rauh files to reproduce the
+workshop. Use the recorded random inputs to check a growth decision
+against C++. For a comparison with measured plants, start with the
+[Rubi calibration](@ref rubi-calibration).
+
+The Julia comparisons in this section used macOS arm64, Julia 1.13.3,
+PlantSimEngine 0.16.2, PlantGeom 0.21.5 and MultiScaleTreeGraph 0.17.1.
+We reran Julia and checked archived C++ results. We distinguish the
+original Julia revision `ba8de75` from the version with the FPA age
+and geometry corrections.
+
+### Does the implementation follow the recorded growth decisions?
+
+At stage 2 we gave the public engine the random numbers recorded in
+two instrumented C++ runs. Both before and after the age correction, all
+events and draws matched, including the recorded decisions that consumed
+no draw. The shared fields in the final records also matched. We checked
+axes, cycles, growth units, zones, tests and internodes. The comparison
+excludes some C++ fields such as the branch mechanism code and the
+axis death flag.
+
+| Profile | Events | Draws | Decisions without draws | Final records | Paired internodes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Merisier | 123 | 229 | 108 | 401 | 105 |
+| Rauh | 219 | 414 | 308 | 773 | 195 |
+
+All 900 comparisons of length and end diameters met the original limits
+(`atol = rtol = 1e-6` in model units). Coordinates and orientations
+still differ. Of 600 endpoints, 596 exceeded the coordinate limit.
+Of 900 frame vectors, 829 exceeded the orientation limit. The largest
+difference along a single coordinate was 0.065 mm for Merisier and
+0.199 mm for Rauh. The comparison covers internode cones with the
+recorded geometry inputs. It does not test the light intercepted by
+a reconstructed crown.
+
+Use `dev/geometry_parity.jl` to replay the references in
+`test/fixtures/geometry_profiles_replay`. The workshop uses a different
+`merisier.fpa` in `test/fixtures/native_originals`. Its lateral branching
+laws and sampling protocol differ. The workshop's 71 organs at stage 2
+and the replay's 105 organs therefore answer different questions.
+
+### Does the workshop reproduce the original species examples?
+
+The workshop starts with historical LP64 sampling. It uses the original
+species files and a separate experimental engine in `dev/native`.
+At seed 1 on `ba8de75`, all four complete Julia snapshots reproduced the
+SHA-256 hashes of [the snapshots compared with C++ in October](https://github.com/VEZY/AMAPSim.jl/tree/ba8de75416451ce2d51fbfdb45217a4fe0d5bfe5/dev/evidence/native-originals-2026-10-28).
+This check covers growth through the requested stage followed by
+analytic geometry. The counts include organs on leaf-bearing axes.
+
+| Original input | Stage | Active axes | Realized organs |
+| --- | ---: | ---: | ---: |
+| Merisier | 6 | 637 | 2,334 |
+| Merisier | 20 | 10,059 | 56,951 |
+| Rauh | 8 | 10,186 | 16,387 |
+| Rauh | 14 | 28,333 | 50,464 |
+
+### [How does the FPA age limit affect a tree?](@id fpa-age-limit)
+
+For an FPA curve labelled `rtmaxetap` (field 119), growth first evaluates
+the curve at the reference age. It then discards the fractional part and
+caps the result at 9,999, following the historical engine. The curve
+itself retains its original values. A curve authored directly in Julia
+without that FPA provenance keeps its floating-point limit.
+
+For example, the independent C++ test in
+`test/fixtures/native_originals/age_boundary.toml` uses a limit of 3.5.
+At stage 5, the public generator on `ba8de75` produced four growth units
+with 64 organs. The corrected generator produces three units with 48
+organs, matching C++. To repeat this check, run the following example.
+
+```julia
+using AMAPSim
+file = joinpath(pkgdir(AMAPSim), "test", "fixtures", "native_originals",
+                "fractional-maximum-age-v2.fpa")
+tree = generate_plant(read_parameters(file); stage=5, seed=1)
+length(geometry_table(tree; require_geometry=false)) # 48
+```
+
+!!! tip "When to repeat a simulation"
+    Rerun growth and any calculations that depend on the resulting tree
+    if the FPA limit can be fractional after interpolation or exceed 9,999.
+    Both Merisier files have integer control points but use linear
+    interpolation. The Rubi example has a constant limit of 4.
+
+With the original workshop Merisier file, the corrected public generator
+also reproduced the C++ counts of 10,059 axes and 56,951 organs at stage
+20 with seed 1 **when supplied with the workshop sampler**. The test
+used an adapter to copy the mutable LP64 generator for tentative growth
+decisions. Both Julia engines processed 179,644 events. For all 135,900
+apical events, they agreed on time, test count, organ production, end of
+growth unit and bud death. This comparison checks growth. The complete
+geometry check in the previous table applies to the workshop engine.
+
+### Does one seed reproduce a mature crown?
+
+The public generator normally uses `Xoshiro`. After the age correction
+we grew both Merisier files one stage at a time with seed 1. At stage 20
+the workshop file gave 57,769 organs and the AMAPStudio file gave 60,550.
+You can identify each file by the first 12 digits of its SHA-256 hash,
+`052ed21866f4` for the workshop and `cf316a3ecd55` for AMAPStudio.
+
+The following table compares the **AMAPStudio** file with an archived
+C++ executable using the same input and seed. Both simplifications were
+disabled in C++ (`-S0 -s0`). Here we count only **visible E elements**
+in the historical MTG export. This excludes branches of nature 2 and
+their descendants, including the Merisier leaf production.
+
+| Merisier at stage 20 | Trunk | Order 1 | Order 2 | Order 3 | Order 4 | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| C++ archive | 505 | 7,484 | 37,268 | 14,241 | 1,522 | 61,020 |
+| Public, Xoshiro at `ba8de75` | 505 | 8,388 | 40,421 | 11,823 | 656 | 61,793 |
+| Public, Xoshiro after correction | 505 | 7,529 | 33,231 | 9,900 | 572 | 51,737 |
+| Public, LP64 adapter after correction | 505 | 7,594 | 38,300 | 16,868 | 409 | 63,676 |
+
+The earlier Xoshiro total was within 1.3% of the archive even though the
+growth rule was wrong. After correction it is 15.2% below the archive.
+With the LP64 test adapter it is 4.4% above. The archive does not supply
+the sequence of draws, so a single tree cannot tell us whether either
+sampler systematically overproduces branches.
+
+For Rauh at stage 14, the equivalent comparison gave 46,367 visible
+elements in the C++ archive, 46,397 with Xoshiro on `ba8de75` and 46,360
+with the LP64 adapter before and after correction. Each pair of archived
+captures at a given setting repeats the same tree. Raw axis states alone
+cannot establish mortality.
+
+### Does inspecting a tree change its geometry?
+
+With the [same Xoshiro stream](@ref geometry-streams) and stable node
+IDs, you can [preview a growing tree](@ref preview-a-tree) without
+changing the next branches. We compared trees drawn at each selected
+stage with trees drawn only at the target stage. The growth events,
+topology, growth generator state and geometry matched in all 20 cases.
+We used seeds 1 and 2, with and without organ profiles, at stages 1, 2
+and 6 for Merisier and stages 1 and 2 for Rauh.
+
+Would a different branch position affect a light calculation? We used
+ArchimedLight 0.5.0 to sum the photosynthetically active radiation (PAR)
+absorbed by all leaves of one stage-6 Merisier over one hour. The table
+shows energies in **kJ per tree** at 5 mm resolution. The previews
+used the light model’s own geometry stream at stages 1 and 2.
+
+| Growth seed | Leaves | Final only at `ba8de75` | With previews at `ba8de75` | Corrected, either schedule |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 466 | 967.7 | 1,017.8 | 1,034.7 |
+| 2 | 635 | 1,106.6 | 1,133.4 | 1,135.8 |
+
+We also drew every stage, or drew copies at stages 1 and 2. At both
+5 and 10 mm resolution, all four schedules now give exactly the same
+energy **for each leaf** within each seed and resolution. We used an
+8 m × 8 m nonperiodic scene with wood, eight sky sectors, no scattering
+and no feedback to growth. The forcing was 450 W/m² of PAR for one
+hour from noon on 21 June at latitude 43.61° N.
+
+!!! warning "Recompute geometry-dependent results"
+    The new assignment of draws can also change a single final
+    reconstruction. Start from a tree without stored draws. Rerun light
+    interception and any processes that depend on the geometry. If they
+    affect growth, rerun the coupled simulation from the beginning.
+
+### Can I use the examples as calibrated trees?
+
+The Merisier and Rauh checks use historical simulations. They provide no
+independent measurements of trees in the field. For an example that uses
+measurements, see the [Rubi calibration](@ref rubi-calibration). Compare
+the number of blades present as well as total area. A larger number of
+smaller blades can reproduce the same area.
+
+## Reading the earlier studies
+
+The sections below preserve earlier results under their original
+observation contracts. In particular, the rank counts and default
+simplification settings changed between studies. The mature crown
+comparison above uses unsimplified exports and identifies the sampler
+for each run.
 
 ## PAR-3 observation contracts
 
@@ -30,8 +210,8 @@ those strata are unavailable for comparison until matching observables exist.
 Completely empty or pruned archived exports can crash: failed captures remain
 explicit and are never converted into validated zero-organ plants.
 
-Two new captures each of Rauh and Merisier reproduce the historical canonical
-MTG hashes exactly. Their complete provenance chain is checked through inputs,
+Two repeat captures each of Rauh and Merisier reproduce the historical
+canonical MTG hashes exactly. Their complete provenance chain is checked through inputs,
 resources, executable, runtime libraries, container, raw outputs and rebuilt
 summaries. These seed-1 diagnostics are neither a holdout nor distribution
 acceptance. Earlier whole-plant comparisons below precede these observation
@@ -41,7 +221,7 @@ in the repository under `dev/evidence/par3-2026-10-19/`.
 Four additional authenticated captures explicitly disable topology and geometry
 simplification (`-S0 -s0`). Rauh's 5,932 `inflo` branches then have 5,932 distinct
 OPF topology IDs, versus five shared IDs for 6,615 terminal axes by default.
-Its Julia-minus-reference B/U/Z/E residual changes from -606 to +77. The
+In the October comparison, its Julia-minus-reference B/U/Z/E residual changes from -606 to +77. The
 terminal preformation is stochastic, correcting its earlier description as
 deterministic. Merisier also changes under this invocation and retains
 structural residuals. Both flags change jointly, so their separate effects
@@ -59,7 +239,7 @@ this page: the package-quality recheck, documentation build, and independent
 static export must therefore use the post-edit tree. Neither local phase
 replaces clean-checkout CI or a registered-installation release gate.
 
-| Layer | Latest completed result or current status | What it establishes |
+| Layer | Recorded result | What it establishes |
 | --- | --- | --- |
 | Core package — native-organ Phase A | The fresh Kaimon-controlled Julia 1.12.1 partition passed 6,426/6,426 assertions across 214/214 unique testitems in 35 files, with zero failures, errors, or broken tests; summed TestItemRunner time was 1h22m57.183s. The authoritative inventory SHA-256 is `6166d0db6eb12151ce847b66209293efef1f49fa9733bac9f542077febee5de3` | Parameter, stochastic-law, event, topology, generic declared-product development, PlantSimEngine lifecycle, native-Leaf geometry and secondary growth, output, reference-evidence, metadata, benchmark-reporting, extension-boundary, API, provenance, and quality regressions on one guarded snapshot |
 | Package quality — Phase A plus post-documentation recheck | The Phase A `Package quality checks` item passed 298/298 assertions. Because this page records those results, the final handoff additionally retains a post-edit Phase B rerun rather than treating the pre-edit item as documentation evidence | Aqua, the pinned two-tier public surface, citation and the exact 30-file documentation-asset ledger, coffee schema-3 provenance, and release metadata |
@@ -68,10 +248,10 @@ replaces clean-checkout CI or a registered-installation release gate.
 | Bonito/WGLMakie documentation — post-edit Phase B | The final local handoff runs the documentation build and independent static-export checker on the tree containing these Phase A totals; any later documentation or asset edit invalidates that evidence | Complete site execution plus landing-page structure, local WGLMakie bundle, canvas, serialized Bonito state, deterministic numerical fallback, and the exact asset union |
 | Maintained ecophysiology example | The guarded H1 test passed 527/527 assertions. A separate refreshed H2 oracle passed with 182 native Leaves, exact topology/PlantSimEngine/report identity, current source-owner mapping, positive radiative area, valid photosynthesis, and carbon conservation | Native Leaves receive distributed ArchimedLight outputs through the declared PlantSimEngine writer contract; non-Leaves do not receive the Leaf light fields |
 | Benchmark smoke | The workflow-equivalent deterministic smoke validated six queue/topology/native-scene cases in a schema-1 report (`15da78a8fe01e4ef12035dfc2803c2d810a37e517b93f5e05c74d77950036f18`) with coffee workloads disabled | The current harness and resolved local source graph execute with workflow settings; this is not a causal performance result or release threshold |
-| Legacy harness support code | 79 offline Python tests pass | Case validation, output validation, raw comparison, deterministic timestamp-only MTG canonicalization, strict future-schema rejection at file and programmatic boundaries, strict promotion-proposal auditing, schema-5 MTG/OPF bearer-rank and physiological-age summaries with an explicit partial-age-capture boundary, read-only OPF mesh materialization, scaffold-, nature-2-, test-position-, branching-order-, bearer-rank-, physiological-age-, and optionally branch-type-aware structural comparison, opt-in geometry-envelope, indexed primary-axis, recursive lateral-axis, and mesh-bound tolerances, and predeclared ensemble and holdout evaluation without Docker or AMAPStudio |
+| Legacy harness support code | 152 offline Python tests pass at `ba8de75` | Case validation, output validation, raw comparison, deterministic timestamp-only MTG canonicalization, strict future-schema rejection at file and programmatic boundaries, strict promotion-proposal auditing, schema-5 MTG/OPF bearer-rank and physiological-age summaries with an explicit partial-age-capture boundary, read-only OPF mesh materialization, scaffold-, nature-2-, test-position-, branching-order-, bearer-rank-, physiological-age-, and optionally branch-type-aware structural comparison, opt-in geometry-envelope, indexed primary-axis, recursive lateral-axis, and mesh-bound tolerances, and predeclared ensemble and holdout evaluation without Docker or AMAPStudio |
 | External legacy capture | Two independent runs each for `mod_Rauh` and `Merisier` | The archived executable and pinned container produce validated LineTree, OPF, and MTG outputs for the recorded commands |
 | Plagiotropic frame capture | Two independent runs each for synthetic mode-2 and mode-5 `mod_Rauh`, age-6, seed-1 cases | With only `rgtypins` changed, both cases retain identical `B`, `U`, `Z`, and `E` counts but distinct geometry; the OPF hashes identify the historical captures. Current regressions check the transverse rotation and leveling rules analytically |
-| Julia-to-legacy reference comparison | Rauh's common MTG structure and all 157 local bearer-rank metrics pass exactly; Merisier retains a higher-order stochastic-branch residual and matches 27 of 301 rank metrics; all 238 Rauh and 505 Merisier primary-axis internodes pair and pass explicit case tolerances of 0.12 cm and 0.08 cm respectively; schema-5 reports retain recursive lateral-axis correspondence, add partial OPF physiological-age evidence, and provide materialized mesh diagnostics for both cases | The derived reports remain external; legacy branch-mechanism capture, Merisier thresholds, seed partitions, actual ensemble and holdout runs, exact event streams, lateral-coordinate and mesh acceptance, RNG parity, and fixture promotion are still separate gates |
+| Julia-to-legacy reference comparison | See [the two stage-2 replays and the later single-seed comparisons](@ref release-evidence) | Agreement covers recorded observations. Population predictions, lateral coordinates and meshes require separate evidence. |
 
 The package, quality, extension, application, and documentation layers run
 without the archived executable or proprietary assets. External capture is
@@ -193,13 +373,12 @@ The mechanism testitems validate the retained ledger, generate the Julia
 observations, and enforce exact semantic comparisons plus the bounded PAR-4
 geometry declarations. They do not regenerate independent expectations.
 
-## Current matched-horizon diagnostic
+## Earlier matched-horizon diagnostic
 
-The public workflow has now been exercised at the same numeric legacy horizons
-as the two captured cases: Rauh at age/stage 14 and Merisier at age/stage 20,
-both with seed 1 and the exact captured parameter-file hashes. After correcting
-the developmental and exporter contracts, Rauh matches every common structural
-and axis-state metric. Merisier is much closer but remains unequal:
+This earlier study used the default simplification settings and a
+different rule for counting elements. The following tables preserve the
+historical numbers. The PAR-3 comparison supersedes the earlier claim
+of exact structural agreement for Rauh.
 
 | Case | Metric | Legacy | Julia |
 | --- | --- | ---: | ---: |
@@ -262,11 +441,8 @@ orders 3 and 4 toward orders 1 and 2:
 The historical Rauh result was described as structural parity at one selected
 horizon. PAR-3 supersedes that claim because its test-position observable and
 axis-state interpretation were not established. For Merisier, 30 of the 49 metrics differ
-at seed 1, including the active/ended split inside the higher orders. Because
-AMAPSim.jl intentionally uses its documented Julia random stream rather than
-the historical generator, the next scientific gate is an agreed ensemble
-criterion and holdout cases, not a fixture edit or forced seed-1 topology
-identity. The exploratory manifests, summaries, and reports remain outside the
+at seed 1, including the active/ended split inside the higher orders. A claim about distributions would require a separate study.
+The exploratory manifests, summaries, and reports remain outside the
 repository.
 
 ## Legacy capture boundary
@@ -371,12 +547,9 @@ unavailable.
 Both sides also provide complete bearer-rank rows for all lateral axes in the
 same export scope. The comparator validates that their totals equal the global
 axis count minus the unique primary axis, then zero-fills ranks absent from one
-side. Metrics use names such as `bearer_rank.12.axis_count`. On the authentic
-Rauh age-14 pair, all 157 union-rank metrics match and both totals are 9,612.
-For Merisier age 20, 27 of 301 union-rank metrics match, the maximum absolute
-count difference is 41, and the totals are 1,374 legacy versus 1,305 Julia.
-This measures the already-recorded stochastic topology residual without
-turning rank into a height proxy.
+side. Metrics use names such as `bearer_rank.12.axis_count`. The earlier comparison used test positions on the bearer.
+For the current comparison, use realized internode ranks. The two
+definitions can differ when a developmental test produces no organ.
 
 Julia manifests also stratify every legacy-visible axis by its initialization
 physiological age and recorded branch mechanism. Legacy OPF stores the raw
@@ -591,7 +764,15 @@ topology residual. Both implementations also use different vertex and triangle
 totals. No mesh tolerance or exact-discretization requirement is currently
 approved.
 
-## Predeclared ensemble comparison
+## Optional population study
+
+The original 32/512 proposal was set aside in favour of controlled
+replays. No calibration or holdout sets were generated under that
+proposal. Before comparing population distributions, select the
+biological quantities of interest, agree on tolerances and freeze
+independent calibration and holdout sets.
+
+### Predeclared ensemble comparison
 
 The offline reference layer now includes `compare_ensembles.py`. It accepts a
 reviewed TOML criterion plus separate indexes of compact legacy summaries and

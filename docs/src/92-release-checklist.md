@@ -1,9 +1,10 @@
 # [Release-readiness checklist](@id release-checklist)
 
-Use this page for a release candidate, not as evidence that the current
-development checkout is ready to register. A checked item needs a durable
-artifact: a commit, tag, workflow run, report, or checksum that another person
-can inspect.
+Use this checklist for each release candidate. Record the commit, tag,
+workflow run, report or checksum that supports each check in the release
+pull request. See the [0.1.0 qualification](https://github.com/VEZY/AMAPSim.jl/pull/35)
+for the first release. Registration in Julia's General registry is a
+separate step.
 
 Status terms on this page have narrow meanings:
 
@@ -13,13 +14,11 @@ Status terms on this page have narrow meanings:
 - **pending** means evidence has not yet been produced or approved;
 - **blocked** means a prerequisite outside AMAPSim is not yet immutable.
 
-!!! warning "The first release is not ready yet"
-    The dependency migration requires fresh acceptance against registered
-    PlantSimEngine 0.16 and PlantGeom 0.21.1. Record the resolved versions
-    and test results. The current scientific evidence also lacks approved Merisier
-    ensemble criteria, completed calibration and holdout runs, and promoted
-    authentic Rauh and Merisier fixtures. Do not tag or register AMAPSim while
-    either boundary remains open.
+!!! warning "Limits of the scientific validation"
+    The [historical comparisons](@ref release-evidence) check specific
+    growth decisions and dimensions for Merisier and Rauh. The Rubi example
+    uses the measurements that guided its calibration. Assessing predictive
+    accuracy requires independent field observations.
 
 ## Freeze the candidate
 
@@ -96,7 +95,7 @@ to releases after the first published version.
   the reference page lists the complete user tier, explains the implementer
   tier, and passes the Bonito cross-reference and static-export gates;
 - [x] record every deliberate deprecation or breaking change in the changelog:
-  the unreleased section records the current plotting, file and table APIs.
+  the 0.1.0 entry records the current plotting, file and table APIs.
 - [x] verify that readers reject unsupported future schema versions rather than
   silently interpreting them as the current schema: the Julia parameter,
   benchmark-report, and benchmark-budget readers and the offline capture-manifest,
@@ -150,17 +149,30 @@ expectation is a separate provenance decision.
 | Evidence layer | Current state | Release gate |
 | --- | --- | --- |
 | Synthetic exact traces | Twelve hashed traces and complete topologies pass, including dormancy, immediate semi-Markov branching, progressive pruning, independent plants, and deterministic event-level cross-plant coupling | Verified only as algorithmic behavior; do not claim biological calibration or legacy parity |
-| Rauh structure | Same-horizon global, branching-order, bearer-rank, primary-axis, and path diagnostics are available, with exact common structure; the compact private-fixture proposal passes its read-only technical audit | Review the exact 3,172,640-byte payload before copying it into the fixture tree |
-| Merisier structure | The seed-1 comparison retains a localized higher-order stochastic branching residual; the compact private-fixture proposal passes its read-only technical audit | Review the exact 3,583,548-byte payload, then approve calibration and holdout seed partitions and ensemble criteria before inspecting acceptance results |
-| Stochastic ensembles | Provenance, criterion, calibration/holdout, summary-statistic, and immutable-report tooling exists | Run both cases, freeze input and report hashes, and pass every approved criterion independently in both partitions |
+| Controlled growth | Stage 2 matches the recorded events, draws, selected decisions and shared final state for Rauh and Merisier | Repeat both profiles on the frozen candidate. Report unobserved mechanisms separately. |
+| Geometry | Lengths and diameters pass for 300 internodes. Some coordinates and directions differ. | Preserve tolerances and report residuals. Limit the claim to the dimensions checked. |
+| Mature crowns | The public engine and the unsimplified C++ exports differ at seed 1, including the first branch order of Merisier | Retain both simplification settings and report differences by order. Technical repeats count as one realization. |
+| Rubi calibration | The S3 measurements helped tune the example. Empty leaf positions affect the interpretation of counts. | Check all 20 seeds, leaf count and area together. Report discrepancies with the retained record. |
+| Population predictions | The proposed Merisier and Rauh ensemble study was set aside. No holdout was evaluated. | Before claiming agreement between distributions, predeclare calibration and holdout seeds, metrics, tolerances and exclusions. Freeze inputs and reports and pass every criterion independently in both partitions. |
 | Authentic event mechanisms | Raw legacy MTG and OPF do not expose ramification mechanism | Use an instrumented capture or state that exact authentic branch-type event parity is unavailable |
 | Lateral coordinates | Rauh path pairing is complete; case-level coordinate acceptance is not approved | Select and justify case tolerances before declaring parity |
 | Materialized meshes | Native round-trip diagnostics are exact; authentic mesh counts and bounds remain diagnostic | Approve spatial-envelope and, separately, discretization criteria |
 
+- [ ] reproduce the C++ reference of 48 organs at stage 5 in the
+  [fractional age test](@ref fpa-age-limit). Check the original Merisier
+  at stage 20 with the LP64 test adapter. Record the public Xoshiro
+  results separately.
+- [ ] compare final geometry with and without intermediate reconstructions.
+  On the same trees and weather, compare absorbed light for each leaf as
+  well as the total. Record the reconstruction schedule and any differences.
 - [ ] write the exact compatibility claim that the release will make;
 - [ ] map every word of that claim to one accepted report or test;
-- [ ] record calibration seeds, holdout seeds, metric names, tolerances, and
-  exclusions before running the final ensembles;
+- [ ] identify each FPA, sampler, seed or recorded draw sequence, stage and
+  simplification setting in the report;
+- [ ] approve the exclusions and archive the reviewed reports. Keep private
+  captures outside the package unless redistribution is explicitly approved.
+  Before promoting either compact fixture, review the exact proposed
+  payload (3,172,640 bytes for Rauh and 3,583,548 bytes for Merisier).
 - [x] preserve both raw legacy captures separately from their versioned,
   hash-pinned canonical MTGs and derived reports;
 - [ ] record the raw, canonical, parameter, executable, image, and converter
@@ -317,10 +329,14 @@ The gallery serves one 3D plant at a time. Historical organ drawings are credite
 | `docs/src/assets/amapsim-archimedlight-year.mp4` | `a50d70eba2025a2427438e5d281759fb3b53c1eed030913fbe475aef38a2c99d` | Original 365-frame animation rendered from the validated yearly coupling run; included under the repository MIT license |
 | `docs/src/assets/amapsim-archimedlight-year-run.toml` | `6390ff7a1e1fcc0378a7802c9d0d294129f60752a6a6a4f245b3b1a52934ef49` | Original run record containing options, bounds, versions, and output hashes; included under the repository MIT license |
 
-### Coffee geometry after removing the historical tilt
+### [Rubi geometry after removing the historical tilt](@id coffee-frame-refresh)
 
-The retained coffee figures and run record below predate the change of frame
-conventions. We reran the Rubi example for seed 2026 at horizon 3 on
+The current projections show a tree grown without the small artificial
+tilt on vertical axes. Removing that tilt moved some organs without
+changing the number of leaves. The [previous record](https://github.com/VEZY/AMAPSim.jl/blob/d21dc278231427f296841265ec49221c15def58c/docs/src/coffee-assets/coffee-example-record.toml)
+preserves the original measurements and file hashes.
+
+We reran the Rubi example for seed 2026 at horizon 3 on
 `00e2b65` and `dd78341` with Julia 1.13.3 on macOS arm64, PlantSimEngine
 0.16.2, PlantGeom 0.21.5 and MultiScaleTreeGraph 0.17.1. Both runs produced
 613 active leaves with an estimated area of 1.5858864465371052 m². The mesh
@@ -334,9 +350,25 @@ or tip coordinate was 0.0924 mm. The strict comparison reports differences
 in final geometry, in the horizon-5 comparison with PlantGeom and in the
 11 AMAPSim SVGs. Both PlantGeom reference SVGs were unchanged.
 
-- [ ] Regenerate and review the coffee record and figures together on the
-  release candidate using the CI target. Retain the previous record with
-  its original hashes until the new set is approved.
+We repeated the full example at `ba8de75` on the same Mac configuration.
+All seven CSVs, all 13 SVGs and the scientific record fields matched
+`dd78341`.
+
+On 1 January 2027, two independent Linux runs on [main](https://github.com/VEZY/AMAPSim.jl/actions/runs/53146884127)
+and [the qualification branch](https://github.com/VEZY/AMAPSim.jl/actions/runs/53145710571)
+generated the same 24 files byte for byte for seeds 2026–2045.
+Both passed the example checks and failed the strict comparison against
+the previous record. The same 18 values differed in two sections
+(`final_geometry` and `plantgeom_comparison`), along with the same
+11 projections. These changes were already present on `main` before the
+fixes to FPA age limits and geometry sampling.
+
+The table below records the Linux output with Julia 1.13.1, PlantSimEngine
+0.16.0, PlantGeom 0.21.1 and MultiScaleTreeGraph 0.16.0. All 13 scientific
+sections and all 13 SVGs matched the macOS run of the qualification branch.
+Raw CSV, MTG and OPF files can differ across platforms. We reviewed the
+11 updated projections and three replacement PNG previews. The two
+PlantGeom reference projections and previews are unchanged.
 
 ### Coffee environment update for PlantSimEngine 0.16
 
@@ -347,7 +379,7 @@ retained their recorded SHA-256 hashes. The environment and run manifest
 changed. The [local generation record](https://github.com/VEZY/AMAPSim.jl/blob/3e7d7543d484adaa75621aa2e8868189f0089628/docs/src/coffee-assets/coffee-example-record.toml)
 preserves this result.
 
-The table below uses the complete record from the Linux CI environment.
+The previous record came from the Linux CI environment.
 Two independent runs on [AMD](https://github.com/VEZY/AMAPSim.jl/actions/runs/52067799358)
 and [Intel](https://github.com/VEZY/AMAPSim.jl/actions/runs/52068719225) used
 the Haswell target for Julia and OpenBLAS. Both produced the same 24 files
@@ -369,7 +401,7 @@ The [18 December 2026 run](https://github.com/VEZY/AMAPSim.jl/actions/runs/50362
 used commit `b03645248fcace6f9e8242ed9de716e1718f2961`, Julia 1.12.1 and
 registered PlantGeom 0.21.0. All 20 seeds (2026–2045) passed the scenario
 checks. Each of the 13 generated SVGs matched the October file byte for
-byte. The figures and previews are unchanged.
+byte. That update kept the figures and previews unchanged.
 
 The strict comparison with October failed on one recorded value at horizon 5.
 The median primary insertion angle was 51.443739675807585° in October and
@@ -401,7 +433,7 @@ differ; the two PlantGeom reference SVGs are byte-identical. No exact identity
 or RNG equivalence with the old documented scenario is claimed, no generated
 number was edited, and the failed historical comparison remains explicit.
 
-The actual generated schema-3 record and thirteen SVGs are now retained. Three
+The October update retained the generated schema-3 record and thirteen SVGs. Three
 replacement Quick Look PNG previews were visually reviewed before promotion;
 the two unchanged PlantGeom PNGs keep their original bytes and provenance.
 Raw CSV, MTG and OPF outputs remain external. A compact receipt is retained in
@@ -465,14 +497,19 @@ The full twenty-seed ensemble and horizons 1, 2, 3, 5 and 8 were retained. The
 unchanged strict report, complete changed-cell report, and repeatable
 supplemental comparator are retained in `dev/evidence/coffee-pse015/`.
 
-**Retained coffee assets and fingerprints (21 December 2026)**
+**Earlier coffee environment update on 21 December 2026**
 
 Regenerating the example with Julia 1.13.1 after declaring EzXML in
 AMAPSim reproduced all 13 SVGs byte for byte. The 20-seed ensemble passed.
 The final architecture and geometry summaries and the horizon-8 audit match
 the previous record. Five floating-point values in the horizon-5 comparison
-changed by at most `7.11e-15` in their respective units. The new record
-retains the actual output hashes and unrounded values.
+changed by at most `7.11e-15` in their respective units. The December record
+preserves the output hashes and unrounded values.
+
+**Retained coffee assets and fingerprints (1 January 2027)**
+
+The [Rubi comparison](@ref coffee-frame-refresh) documents the two
+Linux runs that produced the current figures.
 
 The 13 generated SVGs are byte-pinned by the schema-3 record. The two
 explanatory diagrams remain authored artwork. Their ledger status is
@@ -480,22 +517,22 @@ explanatory diagrams remain authored artwork. Their ledger status is
 
 | Asset | SHA-256 | Provenance kind |
 | --- | --- | --- |
-| `docs/src/coffee-assets/coffee-comparison-front.svg` | `28f5bc3390b5b419791d9827e275dd36bb4a27722de14fe551ee4c6157106aa7` | Generated vector |
-| `docs/src/coffee-assets/coffee-comparison-perspective.svg` | `d99337d1e9b5cf0c1e09b100a21a3affbb5780cd6df930148e3c469d3ed22fae` | Generated vector |
-| `docs/src/coffee-assets/coffee-comparison-side.svg` | `4f15783e53520d6abdf1a0511086cd3c3d68ed1faab1255a4194bbc11e9ce2b4` | Generated vector |
-| `docs/src/coffee-assets/coffee-comparison-top.svg` | `c674d674e844afb567ffe2162e57c4622781e8afca80cc3ae030e576b97979c9` | Generated vector |
-| `docs/src/coffee-assets/coffee-final-front.svg` | `71266288c21c54b5a618f1eb46c93a2ab85307e10d11ed179f9fef1889a82c7d` | Generated vector |
-| `docs/src/coffee-assets/coffee-final-perspective.svg` | `e8e7f4e604dbc1c7494213f445fa9dfddb2a78c8f8f6862719edd8e169429859` | Generated vector |
-| `docs/src/coffee-assets/coffee-final-side.svg` | `502d8a068317a7c812292e70efc7d168ac8d44d937158be462980426b913ee68` | Generated vector |
-| `docs/src/coffee-assets/coffee-final-top.svg` | `12d3a8d4310359612fefcee02713341f51c3f96547579aa1404b29f289dd65ad` | Generated vector |
-| `docs/src/coffee-assets/coffee-horizon-1.svg` | `2e5206f7de4e5cd94c930048021146f03e469e11eb239ea62e6c9bff69b0fdf2` | Generated vector |
-| `docs/src/coffee-assets/coffee-horizon-2.svg` | `40c22eb52d39e504a2a57d15cfaf00f2796653e06cb41a39b15b4987a049fa71` | Generated vector |
-| `docs/src/coffee-assets/coffee-horizon-3.svg` | `e8e7f4e604dbc1c7494213f445fa9dfddb2a78c8f8f6862719edd8e169429859` | Generated vector; intentionally identical to the final perspective at horizon 3 |
+| `docs/src/coffee-assets/coffee-comparison-front.svg` | `fe43bcd4979fc1ddcef478bd9680ea9a099579e47539d6264a5500d77629e733` | Generated vector |
+| `docs/src/coffee-assets/coffee-comparison-perspective.svg` | `734219438bcfa3144a90a53b6902b33836c237f86c3c8d991157512988c71311` | Generated vector |
+| `docs/src/coffee-assets/coffee-comparison-side.svg` | `fafb288ec10c3c341e38935cde09a9d852213b1d74c4f049532fceb3649b1cf8` | Generated vector |
+| `docs/src/coffee-assets/coffee-comparison-top.svg` | `40023cc3e5df3dffc5caa3f0e725e02a2a7d6b0dc388e4c78de5c229db3b38ff` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-front.svg` | `80a800eee77e3b829b03e0adba1d9f3051eccd101553743c1cf030e0d84a5b4e` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-perspective.svg` | `a6b42033bf7988c0a83f7b9b2e084faf572b9a429b86a68620314d3acc0213cf` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-side.svg` | `7ef2b3c0b38d0d45eb63e3db88dfeffb96a22f20bfe1028548fb70245fb091c4` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-top.svg` | `6151c9b9327e5cbcdfc5f5b89068e97dbfe6c0461a75c99b36f09fdf6166ce0f` | Generated vector |
+| `docs/src/coffee-assets/coffee-horizon-1.svg` | `085afb3e9d7e2d9d58486e54ab5782fdd81f43dce4ab696c7b5788de951c1c0a` | Generated vector |
+| `docs/src/coffee-assets/coffee-horizon-2.svg` | `0c1f41bcc0a384c5c6357524e532122c331f7f0d01a2c3720fe6613ccd52856d` | Generated vector |
+| `docs/src/coffee-assets/coffee-horizon-3.svg` | `a6b42033bf7988c0a83f7b9b2e084faf572b9a429b86a68620314d3acc0213cf` | Generated vector; intentionally identical to the final perspective at horizon 3 |
 | `docs/src/coffee-assets/coffee-plantgeom-reference-front.svg` | `3f15b802ed75110c15e30752992f0673b01c65b4e6c3f335b1917bab5f01dcc4` | Generated PlantGeom reference vector |
 | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.svg` | `b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969` | Generated PlantGeom reference vector |
 | `docs/src/coffee-assets/coffee-observation-to-geometry.svg` | `36c97c93992cee06ba45c21fceb075280a1247eebc0a44adb136dffa4f2912e2` | Authored vector |
 | `docs/src/coffee-assets/coffee-parameter-curves.svg` | `d5775e153b2ab329f4271ab5662853832864ab825886b9f15a023c460e380212` | Authored vector |
-| `docs/src/coffee-assets/coffee-example-record.toml` | `e88afaff12d024bc4717ec7dcdb436d565e889f43b4e3d5e53090326549b4c93` | Schema-3 generation record |
+| `docs/src/coffee-assets/coffee-example-record.toml` | `cf642f5c920c7b68f0cd9cbc132b1cd359f498087c7184c3266ba5317d325604` | Schema-3 generation record |
 
 The generation-record gate verifies the exact 13-SVG artifact set, 820 × 900
 dimensions, renderer, seed, horizon, and named camera coordinates. It also
@@ -523,9 +560,9 @@ The two byte-identical PlantGeom reference SVGs retain their existing PNGs
 and original macOS 26.5.2 provenance. The exact invocations are:
 
 ```sh
-/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-branch-cleanup-20261024/png-review /private/tmp/amapsim-branch-cleanup-20261024/coffee-canonical/generated/coffee-comparison-front.svg
-/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-branch-cleanup-20261024/png-review /private/tmp/amapsim-branch-cleanup-20261024/coffee-canonical/generated/coffee-comparison-perspective.svg
-/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-branch-cleanup-20261024/png-review /private/tmp/amapsim-branch-cleanup-20261024/coffee-canonical/generated/coffee-final-perspective.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-pr35.bzi3p57D/visual/proof /private/tmp/amapsim-pr35.bzi3p57D/visual/inputs/coffee-comparison-front.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-pr35.bzi3p57D/visual/proof /private/tmp/amapsim-pr35.bzi3p57D/visual/inputs/coffee-comparison-perspective.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-pr35.bzi3p57D/visual/proof /private/tmp/amapsim-pr35.bzi3p57D/visual/inputs/coffee-final-perspective.svg
 /usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-coffee-pa1-4-png-review /private/tmp/amapsim-coffee-pa1-4-direct-assets/coffee-plantgeom-reference-front.svg
 /usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-coffee-pa1-4-png-review /private/tmp/amapsim-coffee-pa1-4-direct-assets/coffee-plantgeom-reference-perspective.svg
 ```
@@ -538,9 +575,9 @@ hashes of their registered SVG sources are nevertheless exact:
 
 | Derived PNG | SHA-256 | Registered SVG source |
 | --- | --- | --- |
-| `docs/src/coffee-assets/coffee-comparison-front.png` | `ad3d0d24fc02f3f900cbe73f995e00e53d2aacc0c0a976e20c6f5ceb68d0f246` | `docs/src/coffee-assets/coffee-comparison-front.svg` (`28f5bc3390b5b419791d9827e275dd36bb4a27722de14fe551ee4c6157106aa7`) |
-| `docs/src/coffee-assets/coffee-comparison-perspective.png` | `3746d25f7db59bff096adc1bb8b58de1afcaf953a9e0d4ea5462156818db0a09` | `docs/src/coffee-assets/coffee-comparison-perspective.svg` (`d99337d1e9b5cf0c1e09b100a21a3affbb5780cd6df930148e3c469d3ed22fae`) |
-| `docs/src/coffee-assets/coffee-final-perspective.png` | `2212fc2820224e337c855ba815ba73b3f327df3c5089582b1ff2220398d3400f` | `docs/src/coffee-assets/coffee-final-perspective.svg` (`e8e7f4e604dbc1c7494213f445fa9dfddb2a78c8f8f6862719edd8e169429859`) |
+| `docs/src/coffee-assets/coffee-comparison-front.png` | `2af2bf3264f8268f28651844995478acdfeb9fe0bf56a529a2a7564c5884a1bb` | `docs/src/coffee-assets/coffee-comparison-front.svg` (`fe43bcd4979fc1ddcef478bd9680ea9a099579e47539d6264a5500d77629e733`) |
+| `docs/src/coffee-assets/coffee-comparison-perspective.png` | `b5214994b4d43b7fcd3195c442d80a783f8462a5fc49a007dd0a66e72b0080fd` | `docs/src/coffee-assets/coffee-comparison-perspective.svg` (`734219438bcfa3144a90a53b6902b33836c237f86c3c8d991157512988c71311`) |
+| `docs/src/coffee-assets/coffee-final-perspective.png` | `6b902dd91688f32a883c4fdd4be46d96349e77dce1c7a4aeeae39440444c152d` | `docs/src/coffee-assets/coffee-final-perspective.svg` (`a6b42033bf7988c0a83f7b9b2e084faf572b9a429b86a68620314d3acc0213cf`) |
 | `docs/src/coffee-assets/coffee-plantgeom-reference-front.png` | `0170436f77ef259b5a83a0fea1c25ab17d4142c5e199869a7a6781e99e70e527` | `docs/src/coffee-assets/coffee-plantgeom-reference-front.svg` (`3f15b802ed75110c15e30752992f0673b01c65b4e6c3f335b1917bab5f01dcc4`) |
 | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.png` | `5edef5acf6fe06387e62298fa69eabb98dbca3b0401f3f31a5cffc34895d7137` | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.svg` (`b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969`) |
 
@@ -578,11 +615,11 @@ either governed root.
   plugin boundaries](@ref legacy-boundaries): the tested help names only MTG
   and standalone embedded OPF 2.0, rejects physical-time interpretations, and
   states that linked OPS, legacy output modules, and compiled plugins are not
-  supported; the CLI guide and unreleased notes separately record same-seed RNG
+  supported; the CLI guide and release notes separately record same-seed RNG
   and known numerical boundaries;
 - [ ] create the tag only after all earlier gates are checked;
-- [ ] verify registration, TagBot, release notes, and documentation deployment
-  from their resulting URLs.
+- [ ] verify the tag, release notes and deployed guide at their public URLs.
+  For a registered release, also check the registry entry and TagBot run.
 
 The release is ready only when no unchecked item affects the advertised
 compatibility claim or ordinary installation.

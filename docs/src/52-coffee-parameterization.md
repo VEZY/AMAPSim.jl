@@ -29,10 +29,12 @@ The quantitative target comes from
 [Pérez-Molina's 2018 doctoral thesis](https://locus.ufv.br/server/api/core/bitstreams/be1cdf4c-2e3c-433c-9aae-e91ee0bbc71c/content).
 For irrigated Rubi plants at sampling stage S3 (352 days after planting,
 `n = 10`), the reported means were 22.8 main-stem metamers, 27.8 primary axes
-with 242.4 metamers, 16.7 secondary axes with 53.8 metamers, 638 leaves, and
-`1.56 m²` of leaf area. Parenthesized uncertainties in the source table are
-standard errors; they are validation uncertainty, not biological standard
-deviations for stochastic sampling.
+with 242.4 metamers, 16.7 secondary axes with 53.8 metamers, 638 leaf
+positions and `1.56 m²` of leaf area. The S3 field files show that an
+average of [538.5 positions carried a blade](@ref rubi-leaf-history).
+Use this count when checking leaf retention. The standard errors in the
+thesis describe uncertainty in the means. Sampling individual organs
+requires a separate estimate of variation.
 
 The example retains six observations:
 

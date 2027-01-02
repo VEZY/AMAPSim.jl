@@ -290,6 +290,29 @@ light or growth calculations that depend on the regenerated geometry.
 [`random_absolute_insertion_angles`](@ref) exposes the mode-7 formula already
 used by live reconstruction.
 
+## [Rebuilding a growing plant](@id geometry-streams)
+
+Use `build_geometry!(tree)` to draw a growing plant at any stage. The
+default generator is `Xoshiro(0)`. A generator from `stochastic_stream`
+also uses Xoshiro. Each lateral axis has a stream identified by its MTG
+node ID. Each sympodial transition has a separate stream identified by
+the product node ID. For leaves we use the parent phytomer so the
+same choice survives leaf fall. Drawing another axis first, removing a neighbour
+or delaying the first product on an axis cannot shift those streams.
+
+AMAPSim reads the Xoshiro state without advancing it. Use the same
+state on each call. The growth generator stays separate. If you supply
+a different kind of generator, AMAPSim respects its sequential sampling
+contract. With a sequential generator, persist the stream between calls
+and keep the same reconstruction schedule when comparing runs.
+
+A stored `GeometryRandomDraw` or `SympodialDirectionSign` still wins,
+including values supplied from an external measurement or a recorded
+run. Keep IDs stable for choices that have yet to be made. Renumbering
+a tree, changing the parameters or using geometry as input to growth
+can change the result. For a new random realization, start from a
+tree without saved choices.
+
 ## Sympody
 
 [`sample_sympodial_transition`](@ref) preserves the historical signed

@@ -567,3 +567,24 @@ spatial distribution can accompany a lower initial stock or an excessively
 late peak in foliage. Check both stock and turnover on the same individuals.
 A delay measured in days or child tests cannot be converted to bearer
 growth units without a clock for that bearer.
+
+## Tracking sites on growing bearers
+
+1. Keep the cumulative internode rank, the realised rank since the start of
+   the growth unit and the FPA test counter. Check the FPA production window
+   before testing a [local selection curve](../../../examples/profiles/bearer-branching.md#selection-within-each-growth-unit).
+   A closed first test can recur far along an old axis. Compare the original
+   window, an open window with unchanged probabilities and a graded opening.
+2. Cross the site hypotheses with the same break schedules. Report occupied
+   fractions at the first census, then new appearances per previously free
+   site. Separate waiting buds, committed axes and first visible wood in the
+   simulation. Two censuses alone rarely identify both probabilities.
+3. Keep stable axis and site identifiers over at least two intervals where
+   possible. Compute zones once from the initial size and again from the
+   size at the start of each interval. Cross-tabulate these labels on the
+   same sites. A formerly distal site can enter the middle zone through
+   elongation alone. Keep new extensions and previously used sites separate.
+4. Report missing visits, censored axes, interval lengths and the largest
+   tree contribution. Repeat the comparison on the same bearers across
+   visits. Check foliage turnover, crown dimensions and counts by order
+   before retaining a position effect.

@@ -208,12 +208,13 @@ end
             lateral_nature=0., axillary_probability=1., maximum_branching_order=1.,
             immediate_initial_probability=0., options...,
         )
-        function sites(factors)
+        function sites(factors; unit_factors=[1., 1.])
             topology = build_initial_topology(parameters)
             branching = AMAPSim.BearerBranching(; branch_production=1,
                 bearer_age_knots=[0.], bearer_age_factors=[1.],
                 bearer_rank_knots=[0], bearer_rank_factors=[1.],
-                branch_site_knots=[1, 2], branch_site_factors=factors)
+                branch_site_knots=[1, 2], branch_site_factors=factors,
+                unit_site_knots=[1, 2], unit_site_factors=unit_factors)
             model = build_model(topology; development_increment=0.5, parameters, seed, branching)
             run!(model; outputs=:none)
             return [n[:BearerAxisInternodeIndex] for n in traverse(topology.scene, identity)
@@ -223,5 +224,6 @@ end
         @test !isempty(all_sites)
         @test sites([0., 0.]) == []
         @test sites([1., 0.]) == filter(==(1), all_sites)
+        @test isempty(sites([1., 1.]; unit_factors=[0., 0.]))
     end
 end

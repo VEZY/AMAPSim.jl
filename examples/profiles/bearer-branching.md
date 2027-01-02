@@ -223,3 +223,44 @@ by first internode emission.
 Immediate, cycle-delayed and traumatic productions keep their own clocks.
 For non-degenerate probabilities the extra draws can change later events
 in the seeded simulation. Compare distributions over multiple plants.
+
+## Selection within each growth unit
+
+Version 5 adds a multiplier at the **realised internode rank within the
+current growth unit**. Rank starts at one at the base of each unit. A
+reverse scan keeps this numbering. Missing developmental tests do not
+count as internodes. The FPA production window and its Markov or
+semi-Markov process still govern which slots are eligible.
+
+```toml
+[templates.organs.Axis.branching]
+model = "AMAPSim.BearerBranching@5"
+branch_production = 2
+bearer_age_knots = [0.0]
+bearer_age_factors = [1.0]
+bearer_rank_knots = [0]
+bearer_rank_factors = [1.0]
+branch_site_knots = [4, 8]
+branch_site_factors = [0.5, 1.0]
+unit_site_knots = [1, 2, 3]
+unit_site_factors = [0.0, 0.6, 1.0]
+bud_break_probabilities = [0.7, 1.0]
+```
+
+In this illustration, the sixth internode on an axis is the second
+internode of a new growth unit. Its cumulative multiplier is 0.75 and
+its local multiplier is 0.6. For an eligible slot with FPA probability
+0.4 the selection probability is 0.18. Vigor, when enabled, acts on this
+product. A factor at the first rank cannot reopen a closed FPA test.
+Both unit arrays are required. Knots are positive increasing integers.
+Factors in [0, 1] interpolate linearly with constant endpoints.
+
+In Julia use `rule(age, rank, site, unit_site)` with a
+`BearerBranching` constructed with the two unit keywords. Selection
+applies to immediate, delayed, cycle-delayed and traumatic productions.
+Only the end-of-unit delayed scan can put the selected bud on a waiting
+schedule. Its optional schedule defaults to `[1.0]`. For the example,
+70% of selected buds break at the first opportunity. The remaining 30%
+break at the next closure if the bearer survives. The site factors
+are applied only once, at selection. Releasing a bud preserves its
+original insertion. The manifest includes both unit arrays.

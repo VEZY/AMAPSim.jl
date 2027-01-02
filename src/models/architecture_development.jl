@@ -1609,7 +1609,8 @@ function _plan_immediate_branches!(
             rng,
             lateral,
             bearer_reference_age,
-            _axillary_factor(status, lateral_index, bearer_axis, event_time, bearer_axis_internode_index),
+            _axillary_factor(status, lateral_index, bearer_axis, event_time,
+                bearer_axis_internode_index, bearer_phytomer),
         ) do slot, slot_count
             resolved = _resolve_child_axis_initialization(
                 status,
@@ -4088,7 +4089,7 @@ function _plan_delayed_branches!(
                 lateral,
                 plan.reference_age,
                 _axillary_factor(status, lateral_index, parent_axis,
-                    plan.theoretical_growth_unit_end_time, phytomer[:AxisInternodeIndex]),
+                    plan.theoretical_growth_unit_end_time, phytomer[:AxisInternodeIndex], phytomer),
             ) do slot, slot_count
                 law = is_markov ? _delayed_inspection_law(transition.previous_state) :
                     Symbol(:delayed_state_, Int(previous_state), :_stay_probability)
@@ -4327,7 +4328,7 @@ function _plan_cycle_delayed_branches!(
                 lateral,
                 plan.reference_age,
                 _axillary_factor(status, lateral_index, parent_axis,
-                    plan.theoretical_growth_unit_end_time, phytomer[:AxisInternodeIndex]),
+                    plan.theoretical_growth_unit_end_time, phytomer[:AxisInternodeIndex], phytomer),
             ) do slot, slot_count
                 resolved = _resolve_child_axis_initialization(
                     status,
@@ -4641,7 +4642,8 @@ function _plan_traumatic_branches!(
                 rng,
                 lateral,
                 plan.reference_age,
-                _axillary_factor(status, lateral_index, parent_axis, birth_time, phytomer[:AxisInternodeIndex]),
+                _axillary_factor(status, lateral_index, parent_axis, birth_time,
+                    phytomer[:AxisInternodeIndex], phytomer),
             ) do slot, slot_count
                 resolved = _resolve_child_axis_initialization(
                     status,

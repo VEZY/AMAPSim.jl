@@ -477,6 +477,10 @@ function _manifest_plant(
             data["bearer_branching"]["branch_site_knots"] = Int.(m.site.positions)
             data["bearer_branching"]["branch_site_factors"] = copy(m.site.values)
         end
+        if !isnothing(m.unit_site)
+            data["bearer_branching"]["unit_site_knots"] = Int.(m.unit_site.positions)
+            data["bearer_branching"]["unit_site_factors"] = copy(m.unit_site.values)
+        end
         if !iszero(m.plant_vigor_share + m.axis_vigor_share + m.whorl_vigor_share)
             data["bearer_branching"]["plant_vigor_share"] = m.plant_vigor_share
             data["bearer_branching"]["axis_vigor_share"] = m.axis_vigor_share

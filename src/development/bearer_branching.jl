@@ -2,6 +2,7 @@
     AMAPSim.BearerBranching(; branch_production, bearer_age_knots,
         bearer_age_factors, bearer_rank_knots, bearer_rank_factors,
         branch_site_knots=nothing, branch_site_factors=nothing,
+        unit_site_knots=nothing, unit_site_factors=nothing,
         plant_vigor_share=0.0, axis_vigor_share=0.0, whorl_vigor_share=0.0,
         bud_break_probabilities=nothing)
 
@@ -12,6 +13,11 @@ own parent, or zero for the main axis. When both site vectors are supplied,
 use `rule(age, rank, site)`. Site is the one-based internode index of the
 candidate on the bearing axis. All curves interpolate linearly with flat
 ends. One point specifies a constant factor.
+
+With the optional unit-site curve, call `rule(age, rank, site, unit_site)`.
+The fourth argument counts realised internodes from one at the base of
+each growth unit. Its factor multiplies the cumulative site factor at
+selection, once, regardless of the FPA scan direction or any later wait.
 
 The existing FPA Markov or semi-Markov process decides eligibility first.
 The optional shares allocate latent normal variance to the plant, bearing
@@ -34,6 +40,7 @@ struct BearerBranching
     age::ParameterCurve
     rank::ParameterCurve
     site::Union{Nothing,ParameterCurve}
+    unit_site::Union{Nothing,ParameterCurve}
     plant_vigor_share::Float64
     axis_vigor_share::Float64
     whorl_vigor_share::Float64
@@ -42,6 +49,7 @@ struct BearerBranching
     function BearerBranching(; branch_production, bearer_age_knots, bearer_age_factors,
                               bearer_rank_knots, bearer_rank_factors,
                               branch_site_knots=nothing, branch_site_factors=nothing,
+                              unit_site_knots=nothing, unit_site_factors=nothing,
                               plant_vigor_share=0.0, axis_vigor_share=0.0, whorl_vigor_share=0.0,
                               bud_break_probabilities=nothing)
         branch_production isa Integer && !(branch_production isa Bool) &&
@@ -54,13 +62,14 @@ struct BearerBranching
                 throw(ArgumentError("Bearer factors must be in [0,1]"))
             ParameterCurve(Float64[x...], Float64[y...]; interpolation=:linear)
         end
-        site = if isnothing(branch_site_knots) && isnothing(branch_site_factors)
-            nothing
-        else
-            c = curve(branch_site_knots, branch_site_factors, true)
+        function site_curve(knots, factors)
+            isnothing(knots) && isnothing(factors) && return nothing
+            c = curve(knots, factors, true)
             first(c.positions) >= 1 || throw(ArgumentError("Site ranks start at one"))
-            c
+            return c
         end
+        site = site_curve(branch_site_knots, branch_site_factors)
+        unit_site = site_curve(unit_site_knots, unit_site_factors)
         all(x -> x isa Real && !(x isa Bool) && 0 <= x < 1,
             (plant_vigor_share, axis_vigor_share, whorl_vigor_share)) ||
             throw(ArgumentError("Vigor shares must be in [0,1)"))
@@ -74,18 +83,24 @@ struct BearerBranching
             bud_break_probabilities = Float64[bud_break_probabilities...]
         end
         new(branch_production, curve(bearer_age_knots, bearer_age_factors, false),
-            curve(bearer_rank_knots, bearer_rank_factors, true), site, plant, axis, whorl,
+            curve(bearer_rank_knots, bearer_rank_factors, true), site, unit_site, plant, axis, whorl,
             bud_break_probabilities)
     end
 end
 
-function (m::BearerBranching)(age::Real, rank::Integer, site::Union{Nothing,Integer}=nothing)
+function (m::BearerBranching)(age::Real, rank::Integer, site::Union{Nothing,Integer}=nothing,
+                              unit_site::Union{Nothing,Integer}=nothing)
     age >= 0 && rank >= 0 || throw(ArgumentError("Negative bearer age or rank"))
     factor = valueat(m.age, age) * valueat(m.rank, rank)
     if !isnothing(m.site)
         !isnothing(site) && !(site isa Bool) && site >= 1 ||
             throw(ArgumentError("Expected the positive site rank on the bearer"))
         factor *= valueat(m.site, site)
+    end
+    if !isnothing(m.unit_site)
+        !isnothing(unit_site) && !(unit_site isa Bool) && unit_site >= 1 ||
+            throw(ArgumentError("Expected the positive site rank in the growth unit"))
+        factor *= valueat(m.unit_site, unit_site)
     end
     return clamp(factor, 0.0, 1.0)
 end
@@ -123,7 +138,7 @@ function _slot_probability(p, vigor::_AxillaryVigor)
     return cdf(Normal(), (quantile(Normal(), q) + vigor.shift) / vigor.residual_sd)
 end
 
-function _axillary_factor(status, lateral_index, axis, time, site)
+function _axillary_factor(status, lateral_index, axis, time, site, phytomer)
     hasproperty(status, :bearer_branching) || return 1.0
     m = status.bearer_branching::BearerBranching
     m.production == lateral_index || return 1.0
@@ -131,7 +146,8 @@ function _axillary_factor(status, lateral_index, axis, time, site)
     # The initial axis has neither a bearing internode nor a birth event.
     rank = something(get(attrs, :BearerAxisInternodeIndex, nothing), 0)
     birth = something(get(attrs, :BirthTime, nothing), zero(time))
-    factor = m(max(zero(time), time - birth), rank, site)
+    unit_site = isnothing(m.unit_site) ? nothing : phytomer[:GrowthUnitInternodeIndex]
+    factor = m(max(zero(time), time - birth), rank, site, unit_site)
     if hasproperty(status, :axis_growth) && haskey(attrs, :AxisGrowthSignal)
         g = _axis_growth(status, axis)
         signal = attrs[:AxisGrowthSignal]

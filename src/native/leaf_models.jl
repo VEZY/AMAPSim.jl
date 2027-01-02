@@ -82,7 +82,7 @@ function profile_registry()
                                   minimum=0.0, maximum=prevfloat(1.0), default=0.0),
     )
     _profile_model!(r, "AMAPSim.BearerBranching@3", ProfileModel{:branching,:vigor}, vigor)
-    _profile_model!(r, "AMAPSim.BearerBranching@4", ProfileModel{:branching,:bud_break}, (;
+    bud_break = (;
         vigor...,
         branch_site_knots=ModelParameterSpec(AbstractVector; unit="rank", default=[1],
             description="One-based internode ranks on the bearing axis"),
@@ -91,6 +91,14 @@ function profile_registry()
         plant_vigor_share=measure("fraction", "Shared plant variance"; minimum=0., maximum=prevfloat(1.), default=0.),
         axis_vigor_share=measure("fraction", "Shared bearer variance"; minimum=0., maximum=prevfloat(1.), default=0.),
         bud_break_probabilities=series("Conditional break at successive bearer growth-unit ends", "fraction"),
+    )
+    _profile_model!(r, "AMAPSim.BearerBranching@4", ProfileModel{:branching,:bud_break}, bud_break)
+    _profile_model!(r, "AMAPSim.BearerBranching@5", ProfileModel{:branching,:unit_site}, (;
+        bud_break...,
+        unit_site_knots=series("Realised internode ranks from the base of each growth unit", "rank"),
+        unit_site_factors=series("Slot selection multipliers within a growth unit", "fraction"),
+        bud_break_probabilities=ModelParameterSpec(AbstractVector; unit="fraction", default=[1.0],
+            description="Conditional break at successive bearer growth-unit ends"),
     ))
     _profile_model!(r, "AMAPSim.Expansion@1", ProfileModel{:expansion,:development}, (
         duration=measure("development_time", "Time to reach the final length"),

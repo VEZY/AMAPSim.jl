@@ -264,3 +264,46 @@ schedule. Its optional schedule defaults to `[1.0]`. For the example,
 break at the next closure if the bearer survives. The site factors
 are applied only once, at selection. Releasing a bud preserves its
 original insertion. The manifest includes both unit arrays.
+
+## Sharing a release wave
+
+Use version 6 to test whether several axes on one plant release buds
+together. This example replaces the branching section of the coffee
+profile. The coefficients illustrate the mechanism.
+
+```toml
+[templates.organs.Axis.branching]
+model = "AMAPSim.BearerBranching@6"
+branch_production = 2
+bearer_age_knots = [0.0]
+bearer_age_factors = [1.0]
+bearer_rank_knots = [0]
+bearer_rank_factors = [1.0]
+bud_break_probabilities = [0.7, 0.6, 1.0]
+bud_break_share = 0.5
+```
+
+Both schedule and share are required. The cumulative and within-unit
+site curves remain available with neutral defaults. The Markov scan,
+site factors and optional vigor shares still select the slots. Only
+selected buds reach the release step.
+
+At each theoretical growth-unit end, buds of this production on the
+same plant share a standard normal draw Z. This includes buds still
+waiting from older units. The key uses the plant seed, production and
+exact closing time converted to Float64. Adjacent times and equal unit
+indices on asynchronous axes do not form a common wave. Use different
+seeds for independent plants.
+
+For conditional probability p and share s in [0, 1), a slot opens with
+probability Φ((Φ⁻¹(p) + √s Z) / √(1 − s)) given Z. Each slot keeps its own
+Bernoulli trial. Zero and one remain certain. Averaging over Z recovers
+p for a fixed set of exposed buds. In this example the expected fractions
+are 70%, 18% and 12% if all three opportunities occur. The share describes
+latent variance. Correlation between observed counts also depends on the
+number of sites, survival and the observation dates.
+
+The draw has its own random stream. A zero share reproduces independent
+release with the same seed. A positive share can change later events
+through different release decisions. The run manifest records a nonzero
+share. Revisiting a plant in smaller steps leaves the wave key unchanged.

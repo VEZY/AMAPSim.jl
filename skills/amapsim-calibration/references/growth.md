@@ -592,6 +592,30 @@ late peak in foliage. Check both stock and turnover on the same individuals.
 A delay measured in days or child tests cannot be converted to bearer
 growth units without a clock for that bearer.
 
+## Shared release waves
+
+1. Define the initially free sites on old wood at each visit. Count the
+   first visible woody daughter separately from selection, release and
+   dormancy. Report how many selected buds are still waiting or scheduled
+   without wood. Adding them to the new shoots gives an optimistic bound
+   for that inventory with selections held fixed.
+2. Measure cross-arm clustering. For counts x on arms, let T be their
+   sums by tree and N their total. The fraction of ordered pairs on
+   distinct arms of one tree is (sum T(T−1) − sum x(x−1)) / (N(N−1)).
+   Divide this fraction for new shoots by the fraction for free sites.
+   Flag undefined ratios. Report counts alongside the ratio. Remove the
+   largest contributor and repeat with allocation stratified by zone.
+3. Use matched tree and arm IDs to measure persistence across visits.
+   Check whether the same tree or arm is active twice. Match sampling
+   effort before interpreting a lack of repeat activity. A nearly empty
+   simulation can match that absence for the wrong reason.
+4. Compare a seed-specific clock, persistent plant effects on selection,
+   and [shared release waves](../../../examples/profiles/bearer-branching.md#sharing-a-release-wave)
+   separately. Count actual simultaneous closures. Use one time per
+   tree when matching stage, so the arms cannot be artificially
+   realigned. Compare at fixed dates too. Preserve measurements of
+   the other traits and run a zero-share replay.
+
 ## Tracking sites on growing bearers
 
 1. Keep the cumulative internode rank, the realised rank since the start of

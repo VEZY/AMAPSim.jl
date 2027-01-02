@@ -13,6 +13,7 @@ For woody plants beyond the juvenile stage, [audit adult axes](references/growth
 For grafts or changes of axis type, [map homologous axes and local frames](references/growth.md#transferring-between-architectures) before importing orders, rates or angles.
 For lateral emissions, [separate eligibility, dormancy and multiplicity](references/growth.md#branching-by-cohort). [Audit rank direction and cohort turnover](references/growth.md#matching-repeated-inventories) before fitting a spatial trend.
 For new shoots on old wood, [test release over successive growth units](references/growth.md#waiting-for-another-growth-unit) and distinguish bud selection from visible outgrowth.
+For bursts across several arms, [test temporary and persistent effects](references/growth.md#shared-release-waves) on the same plants and intervals.
 For a peak in the middle of a branch, [check how sites move between zones](references/growth.md#tracking-sites-on-growing-bearers) before attributing it to a local branching preference.
 For clustered shoots, [compare variation among plants, axes and shared insertions](references/growth.md#individual-variation-in-branching). Test sensitivity to individual plants before inferring a vigor effect.
 Before sharing effects between traits, [separate the number of bearers, their growth and local allometry](references/growth.md#growth-of-the-bearing-axis).

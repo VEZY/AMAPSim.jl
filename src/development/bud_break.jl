@@ -24,12 +24,23 @@ function _bud_break_schedule(status, production)
     return production == rule.production ? rule.bud_break_probabilities : nothing
 end
 
+# A returning bud and a new one share the closing wave even if they have
+# different ages. Key the draw independently of axis, visit and event order.
+function _release_probability(p, share, seed, production, time)
+    (iszero(share) || iszero(p) || isone(p)) && return p
+    wave = reinterpret(UInt64, Float64(time))
+    z = randn(Xoshiro(UInt64[seed, 0x72656c65617365, production, wave]))
+    return _slot_probability(p, _AxillaryVigor(1., sqrt(share)*z, sqrt(1 - share)))
+end
+
 # Opportunities are counted on the bearing apex. Only committed GU ends
 # call this function. Do not retry the FPA selection or advance its chain.
 function _offer_axillary_bud!(plans, bud::_AxillaryBud{T}, phytomer, internode,
                               state, rng, status, axis, time, environment, schedule) where {T}
     delay = state.growth_unit_index - bud.growth_unit
-    if !isnothing(schedule) && !sample_bernoulli(rng, schedule[delay + 1])
+    if !isnothing(schedule) && !sample_bernoulli(rng, _release_probability(
+        schedule[delay + 1], status.bearer_branching.bud_break_share,
+        status.random_seed, bud.production, time))
         if !state.ended && delay + 1 < length(schedule)
             waiting = get!(status.axillary_buds, state.bud_id) do
                 _AxillaryBud{T}[]

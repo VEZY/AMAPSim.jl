@@ -472,6 +472,9 @@ function _manifest_plant(
         )
         if !isnothing(m.bud_break_probabilities)
             data["bearer_branching"]["bud_break_probabilities"] = copy(m.bud_break_probabilities)
+            if !iszero(m.bud_break_share)
+                data["bearer_branching"]["bud_break_share"] = m.bud_break_share
+            end
         end
         if !isnothing(m.site)
             data["bearer_branching"]["branch_site_knots"] = Int.(m.site.positions)

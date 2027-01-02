@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-labelledby="title description">
+  <title id="title">Stylized AMAPSim plant architecture</title>
+  <desc id="description">A branching plant diagram with visible topology nodes.</desc>
+  <defs>
+    <linearGradient id="stem" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#166534"/>
+      <stop offset="1" stop-color="#4ade80"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#86efac" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#86efac" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#052e16" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <circle cx="280" cy="205" r="196" fill="url(#halo)"/>
+  <g fill="none" stroke="url(#stem)" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)">
+    <path d="M280 370 C274 322 289 282 279 238 C269 194 284 153 278 94 C276 73 280 53 286 34" stroke-width="15"/>
+    <path d="M278 280 C235 258 202 225 178 184 C160 155 139 137 112 126" stroke-width="10"/>
+    <path d="M177 184 C145 180 116 166 91 143" stroke-width="7"/>
+    <path d="M279 238 C325 219 363 187 388 148 C404 124 427 108 456 101" stroke-width="11"/>
+    <path d="M387 149 C415 151 445 143 472 123" stroke-width="7"/>
+    <path d="M280 174 C246 153 224 129 208 96 C198 75 181 59 161 51" stroke-width="8"/>
+    <path d="M279 132 C312 116 337 91 352 62" stroke-width="8"/>
+    <path d="M280 320 C323 307 356 284 379 250 C393 230 413 217 438 212" stroke-width="8"/>
+  </g>
+
+  <g fill="#dcfce7" stroke="#15803d" stroke-width="5">
+    <circle cx="280" cy="320" r="10"/>
+    <circle cx="278" cy="280" r="10"/>
+    <circle cx="279" cy="238" r="10"/>
+    <circle cx="280" cy="174" r="10"/>
+    <circle cx="279" cy="132" r="10"/>
+    <circle cx="278" cy="94" r="10"/>
+    <circle cx="178" cy="184" r="9"/>
+    <circle cx="388" cy="148" r="9"/>
+    <circle cx="208" cy="96" r="8"/>
+    <circle cx="379" cy="250" r="8"/>
+  </g>
+
+  <g fill="#4ade80" stroke="#14532d" stroke-width="4">
+    <circle cx="286" cy="34" r="13"/>
+    <circle cx="112" cy="126" r="11"/>
+    <circle cx="91" cy="143" r="9"/>
+    <circle cx="456" cy="101" r="11"/>
+    <circle cx="472" cy="123" r="9"/>
+    <circle cx="161" cy="51" r="10"/>
+    <circle cx="352" cy="62" r="10"/>
+    <circle cx="438" cy="212" r="10"/>
+  </g>
+
+  <path d="M202 382 C247 370 313 370 358 382" fill="none" stroke="#166534" stroke-width="9" stroke-linecap="round" opacity="0.72"/>
+</svg>

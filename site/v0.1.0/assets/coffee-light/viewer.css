@@ -1,0 +1,73 @@
+#coffee-light {
+  container-type: inline-size;
+  margin: 20px 0;
+  padding: 18px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  font: 500 14px/1.45 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#coffee-light fieldset { border: 0; min-width: 0; padding: 0; margin: 0 }
+#coffee-light legend { position: absolute; clip-path: inset(50%); width: 1px; height: 1px }
+#coffee-light .cl-title, #coffee-light .cl-options, #coffee-light .cl-slider {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+#coffee-light .cl-title { justify-content: space-between; margin-bottom: 12px }
+#coffee-light .cl-title strong { font: 500 23px/1.2 Georgia, serif }
+#coffee-light .cl-title span, #coffee-light .cl-light { font-size: 12px }
+#coffee-light .cl-options { border-block: 1px solid var(--hair); padding: 6px 0 }
+#coffee-light label { display: flex; align-items: center; gap: 7px; min-height: 36px }
+#coffee-light select {
+  appearance: auto;
+  background: var(--paper);
+  color: inherit;
+  padding: 5px;
+  font: inherit;
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+}
+#coffee-light input { accent-color: #197451; margin: 0; cursor: pointer }
+#coffee-light input[type=checkbox] { appearance: auto; width: 17px; height: 17px }
+#coffee-light input[type=range] { appearance: auto; flex: 1 1 140px; min-width: 0; height: 32px }
+#coffee-light .cl-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  background: radial-gradient(var(--hair) .7px, transparent .8px) 0 0/16px 16px;
+}
+/* Bonito sets an automatic height on all documentation canvases. */
+#coffee-light canvas { display: block; width: 100%; height: clamp(250px, 67cqw, 415px) !important }
+#coffee-light .cl-slider { border-top: 1px solid var(--hair); padding: 5px 0 }
+#coffee-light output { font-weight: 650; min-width: 42px }
+#coffee-light .cl-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 6px;
+  padding: 12px 0;
+  border-top: 1px solid var(--hair);
+  font-size: 12px;
+}
+#coffee-light b { display: block; font-size: 17px; font-weight: 600 }
+#coffee-light [role=status] { padding-top: 8px }
+#coffee-light fieldset:disabled .cl-scene, #coffee-light fieldset:disabled .cl-metrics { display: none }
+@container (max-width: 490px) {
+  #coffee-light .cl-metrics { grid-template-columns: 1fr 1fr }
+  #coffee-light .cl-options, #coffee-light .cl-slider { gap: 0 12px }
+  #coffee-light .cl-options label:first-child { flex-basis: 100% }
+  #coffee-light .cl-scene { grid-template-columns: minmax(0, 1fr) 110px }
+  #coffee-light canvas { height: clamp(210px, 72cqw, 335px) !important }
+}
+@container (max-width: 315px) {
+  #coffee-light .cl-scene { grid-template-columns: minmax(0, 1fr) 92px }
+  #coffee-light .cl-slider input { flex-basis: 100% }
+  #coffee-light b { font-size: 15px }
+}
+@media (pointer: coarse) {
+  #coffee-light label, #coffee-light input[type=range] { min-height: 44px }
+  #coffee-light select { font-size: 16px }
+}

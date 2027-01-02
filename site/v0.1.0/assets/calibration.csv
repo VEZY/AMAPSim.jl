@@ -1,0 +1,5 @@
+plant,group,flushes,main_segments,leader_cm,first_lateral_flush,order1_shoots,order2_shoots,segments,insertion_deg
+A,fit,3,3,3.9,2,2,1,7,44
+B,fit,3,3,4.2,2,2,1,7,48
+C,fit,3,3,4.5,2,2,1,7,52
+D,check,3,3,4.0,2,2,0,6,51

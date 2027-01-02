@@ -1,0 +1,57 @@
+#calibration-lab {
+  --main-axis: #865335;
+  --side-axis: #13745a;
+  --third-axis: #c05a0e;
+  color: var(--ink);
+  font: 1rem/1.45 system-ui, sans-serif;
+  margin: 1.5rem 0;
+  container-type: inline-size;
+}
+.dark #calibration-lab, [data-theme="dark"] #calibration-lab {
+  --main-axis: #eab582;
+  --side-axis: #6ed6ae;
+  --third-axis: #fda558;
+}
+#calibration-lab [hidden] { display: none; }
+#fit-activity { border: 1px solid var(--hair); border-radius: 14px; overflow: hidden; }
+#fit-progress { font-size: .9rem; font-weight: 600; color: var(--vp-c-brand-1); }
+.fit-work { display: grid; grid-template-columns: 46% 1fr; }
+.fit-figure { background: var(--paper); padding: 1rem .7rem; display: grid; align-content: center; }
+#fit-plot { width: 100%; max-height: 290px; display: block; }
+#fit-plot text { fill: var(--ink); font-size: 15px; }
+#fit-plot .target { stroke: var(--vp-c-brand-1); stroke-width: 2; stroke-dasharray: 6 4; }
+.fit-legend { display: flex; justify-content: center; gap: .8rem; flex-wrap: wrap; font-size: .875rem; }
+.fit-legend span::before { content: ""; display: inline-block; width: .9rem; height: 4px; background: var(--main-axis); margin-right: .25rem; vertical-align: 3px; border-radius: 5px; }
+.fit-legend span:nth-child(2)::before { background: var(--side-axis); }
+.fit-legend span:nth-child(3)::before { background: var(--third-axis); }
+.fit-control { padding: 1.25rem 1rem; }
+#calibration-lab fieldset { margin: .55rem 0 0; border: 0; padding: 0; min-width: 0; }
+#calibration-lab legend { font-weight: 650; font-size: 1.12rem; margin-bottom: .45rem; padding: 0; }
+#calibration-lab label { display: block; padding: .5rem 0; cursor: pointer; }
+#calibration-lab input { accent-color: var(--vp-c-brand-1); cursor: pointer; }
+#calibration-lab input[type="radio"] { vertical-align: middle; margin: 0 .4rem 0 0; width: 1rem; height: 1rem; appearance: auto; }
+#calibration-lab input[type="range"] { width: 100%; height: 24px; margin: 0; appearance: auto; }
+#calibration-lab output { float: right; font-weight: 650; }
+#fit-metric { border-top: 1px solid var(--hair); padding: .65rem 0 .3rem; margin-top: .5rem; font-size: .9rem; }
+.fit-readings { display:flex; gap:1.75rem; font-size:.875rem; }
+.fit-readings b { display:block; font-size:1.1rem; font-variant-numeric:tabular-nums; }
+#fit-predicted { color:var(--vp-c-brand-1); }
+#fit-feedback { font-size:.94rem; padding-top:.7rem; }
+.fit-nav { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; padding:.7rem; border-top:1px solid var(--hair); }
+#calibration-lab button { font:600 .9rem system-ui; padding:.65rem .8rem; min-height:42px; color:var(--vp-c-brand-1); border-radius:8px; background:none; cursor:pointer; }
+#calibration-lab :focus-visible { outline:2px solid var(--vp-c-brand-1); outline-offset:2px; }
+#calibration-lab #fit-back { margin-right:auto; }
+#calibration-lab #fit-next { color:white; background:#17684d; }
+#calibration-lab button:disabled { opacity:.48; cursor:default; }
+#calibration-lab button:enabled:hover { text-decoration:underline; }
+@container (max-width: 570px) {
+  .fit-work { grid-template-columns:1fr; }
+  .fit-figure { padding:.35rem .5rem .65rem; }
+  #fit-plot { max-height:194px; }
+  #fit-plot text { font-size:18px; }
+  .fit-control { padding:.8rem; }
+  #calibration-lab fieldset { margin-top:.15rem; }
+  #calibration-lab label { padding:.4rem 0; }
+  #calibration-lab button { padding:.5rem; }
+  .fit-nav { padding:.45rem; gap:.15rem; }
+}

@@ -1,0 +1,56 @@
+example = "AMAPSim yearly architecture growth coupled to daily ArchimedLight interception"
+schema_version = 1
+scope = "pedagogical synthetic coupling; not a calibrated species or weather simulation"
+video_rendered = true
+
+[artifacts."amapsim-archimedlight-year-daily.csv"]
+bytes = 27682
+sha256 = "9df0a50d093074b88894d910b1ef265f17ea253dd9005dce898c1e64950f6199"
+
+[artifacts."amapsim-archimedlight-year-poster.png"]
+bytes = 299949
+sha256 = "e7366ca108efd209182761c455443116c48eaf1240e53ad723431dd4dd2f7e63"
+
+[artifacts."amapsim-archimedlight-year.mp4"]
+bytes = 412870
+sha256 = "a50d70eba2025a2427438e5d281759fb3b53c1eed030913fbe475aef38a2c99d"
+
+[environment]
+amapsim_version = "0.1.0"
+archimedlight_version = "0.4.0"
+driver_sha256 = "dea7cf6915b9bee2b188389cbfef17a4462742d8a453498cf1e176fe86110f08"
+julia_version = "1.13.1"
+light_geometry_sha256 = "d21ddab4540730338262767d4c525e3c596b4ad0e08a81bbcf0ae26fbd36d1ec"
+manifest_sha256 = "f56e30d1867f2828b4c9701b59aaa8e6061d9e170f5d63bdab78e3a6cb3c19ac"
+plantgeom_version = "0.21.1"
+project_sha256 = "f2ea97b44e64f43d80e44a8e72344f56463b8eb70511b01a0a3ca8dad064ca55"
+
+[geometry]
+conversion = "PlantGeom converts procedural geometry from centimetres to metres during insertion"
+final_bounds_m = [-0.6044165821547403, -0.005000000000000274, -0.00286788307843276, 0.004095759593584446, 0.005, 0.47342173557580713]
+final_surface_area_m2 = 0.03758613764447247
+
+[light]
+forcing = "synthetic daily-mean PAR"
+latitude_degrees = 43.61
+pixel_size_m = 0.005
+radiation_timestep_minutes = 360.0
+scattering = false
+toricity = false
+turtle_sectors = 8
+
+[simulation]
+amapsim_length_unit = "cm"
+archimedlight_length_unit = "m"
+day_count = 365
+development_end = 2.0
+development_start = 0.5
+end_date = "2023-12-31"
+growth_end_day = 240
+growth_start_day = 60
+parameter_path = "examples/yearly_light/input/tutorial_branching.fpa"
+parameter_sha256 = "7d76c3ea9e1ca11e3e03cff5c25fe230c97cb026c0d149f5522d7e6af826edcb"
+scene_scale = 0.01
+scene_update_dates = ["2023-01-01", "2023-04-30", "2023-06-29", "2023-08-28"]
+seed = 79
+start_date = "2023-01-01"

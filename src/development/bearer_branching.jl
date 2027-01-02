@@ -2,7 +2,8 @@
     AMAPSim.BearerBranching(; branch_production, bearer_age_knots,
         bearer_age_factors, bearer_rank_knots, bearer_rank_factors,
         branch_site_knots=nothing, branch_site_factors=nothing,
-        plant_vigor_share=0.0, axis_vigor_share=0.0, whorl_vigor_share=0.0)
+        plant_vigor_share=0.0, axis_vigor_share=0.0, whorl_vigor_share=0.0,
+        bud_break_probabilities=nothing)
 
 Scale one lateral production's axillary probability at an eligible site.
 `rule(age, rank)` returns a multiplier in [0, 1]. Age is time since birth
@@ -18,7 +19,15 @@ axis and axes at a common insertion on their parent. Their sum must be
 less than one. The callable
 rule returns the deterministic multiplier. At simulation time the probit
 adjustment applies to the resulting per-slot probability, preserving its
-marginal at fixed exposure. It consumes no draws from the event stream.
+marginal at fixed exposure. The vigor effect consumes no event-stream draws.
+
+For the FPA end-of-growth-unit delayed scan, an optional nonempty vector
+of conditional break probabilities acts on each selected axillary slot.
+Entry 1 applies at the original decision, entry 2 at the end of the next
+growth unit on that same bearer, and so on. The first success creates
+one lateral axis. A slot still dormant after the last entry expires.
+The FPA child dormancy kernel then applies from the actual birth time.
+Immediate, cycle-delayed and traumatic scans retain their own schedules.
 """
 struct BearerBranching
     production::Int
@@ -28,11 +37,13 @@ struct BearerBranching
     plant_vigor_share::Float64
     axis_vigor_share::Float64
     whorl_vigor_share::Float64
+    bud_break_probabilities::Union{Nothing,Vector{Float64}}
 
     function BearerBranching(; branch_production, bearer_age_knots, bearer_age_factors,
                               bearer_rank_knots, bearer_rank_factors,
                               branch_site_knots=nothing, branch_site_factors=nothing,
-                              plant_vigor_share=0.0, axis_vigor_share=0.0, whorl_vigor_share=0.0)
+                              plant_vigor_share=0.0, axis_vigor_share=0.0, whorl_vigor_share=0.0,
+                              bud_break_probabilities=nothing)
         branch_production isa Integer && !(branch_production isa Bool) &&
             branch_production > 0 || throw(ArgumentError("Expected a positive lateral production index"))
         function curve(x, y, rank)
@@ -56,8 +67,15 @@ struct BearerBranching
         plant, axis = Float64(plant_vigor_share), Float64(axis_vigor_share)
         whorl = Float64(whorl_vigor_share)
         plant + axis + whorl < 1 || throw(ArgumentError("Vigor shares must sum to less than one"))
+        if !isnothing(bud_break_probabilities)
+            bud_break_probabilities isa AbstractVector && !isempty(bud_break_probabilities) &&
+                all(x -> x isa Real && !(x isa Bool) && 0 <= x <= 1, bud_break_probabilities) ||
+                throw(ArgumentError("Supply conditional bud break probabilities in [0,1]"))
+            bud_break_probabilities = Float64[bud_break_probabilities...]
+        end
         new(branch_production, curve(bearer_age_knots, bearer_age_factors, false),
-            curve(bearer_rank_knots, bearer_rank_factors, true), site, plant, axis, whorl)
+            curve(bearer_rank_knots, bearer_rank_factors, true), site, plant, axis, whorl,
+            bud_break_probabilities)
     end
 end
 

@@ -174,3 +174,52 @@ Set the three shares to zero to recover version 2 events and manifest.
 With nonzero shares, `run_manifest` records them alongside the curves.
 Calling the rule directly returns only the deterministic multiplier.
 Changing these parameters requires regenerating the plant.
+
+## Axillary bud break across growth units
+
+Select a woody **delayed** FPA production. The following example replaces
+the branching block in the coffee profile. It uses neutral age and rank
+factors to isolate the effect of waiting.
+
+```toml
+[templates.organs.Axis.branching]
+model = "AMAPSim.BearerBranching@4"
+branch_production = 2
+bearer_age_knots = [0.0]
+bearer_age_factors = [1.0]
+bearer_rank_knots = [0]
+bearer_rank_factors = [1.0]
+bud_break_probabilities = [0.4, 0.5, 1.0]
+```
+
+The same keyword is available in `AMAPSim.BearerBranching`. The two site
+tables and the three vigor shares from version 3 are optional in version 4.
+Use a fresh plant for each schedule.
+
+1. At the end of a growth unit, the original Markov or semi-Markov scan
+   selects sites. The FPA slot probability, adjusted by the bearer rule,
+   selects individual buds once. A rejected slot never enters the pool.
+2. Each **selected** bud breaks with probability 0.4 at this closure. Each
+   bud still waiting has probability 0.5 at the next closure of that same
+   bearing axis. All remaining buds break one closure later. If the axis
+   completes all three units, the expected fractions are 40%, 30% and 30%.
+   These are illustrative values. Each observation of a plant, time step,
+   cycle within a unit or flush on a different axis leaves this clock alone.
+3. Success uses the original phytomer, whorl slot, production, zone and
+   proposed branch type. Dynamic category selection and child initialization
+   run at release. The child's own FPA dormancy and time to first internode
+   follow. During the wait there is no child axis or scheduled child event.
+4. Failure on the last opportunity expires the bud. Terminal bearers have
+   no future closures. Removing a bearer also discards its pending buds.
+   The first entry may be zero. A singleton `[1.0]` preserves the old
+   event sequence. A singleton `[0.0]` suppresses the delayed production.
+
+Read `BudSetTime`, `BudBreakDelay` (completed additional growth units)
+and `BirthTime` on released axes. Their `BranchingType` retains the FPA
+label. The FPA scan uses the theoretical end time. The scheduler may have
+already created an axis with a future `BirthTime` at the observation date.
+Check the timestamp as well as the phytomer state. Classify visible shoots
+by first internode emission.
+Immediate, cycle-delayed and traumatic productions keep their own clocks.
+For non-degenerate probabilities the extra draws can change later events
+in the seeded simulation. Compare distributions over multiple plants.

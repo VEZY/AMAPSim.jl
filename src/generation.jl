@@ -180,6 +180,8 @@ The optional `product_symbols` declarations use the same format as
 [`read_parameters`](@ref) and apply only to the generated plant.
 Use `branching=AMAPSim.BearerBranching(...)` to scale the axillary
 probability of one lateral production by local age and insertion rank.
+For delayed branching, its optional `bud_break_probabilities` specify
+conditional release at successive ends of growth units on the bearer.
 Use `axis_growth=AMAPSim.AxisGrowth(...)` to set the relative rhythm
 of successive growth units for axes of one initial physiological age.
 When passing an FPA path, `drawings` selects its companion DTA as in

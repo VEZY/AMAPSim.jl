@@ -72,7 +72,7 @@ function profile_registry()
         branch_site_factors=series("Axillary probability multipliers at the local sites", "fraction"),
     )
     _profile_model!(r, "AMAPSim.BearerBranching@2", ProfileModel{:branching,:site}, site)
-    _profile_model!(r, "AMAPSim.BearerBranching@3", ProfileModel{:branching,:vigor}, (;
+    vigor = (;
         site...,
         plant_vigor_share=measure("fraction", "Latent probit variance shared across the plant";
                                    minimum=0.0, maximum=prevfloat(1.0)),
@@ -80,6 +80,17 @@ function profile_registry()
                                   minimum=0.0, maximum=prevfloat(1.0)),
         whorl_vigor_share=measure("fraction", "Variance shared by bearers at one parent internode";
                                   minimum=0.0, maximum=prevfloat(1.0), default=0.0),
+    )
+    _profile_model!(r, "AMAPSim.BearerBranching@3", ProfileModel{:branching,:vigor}, vigor)
+    _profile_model!(r, "AMAPSim.BearerBranching@4", ProfileModel{:branching,:bud_break}, (;
+        vigor...,
+        branch_site_knots=ModelParameterSpec(AbstractVector; unit="rank", default=[1],
+            description="One-based internode ranks on the bearing axis"),
+        branch_site_factors=ModelParameterSpec(AbstractVector; unit="fraction", default=[1.0],
+            description="Axillary probability multipliers at the local sites"),
+        plant_vigor_share=measure("fraction", "Shared plant variance"; minimum=0., maximum=prevfloat(1.), default=0.),
+        axis_vigor_share=measure("fraction", "Shared bearer variance"; minimum=0., maximum=prevfloat(1.), default=0.),
+        bud_break_probabilities=series("Conditional break at successive bearer growth-unit ends", "fraction"),
     ))
     _profile_model!(r, "AMAPSim.Expansion@1", ProfileModel{:expansion,:development}, (
         duration=measure("development_time", "Time to reach the final length"),

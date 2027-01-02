@@ -1838,11 +1838,14 @@ function _plan_apical_test!(
         # the new reference age is below maxPhyAge. Immediate Nature 2
         # branches also use this interval when the bearer has just ended.
         if state.vigor.reference_age < state.maximum_reference_age
+            # The native arena shares this planner without MTG status or
+            # an organ_symbol field. Only a configured axis model needs it.
+            adjust_rhythm = !state.ended && hasproperty(status, :axis_growth) &&
+                state.organ_symbol === :Internode
             timing = growth_unit_timing(
                 parameters,
                 state.vigor.reference_age;
-                rhythm=state.ended || state.organ_symbol !== :Internode ? state.rhythm :
-                    _next_unit_rhythm(status, parent_axis, state),
+                rhythm=adjust_rhythm ? _next_unit_rhythm(status, parent_axis, state) : state.rhythm,
             )
             state.growth_unit_test_count = timing.test_count
             state.time_per_test = _convert_positive_interval(
@@ -3068,6 +3071,7 @@ function _remove_axis_subtree!(
     end
     for bud_id in bud_ids
         delete!(status.bud_states, bud_id)
+        hasproperty(status, :axillary_buds) && delete!(status.axillary_buds, bud_id)
     end
     for phytomer_id in removed_phytomer_ids
         delete!(status.branching_site_states, phytomer_id)
@@ -3295,6 +3299,7 @@ function _remove_terminal_growth_unit!(status, axis, bud_node, context)
     end
     for bud_id in removed_bud_ids
         delete!(status.bud_states, bud_id)
+        hasproperty(status, :axillary_buds) && delete!(status.axillary_buds, bud_id)
     end
     for phytomer_id in removed_phytomer_ids
         delete!(status.branching_site_states, phytomer_id)
@@ -3804,18 +3809,23 @@ function _plan_delayed_branches!(
     parent_order,
     status,
     environment,
-    branching_site_states;
+    branching_site_states,
+    context;
     lateral_index=nothing,
 ) where {T<:Real}
     plan.growth_unit_ended || return NamedTuple[]
+    branch_plans = NamedTuple[]
+    schedule = _bud_break_schedule(status, lateral_index)
+    if !isnothing(schedule)
+        _revisit_axillary_buds!(branch_plans, state, rng, status, parent_axis,
+            plan.theoretical_growth_unit_end_time, environment, context, schedule)
+    end
     phytomers = filter(traverse(growth_unit_node, identity)) do node
         symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer || return false
         _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === parent_axis
     end
     sort!(phytomers; by=node -> node[:GrowthUnitPhytomerIndex])
-    isempty(phytomers) && return NamedTuple[]
-
-    branch_plans = NamedTuple[]
+    isempty(phytomers) && return branch_plans
     axis_initial_reference_age = _axis_initial_reference_age(parent_axis)
     lateral_count = length(parameters.lateral_productions)
     for lateral_index in _selected_lateral_production_indices(
@@ -4080,55 +4090,16 @@ function _plan_delayed_branches!(
                 _axillary_factor(status, lateral_index, parent_axis,
                     plan.theoretical_growth_unit_end_time, phytomer[:AxisInternodeIndex]),
             ) do slot, slot_count
-                # Legacy endGu() assigns the theoretical GU end to
-                # previousInstant before the delayed-branch scan.
-                resolved = _resolve_child_axis_initialization(
-                    status,
-                    rng,
-                    parent_axis,
-                    state,
-                    initialization;
-                    growth_unit_physiological_age=plan.reference_age + 1,
-                    position=strength_position,
-                    zone=zone_index,
-                    branching_type=Symbol(_delayed_branching_state_label(previous_state)),
-                    lateral_production=lateral_index,
-                    slot,
-                    time=plan.theoretical_growth_unit_end_time,
-                    environment,
+                law = is_markov ? _delayed_inspection_law(transition.previous_state) :
+                    Symbol(:delayed_state_, Int(previous_state), :_stay_probability)
+                bud = _AxillaryBud{T}(
+                    node_id(phytomer), state.growth_unit_index, plan.theoretical_growth_unit_end_time,
+                    lateral_index, nature, child_order, slot, slot_count, initialization,
+                    plan.reference_age, position, strength_position, zone_index, law,
                 )
-                resolved_reiteration_order = _child_reiteration_order(
-                    parameters,
-                    parent_axis,
-                    plan.reference_age,
-                    resolved.initialization.physiological_age,
-                )
-                isnothing(resolved_reiteration_order) && return nothing
-                push!(branch_plans, (;
-                    phytomer=phytomer,
-                    bearer_internode,
-                    lateral_index,
-                    nature,
-                    child_order,
-                    reiteration_order=resolved_reiteration_order,
-                    slot,
-                    slot_count,
-                    branch_type=previous_state,
-                    branching_label=_delayed_branching_state_label(previous_state),
-                    emission=(; age=plan.reference_age, position, zone=zone_index,
-                        law=is_markov ? _delayed_inspection_law(transition.previous_state) : Symbol(:delayed_state_, Int(previous_state), :_stay_probability)),
-                    birth_time=plan.theoretical_growth_unit_end_time,
-                    category=resolved.category,
-                    initialization=resolved.initialization,
-                    initiation_context=resolved.context,
-                    child_state=_initialize_lateral_bud_state(
-                        rng,
-                        parameters,
-                        T,
-                        resolved.initialization,
-                        _product_at_birth(lateral, resolved.initialization.physiological_age),
-                    ),
-                ))
+                _offer_axillary_bud!(branch_plans, bud, phytomer, bearer_internode,
+                    state, rng, status, parent_axis, plan.theoretical_growth_unit_end_time,
+                    environment, schedule)
                 return nothing
             end
         end
@@ -4788,6 +4759,10 @@ function _materialize_delayed_branches!(branch_plans, event, context, parameters
                 BearerInternodeID=node_id(branch.bearer_internode),
             ), age_attributes.axis),
         )
+        if !isnothing(get(branch, :bud_set_time, nothing))
+            axis[:BudSetTime] = branch.bud_set_time
+            axis[:BudBreakDelay] = branch.bud_break_delay
+        end
         annual_shoot = _add_hierarchy_node!(
             axis,
             context,
@@ -5118,7 +5093,8 @@ function _materialize_lateral_branching_event!(
             parent_order,
             status,
             environment,
-            branching_site_states;
+            branching_site_states,
+            context;
             lateral_index,
         )
         materialized_delayed = _materialize_delayed_branches!(
@@ -6094,6 +6070,9 @@ function _initial_model_status(
             parameters = _parameters_for_plant(parameter_specification, node)
             if branching !== nothing
                 data[:bearer_branching] = _check_bearer_rule(branching, parameters)
+                if !isnothing(branching.bud_break_probabilities)
+                    data[:axillary_buds] = Dict{UInt64,Vector{_AxillaryBud{T}}}()
+                end
             end
             isnothing(axis_growth) || (data[:axis_growth] = axis_growth)
             random_seed = _seed_for_plant(seed_specification, node)

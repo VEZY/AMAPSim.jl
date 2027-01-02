@@ -545,3 +545,25 @@ interpreting changes in crown area as leaf production or loss.
   and total surface, tip height and horizontal reach. A second simulator is
   a useful sensitivity reference. Reserve independent observations for
   deciding whether to adopt a change.
+
+## Waiting for another growth unit
+
+For FPA branches selected by the end-of-unit delayed scan, test
+[conditional bud break](../../../examples/profiles/bearer-branching.md#axillary-bud-break-across-growth-units).
+Keep the FPA state, eligibility, number of slots, lifetime and growth rates
+fixed for this comparison. Use immediate release, a fixed wait and a mixture.
+Report the conditional hazards and the implied fractions among selected buds.
+Final release requires that the bearer reaches the corresponding unit.
+
+Check the time of selection, the release unit on the original bearer,
+the child's first visible internode and the first visible leaf separately.
+Look for scheduled axes whose birth time is later than the census date.
+Track their IDs so that a first visible shoot is not mistaken for a newly
+made branching decision.
+Freeze the list of sites at the first census. Tabulate new visible laterals
+on those sites and on extensions separately. Within each zone, report
+counts and denominators, including axes with no new laterals. A better
+spatial distribution can accompany a lower initial stock or an excessively
+late peak in foliage. Check both stock and turnover on the same individuals.
+A delay measured in days or child tests cannot be converted to bearer
+growth units without a clock for that bearer.

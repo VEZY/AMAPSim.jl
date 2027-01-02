@@ -10,6 +10,7 @@ Deliver a usable species folder and a reasoned account of what the evidence supp
 ## Start with the plant
 
 For woody plants beyond the juvenile stage, [audit adult axes](references/growth.md#adult-axes) before tuning the mesh. Use `scripts/orders.jl` to check the realised hierarchy and the limits of the growth clock.
+For grafts or changes of axis type, [map homologous axes and local frames](references/growth.md#transferring-between-architectures) before importing orders, rates or angles.
 For lateral emissions, [separate eligibility, dormancy and multiplicity](references/growth.md#branching-by-cohort). Test the spatial distribution as well as cumulative branch counts.
 For clustered shoots, [compare variation among plants, axes and shared insertions](references/growth.md#individual-variation-in-branching). Test sensitivity to individual plants before inferring a vigor effect.
 Before sharing effects between traits, [separate the number of bearers, their growth and local allometry](references/growth.md#growth-of-the-bearing-axis).

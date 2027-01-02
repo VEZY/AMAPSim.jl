@@ -1,6 +1,6 @@
 # Parameter schemas belong to the registry so CLI, editor and Julia agree.
 const _PROFILE_ORGANS = (shape=:Leaf, expansion=:Leaf, rachis=:Leaf, cohort=:Leaf,
-                         surface=:Leaf, branch=:Axis, culm=:Internode,
+                         surface=:Leaf, orientation=:Leaf, branch=:Axis, culm=:Internode,
                          establishment=:Internode, pruning=:Leaf, frond_longevity=:Leaf, allometry=:Leaf, deployment=:Leaf, inclination=:Leaf,
                          frond_posture=:Leaf, curvature=:Leaf, rest_shape=:Leaf, stiffness=:Leaf,
                          rachis_mass=:Leaf, rachis_sections=:Leaf, axial_lengths=:Leaf, departure=:Leaf,
@@ -212,7 +212,7 @@ function _check_profile_models(models, shape)
             _check_grass(models)
         end
     elseif shape isa ProfileModel{:shape,:foliage} || length(models)>1
-        all(k -> k in (:shape,:branch,:surface,:division,:transition,:cluster,:head,:leader,:longevity,:management,:bearing,:spray,:crown,:coordination),keys(models)) ||
+        all(k -> k in (:shape,:branch,:surface,:orientation,:division,:transition,:cluster,:head,:leader,:longevity,:management,:bearing,:spray,:crown,:coordination),keys(models)) ||
             throw(ArgumentError("Branch posture and blade surface must be provided together"))
         haskey(models,:bearing) && _check_bearing(models)
         haskey(models,:management) && _check_management(models.management)

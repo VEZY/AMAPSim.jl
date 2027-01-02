@@ -96,6 +96,12 @@ function _register_woody!(r)
         flush_pitch_deg=angle("Additional pitch at emergence, progressively relaxed"),
         trunk_leaf_life=nonnegative("development_time", "Trunk leaf retention time, zero disables filtering"),
     )
+    _profile_model!(r, "AMAPSim.LocalLeafDirection@1", ProfileModel{:orientation,:local}, (
+        direction_ages=column("physiological_age","Physiological ages of lateral bearers to reorient"),
+        chord_angles_deg=column("deg","Angles from the local bearer tangent to the insertion-to-tip chord"),
+        chord_rotations_deg=column("deg","Signed rotations from the lateral direction toward the upward normal"),
+        direction_weights=column("1","Relative sampling weights of the joint directions"),
+    ))
     _profile_model!(r, "AMAPSim.VeinedBlade@1", ProfileModel{:surface,:broad}, surface)
     _profile_model!(r, "AMAPSim.AreaMatchedBlade@1", ProfileModel{:surface,:area}, (;
         surface...,
@@ -150,6 +156,22 @@ function _check_woody(models)
     haskey(models.shape, :blade_cm) || haskey(models.shape, :blade_length_cm) ||
         throw(ArgumentError("VeinedBlade requires SimpleLeaf or ExpandingBlade"))
     haskey(models,:coordination) && _check_coordination(models)
+    if haskey(models, :orientation)
+        d = models.orientation
+        !haskey(models,:division) && !haskey(models,:spray) &&
+            models.surface.placement in (:alternate,:opposed) ||
+            throw(ArgumentError("Local leaf directions require alternate or opposed simple leaves"))
+        !isempty(d.direction_ages) && allunique(d.direction_ages) &&
+            all(v -> v isa Integer && !(v isa Bool) && v > 1, d.direction_ages) ||
+            throw(ArgumentError("Specify distinct lateral bearer ages greater than one"))
+        a, b, w = d.chord_angles_deg, d.chord_rotations_deg, d.direction_weights
+        finite_value(v) = v isa Real && !(v isa Bool) && isfinite(Float64(v))
+        length(a)==length(b)==length(w)>0 &&
+            all(v -> finite_value(v) && 0 <= v <= 180, a) &&
+            all(v -> finite_value(v) && -90 <= v <= 90, b) &&
+            all(v -> finite_value(v) && v >= 0, w) && 0 < sum(Float64,w) < Inf ||
+            throw(ArgumentError("Pair chord angles in [0,180] and rotations in [-90,90] with finite nonnegative weights of positive sum"))
+    end
     if haskey(models.surface, :area_match_ages)
         classes = models.surface.area_match_ages
         !isempty(classes) && allunique(classes) &&
@@ -448,7 +470,59 @@ function _blade_frame(leaf, r, origin, branch_azimuth, lateral, plant)
     return az, elevation, blade_base, fresh, rng
 end
 
-function _woody_leaf!(leaf, r, origin, branch_azimuth, lateral, plant; foliage_detail=:full)
+# One persistent draw per leaf. Rotate the complete organ rigidly so
+# curvature, twist, petiole length and triangle areas are conserved.
+function _orient_woody_leaf!(leaf, plant, bearer, az, origin, petiole, lamina, midrib)
+    d = plant.profile.models.orientation
+    bearer[:PhysiologicalAge] in d.direction_ages || return
+    tangent = bearer[:VisualTip] - bearer[:VisualBase]
+    chord = last(midrib) - origin
+    min(LinearAlgebra.norm(tangent), LinearAlgebra.norm(chord)) > 1e-12 || return
+    f = DG.unit(tangent)
+    right = LinearAlgebra.cross(f,DG.UP)
+    right = LinearAlgebra.norm(right)>1e-10 ? DG.unit(right) : DG.radial(az-π/2)
+    up = LinearAlgebra.cross(right,f)
+    s = plant.profile.models.surface
+    slot = s.placement === :opposed ? leaf[:WhorlSlot] : leaf[:BearerAxisInternodeIndex]
+    side = isodd(slot) ? -1 : 1
+    weights = d.direction_weights
+    rng = stochastic_stream(plant.result.seed,"view/direction/$(node_id(leaf))")
+    quantile = rand(rng)*sum(Float64,weights)
+    idx = findlast(>(0),weights)
+    for i in eachindex(weights)
+        quantile -= weights[i]
+        if quantile < 0
+            idx = i
+            break
+        end
+    end
+    a, b = d.chord_angles_deg[idx], d.chord_rotations_deg[idx]
+    target = cosd(a)*f + sind(a)*(side*cosd(b)*right + sind(b)*up)
+    leaf[:DirectionIndex] = idx
+    # Retain the hanging flush; reach the sampled direction at maturity.
+    t = s.flush_time <= 0 ? 1. : DG.smooth(clamp(2leaf[:LeafAge]/s.flush_time-1,0.,1.))
+    t <= 0 && return
+    initial = DG.unit(chord)
+    axis = LinearAlgebra.cross(initial,target)
+    sine = LinearAlgebra.norm(axis)
+    cosine = LinearAlgebra.dot(initial,target)
+    if sine < 1e-12
+        cosine >= 0 && return
+        axis = LinearAlgebra.cross(initial,abs(initial[3])<0.9 ? DG.UP : DG.EAST)
+    end
+    axis = DG.unit(axis)
+    sn, cs = sincos(t*atan(sine,cosine))
+    for points in (petiole.points,lamina.points,midrib)
+        for i in eachindex(points)
+            u = DG.V(points[i]) - origin
+            points[i] = origin + cs*u + sn*LinearAlgebra.cross(axis,u) +
+                        (1-cs)*LinearAlgebra.dot(axis,u)*axis
+        end
+    end
+    nothing
+end
+
+function _woody_leaf!(leaf, r, origin, branch_azimuth, lateral, plant; foliage_detail=:full, bearer=nothing)
     canopy = foliage_detail === :canopy
     shape, s = plant.profile.models.shape, plant.profile.models.surface
     az, elevation, blade_base, fresh, rng = _blade_frame(leaf,r,origin,branch_azimuth,lateral,plant)
@@ -467,6 +541,9 @@ function _woody_leaf!(leaf, r, origin, branch_azimuth, lateral, plant; foliage_d
         sweep=deg2rad(s.sweep_deg * _woody_signed(rng)),
         phase=2π*rand(rng), camber=s.camber, wave=s.wave,
         steps=canopy ? 6 : 18, across=canopy ? 1 : 4, area_args...)
+    if lateral && haskey(plant.profile.models,:orientation)
+        _orient_woody_leaf!(leaf,plant,bearer,branch_azimuth,origin,petiole,lamina,midrib)
+    end
     color = fresh ? (s.flush_style === :bronze ? :shoot : :young) :
         (rand(rng) < 0.32 ? :old : :blade)
     DG.attach!(leaf,lamina,color)
@@ -516,7 +593,7 @@ function _woody_geometry!(tree, plant; foliage_detail=:full)
         elseif haskey(plant.profile.models,:division)
             _divided_leaf!(leaf,r,tips[id],azimuths[id],lateral,plant)
         else
-            _woody_leaf!(leaf,r,tips[id],azimuths[id],lateral,plant; foliage_detail)
+            _woody_leaf!(leaf,r,tips[id],azimuths[id],lateral,plant; foliage_detail,bearer=by_id[id])
         end
     end
     haskey(plant.profile.models,:cluster) && _broadleaf_clusters!(tree,plant)

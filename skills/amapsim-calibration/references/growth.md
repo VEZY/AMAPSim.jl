@@ -471,3 +471,32 @@ interpreting changes in crown area as leaf production or loss.
    Keep the reference available when improvement in one target comes at
    the expense of another. See `examples/profiles/coordination.md` and
    `examples/profiles/axis-units.md`.
+
+## Transferring between architectures
+
+1. Name the first axis above the graft or fork. Record its orientation,
+   physiological age, origin and time in the observation window. Trace
+   each descendant relative to that axis. A plagiotropic scion can be a
+   candidate analogue of a scaffold on a seedling. Test this assumption.
+   Keep the rootstock, trunk, basal reiterations and ontogenetic clock
+   separate. Use `scripts/orders.jl` to check realised order, including
+   leaves on the last order when an age class repeats.
+2. Count opportunities and new shoots within each measured growth unit.
+   Record the rank origin and the date when it was observable. Recompute
+   tip ranks as the unit extends. An interval frequency needs a duration
+   and a risk set before it can become a per-step probability. Separate
+   the number of flushes, time since emergence, and length per flush.
+   Test rate and dimensions separately and together. Check the long tail
+   and repeat the contrast with one vote per tree.
+3. For leaf direction, specify the insertion and tip landmarks, reference
+   tangent, rotation sign, side and maturity. Keep observed and reconstructed
+   bearings separate. Compare the unit chord to the local internode tangent.
+   Use `LocalLeafDirection` for weighted joint directions on simple leaves.
+   Label marginal quantiles with assumed weights as a sensitivity study.
+   Check source IDs, event history, area and projected area separately.
+   Summed triangle projections still include overlap.
+4. Compare the same individuals at each inventory. Count all leaf sites
+   before changing retention. If even the total site count falls short,
+   investigate initialisation and emission. Record gains, losses and the
+   fraction of trees declining. Compare an isolated depth change with the
+   original trajectory before combining it with an orientation change.

@@ -333,7 +333,7 @@ different namespace is shown.
 | Tillering grasses | `Leaf.shape` → `TilleringCulm` or `NoddingCulm` | Complete assembly, including a terminal spike on each eligible culm. |
 | Single axis with overlapping sheaths | `Leaf.shape` → `SheathingRosette` or `PendantRosette` | Complete assembly. Use an empty `fingers_per_hand` to omit the pendant cluster. |
 | Pinnate crown | `Leaf.shape` → `PinnateLeaf`, `Leaf.expansion` → `Expansion`, `Leaf.rachis` → `PlantGeom.BendAxis@1` | `Leaf.cohort` → `PinnateCohorts`, `Leaf.allometry` → `JuvenileAllometry`, `Leaf.deployment` → `PinnaDeployment`, `Leaf.inclination` → `ExpandingInclination`, `Leaf.frond_posture` → `FrondPosture`, `Leaf.curvature` → `OpeningCurvature`, `Leaf.rest_shape` → `RachisRestShape`, `Internode.establishment` → `StemEstablishment`, `Leaf.frond_longevity` → `FrondLongevity`, `Leaf.pruning` → `FrondPruning`, `Leaf.petiole` → `PetioleExposure` or `SheathedPetiole`, `Leaf.stiffness` → `RachisStiffness`, `Leaf.roll` → `RachisRoll`, `Leaf.loading` → `LateralLoad`, `Leaf.mechanics` → `RachisMechanics`, `Leaf.rachis_sections` → `RachisSections`, `Leaf.rachis_mass` → `RachisMass`, `Leaf.attachment` → `PinnateAttachment`, `Leaf.pinna` → `PinnaBeta`, `Leaf.pinna_profile` → `PinnaProfile`, `Leaf.support` → `FrondSupport`, `Infructescence.bunch` → `AxillaryCluster` |
-| Expanding broad leaves | `Leaf.shape` → `ExpandingBlade`, `Axis.branch` → `BranchPosture`, `Leaf.surface` → `VeinedBlade` | `Leaf.transition` → `RankTransition` or `CohortBlade`, `Axis.coordination` → `CoordinatedExpansion` |
+| Expanding broad leaves | `Leaf.shape` → `ExpandingBlade`, `Axis.branch` → `BranchPosture`, `Leaf.surface` → `VeinedBlade` | `Leaf.transition` → `RankTransition` or `CohortBlade`, `Axis.coordination` → `CoordinatedExpansion`, `Leaf.orientation` → `LocalLeafDirection` |
 | Observations at a single stage | `Leaf.shape` → `SimpleLeaf` | Add `Axis.branch` → `BranchPosture` and `Leaf.surface` → `VeinedBlade` together. |
 
 Use `registered_models(profile_registry())` to inspect the full
@@ -962,6 +962,29 @@ geometry. Check axis order and units before reusing a table.
   leaf placement, expansion and flush colour vary by profile. For observations
   at one stage, `SimpleLeaf` instead indexes length, area and retention by
   physiological age and rank counted from the apex.
+
+  For simple alternate or opposed leaves, an optional model samples the
+  direction from insertion to tip (including the petiole). This example
+  uses two joint directions with relative weights 1 and 2, for lateral
+  bearers of physiological ages 2 and 3.
+
+  ```toml
+  [templates.organs.Leaf.orientation]
+  model = "AMAPSim.LocalLeafDirection@1"
+  direction_ages = [2, 3]
+  chord_angles_deg = [70.0, 95.0]
+  chord_rotations_deg = [-15.0, 10.0]
+  direction_weights = [1.0, 2.0]
+  ```
+
+  Each angle (0 to 180 degrees) is measured from the supporting internode
+  tangent. Each paired rotation (−90 to 90 degrees) starts at the lateral
+  direction on that leaf's side and goes toward the local upward normal
+  for positive values. For a vertical tangent the branch azimuth defines
+  the frame. The sampled row (`DirectionIndex`) is stable per leaf and seed.
+  The organ rotates rigidly during the second half of `flush_time`, or
+  immediately when this duration is zero. This preserves triangle areas
+  and event history. Omit the block to keep the original posture.
 
 Both assemblies return a detached MTG in centimetres via
 `profile_geometry(p)`. Both extensions use the same smooth progression

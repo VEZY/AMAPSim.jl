@@ -4,7 +4,7 @@
         branch_site_knots=nothing, branch_site_factors=nothing,
         unit_site_knots=nothing, unit_site_factors=nothing,
         plant_vigor_share=0.0, axis_vigor_share=0.0, whorl_vigor_share=0.0,
-        bud_break_probabilities=nothing, bud_break_share=0.0)
+        selection_wave_share=0.0, bud_break_probabilities=nothing, bud_break_share=0.0)
 
 Scale one lateral production's axillary probability at an eligible site.
 `rule(age, rank)` returns a multiplier in [0, 1]. Age is time since birth
@@ -21,8 +21,10 @@ selection, once, regardless of the FPA scan direction or any later wait.
 
 The existing FPA Markov or semi-Markov process decides eligibility first.
 The optional shares allocate latent normal variance to the plant, bearing
-axis and axes at a common insertion on their parent. Their sum must be
-less than one. The callable
+axis and axes at a common insertion on their parent. For delayed scans at
+growth-unit ends, `selection_wave_share` additionally shares variance across
+the plant at one exact theoretical closing time for this production.
+The four selection shares must sum to less than one. The callable
 rule returns the deterministic multiplier. At simulation time the probit
 adjustment applies to the resulting per-slot probability, preserving its
 marginal at fixed exposure. The vigor effect consumes no event-stream draws.
@@ -49,6 +51,7 @@ struct BearerBranching
     plant_vigor_share::Float64
     axis_vigor_share::Float64
     whorl_vigor_share::Float64
+    selection_wave_share::Float64
     bud_break_probabilities::Union{Nothing,Vector{Float64}}
     bud_break_share::Float64
 
@@ -57,7 +60,7 @@ struct BearerBranching
                               branch_site_knots=nothing, branch_site_factors=nothing,
                               unit_site_knots=nothing, unit_site_factors=nothing,
                               plant_vigor_share=0.0, axis_vigor_share=0.0, whorl_vigor_share=0.0,
-                              bud_break_probabilities=nothing, bud_break_share=0.0)
+                              selection_wave_share=0.0, bud_break_probabilities=nothing, bud_break_share=0.0)
         branch_production isa Integer && !(branch_production isa Bool) &&
             branch_production > 0 || throw(ArgumentError("Expected a positive lateral production index"))
         function curve(x, y, rank)
@@ -77,11 +80,12 @@ struct BearerBranching
         site = site_curve(branch_site_knots, branch_site_factors)
         unit_site = site_curve(unit_site_knots, unit_site_factors)
         all(x -> x isa Real && !(x isa Bool) && 0 <= x < 1,
-            (plant_vigor_share, axis_vigor_share, whorl_vigor_share)) ||
-            throw(ArgumentError("Vigor shares must be in [0,1)"))
+            (plant_vigor_share, axis_vigor_share, whorl_vigor_share, selection_wave_share)) ||
+            throw(ArgumentError("Selection shares must be in [0,1)"))
         plant, axis = Float64(plant_vigor_share), Float64(axis_vigor_share)
         whorl = Float64(whorl_vigor_share)
-        plant + axis + whorl < 1 || throw(ArgumentError("Vigor shares must sum to less than one"))
+        wave = Float64(selection_wave_share)
+        plant + axis + whorl + wave < 1 || throw(ArgumentError("Selection shares must sum to less than one"))
         bud_break_share isa Real && !(bud_break_share isa Bool) &&
             0 <= bud_break_share < 1 && Float64(bud_break_share) < 1 ||
             throw(ArgumentError("bud_break_share must be in [0,1)"))
@@ -95,7 +99,7 @@ struct BearerBranching
         end
         new(branch_production, curve(bearer_age_knots, bearer_age_factors, false),
             curve(bearer_rank_knots, bearer_rank_factors, true), site, unit_site, plant, axis, whorl,
-            bud_break_probabilities, Float64(bud_break_share))
+            wave, bud_break_probabilities, Float64(bud_break_share))
     end
 end
 
@@ -133,13 +137,20 @@ end
 
 # Key the normal deviates independently of the event stream. No mutable
 # cache on a shared profile, and revisiting an axis always gives the same shift.
-function _vigor_factor(m::BearerBranching, factor, seed, axis_id, parent_id, rank)
+function _selection_shift(m, seed, time)
+    wave = reinterpret(UInt64, Float64(time))
+    return sqrt(m.selection_wave_share) * randn(Xoshiro(UInt64[seed, 0x73656c656374, m.production, wave]))
+end
+
+function _vigor_factor(m::BearerBranching, factor, seed, axis_id, parent_id, rank, time=nothing)
     a, b, c = m.plant_vigor_share, m.axis_vigor_share, m.whorl_vigor_share
     plant = iszero(a) ? 0.0 : randn(Xoshiro(UInt64[seed, 0x706c616e74]))
     axis = iszero(b) ? 0.0 : randn(Xoshiro(UInt64[seed, 0x61786973, axis_id]))
     whorl = iszero(c) ? 0.0 : randn(Xoshiro(UInt64[seed, 0x77686f726c, parent_id, rank]))
     shift = sqrt(a)*plant + sqrt(b)*axis + sqrt(c)*whorl
-    return _AxillaryVigor(factor, shift, sqrt(1 - (a+b+c)))
+    d = isnothing(time) ? 0.0 : m.selection_wave_share
+    iszero(d) || (shift += _selection_shift(m, seed, time))
+    return _AxillaryVigor(factor, shift, sqrt(1 - (a+b+c+d)))
 end
 
 _slot_probability(p, factor::Real) = p * factor
@@ -149,7 +160,7 @@ function _slot_probability(p, vigor::_AxillaryVigor)
     return cdf(Normal(), (quantile(Normal(), q) + vigor.shift) / vigor.residual_sd)
 end
 
-function _axillary_factor(status, lateral_index, axis, time, site, phytomer)
+function _axillary_factor(status, lateral_index, axis, time, site, phytomer; at_unit_end=false)
     hasproperty(status, :bearer_branching) || return 1.0
     m = status.bearer_branching::BearerBranching
     m.production == lateral_index || return 1.0
@@ -159,16 +170,22 @@ function _axillary_factor(status, lateral_index, axis, time, site, phytomer)
     birth = something(get(attrs, :BirthTime, nothing), zero(time))
     unit_site = isnothing(m.unit_site) ? nothing : phytomer[:GrowthUnitInternodeIndex]
     factor = m(max(zero(time), time - birth), rank, site, unit_site)
+    wave = at_unit_end && !iszero(m.selection_wave_share)
     if hasproperty(status, :axis_growth) && haskey(attrs, :AxisGrowthSignal)
         g = _axis_growth(status, axis)
         signal = attrs[:AxisGrowthSignal]
         if !isnothing(g) && !iszero(g.branch_response) && !isnothing(signal)
             shift = g.branch_response * signal
+            # An external growth signal replaces the stable vigor terms only.
+            if wave
+                return _AxillaryVigor(factor, shift + _selection_shift(m, status.random_seed, time),
+                                      sqrt(1 - m.selection_wave_share))
+            end
             return iszero(shift) ? factor : _AxillaryVigor(factor, shift, 1.)
         end
     end
-    iszero(m.plant_vigor_share + m.axis_vigor_share + m.whorl_vigor_share) && return factor
+    !wave && iszero(m.plant_vigor_share + m.axis_vigor_share + m.whorl_vigor_share) && return factor
     # A main axis has its own group at rank zero.
     parent_id = something(get(attrs, :BearerAxisID, nothing), node_id(axis))
-    return _vigor_factor(m, factor, status.random_seed, node_id(axis), parent_id, rank)
+    return _vigor_factor(m, factor, status.random_seed, node_id(axis), parent_id, rank, wave ? time : nothing)
 end

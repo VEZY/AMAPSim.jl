@@ -307,3 +307,48 @@ The draw has its own random stream. A zero share reproduces independent
 release with the same seed. A positive share can change later events
 through different release decisions. The run manifest records a nonzero
 share. Revisiting a plant in smaller steps leaves the wave key unchanged.
+
+## Sharing selection at a growth-unit end
+
+Version 7 adds a temporary component to **selection**. Use it when arms
+of a plant can set many buds together in one flush and few in the next.
+The following illustrative profile shares selection and keeps release
+independent. Remove the schedule for immediate release after selection.
+
+```toml
+[templates.organs.Axis.branching]
+model = "AMAPSim.BearerBranching@7"
+branch_production = 2
+bearer_age_knots = [0.0]
+bearer_age_factors = [1.0]
+bearer_rank_knots = [0]
+bearer_rank_factors = [1.0]
+selection_wave_share = 0.5
+bud_break_probabilities = [0.7, 0.6, 1.0]
+bud_break_share = 0.0
+```
+
+In version 7, `selection_wave_share` is required. The schedule defaults
+to `[1.0]` and `bud_break_share` to zero. A zero selection share reproduces
+version 6 with the same schedule and release share. Earlier models and
+the Julia constructor default to independent waves of selection.
+
+1. The FPA sets eligibility. The axillary probability and site curves
+   give a probability per eligible slot. Only the end-of-unit delayed
+   scan adds a shared selection draw to the probit shift. Its variance
+   plus the plant, axis and whorl vigor shares must sum to less than one.
+   The remaining variance is independent between slots. At fixed exposure
+   and averaging over all these draws, the original marginal is preserved.
+2. The draw uses the seed, production and exact theoretical closing time
+   as in version 6, with a separate random stream. It has no effect on
+   the growth signal. An external axis signal with a nonzero branch
+   response replaces stable vigor and retains the selection wave.
+3. Newly selected slots join the release schedule. Older waiting buds
+   skip selection. The release share has its own variance budget, so
+   selecting together can still lead to releases at different times.
+   The manifest records a nonzero selection share for replay.
+
+To increase the average number of selected sites on a particular
+cohort, use the age or site curves. Sharing a draw mainly changes
+variation between plants and waves. Check the realised count on each
+cohort and the subsequent number of shoots with visible internodes.

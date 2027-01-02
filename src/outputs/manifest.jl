@@ -470,6 +470,9 @@ function _manifest_plant(
             "bearer_rank_knots" => Int.(m.rank.positions),
             "bearer_rank_factors" => copy(m.rank.values),
         )
+        if !iszero(m.selection_wave_share)
+            data["bearer_branching"]["selection_wave_share"] = m.selection_wave_share
+        end
         if !isnothing(m.bud_break_probabilities)
             data["bearer_branching"]["bud_break_probabilities"] = copy(m.bud_break_probabilities)
             if !iszero(m.bud_break_share)

@@ -106,7 +106,7 @@ function profile_registry()
             description="Conditional break at successive bearer growth-unit ends"),
     )
     _profile_model!(r, "AMAPSim.BearerBranching@5", ProfileModel{:branching,:unit_site}, unit_site)
-    _profile_model!(r, "AMAPSim.BearerBranching@6", ProfileModel{:branching,:wave}, (;
+    wave = (;
         unit_site...,
         unit_site_knots=ModelParameterSpec(AbstractVector; unit="rank", default=[1],
             description="Realised internode ranks from the base of each growth unit"),
@@ -115,6 +115,15 @@ function profile_registry()
         bud_break_probabilities=bud_break.bud_break_probabilities,
         bud_break_share=measure("fraction", "Latent release variance shared at each simultaneous growth-unit end";
                                 minimum=0.0, maximum=prevfloat(1.0)),
+    )
+    _profile_model!(r, "AMAPSim.BearerBranching@6", ProfileModel{:branching,:wave}, wave)
+    _profile_model!(r, "AMAPSim.BearerBranching@7", ProfileModel{:branching,:selection_wave}, (;
+        wave...,
+        bud_break_probabilities=unit_site.bud_break_probabilities,
+        bud_break_share=measure("fraction", "Latent release variance shared at each simultaneous growth-unit end";
+                                minimum=0.0, maximum=prevfloat(1.0), default=0.0),
+        selection_wave_share=measure("fraction", "Latent selection variance shared at each simultaneous growth-unit end";
+                                     minimum=0.0, maximum=prevfloat(1.0)),
     ))
     _profile_model!(r, "AMAPSim.Expansion@1", ProfileModel{:expansion,:development}, (
         duration=measure("development_time", "Time to reach the final length"),

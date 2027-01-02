@@ -616,6 +616,32 @@ growth units without a clock for that bearer.
    realigned. Compare at fixed dates too. Preserve measurements of
    the other traits and run a zero-share replay.
 
+## Selection and neighboring sites
+
+1. Tabulate the states of the relevant lateral production on closed
+   growth units. A Markov chain starting in an absorbing eligible state
+   can pass every site. Verify the initial distribution and transition
+   rows in each zone. Use the production-specific site ledger when
+   several rules share a phytomer. Treat open units as censored.
+2. Compare independent and persistent states with the same stationary
+   eligibility and conditional slot probability. Check both occupancy
+   and actual transitions. At fixed exposure also calculate the expected
+   marginal after the age, cumulative rank and within-unit factors.
+   Change one curve at a time and inspect the same wood at both censuses.
+3. Count adjacent pairs on the original sequence. Occupied or missing
+   ranks break runs. With F free sites, Y new shoots and E adjacent
+   free pairs, uniform allocation within the bearer gives an expectation
+   E Y(Y−1)/(F(F−1)) for F ≥ 2 and zero otherwise. Repeat conditional
+   on totals within each zone. For a free pair spanning two zones the
+   probability is the product of their two rates. Repeat after excluding
+   influential trees and uncertain records.
+4. Compare [temporary shared selection](../../../examples/profiles/bearer-branching.md#sharing-selection-at-a-growth-unit-end)
+   and shared release separately. A common shift can cluster shoots
+   without raising their marginal probability. Check the fraction of
+   empty waves, occupancy before and after the interval, simulated leaf
+   gains and losses and performance on older bearers. Avoid interpreting
+   a contrast between plots as a longitudinal age response.
+
 ## Tracking sites on growing bearers
 
 1. Keep the cumulative internode rank, the realised rank since the start of

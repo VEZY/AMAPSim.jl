@@ -4089,7 +4089,7 @@ function _plan_delayed_branches!(
                 lateral,
                 plan.reference_age,
                 _axillary_factor(status, lateral_index, parent_axis,
-                    plan.theoretical_growth_unit_end_time, phytomer[:AxisInternodeIndex], phytomer),
+                    plan.theoretical_growth_unit_end_time, phytomer[:AxisInternodeIndex], phytomer; at_unit_end=true),
             ) do slot, slot_count
                 law = is_markov ? _delayed_inspection_law(transition.previous_state) :
                     Symbol(:delayed_state_, Int(previous_state), :_stay_probability)

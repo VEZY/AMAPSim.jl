@@ -15,6 +15,14 @@ drawings and ten procedural shapes in the
 [PlantGeom mesh library](https://vezy.github.io/AMAPSim.jl/meshes.html)
 or [build the guide locally](docs/README.md).
 
+To add a species, start with the [AMAPSim calibration skill](skills/amapsim-calibration/SKILL.md).
+The [sunflower walkthrough](examples/profiles/README.md#one-workflow-for-different-species)
+shows how to follow a plant from its first leaves to flowering with
+`profile_series` and measure it with `profile_dimensions`.
+The [worked coconut example](examples/profiles/README.md#calibrate-a-new-profile)
+replays a fit on actual leaf meshes and keeps the model, data, decisions, Julia
+code and illustrated report together.
+
 The [project roadmap](ROADMAP.md) distinguishes implemented features from the
 remaining legacy-parity, performance, interface, and coupling work. It replaces
 the superseded temporary plans, which have been removed from the repository.

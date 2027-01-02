@@ -48,15 +48,15 @@ jobs:
         with:
           save-always: false
           delete-old-caches: ${{ github.event_name != 'pull_request' }}
-      - name: Instantiate the package with its declared PlantSimEngine source
+      - name: Instantiate the package with its declared source revisions
         # Pkg 1.10 predates [sources]. Pass the same revision explicitly.
         run: |
           julia --project=. -e '
             using Pkg, TOML
             sources = get(TOML.parsefile("Project.toml"), "sources", Dict())
-            if VERSION < v"1.11" && haskey(sources, "PlantSimEngine")
-                pse = sources["PlantSimEngine"]
-                Pkg.add(PackageSpec(url=pse["url"], rev=pse["rev"]))
+            if VERSION < v"1.11"
+                specs = [PackageSpec(url=s["url"], rev=s["rev"]) for s in values(sources) if haskey(s,"url")]
+                isempty(specs) || Pkg.add(specs)
             end
             Pkg.instantiate()'
       - uses: julia-actions/julia-buildpkg@v1

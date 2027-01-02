@@ -1,0 +1,80 @@
+format = "AMAPSim.native_scene"
+schema_version = 2
+
+[[templates]]
+id = "pb121"
+species = "cocos_nucifera"
+
+[templates.architecture]
+source = "coconut.fpa"
+
+[templates.architecture.products]
+Lamina = "Leaf"
+
+[templates.organs.Leaf.shape]
+model = "AMAPSim.PinnateLeaf@1"
+petiole_length_m = 1.372
+rachis_length_m = 3.972
+leaflets_per_side = 110
+leaflet_length_m = 1.155
+leaflet_width_m = 0.065
+leaflet_exponent = 1.7385249265935272
+fold_deg = 13.0
+droop_deg = 56.0
+declination_deg = 78.0
+crown_size = 19
+stem_height_m = 2.475
+stem_diameter_m = 0.280
+sites = 98
+
+[templates.organs.Leaf.cohort]
+model = "AMAPSim.UniformCrown@1"
+end_length_ratio = 0.374006
+end_width_ratio = 0.374006
+
+[templates.organs.Leaf.expansion]
+model = "AMAPSim.Expansion@1"
+duration = 0.18
+initial = 0.4
+opening_duration = 0.27
+opening_initial = 0.08
+opening_delay = 0.0
+
+[templates.organs.Leaf.rachis]
+model = "PlantGeom.BendAxis@1"
+mode = "balanced"
+twist_deg = 12.0
+rigidity_nm2 = 248.0
+load_n_m = 11.0
+elastic_modulus_pa = 2221674602.61657
+shear_modulus_pa = 68202388.0878693
+taper = -0.934263209088339
+
+[templates.provenance]
+end_length_ratio = { origin = "fitted", source = "PB121 K2Cl2 area constraint, shared taper for length and width. Mialet-Serra & Bonneau (2004), doi:10.37833/cord.v20i02.387" }
+end_width_ratio = { origin = "assumed", source = "Same taper as length in the absence of a measured width series" }
+crown_size = { origin = "derived", source = "Mialet-Serra & Bonneau (2004), 220 / 2 ou 18,8 arrondi" }
+declination_deg = { origin = "assumed", source = "Scénario de visualisation PB121" }
+droop_deg = { origin = "assumed", source = "Scénario de visualisation PB121" }
+fold_deg = { origin = "assumed", source = "Scénario de visualisation PB121" }
+leaflet_exponent = { origin = "fitted", source = "Ajustement PB121 à 6,90 m² par palme, rangs 10 à 17" }
+leaflet_length_m = { origin = "measured", source = "Mialet-Serra & Bonneau (2004), K2Cl2, doi:10.37833/cord.v20i02.387" }
+leaflet_width_m = { origin = "measured", source = "Mialet-Serra & Bonneau (2004), K2Cl2, doi:10.37833/cord.v20i02.387" }
+leaflets_per_side = { origin = "derived", source = "Mialet-Serra & Bonneau (2004), 220 / 2 ou 18,8 arrondi" }
+petiole_length_m = { origin = "measured", source = "Mialet-Serra & Bonneau (2004), K2Cl2, doi:10.37833/cord.v20i02.387" }
+rachis_length_m = { origin = "measured", source = "Mialet-Serra & Bonneau (2004), K2Cl2, doi:10.37833/cord.v20i02.387" }
+sites = { origin = "assumed", source = "Scénario de visualisation PB121" }
+stem_diameter_m = { origin = "measured", source = "Mialet-Serra & Bonneau (2004), K2Cl2, doi:10.37833/cord.v20i02.387" }
+stem_height_m = { origin = "measured", source = "Mialet-Serra & Bonneau (2004), K2Cl2, doi:10.37833/cord.v20i02.387" }
+duration = { origin = "assumed", source = "Scénario de visualisation PB121" }
+initial = { origin = "assumed", source = "Scénario de visualisation PB121" }
+opening_delay = { origin = "assumed", source = "Scénario de visualisation PB121" }
+opening_duration = { origin = "assumed", source = "Scénario de visualisation PB121" }
+opening_initial = { origin = "assumed", source = "Scénario de visualisation PB121" }
+elastic_modulus_pa = { origin = "transferred", source = "XPalm 101d03b, vpalm-parameter_file.yml, Elaeis guineensis" }
+load_n_m = { origin = "assumed", source = "Scénario de visualisation PB121" }
+mode = { origin = "assumed", source = "Scénario de visualisation PB121" }
+rigidity_nm2 = { origin = "assumed", source = "Scénario de visualisation PB121" }
+shear_modulus_pa = { origin = "transferred", source = "XPalm 101d03b, vpalm-parameter_file.yml, Elaeis guineensis" }
+taper = { origin = "transferred", source = "XPalm 101d03b, vpalm-parameter_file.yml, Elaeis guineensis" }
+twist_deg = { origin = "assumed", source = "Scénario de visualisation PB121" }

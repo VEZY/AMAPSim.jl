@@ -17,6 +17,12 @@ Bonito v5 is loaded; Bonito remains outside AMAPSim's core dependencies.
 """
 function scene_editor end
 
+"""Open the optional Bonito editor on a local plant profile."""
+function profile_editor end
+
+"""Return the last validated profile of a Bonito profile editor."""
+function editor_profile end
+
 """
     reference_axis_editor(path; historical_replay=nothing)
     reference_axis_editor(; name="AMAPsimPlant", historical_replay=nothing)
@@ -51,7 +57,7 @@ scene unchanged.
 function load_editor_toml! end
 
 using DataStructures: PriorityQueue
-using Distributions: Bernoulli, Binomial, Categorical, Geometric, NegativeBinomial
+using Distributions: Bernoulli, Binomial, Categorical, Geometric, NegativeBinomial, Normal, cdf, quantile
 using Interpolations: Constant, Flat, Gridded, Linear, Previous, extrapolate, interpolate
 using MultiScaleTreeGraph: Node,
     NodeMTG,
@@ -80,6 +86,8 @@ include("development/growth_intents.jl")
 include("development/site_ledger.jl")
 include("development/kernels.jl")
 include("development/branching.jl")
+include("development/bearer_branching.jl")
+include("development/axis_growth.jl")
 include("development/geometry.jl")
 include("development/apical_plan.jl")
 include("topology/schema.jl")
@@ -90,6 +98,7 @@ include("native/switching.jl")
 include("native/registry.jl")
 include("native/toml_exchange.jl")
 include("models/architecture_development.jl")
+include("development/bud_break.jl")
 include("native/fpa_import.jl")
 include("geometry/drawings.jl")
 include("geometry/reconstruction.jl")
@@ -100,6 +109,23 @@ include("outputs/manifest.jl")
 include("generation.jl")
 include("geometry/expansion.jl")
 include("geometry/secondary_growth.jl")
+include("native/leaf_models.jl")
+include("native/profiles.jl")
+include("native/management.jl")
+include("native/series.jl")
+include("geometry/profile_geometry.jl")
+include("geometry/details.jl")
+include("geometry/grass.jl")
+include("geometry/tiller.jl")
+include("geometry/sheaths.jl")
+include("geometry/coordination.jl")
+include("geometry/woody.jl")
+include("geometry/bearing.jl")
+include("geometry/broadleaf_parts.jl")
+include("geometry/head.jl")
+include("geometry/cohorts.jl")
+include("geometry/pinnate.jl")
+include("outputs/profile_parts.jl")
 include("modeling.jl")
 
 export AMAPSimParameters,
@@ -121,6 +147,24 @@ export AMAPSimParameters,
     Modeling,
     ModelParameterSpec,
     ModelRegistry,
+    PlantProfile,
+    ProfiledPlant,
+    profile_registry,
+    read_profile,
+    write_profile,
+    inspect_profile,
+    validate_profile,
+    with_parameter,
+    describe_model,
+    available_models,
+    profile_geometry,
+    profile_series,
+    profile_dimensions,
+    profile_parts,
+    management_table,
+    prune_axis!,
+    profile_editor,
+    editor_profile,
     Plant,
     PlantInstance,
     PlantTemplate,

@@ -461,6 +461,69 @@ function _manifest_plant(
     if status.amapsim_parameters isa AMAPSimParameters
         data["parameters"] = _manifest_parameter_source(status.amapsim_parameters)
     end
+    if hasproperty(status, :bearer_branching)
+        m = status.bearer_branching
+        data["bearer_branching"] = Dict(
+            "branch_production" => m.production,
+            "bearer_age_knots" => copy(m.age.positions),
+            "bearer_age_factors" => copy(m.age.values),
+            "bearer_rank_knots" => Int.(m.rank.positions),
+            "bearer_rank_factors" => copy(m.rank.values),
+        )
+        if !iszero(m.selection_wave_share)
+            data["bearer_branching"]["selection_wave_share"] = m.selection_wave_share
+        end
+        if !isnothing(m.bud_break_probabilities)
+            data["bearer_branching"]["bud_break_probabilities"] = copy(m.bud_break_probabilities)
+            if !iszero(m.bud_break_share)
+                data["bearer_branching"]["bud_break_share"] = m.bud_break_share
+            end
+        end
+        if !isnothing(m.site)
+            data["bearer_branching"]["branch_site_knots"] = Int.(m.site.positions)
+            data["bearer_branching"]["branch_site_factors"] = copy(m.site.values)
+        end
+        if !isnothing(m.unit_site)
+            data["bearer_branching"]["unit_site_knots"] = Int.(m.unit_site.positions)
+            data["bearer_branching"]["unit_site_factors"] = copy(m.unit_site.values)
+        end
+        if !iszero(m.plant_vigor_share + m.axis_vigor_share + m.whorl_vigor_share)
+            data["bearer_branching"]["plant_vigor_share"] = m.plant_vigor_share
+            data["bearer_branching"]["axis_vigor_share"] = m.axis_vigor_share
+            data["bearer_branching"]["whorl_vigor_share"] = m.whorl_vigor_share
+        end
+    end
+    if hasproperty(status, :axis_growth)
+        g = status.axis_growth
+        data["axis_growth"] = Dict{String,Any}(
+            "growth_age" => g.age,
+            "growth_unit_knots" => Int.(g.rate.positions),
+            "growth_rate_factors" => copy(g.rate.values),
+            "rate_response" => g.rate_response,
+            "length_response" => g.length_response,
+            "blade_response" => g.blade_response,
+            "branch_response" => g.branch_response,
+            "length_log_sd" => g.length_log_sd,
+            "blade_log_sd" => g.blade_log_sd,
+            "blade_elasticity" => g.blade_elasticity,
+        )
+        if !isnothing(g.unit_lengths)
+            lengths = g.unit_lengths
+            data["axis_growth"]["length_unit_knots"] = Int.(lengths.factors.positions)
+            data["axis_growth"]["length_unit_factors"] = copy(lengths.factors.values)
+            data["axis_growth"]["axis_length_log_sd"] = copy(lengths.log_sd.values)
+            if !isnothing(lengths.plant_log_sd)
+                data["axis_growth"]["plant_length_log_sd"] = copy(lengths.plant_log_sd.values)
+            end
+        end
+        if haskey(MultiScaleTreeGraph.node_attributes(plant_node), :AxisSignalLog)
+            data["axis_signal_log"] = [
+                Dict("time" => row.time, "axis_id" => row.axis_id,
+                     "value" => something(row.value, "reset"))
+                for row in plant_node[:AxisSignalLog]
+            ]
+        end
+    end
     if include_geometry
         data["geometry"] = _manifest_geometry(
             plant_node,

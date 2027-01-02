@@ -2,6 +2,9 @@
 
 ## Contents
 
+For managed profiles, use [`prune_axis!`](@ref) to remove a living lateral axis and
+[`management_table`](@ref) to inspect the cut history.
+
 ```@contents
 Pages = ["95-reference.md"]
 ```
@@ -24,6 +27,7 @@ expand every user's namespace.
 | Native applications | [`Apply`](@ref), [`Plant`](@ref), [`Axes`](@ref), [`ApicalMeristems`](@ref), [`GrowthUnits`](@ref), [`Leaves`](@ref), [`select_model_variant`](@ref) |
 | Axis initiation | [`AbstractAxisCategoryInitiationModel`](@ref), [`AxisInitiationContext`](@ref), [`CategoryInitiationModel`](@ref), [`PhysiologicalAgeInitiation`](@ref), [`select_axis_category`](@ref) |
 | Native TOML exchange | [`ModelParameterSpec`](@ref), [`ModelRegistry`](@ref), [`register_model!`](@ref), [`registered_models`](@ref), [`read_native_scene`](@ref), [`write_native_scene`](@ref) |
+| Plant profiles | [`PlantProfile`](@ref), [`ProfiledPlant`](@ref), [`profile_registry`](@ref), [`available_models`](@ref), [`describe_model`](@ref), [`read_profile`](@ref), [`validate_profile`](@ref), [`inspect_profile`](@ref), [`with_parameter`](@ref), [`write_profile`](@ref), [`profile_geometry`](@ref), [`profile_series`](@ref), [`profile_dimensions`](@ref), [`profile_parts`](@ref), [`profile_editor`](@ref), [`editor_profile`](@ref) |
 | Optional Bonito editor | [`scene_editor`](@ref), [`editor_scene`](@ref), [`editor_toml`](@ref), [`load_editor_toml!`](@ref) |
 | Reference-axis workshop | [`reference_axis_editor`](@ref) opens the Bonito and Makie app. [`read_reference_axis_project`](@ref) loads the model and its role assignments in Julia. |
 | PlantSimEngine composition | [`ArchitectureDevelopment`](@ref), [`ArchitectureCoordinator`](@ref), [`build_initial_topology`](@ref), [`add_initial_plant!`](@ref), [`build_model`](@ref), [`replace_model`](@ref), [`compile_plant_template`](@ref), [`compile_scene`](@ref) |

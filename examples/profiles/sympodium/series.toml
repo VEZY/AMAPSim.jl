@@ -1,0 +1,14 @@
+control = "organs.Cluster.cluster.cluster_step_deg"
+frames = 72
+label = "Fruits apparents"
+part = "Fruit"
+profile = "tomato.toml"
+seed = 2026
+start = 0.64
+stop = 10.0
+title = "Tomate · Relais sympodiaux"
+view = [23, 12]
+
+[palette]
+fruit = [0.67, 0.026, 0.007]
+stem = [0.15, 0.255, 0.035]

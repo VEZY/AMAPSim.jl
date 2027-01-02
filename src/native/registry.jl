@@ -1,9 +1,13 @@
 struct _NoModelParameterDefault end
 const _NO_MODEL_PARAMETER_DEFAULT = _NoModelParameterDefault()
 
+# Separate from simulation processes and initiation rules. These models
+# describe emitted products or explicitly scheduled interventions on them.
+abstract type AbstractProfileModel{Slot} end
+
 """
     ModelParameterSpec(type; default, minimum=nothing, maximum=nothing,
-                       allowed=nothing)
+                       allowed=nothing, unit="", description="")
 
 Declare one parameter accepted by a registered model constructor. Omitting
 `default` makes the parameter required. Numeric bounds are inclusive, and
@@ -15,7 +19,11 @@ struct ModelParameterSpec
     minimum
     maximum
     allowed
+    unit::String
+    description::String
 end
+
+ModelParameterSpec(t, d, lo, hi, allowed) = ModelParameterSpec(t, d, lo, hi, allowed, "", "")
 
 function _coerce_registered_parameter(value, specification::ModelParameterSpec, context)
     target = specification.value_type
@@ -73,6 +81,8 @@ function ModelParameterSpec(
     minimum=nothing,
     maximum=nothing,
     allowed=nothing,
+    unit="",
+    description="",
 )
     minimum === nothing || minimum isa Real || throw(ArgumentError(
         "registered model parameter minimum must be real or nothing",
@@ -91,6 +101,8 @@ function ModelParameterSpec(
         minimum,
         maximum,
         normalized_allowed,
+        String(unit),
+        String(description),
     )
     default === _NO_MODEL_PARAMETER_DEFAULT || _coerce_registered_parameter(
         default,
@@ -224,9 +236,10 @@ function register_model!(
     model_type <: Union{
         PlantSimEngine.AbstractModel,
         AbstractAxisCategoryInitiationModel,
+        AbstractProfileModel,
     } || throw(ArgumentError(
         "registered model type $model_type must subtype PlantSimEngine.AbstractModel " *
-        "or AbstractAxisCategoryInitiationModel",
+        "or an AMAPSim initiation or profile model",
     ))
     for registration in values(registry.entries)
         registration.model_type === model_type && throw(ArgumentError(

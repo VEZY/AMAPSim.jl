@@ -1,0 +1,4 @@
+interface:
+  display_name: "AMAPSim calibration"
+  short_description: "Fit plant architecture and document the evidence"
+  default_prompt: "Use $amapsim-calibration to build or revise a species profile in Julia, test it and document its decisions with Makie figures."

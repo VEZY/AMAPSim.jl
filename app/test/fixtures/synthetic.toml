@@ -1,0 +1,9 @@
+format = "AMAPSim.native_scene"
+schema_version = 2
+
+[[templates]]
+id = "synthetic"
+species = "test"
+
+[templates.architecture]
+source = "synthetic.fpa"

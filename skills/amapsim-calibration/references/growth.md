@@ -500,3 +500,48 @@ interpreting changes in crown area as leaf production or loss.
    investigate initialisation and emission. Record gains, losses and the
    fraction of trees declining. Compare an isolated depth change with the
    original trajectory before combining it with an orientation change.
+
+## Matching repeated inventories
+
+1. Reconcile tree, axis and treatment IDs across releases. Check whether a
+   total is repeated on each axis row. Match sites independently of order in
+   the table. For one-based ranks on an axis with N nodes, test both r and
+   N + 1 - r against the **same recorded insertions**. Use N at the
+   inventory that defined the ranks. Retain the crosswalk and unresolved
+   cases. Avoid using a later inventory of the same experiment as a new
+   validation population.
+2. Keep the rank within a growth unit separate from cumulative node rank
+   and distance along the whole bearing axis. Check where each production
+   restarts and which sites the FPA makes eligible. Plot occupied sites per
+   zone, daughter length and foliage of the whole subtree. Include bare
+   nodes in the denominator. Check an unusual rendering against multiple
+   axes and seeds.
+3. For each interval, freeze the initial list of unoccupied sites and their
+   ranks. Count first visible shoots on those sites separately from shoots
+   on new nodes. Report bud creation, first internode emission and successive
+   growth units. Compare delays in model time and field intervals. Track
+   young sites censored by the end of observation. A tree-level flush flag
+   alone cannot identify the interval between flushes on a particular axis.
+4. An attached-leaf fraction measures occupancy. Estimating both a birth
+   probability and a lifetime from that same fraction can count loss twice.
+   Reconcile visible organ IDs at successive dates. Check that the change
+   equals entries minus exits, including any reappearances. Snapshots miss
+   organs born and lost between visits. Take the median of within-tree
+   changes separately from the change in medians. Test sensitivity to actual
+   observation intervals. Keep stock, wood growth and placement diagnostics
+   together when comparing parameters fitted on separate trees.
+
+## Comparing crowns
+
+- Show both complete crowns before applying a common rank mask. Report
+  expanding, open, senescent and hidden organs separately. Track a fixed
+  organ through opening. Rank one may still carry folded leaflets.
+- Match stage, length, endpoints and angle convention. Compare the tangent
+  at insertion, the trajectory along arc length and the distal segment.
+  Separate a point tangent from a chord over several segments. Label
+  photographs with the viewing direction and parts hidden by other leaves.
+- Vary distributed mass, unloaded curvature, stiffness and leaflet opening
+  separately. Keep the solver fixed. Check other ranks and ages, projected
+  and total surface, tip height and horizontal reach. A second simulator is
+  a useful sensitivity reference. Reserve independent observations for
+  deciding whether to adopt a change.

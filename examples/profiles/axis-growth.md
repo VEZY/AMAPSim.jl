@@ -80,3 +80,38 @@ independent per blade. Use positive length scatter for a nonzero elasticity.
 These draws never advance the developmental event stream. Estimate the
 elasticity from matched sites and allow for existing variation in leaf shape
 when estimating residual scatter.
+
+## Shared variation in internode length
+
+Use this alternative growth block when measurements include several axes
+per individual. The numbers illustrate the parameterization.
+
+```toml
+[templates.organs.Axis.growth]
+model = "AMAPSim.AxisGrowth@3"
+growth_age = 2
+growth_unit_knots = [2]
+growth_rate_factors = [1.0]
+length_unit_knots = [1, 5, 6]
+length_unit_factors = [1.0, 1.0, 1.0]
+axis_length_log_sd = [0.15, 0.15, 0.0]
+plant_length_log_sd = [0.20, 0.20, 0.0]
+```
+
+The length curves start at unit one on each target axis. Factors scale
+the mean internode length. The two log standard deviations describe
+independent variation across axes and across plants. Each uses one
+standard normal draw z per axis or plant and multiplies length by
+exp(σ z − σ²/2). Reusing the same plant seed reproduces the shared
+draw. Use different seeds when sampling individuals.
+
+All three curves interpolate linearly with flat ends. In the example
+the first five units retain the random effects for life. New internodes
+from unit six onwards receive neither effect. The plant term leaves
+the developmental random stream and organ counts unchanged. A change
+in length can still move a branch or alter crown dimensions.
+
+For variation among axes alone use `AMAPSim.AxisGrowth@2` and omit
+`plant_length_log_sd`. A vector of zeros in version 3 reproduces
+version 2 with the same seed. The run manifest records both curves
+when provided.

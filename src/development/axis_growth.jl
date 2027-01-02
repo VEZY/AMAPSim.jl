@@ -1,27 +1,31 @@
 struct _UnitLengths
     factors::ParameterCurve
     log_sd::ParameterCurve
+    plant_log_sd::Union{Nothing,ParameterCurve}
 end
 
-function _unit_lengths(knots, factors, log_sd)
-    all(isnothing, (knots, factors, log_sd)) && return nothing
+function _unit_lengths(knots, factors, log_sd, plant_log_sd=nothing)
+    all(isnothing, (knots, factors, log_sd, plant_log_sd)) && return nothing
     knots isa AbstractVector && !isempty(knots) &&
         all(k -> k isa Integer && !(k isa Bool) && 1 <= k <= typemax(Int), knots) ||
         throw(ArgumentError("Length knots must be growth unit indices starting at one"))
     valid(x) = x isa Real && !(x isa Bool) && isfinite(Float64(x))
     factors isa AbstractVector && all(x -> valid(x) && Float64(x) > 0, factors) ||
         throw(ArgumentError("Unit length factors must be finite and positive"))
-    log_sd isa AbstractVector && all(x -> valid(x) && x >= 0, log_sd) ||
+    valid_sd(v) = v isa AbstractVector && all(x -> valid(x) && x >= 0, v)
+    valid_sd(log_sd) && (isnothing(plant_log_sd) || valid_sd(plant_log_sd)) ||
         throw(ArgumentError("Axis log length standard deviations must be finite and nonnegative"))
     curve(values) = ParameterCurve(Float64[knots...], Float64[values...]; interpolation=:linear)
-    return _UnitLengths(curve(factors), curve(log_sd))
+    return _UnitLengths(curve(factors), curve(log_sd),
+                        isnothing(plant_log_sd) ? nothing : curve(plant_log_sd))
 end
 
 """
     AMAPSim.AxisGrowth(; growth_age, growth_unit_knots, growth_rate_factors,
         rate_response=0., length_response=0., blade_response=0., branch_response=0.,
         length_log_sd=0., blade_log_sd=0., blade_elasticity=0.,
-        length_unit_knots=nothing, length_unit_factors=nothing, axis_length_log_sd=nothing)
+        length_unit_knots=nothing, length_unit_factors=nothing, axis_length_log_sd=nothing,
+        plant_length_log_sd=nothing)
 
 Rhythm relative to the FPA for upcoming growth units on axes of one initial
 physiological age. The first unit and dormancy keep their FPA timing.
@@ -31,11 +35,14 @@ axis signal, except for the external branching slope on the probit scale.
 Optional local residuals couple blade area to internode length at the same
 site. They are centered on the arithmetic scale and never drive branching.
 
-Supply the last three vectors together for a length multiplier and an axis
+Supply length knots, factors and axis deviations together for a length multiplier and an axis
 log standard deviation varying by growth unit from unit 1. Both curves
 interpolate linearly with flat ends. One standard normal deviate per axis
 is shared across all units. Its effect on new lengths disappears where the
 standard deviation reaches zero. Existing internodes retain their multipliers.
+An optional `plant_length_log_sd` on the same knots adds an independent,
+mean-preserving length effect shared across axes of the plant at the target age.
+Its amplitude follows the local growth-unit index on each axis.
 """
 struct AxisGrowth
     age::Int
@@ -53,7 +60,7 @@ struct AxisGrowth
                         rate_response=0., length_response=0., blade_response=0., branch_response=0.,
                         length_log_sd=0., blade_log_sd=0., blade_elasticity=0.,
                         length_unit_knots=nothing, length_unit_factors=nothing,
-                        axis_length_log_sd=nothing)
+                        axis_length_log_sd=nothing, plant_length_log_sd=nothing)
         growth_age isa Integer && !(growth_age isa Bool) && growth_age > 0 ||
             throw(ArgumentError("growth_age must be a positive integer"))
         growth_unit_knots isa AbstractVector && !isempty(growth_unit_knots) &&
@@ -72,7 +79,8 @@ struct AxisGrowth
             throw(ArgumentError("blade_elasticity requires variation in internode length"))
         rate = ParameterCurve(Float64[growth_unit_knots...], Float64[growth_rate_factors...];
                               interpolation=:linear)
-        lengths = _unit_lengths(length_unit_knots, length_unit_factors, axis_length_log_sd)
+        lengths = _unit_lengths(length_unit_knots, length_unit_factors, axis_length_log_sd,
+                                plant_length_log_sd)
         new(growth_age, rate, Float64.(slopes)..., lengths)
     end
 end
@@ -115,6 +123,15 @@ end
 
 function _unit_length_factor(lengths::_UnitLengths, seed, axis_id, unit)
     factor = valueat(lengths.factors, unit)
+    if !isnothing(lengths.plant_log_sd)
+        plant_sd = valueat(lengths.plant_log_sd, unit)
+        if !iszero(plant_sd)
+            # One independent normal per plant, separate from the branching
+            # signal and axis term. Do not advance the FPA event stream.
+            zplant = randn(Xoshiro(UInt64[seed, 0x6c656e677468]))
+            factor *= _growth_multiplier(1., plant_sd * zplant - plant_sd^2 / 2)
+        end
+    end
     sd = valueat(lengths.log_sd, unit)
     iszero(sd) && return factor
     # Key by axis alone within the run. Recomputing the same draw permits

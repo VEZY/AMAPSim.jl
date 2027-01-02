@@ -425,6 +425,30 @@ interpreting changes in crown area as leaf production or loss.
    diameter. Perturb one input at a time and test overlap across sections
    before inferring the number of layers from a side view.
 
+## Initial size and later growth
+
+1. Match the same trees and branch identifiers across visits. Reconcile
+   initial size, paired increments and final size on means. Report medians
+   of individual increments separately. Repeat with stable branch counts.
+   Keep stock per tree distinct from records repeated on each branch.
+2. Record fork formation, first visible wood, successive growth-unit
+   starts, tests per unit, realised internodes and length per internode.
+   Exclude the last unfinished unit. Treat nodes gained between two
+   visits as interval data unless flush boundaries were observed.
+3. Perturb onset, rhythm, tests, success probability and length separately.
+   Check the FPA windows for leaves and lateral sites when changing the
+   number of tests. Compare occupancy and new shoots per free site at
+   fixed times and at matched bearer sizes. A shifted clock can change
+   which cohort sheds leaves during an inventory.
+4. Separate variation among plant means from dispersion among branches
+   within each plant. Resample whole plants. Compare early and persistent
+   [shared length effects](../../../examples/profiles/axis-growth.md#shared-variation-in-internode-length)
+   on fresh seeds. Check total length, crown size, topology, area and
+   foliage turnover. A shared residual does not identify a resource effect.
+5. If initial size selects a trajectory, label later errors as conditional.
+   Compare with an unconditioned forecast. Keep the first census out of
+   forecast scores and verify that gains on one trait transfer to others.
+
 ## Successive units and local expansion
 
 1. Tabulate the ancestor growth unit, the internode's local site and the

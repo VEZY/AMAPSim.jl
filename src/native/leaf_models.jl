@@ -60,11 +60,16 @@ function profile_registry()
         blade_elasticity=response("Log blade area response to local log length residual"),
     )
     _profile_model!(r, "AMAPSim.AxisGrowth@1", ProfileModel{:growth,:axis}, growth)
-    _profile_model!(r, "AMAPSim.AxisGrowth@2", ProfileModel{:growth,:units}, (;
+    unit_growth = (;
         growth...,
         length_unit_knots=series("Growth unit indices for internode length, starting at unit 1", "rank"),
         length_unit_factors=series("Mean length relative to FPA per growth unit", "fraction"),
         axis_length_log_sd=series("Log length SD shared by axis, evaluated per growth unit", "1"),
+    )
+    _profile_model!(r, "AMAPSim.AxisGrowth@2", ProfileModel{:growth,:units}, unit_growth)
+    _profile_model!(r, "AMAPSim.AxisGrowth@3", ProfileModel{:growth,:plant_units}, (;
+        unit_growth...,
+        plant_length_log_sd=series("Log length SD shared by plant, evaluated per growth unit", "1"),
     ))
     site = (;
         bearer...,
